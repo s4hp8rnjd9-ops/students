@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261214203240">
+<meta name="build" content="20261214203812">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>
 // если на GitHub уже лежит новая версия сайта — тихо перезагрузиться на неё
@@ -153,7 +153,7 @@ tbody tr:last-child td{border-bottom:0}
 .ug{margin-bottom:18px}
 .ugh{display:flex;gap:10px;align-items:center;font-family:var(--serif);font-size:18px;margin:0 0 8px;color:var(--ink)}
 .ugh span{font-family:Manrope,system-ui,sans-serif;font-size:13px;color:var(--mut);font-weight:500}
-.ugh.l{color:var(--acc2)}.ugh.t{color:var(--warn)}
+.ugh.l{color:var(--acc2)}.ugh.t{color:var(--warn)}.ugh.f{color:var(--gold2)}
 .tbl.ul{margin-top:0}
 .ui{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line2);cursor:pointer}
 .ui:last-child{border-bottom:0}
@@ -320,6 +320,15 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 #v-app::before{display:none!important}
 #v-app>.hero{z-index:5!important}
+button.stb{all:unset;cursor:pointer;color:var(--c)!important;font-weight:700;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important}
+.mob button.debtb{font-weight:600}
+#stpop{position:fixed;z-index:50;display:flex;flex-direction:column;min-width:180px;padding:6px;border-radius:14px;background:linear-gradient(180deg,#13265a,#081232);border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.6)}
+#stpop button{all:unset;background:transparent!important;box-shadow:none!important;border:0!important;cursor:pointer;padding:12px 14px;border-radius:10px;font-size:16px;font-weight:600;color:var(--c)}
+#stpop button[aria-pressed=true]{background:rgba(255,255,255,.08)!important}
+#undo{background:var(--pri)!important;color:var(--prifg)!important;border-color:transparent!important}
+#stpop button:hover{background:rgba(255,255,255,.05)!important}
+@media(max-width:560px){#x-list .li:not(.none){grid-template-columns:auto minmax(0,1fr) auto}#x-list .li input.fxd{grid-column:2;grid-row:2;justify-self:start}#x-list .li .x{grid-row:1/3;grid-column:3}}
+#x-list .li:not(.none){grid-template-columns:auto minmax(0,1fr) auto auto}
 #pbox .pr{grid-template-columns:170px minmax(0,1fr) auto}#pbox .pr .pd{line-height:1.35}
 @media(max-width:700px){#pbox .pr{grid-template-columns:minmax(0,1fr) auto}.ui{grid-template-columns:auto minmax(0,1fr)}.ui .ur{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px 12px}}
 .li input.fxd{width:152px;min-height:36px!important;padding:4px 10px;font-size:13px;border-radius:10px}
@@ -654,9 +663,9 @@ function noDone(r,v){if(v!=='done')return false;const debt=debtOf(r),fx=openFixe
   const msg=`Нельзя сдать «${r.name}»: ${whyNot(debt,fx)}.`+(debt>0?' Сначала внесите оплату.':' Сначала закройте правки.');toast(msg);
   if($('vdlg').open&&viewId===r.id&&fx>0&&debt<=0)setTimeout(()=>{const s=$('v-st');if(s){s.setCustomValidity(msg);s.reportValidity()}},80);
   if(debt>0)setTimeout(()=>openPay(r),50);else if($('vdlg').open&&viewId===r.id)setTimeout(()=>{const x=document.querySelector('[data-vx]');x&&x.scrollIntoView({block:'center'})},50);else setTimeout(()=>openView(r.id),50);return true}
-function toast(msg,undo){
-  $('tmsg').textContent=msg;last=undo||null;$('undo').hidden=!undo;$('toast').hidden=false;
-  clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true;last=null},6000);
+function toast(msg,undo,label){
+  $('tmsg').textContent=msg;last=undo||null;$('undo').hidden=!undo;$('undo').textContent=label||'Отменить';$('toast').hidden=false;
+  clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true;last=null},label?12000:6000);
 }
 const errText=e=>{const m=(e&&e.message)||String(e);
   if(/Invalid login/i.test(m))return 'Неверный e-mail или пароль';
@@ -727,6 +736,8 @@ async function load(){
   folders=f.error?[]:f.data.map(x=>({id:String(x.id),name:String(x.name||''),pos:+x.pos||0,created:+x.created||0})).sort((a,b)=>a.pos-b.pos||a.created-b.created);
   if(folder!=='all'&&folder!=='none'&&!folders.some(x=>x.id===folder))folder='all';
   loaded=true;render();
+  try{const lb=+localStorage.getItem('lastBackup')||0;if(rows.length&&Date.now()-lb>30*864e5&&!sessionStorage.getItem('bkAsked')){sessionStorage.setItem('bkAsked','1');
+    setTimeout(()=>toast(lb?'Резервной копии больше месяца. Сохранить новую?':'Резервной копии ещё нет. Сохранить на компьютер?',()=>$('x-json').click(),'Сохранить'),1500)}}catch{}
 }
 const strip=r=>{const o={...r};if(!hasV3){delete o.kind;delete o.steps}return o};
 async function put(r){
@@ -770,6 +781,7 @@ function render(){
   $('k1').textContent=active.length;
   $('k2').textContent=new Set(urgent(scope).map(e=>e.r.id)).size;
   $('k3').textContent=rub(scope.reduce((s,r)=>s+debtOf(r),0));
+  {const n=new Set(urgent(rows).map(e=>e.r.id)).size;document.title=(n?`(${n}) `:'')+'Учёт студентов'}
   for(const b of document.querySelectorAll('.kpi'))b.setAttribute('aria-pressed',b.dataset.page===page);
   $('pg-list').hidden=page!=='list';$('pg-urgent').hidden=page!=='urgent';$('pg-pay').hidden=page!=='pay';
   const fl=folder==='all'?'':folder==='none'?'Без папки · ':fname(folder)+' · ';
@@ -806,20 +818,26 @@ function render(){
     const dut=du&&debt?`<div class="pdue">оплата ${esc(fmt(du.d,false))}</div>`:'';
     const pay=debt?`<div class="debt"><button type="button" class="debtb" data-pay="${esc(r.id)}" title="Добавить оплату">Долг ${esc(rub(debt))}</button></div>${dut}`:(r.price||r.paid)?`<div class="paid">оплачено</div>`:'';
     const tag=folder==='all'&&r.folder_id&&fname(r.folder_id)?`<span class="tag">${esc(fname(r.folder_id))}</span>`:'';
-    const mob=`<div class="mob"><b style="color:${st[2]}">${st[1]}</b>`+(ev&&!ev.pay?(ev.step?`<span>${esc(ev.text.length>26?ev.text.slice(0,25)+'…':ev.text)}</span>`:'')+(days(ev.d)<=7?dlab(ev.d):`<span>до ${esc(fmt(ev.d,false))}</span>`):'')+(debt?`<span class="debt">долг ${esc(rub(debt))}</span>`+(du?`<span class="pdue">оплата ${esc(fmt(du.d,false))}</span>`:''):(r.price||r.paid)?`<span class="paid">оплачено</span>`:'')+(of?`<span class="fx">правок ${of}</span>`:'')+`</div>`;
+    const mob=`<div class="mob"><button type="button" class="stb" data-stb="${esc(r.id)}" style="--c:${st[2]}">${st[1]} ▾</button>`+(ev&&!ev.pay?(ev.step?`<span>${esc(ev.text.length>26?ev.text.slice(0,25)+'…':ev.text)}</span>`:'')+(days(ev.d)<=7?dlab(ev.d):`<span>до ${esc(fmt(ev.d,false))}</span>`):'')+(debt?`<button type="button" class="debtb" data-pay="${esc(r.id)}">долг ${esc(rub(debt))}</button>`+(du?`<span class="pdue">оплата ${esc(fmt(du.d,false))}</span>`:''):(r.price||r.paid)?`<span class="paid">оплачено</span>`:'')+(of?`<span class="fx">правок ${of}</span>`:'')+`</div>`;
     return `<tr data-id="${esc(r.id)}" tabindex="0"><td><div class="who"><span class="av" aria-hidden="true">${esc(ini(r.name))}</span><div><div class="nm">${esc(r.name)}<span class="kmob">${ktag(r)}</span></div>${mob}${tag}${links(r.contact)?`<div class="qa">${links(r.contact)}</div>`:''}</div><span class="chev" aria-hidden="true">›</span></div></td><td>${r.kind?esc(KN[r.kind]):''}${of?`<div class="fx">открытых правок: ${of}</div>`:''}</td><td><select class="stl" data-st="${esc(r.id)}" style="--c:${st[2]}" aria-label="Статус ${esc(r.name)}">${ST.map(s=>`<option value="${s[0]}"${s[0]===r.status?' selected':''}>${s[1]}</option>`).join('')}</select></td><td>${ev&&ev.step&&!ev.pay?`<div class="evm"><span class="t">${esc(ev.text)}</span></div><div>${esc(fmt(ev.d,false))} · ${dlab(ev.d)}</div>${r.deadline?`<div class="dmain">сдать работу: ${esc(fmt(r.deadline,false))}</div>`:''}`:dl}</td><td class="num">${pay}</td></tr>`}).join('')}</tbody></table>${hint}`;
 }
 
-function urgent(scope){return scope.flatMap(events).filter(e=>days(e.d)<=7)}
+function fixItem(r){const o=r.fixes.filter(x=>!x.done);if(!o.length||isArc(r))return null;
+  const dd=o.map(x=>x.due).filter(Boolean).sort();const t=o.map(x=>x.text).filter(Boolean);
+  return{r,fixall:true,n:o.length,d:dd[0]||null,text:`Правки: ${o.length}`,sub:t.slice(0,2).join(' · ')+(t.length>2?` и ещё ${t.length-2}`:'')}}
+function urgent(scope){return[...scope.flatMap(events).filter(e=>!e.fix&&days(e.d)<=7),...scope.map(fixItem).filter(Boolean)]}
 function renderUrgent(scope){
   const ev=urgent(scope);
   if(!ev.length){
     const nx=scope.flatMap(events).sort((a,b)=>a.d.localeCompare(b.d))[0];
-    $('ubox').innerHTML=`<div class="tbl"><div class="empty">${ART}<h2>На неделю срочного нет</h2><p>${nx?`Ближайший срок: <b>${esc(nx.r.name)}</b>: ${esc(nx.text.toLowerCase())}, ${esc(fmt(nx.d))}`:'Укажите студентам срок сдачи и этапы, и они появятся здесь, когда до срока останется неделя.'}</p></div></div>`;return}
-  const g=[['l','Просрочено',ev.filter(e=>days(e.d)<0)],['t','Сегодня и завтра',ev.filter(e=>days(e.d)>=0&&days(e.d)<=1)],['w','На этой неделе',ev.filter(e=>days(e.d)>1)]];
+    $('ubox').innerHTML=`<div class="tbl"><div class="empty">${ART}<h2>На неделю срочного нет</h2><p>${nx?`Ближайший срок: <b>${esc(nx.r.name)}</b>: ${esc(nx.text.toLowerCase())}, ${esc(fmt(nx.d))}`:'Укажите студентам срок сдачи и правки, и они появятся здесь.'}</p></div></div>`;return}
+  const dn=e=>e.d?days(e.d):null,srt=l=>l.sort((a,b)=>(a.d||'9999').localeCompare(b.d||'9999'));
+  const g=[['l','Просрочено',ev.filter(e=>e.d&&dn(e)<0)],['t','Сегодня и завтра',ev.filter(e=>e.d&&dn(e)>=0&&dn(e)<=1)],['w','На этой неделе',ev.filter(e=>e.d&&dn(e)>1&&dn(e)<=7)],['f','Правки позже',ev.filter(e=>e.d&&dn(e)>7)],['f','Правки без срока',ev.filter(e=>!e.d)]];
   const mo=d=>pd(d).toLocaleDateString('ru-RU',{month:'short'}).replace('.','');
-  $('ubox').innerHTML=g.filter(x=>x[2].length).map(([c,t,l])=>`<div class="ug"><h3 class="ugh ${c}">${t}<span>${l.length}</span></h3><div class="tbl ul">${l.map(e=>`<div class="ui" data-id="${esc(e.r.id)}" tabindex="0"><span class="udate"><b>${pd(e.d).getDate()}</b><small>${esc(mo(e.d))}</small></span><div><div class="nm">${esc(e.r.name)}${ktag(e.r)}</div><div class="what">${esc(e.text)}</div>${e.r.topic?`<div class="sm">${esc(e.r.topic)}</div>`:''}</div><div class="ur">${dlab(e.d)}${e.step?`<button data-sdone="${esc(e.r.id)}" data-sid="${esc(e.id)}">✓ Готово</button>`:''}</div></div>`).join('')}</div></div>`).join('');
+  $('ubox').innerHTML=g.filter(x=>x[2].length).map(([c,t,l])=>`<div class="ug"><h3 class="ugh ${c}">${t}<span>${l.length}</span></h3><div class="tbl ul">${srt(l).map(e=>`<div class="ui" data-id="${esc(e.r.id)}" tabindex="0"><span class="udate">${e.d?`<b>${pd(e.d).getDate()}</b><small>${esc(mo(e.d))}</small>`:'<b>—</b>'}</span><div><div class="nm">${esc(e.r.name)}${ktag(e.r)}</div><div class="what${e.fixall?' fx':''}">${esc(e.text)}</div>${e.fixall?(e.sub?`<div class="sm">${esc(e.sub)}</div>`:''):e.r.topic?`<div class="sm">${esc(e.r.topic)}</div>`:''}</div><div class="ur">${e.d?dlab(e.d):''}${e.fixall?`<button data-fall="${esc(e.r.id)}">✓ Закрыть все правки</button>`:e.step?`<button data-sdone="${esc(e.r.id)}" data-sid="${esc(e.id)}">✓ Готово</button>`:''}</div></div>`).join('')}</div></div>`).join('');
 }
+async function closeFixes(id){const r=rows.find(x=>x.id===id);if(!r)return;const prev={...r,fixes:r.fixes.map(x=>({...x}))};const n=openFixes(r);
+  try{await put({...r,fixes:r.fixes.map(x=>({...x,done:true}))});toast(`«${r.name}»: закрыто правок ${n}`,()=>put(prev))}catch(x){oops(x)}}
 function perRange(){
   const v=$('pp-per').value,t=new Date(),y=t.getFullYear(),m=t.getMonth();
   if(v==='m0')return[ymd(new Date(y,m,1)),'9999'];
@@ -864,6 +882,7 @@ async function stepDone(id,sid,v=true){
 for(const bx of ['ubox','pbox']){
   $(bx).addEventListener('click',e=>{
     const sd=e.target.closest('[data-sdone]');if(sd){stepDone(sd.dataset.sdone,sd.dataset.sid);return}
+    const fa=e.target.closest('[data-fall]');if(fa){closeFixes(fa.dataset.fall);return}
     const pb=e.target.closest('[data-pay]');if(pb){openPay(rows.find(r=>r.id===pb.dataset.pay));return}
     if(e.target.closest('a,select,button'))return;
     const it=e.target.closest('[data-id]');if(it)openView(it.dataset.id);
@@ -879,7 +898,7 @@ function renderDraft(){
   const price=+$('f-price').value||0,paid=sumPay(draft.payments);
   $('p-sum').textContent=price?`${rub(paid)} из ${rub(price)}`+(price>paid?` · долг ${rub(price-paid)}`:' · оплачено'):paid?`всего ${rub(paid)}`:'';
   const f=[...draft.fixes].sort((a,b)=>a.done-b.done);
-  $('x-list').innerHTML=f.length?f.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-xchk="${esc(x.id)}"${x.done?' checked':''} aria-label="Исправлено"><span><span class="t">${esc(x.text)}</span>${x.due?`<div class="d">до ${esc(fmt(x.due))}${x.done?'':' · '+dlab(x.due)}</div>`:x.d?`<div class="d">добавлена ${esc(fmt(x.d,false))}</div>`:''}</span><button type="button" class="x" data-xrm="${esc(x.id)}" aria-label="Удалить правку">×</button></div>`).join(''):'<div class="li none">Правок нет</div>';
+  $('x-list').innerHTML=f.length?f.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-xchk="${esc(x.id)}"${x.done?' checked':''} aria-label="Исправлено"><span><span class="t">${esc(x.text)}</span>${x.due?`<div class="d">до ${esc(fmt(x.due))}${x.done?'':' · '+dlab(x.due)}</div>`:x.d?`<div class="d">добавлена ${esc(fmt(x.d,false))}</div>`:''}</span>${x.done?'<span></span>':`<input type="date" class="fxd" data-xd="${esc(x.id)}" value="${esc(x.due||'')}" title="Срок правки" aria-label="Срок правки">`}<button type="button" class="x" data-xrm="${esc(x.id)}" aria-label="Удалить правку">×</button></div>`).join(''):'<div class="li none">Правок нет</div>';
   const du=draft.steps.find(x=>x.pay&&!x.done);
   if(du)$('p-list').innerHTML+=`<div class="li due"><span class="pd">до ${esc(fmt(du.d))}</span><span><b>Срок оплаты</b> <span class="sm">· ${dlab(du.d)}</span></span><button type="button" class="x" data-srm="${esc(du.id)}" aria-label="Убрать срок оплаты">×</button></div>`;
   const big=BIG($('f-kind').value);$('f-dlab').textContent=big?'Основной срок (сдать работу)':'Срок сдачи работы';
@@ -935,7 +954,8 @@ $('p-amt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault()
 $('p-list').addEventListener('click',e=>{const b=e.target.closest('[data-prm]');if(b){draft.payments=draft.payments.filter(x=>x.id!==b.dataset.prm);renderDraft()}
   const s=e.target.closest('[data-srm]');if(s){draft.steps=draft.steps.filter(x=>x.id!==s.dataset.srm);renderDraft()}});
 $('x-list').addEventListener('click',e=>{const b=e.target.closest('[data-xrm]');if(b){draft.fixes=draft.fixes.filter(x=>x.id!==b.dataset.xrm);renderDraft()}});
-$('x-list').addEventListener('change',e=>{const c=e.target.closest('[data-xchk]');if(c){const x=draft.fixes.find(x=>x.id===c.dataset.xchk);if(x){x.done=c.checked;renderDraft()}}});
+$('x-list').addEventListener('change',e=>{const d=e.target.closest('[data-xd]');if(d){const x=draft.fixes.find(x=>x.id===d.dataset.xd);if(x){if(d.value)x.due=d.value;else delete x.due;renderDraft()}return}
+  const c=e.target.closest('[data-xchk]');if(c){const x=draft.fixes.find(x=>x.id===c.dataset.xchk);if(x){x.done=c.checked;renderDraft()}}});
 
 $('frm').addEventListener('submit',async e=>{
   e.preventDefault();
@@ -1012,13 +1032,25 @@ $('dlg').addEventListener('close',()=>{if(fromView){const id=fromView;fromView=n
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mode=b.dataset.m;render()}});
 
 // ---------- быстрые действия в строке ----------
-$('box').addEventListener('change',async e=>{
-  const s=e.target.closest('[data-st]');if(!s)return;
-  const r=rows.find(x=>x.id===s.dataset.st);if(!r)return;
-  if(noDone(r,s.value)){render();return}
+async function setStatus(r,v){
+  if(noDone(r,v)){render();return}
   const prev={...r};
-  try{await put({...r,status:s.value});toast(s.value==='done'?`«${r.name}» перенесён в архив`:prev.status==='done'?`«${r.name}» снова в работе`:`«${r.name}»: ${SN[s.value][1]}`,()=>put(prev))}catch(x){oops(x);render()}
+  try{await put({...r,status:v});toast(v==='done'?`«${r.name}» перенесён в архив`:prev.status==='done'?`«${r.name}» снова в работе`:`«${r.name}»: ${SN[v][1]}`,()=>put(prev))}catch(x){oops(x);render()}
+}
+$('box').addEventListener('change',e=>{
+  const s=e.target.closest('[data-st]');if(!s)return;
+  const r=rows.find(x=>x.id===s.dataset.st);if(r)setStatus(r,s.value);
 });
+// меню статуса на телефоне
+const stpop=document.createElement('div');stpop.id='stpop';stpop.hidden=true;document.body.appendChild(stpop);
+$('box').addEventListener('click',e=>{const b=e.target.closest('[data-stb]');if(!b)return;e.stopPropagation();
+  const r=rows.find(x=>x.id===b.dataset.stb);if(!r)return;
+  stpop.innerHTML=ST.map(s=>`<button type="button" data-stv="${s[0]}" style="--c:${s[2]}"${s[0]===r.status?' aria-pressed="true"':''}>${s[1]}</button>`).join('');stpop.dataset.id=r.id;
+  const q=b.getBoundingClientRect();stpop.hidden=false;const h=stpop.offsetHeight;
+  stpop.style.left=Math.min(q.left,innerWidth-stpop.offsetWidth-8)+'px';stpop.style.top=(q.bottom+h+8>innerHeight?q.top-h-6:q.bottom+6)+'px';},true);
+stpop.addEventListener('click',e=>{const b=e.target.closest('[data-stv]');if(!b)return;stpop.hidden=true;const r=rows.find(x=>x.id===stpop.dataset.id);if(r&&b.dataset.stv!==r.status)setStatus(r,b.dataset.stv)});
+document.addEventListener('click',e=>{if(!stpop.hidden&&!e.target.closest('#stpop,[data-stb]'))stpop.hidden=true});
+addEventListener('scroll',()=>{stpop.hidden=true},{passive:true});
 function openPay(r){
   payFor=r;$('pq-who').textContent=r.name+(r.price?` · долг ${rub(Math.max(0,r.price-r.paid))}`:'');
   $('pq-amt').value=r.price>r.paid?r.price-r.paid:'';
@@ -1089,6 +1121,7 @@ $('x-csv').addEventListener('click',()=>{
   const lines=[head,...rows.map(r=>[r.name,KN[r.kind]||'',fname(r.folder_id),r.grp,r.contact,r.topic,SN[r.status][1],r.deadline||'',r.price,r.paid,Math.max(0,r.price-r.paid),openFixes(r),(e=>e?e.text+' '+e.d:'')(nextEv(r)),r.note])].map(l=>l.map(q).join(';'));
   download(`студенты-${ymd(new Date())}.csv`,'﻿'+lines.join('\r\n'),'text/csv;charset=utf-8');
 });
+$('x-json').addEventListener('click',()=>{try{localStorage.setItem('lastBackup',String(Date.now()))}catch{}},true);
 $('x-json').addEventListener('click',()=>download(`студенты-копия-${ymd(new Date())}.json`,JSON.stringify({version:3,folders,students:rows},null,1),'application/json'));
 $('x-imp').addEventListener('click',()=>$('imp').click());
 $('imp').addEventListener('change',async()=>{
