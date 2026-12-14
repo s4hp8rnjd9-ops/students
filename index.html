@@ -230,7 +230,8 @@ label{display:grid;gap:5px;font-size:14px;color:#c9d0de;font-weight:500}
 dialog.view{width:min(680px,calc(100vw - 24px))}
 .vh{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:10px 12px 0;pointer-events:none}
 .vx{pointer-events:auto;width:44px;padding:0;border-radius:50%;font-size:24px;line-height:1;background:rgba(10,20,46,.85)}
-.vw{padding:0 24px 24px;margin-top:-34px}
+.vw{padding:24px}
+.payrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin:2px 0 10px}.payrow .pbar{margin:4px 0 8px}
 .vhead{display:flex;gap:16px;align-items:center;padding-right:48px}
 .vhead h2{margin:0;font-size:clamp(22px,4vw,28px);line-height:1.15}
 .av.big{width:64px;height:64px;font-size:22px}
@@ -572,9 +573,9 @@ tbody tr:hover .av{box-shadow:0 0 0 2px rgba(240,213,149,.7),0 0 22px rgba(240,2
 </form></dialog>
 
 <!-- окно студента -->
-<dialog id="vdlg" class="view"><div class="vh"><button type="button" class="vx" id="v-close" aria-label="Закрыть">×</button></div>
+<dialog id="vdlg" class="view">
   <div class="vw"><div id="vbody"></div>
-  <div class="acts"><button type="button" id="v-edit">Изменить</button><button type="button" class="pri" id="v-pay">+ Оплата</button></div></div>
+  <div class="acts"><button type="button" id="v-edit">Изменить</button><button type="button" class="pri" id="v-save">Сохранить</button></div></div>
 </dialog>
 
 <!-- быстрая оплата -->
@@ -977,7 +978,7 @@ function renderView(){
   ${steps.length?`<div class="v3"><h3>Сроки <span>осталось ${steps.filter(x=>!x.done).length} из ${steps.length}</span></h3>
   <div class="list">${steps.length?steps.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-vs="${esc(x.id)}"${x.done?' checked':''} aria-label="Сделано"><span><span class="t">${esc(x.text)}</span><div class="d">${x.d?esc(fmt(x.d))+(x.done?'':' · '+dlab(x.d)):'без даты'}</div></span><span></span></div>`).join(''):''}</div></div>`:''}
   <h3>Оплаты <span>${r.price?`${esc(rub(r.paid))} из ${esc(rub(r.price))}`:esc(rub(r.paid))}</span></h3>
-  ${r.price?`<div class="pbar"><i style="width:${pct}%"></i></div><div class="sm" style="margin:-4px 0 10px">${debt?`<span class="debt">долг ${esc(rub(debt))}</span>`:'<span class="paid">оплачено полностью</span>'}</div>`:''}
+  <div class="payrow"><div>${r.price?`<div class="pbar"><i style="width:${pct}%"></i></div><div class="sm">${debt?`<span class="debt">долг ${esc(rub(debt))}</span>`:'<span class="paid">оплачено полностью</span>'}</div>`:''}</div><button type="button" class="pri" id="v-pay">+ Оплата</button></div>
   <div class="list">${pays.length?pays.map(x=>`<div class="li"><span class="pd">${x.d?esc(fmt(x.d)):'без даты'}</span><span><b>${esc(rub(x.sum))}</b>${x.note?` <span class="sm">· ${esc(x.note)}</span>`:''}</span><span></span></div>`).join(''):'<div class="li none">Оплат пока нет</div>'}${du&&(debt||!r.price)?`<div class="li due"><span class="pd">до ${esc(fmt(du.d))}</span><span><b>Срок оплаты</b> <span class="sm">· ${dlab(du.d)}</span></span><span></span></div>`:''}</div>
   <h3>Правки и замечания <span>${r.fixes.length?`открыто ${of} из ${r.fixes.length}`:''}</span></h3>
   <div class="list">${fx.length?fx.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-vx="${esc(x.id)}"${x.done?' checked':''} aria-label="Исправлено"><span><span class="t">${esc(x.text)}</span>${x.due?`<div class="d">до ${esc(fmt(x.due))}${x.done?'':' · '+dlab(x.due)}</div>`:x.d?`<div class="d">добавлена ${esc(fmt(x.d,false))}</div>`:''}</span>${x.done?'<span></span>':`<input type="date" class="fxd" data-vfd="${esc(x.id)}" value="${esc(x.due||'')}" title="Срок правки" aria-label="Срок правки">`}</div>`).join(''):'<div class="li none">Правок нет</div>'}</div>
@@ -1002,9 +1003,10 @@ async function addViewStep(){
 }
 $('vbody').addEventListener('click',e=>{if(e.target.id==='v-fxadd')addViewFix();if(e.target.id==='v-sadd')addViewStep();});
 $('vbody').addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='v-fx'||e.target.id==='v-fxd'){e.preventDefault();addViewFix()}if(e.target.id==='v-st-d'||e.target.id==='v-st-t'){e.preventDefault();addViewStep()}});
-$('v-close').addEventListener('click',()=>$('vdlg').close());
+$('vdlg').addEventListener('click',e=>{if(e.target===$('vdlg'))$('vdlg').close()});
+$('v-save').addEventListener('click',async()=>{if($('v-fx')&&$('v-fx').value.trim())await addViewFix();$('vdlg').close()});
 $('v-edit').addEventListener('click',()=>{const r=vr();if(!r)return;fromView=r.id;$('vdlg').close();open(r)});
-$('v-pay').addEventListener('click',()=>{const r=vr();if(r)openPay(r)});
+$('vbody').addEventListener('click',e=>{if(e.target.closest('#v-pay')){const r=vr();if(r)openPay(r)}});
 $('dlg').addEventListener('close',()=>{if(fromView){const id=fromView;fromView=null;if(rows.some(r=>r.id===id))openView(id)}});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mode=b.dataset.m;render()}});
 
