@@ -476,8 +476,8 @@ tbody tr:hover .av{box-shadow:0 0 0 2px rgba(240,213,149,.7),0 0 22px rgba(240,2
   <nav class="fbar" aria-label="Папки"><svg aria-hidden="true"><use href="#i-folder"/></svg><div class="fl" id="folders"></div><button class="newf sm" id="newf">+ Новая папка</button></nav>
   <div id="pg-list">
       <div class="bar">
-        <div class="srch"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Поиск: имя, группа, тема, контакт" aria-label="Поиск"></div>
-        <select id="sort" aria-label="Сортировка">
+        <div class="srch"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Поиск по ФИО или ссылке" aria-label="Поиск по ФИО или ссылке"></div>
+        <select id="sort" aria-label="Сортировка" hidden>
           <option value="deadline">По сроку</option>
           <option value="name">По имени</option>
           <option value="debt">По долгу</option>
@@ -759,7 +759,7 @@ function render(){
   $('chips').hidden=mode==='arc';
   $('chips').innerHTML=[["all","Все"],...ST.filter(s=>s[0]!=='done')].map(s=>`<button class="chip" data-f="${s[0]}" aria-pressed="${filter===s[0]}">${s[1]} · ${n(s[0])}</button>`).join('');
   const q=$('q').value.trim().toLowerCase();
-  const hit=r=>!q||[r.name,r.grp,r.topic,r.contact,r.note,KN[r.kind]||'',...r.fixes.map(x=>x.text),...r.steps.map(x=>x.text)].join(' ').toLowerCase().includes(q);
+  const hit=r=>!q||[r.name,r.contact].join(' ').toLowerCase().includes(q);
   const v=ls.filter(r=>(filter==='all'||r.status===filter)&&hit(r));
   const other=q?(mode==='arc'?cur:arc).filter(hit).length:0;
   const hint=other?`<div class="hint">Ещё ${other} ${mode==='arc'?'в работе':'в архиве'}<button data-m="${mode==='arc'?'cur':'arc'}">Показать</button></div>`:'';
