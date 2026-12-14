@@ -8,31 +8,57 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#141210,#f1ede7);--mut:light-dark(#5e5852,#aaa39a);--line:light-dark(#d6d1ca,#38332e);--acc:#c8371e;--acc2:light-dark(#c8371e,#ec6a4f);--ok:light-dark(#2e6b3a,#7cc48a);--warn:light-dark(#9a5b00,#e0a64a)}
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#221f1c);--soft:light-dark(#f6f4f1,#2a2622);--ink:light-dark(#141210,#f1ede7);--mut:light-dark(#5e5852,#aaa39a);--line:light-dark(#d6d1ca,#38332e);--acc:#c8371e;--acc2:light-dark(#c8371e,#ec6a4f);--ok:light-dark(#2e6b3a,#7cc48a);--warn:light-dark(#9a5b00,#e0a64a)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
 [hidden]{display:none!important}
+a{color:inherit}
 .band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
+.wrap{max-width:1320px;margin:0 auto}
 .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
-.top>div:last-child{display:flex;gap:10px;flex-wrap:wrap}
 h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
 .sub{color:var(--mut);margin:6px 0 0}
 button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 button.ghost{background:transparent;border-color:transparent;padding:0 10px}
+button.sm{min-height:36px;padding:0 12px;font-size:14px;font-weight:500}
 button:disabled{opacity:.6;cursor:wait}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:22px}
 .kpi{background:var(--panel);padding:14px 18px}
 .kpi b{display:block;font-size:clamp(24px,3.4vw,38px);line-height:1.1;font-weight:800}
 .kpi span{color:var(--mut);font-size:14px}
 .kpi.hot b{color:var(--acc2)}
 @media(max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 12px}
-.bar input[type=search]{flex:1 1 220px}
 input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);width:100%}
+
+/* папки + список */
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
+.side{position:sticky;top:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
+.side h3{font-size:13px;color:var(--mut);font-weight:600;margin:6px 8px 8px}
+.fl{display:grid;gap:2px}
+.fi{display:flex;align-items:center;border-radius:9px}
+.fi>button:first-child{flex:1;display:flex;justify-content:space-between;gap:8px;align-items:center;border:0;background:transparent;text-align:left;font-weight:500;padding:0 10px;min-height:42px}
+.fi>button:first-child span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fi .c{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
+.fi.on{background:var(--ink)}
+.fi.on>button{color:var(--bg)}
+.fi.on .c{color:inherit;opacity:.75}
+.fi .ed{border:0;background:transparent;min-height:42px;padding:0 10px;color:var(--mut);font-weight:700;letter-spacing:1px}
+.fi.on .ed{color:var(--bg)}
+.newf{width:100%;margin-top:8px;border-style:dashed;font-weight:500}
+@media(max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:12px}
+  .side{position:static;padding:6px;overflow-x:auto}
+  .side h3{display:none}
+  .fl{display:flex;gap:4px;width:max-content}
+  .fi{flex:none}
+  .newf{width:auto;margin:0;flex:none}
+  .side .fwrap{display:flex;gap:4px;align-items:center;width:max-content}
+}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.bar input[type=search]{flex:1 1 220px}
 .bar select{width:auto}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{min-height:36px;padding:0 12px;border-radius:999px;font-weight:500;font-size:14px}
@@ -42,15 +68,21 @@ table{width:100%;border-collapse:collapse}
 th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:12px 14px;border-bottom:2px solid var(--ink)}
 td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 tbody tr{cursor:pointer}
-tbody tr:hover{background:light-dark(#f6f4f1,#2a2622)}
+tbody tr:hover{background:var(--soft)}
 tbody tr:last-child td{border-bottom:0}
 .nm{font-weight:700}
 .sm{color:var(--mut);font-size:14px}
-.st{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;border:1px solid currentColor}
+.qs{width:auto;min-height:34px;padding:2px 28px 2px 10px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid currentColor;background:transparent;cursor:pointer}
+.qa{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.qa a,.qa button{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--soft);font-size:13px;font-weight:600;text-decoration:none;color:var(--ink)}
+.qa svg{width:15px;height:15px;flex:none}
 .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.num .qa{justify-content:flex-end}
 .late,.debt{color:var(--acc2);font-weight:700}
 .soon{color:var(--warn);font-weight:700}
 .paid{color:var(--ok);font-weight:600}
+.fx{color:var(--warn);font-weight:600;font-size:14px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:6px;background:var(--soft);border:1px solid var(--line);color:var(--mut);margin-top:4px}
 .empty{padding:48px 20px;text-align:center}
 .empty h2{margin:0 0 6px;font-size:24px}
 .empty p{color:var(--mut);margin:0 0 18px}
@@ -58,6 +90,9 @@ tbody tr:last-child td{border-bottom:0}
 .foot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:14px;font-size:14px;color:var(--mut)}
 .foot div{display:flex;flex-wrap:wrap;gap:8px}
 .foot button{min-height:40px;font-size:14px;font-weight:500}
+.warnbox{background:light-dark(#fff4e0,#3a2a12);border:1px solid var(--warn);border-radius:12px;padding:12px 16px;margin-bottom:12px}
+
+/* вход */
 .card{max-width:460px;margin:clamp(24px,8vh,90px) auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
 .card h1{font-size:clamp(30px,6vw,40px)}
 .card p{color:var(--mut)}
@@ -65,28 +100,44 @@ tbody tr:last-child td{border-bottom:0}
 .card .pri{width:100%;margin-top:18px}
 .err{color:var(--acc2);font-weight:600;min-height:1.5em;margin:10px 0 0}
 .link{background:none;border:0;padding:0;min-height:0;color:var(--acc2);text-decoration:underline;font-weight:500}
-dialog{border:0;border-radius:16px;padding:0;width:min(640px,calc(100vw - 24px));background:var(--panel);color:var(--ink)}
+
+/* окна */
+dialog{border:0;border-radius:16px;padding:0;width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--panel);color:var(--ink)}
+dialog.small{width:min(420px,calc(100vw - 24px))}
 dialog::backdrop{background:#0008}
 dialog form{padding:22px}
 dialog h2{margin:0 0 14px;font-size:24px}
+dialog h3{margin:22px 0 8px;font-size:17px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+dialog h3 span{font-size:14px;font-weight:500;color:var(--mut)}
 .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .g .w{grid-column:1/-1}
 label{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:500}
 @media(max-width:520px){.g{grid-template-columns:minmax(0,1fr)}}
-.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:18px}
+.list{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li.none{display:block;color:var(--mut);font-size:14px}
+.li .x{min-height:36px;padding:0 10px;border:0;background:transparent;color:var(--mut);font-size:20px;line-height:1}
+.li input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--ok)}
+.li.done .t{text-decoration:line-through;color:var(--mut)}
+.li .d{font-size:13px;color:var(--mut)}
+.pd{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;color:var(--mut)}
+.addr{display:grid;grid-template-columns:150px 130px minmax(0,1fr) auto;gap:8px;margin-top:8px}
+.addf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px}
+@media(max-width:560px){.addr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.addr input:nth-child(3){grid-column:1/-1}.addr button{grid-column:1/-1}}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:22px}
 .acts div{display:flex;gap:10px}
 .del{color:var(--acc2)}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 18px;border-radius:12px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px #0004;max-width:calc(100vw - 32px);min-height:52px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 18px;border-radius:12px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px #0004;max-width:calc(100vw - 32px);min-height:52px;z-index:10}
 .toast button{min-height:36px;background:transparent;color:var(--bg);border-color:var(--bg)}
-@media(max-width:700px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}.stack td.num{text-align:start}}
+@media(max-width:700px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}.stack td.num{text-align:start}.num .qa{justify-content:flex-start}}
 </style>
 </head>
 <body>
 
-<!-- Шаг 1: подключение к базе (один раз на устройстве) -->
 <section id="v-setup" class="band" hidden><div class="card">
   <h1>Подключение</h1>
-  <p>Вставьте адрес проекта и публичный ключ из Supabase: Project Settings → API. Это нужно сделать один раз на каждом устройстве.</p>
+  <p>Вставьте адрес проекта и публичный ключ из Supabase: Project Settings → API.</p>
   <form id="f-setup">
     <label>Project URL<input id="s-url" placeholder="https://xxxx.supabase.co" required autocomplete="off"></label>
     <label>Публичный ключ (anon / publishable)<input id="s-key" required autocomplete="off"></label>
@@ -95,7 +146,6 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:500}
   </form>
 </div></section>
 
-<!-- Шаг 2: вход -->
 <section id="v-login" class="band" hidden><div class="card">
   <h1 id="l-title">Вход</h1>
   <p id="l-hint">Войдите, чтобы открыть список студентов.</p>
@@ -105,10 +155,9 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:500}
     <button class="pri" type="submit" id="l-btn">Войти</button>
     <p class="err" id="l-err"></p>
   </form>
-  <p class="sm"><button class="link" id="l-mode">Первый раз? Создать учётную запись</button> · <button class="link" id="l-reset">Сменить подключение</button></p>
+  <p class="sm"><button class="link" id="l-mode">Первый раз? Создать учётную запись</button></p>
 </div></section>
 
-<!-- Шаг 3: приложение -->
 <div id="v-app" hidden>
 <header class="band" style="padding-bottom:12px"><div class="wrap">
   <div class="top">
@@ -122,18 +171,28 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:500}
     <div class="kpi hot"><b id="k4">0 ₽</b><span>ожидается доплат</span></div>
   </div>
 </div></header>
-<main class="band" style="padding-top:0"><div class="wrap">
-  <div class="bar">
-    <input type="search" id="q" placeholder="Поиск: имя, группа, тема, контакт" aria-label="Поиск">
-    <select id="sort" aria-label="Сортировка">
-      <option value="deadline">По сроку</option>
-      <option value="name">По имени</option>
-      <option value="debt">По долгу</option>
-      <option value="created">Сначала новые</option>
-    </select>
+<main class="band" style="padding-top:8px"><div class="wrap">
+  <div id="mig" class="warnbox" hidden></div>
+  <div class="layout">
+    <nav class="side" aria-label="Папки">
+      <h3>Папки</h3>
+      <div class="fwrap"><div class="fl" id="folders"></div><button class="newf sm" id="newf">+ Новая папка</button></div>
+    </nav>
+    <section>
+      <div class="bar">
+        <input type="search" id="q" placeholder="Поиск: имя, группа, тема, контакт" aria-label="Поиск">
+        <select id="sort" aria-label="Сортировка">
+          <option value="deadline">По сроку</option>
+          <option value="name">По имени</option>
+          <option value="debt">По долгу</option>
+          <option value="fixes">По правкам</option>
+          <option value="created">Сначала новые</option>
+        </select>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="tbl" id="box"></div>
+    </section>
   </div>
-  <div class="chips" id="chips"></div>
-  <div class="tbl" id="box"></div>
   <div class="foot">
     <span id="who"></span>
     <div>
@@ -147,55 +206,99 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:500}
 </div></main>
 </div>
 
+<!-- карточка студента -->
 <dialog id="dlg"><form id="frm" method="dialog">
   <h2 id="dt">Новый студент</h2>
   <div class="g">
     <label class="w">ФИО<input id="f-name" required autocomplete="off"></label>
     <label>Группа / курс<input id="f-grp" autocomplete="off"></label>
-    <label>Контакт (телефон, Telegram)<input id="f-contact" autocomplete="off"></label>
+    <label>Контакт (телефон, @telegram)<input id="f-contact" autocomplete="off" placeholder="+7 900 000-00-00 или @ник"></label>
     <label class="w">Тема / предмет<input id="f-topic" autocomplete="off"></label>
     <label>Статус<select id="f-status"></select></label>
+    <label>Папка<select id="f-folder"></select></label>
     <label>Срок сдачи<input id="f-deadline" type="date"></label>
-    <label>Стоимость, ₽<input id="f-price" type="number" min="0" step="100" inputmode="numeric"></label>
-    <label>Оплачено, ₽<input id="f-paid" type="number" min="0" step="100" inputmode="numeric"></label>
-    <label class="w">Заметки<textarea id="f-note" rows="3"></textarea></label>
+    <label>Стоимость, ₽<input id="f-price" type="number" min="0" inputmode="numeric"></label>
+    <label class="w">Заметки<textarea id="f-note" rows="2"></textarea></label>
   </div>
+
+  <h3>Оплаты <span id="p-sum"></span></h3>
+  <div class="list" id="p-list"></div>
+  <div class="addr">
+    <input id="p-date" type="date" aria-label="Дата оплаты">
+    <input id="p-amt" type="number" min="0" inputmode="numeric" placeholder="Сумма, ₽" aria-label="Сумма">
+    <input id="p-note" placeholder="Комментарий (необязательно)" aria-label="Комментарий">
+    <button type="button" id="p-add">+ Оплата</button>
+  </div>
+
+  <h3>Правки и замечания <span id="x-sum"></span></h3>
+  <div class="list" id="x-list"></div>
+  <div class="addf">
+    <input id="x-text" placeholder="Например: переписать введение, добавить 5 источников" aria-label="Новая правка">
+    <button type="button" id="x-add">+ Правка</button>
+  </div>
+
   <div class="acts">
-    <button type="button" class="ghost del" id="rm">Удалить</button>
+    <button type="button" class="ghost del" id="rm">Удалить студента</button>
     <div><button type="button" id="cancel">Отмена</button><button type="submit" class="pri" id="save">Сохранить</button></div>
+  </div>
+</form></dialog>
+
+<!-- быстрая оплата -->
+<dialog id="pdlg" class="small"><form id="pfrm" method="dialog">
+  <h2>Оплата</h2>
+  <p class="sm" id="pq-who" style="margin:-8px 0 12px"></p>
+  <div class="g">
+    <label>Сумма, ₽<input id="pq-amt" type="number" min="1" inputmode="numeric" required></label>
+    <label>Дата<input id="pq-date" type="date" required></label>
+    <label class="w">Комментарий<input id="pq-note" autocomplete="off"></label>
+  </div>
+  <div class="acts"><span></span><div><button type="button" id="pq-cancel">Отмена</button><button type="submit" class="pri">Добавить</button></div></div>
+</form></dialog>
+
+<!-- папка -->
+<dialog id="fdlg" class="small"><form id="ffrm" method="dialog">
+  <h2 id="ft">Новая папка</h2>
+  <label>Название<input id="ff-name" required autocomplete="off" placeholder="Например: Дипломы 2027"></label>
+  <p class="sm" id="ff-hint" hidden>Если удалить папку, студенты из неё не удалятся, а перейдут в «Без папки».</p>
+  <div class="acts">
+    <button type="button" class="ghost del" id="ff-rm">Удалить папку</button>
+    <div><button type="button" id="ff-cancel">Отмена</button><button type="submit" class="pri">Сохранить</button></div>
   </div>
 </form></dialog>
 
 <div class="toast" id="toast" hidden><span id="tmsg"></span><button id="undo">Отменить</button></div>
 
 <script>
-// Таблица на телефоне: подписи столбцов у каждой ячейки
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document.body,{childList:true,subtree:true});
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
 {
-// ---------- настройки ----------
-// Адрес и ключ можно вписать в config.js (тогда экран «Подключение» не появится)
-// или ввести на самом сайте — они сохранятся в этом браузере.
 const CFG_KEY='students.cfg';
 const cfgFile=window.STUDENTS_CONFIG||{};
 const readCfg=()=>{if(cfgFile.url&&cfgFile.key)return cfgFile;try{return JSON.parse(localStorage.getItem(CFG_KEY)||'null')}catch{return null}};
 
-const ST=[["new","Новый","#5e5852"],["work","В работе","#2457a6"],["fix","Правки","#9a5b00"],["done","Сдано","#2e6b3a"],["pause","Пауза","#8a8178"]];
+const ST=[["new","Новый","#6b645d"],["work","В работе","#2457a6"],["fix","Правки","#9a5b00"],["done","Сдано","#2e6b3a"],["pause","Пауза","#8a8178"]];
 const SN=Object.fromEntries(ST.map(s=>[s[0],s]));
-const F=['name','grp','contact','topic','status','deadline','price','paid','note'];
+const F=['name','grp','contact','topic','status','deadline','price','note'];
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rub=n=>Math.round(+n||0).toLocaleString('ru-RU')+' ₽';
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const pd=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const days=s=>{const d=pd(s);return d?Math.round((d-today())/864e5):null};
-const fmt=s=>{const d=pd(s);return d?d.toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'}):'—'};
+const fmt=(s,y=true)=>{const d=pd(s);return d?d.toLocaleDateString('ru-RU',y?{day:'numeric',month:'short',year:'numeric'}:{day:'numeric',month:'short'}):'—'};
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const uid=()=>crypto.randomUUID?crypto.randomUUID():'i'+Date.now().toString(36)+Math.random().toString(36).slice(2);
+const ICON={
+  tg:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.5ZM8.3 13.5l9.6-6.1c.5-.3.9-.1.5.2l-8 7.3-.3 3.4-1.8-4.8Z"/></svg>',
+  call:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>',
+  wa:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>',
+  pay:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
+};
 
-let sb=null,user=null,rows=[],filter='all',editing=null,last=null,tt=null,loaded=false,signup=false;
+let sb=null,user=null,rows=[],folders=[],filter='all',folder='all',editing=null,draft=null,last=null,tt=null,loaded=false,signup=false,payFor=null,fEdit=null;
 
 function show(v){for(const k of ['setup','login','app'])$('v-'+k).hidden=k!==v}
 function toast(msg,undo){
@@ -206,20 +309,49 @@ const errText=e=>{const m=(e&&e.message)||String(e);
   if(/Invalid login/i.test(m))return 'Неверный e-mail или пароль';
   if(/Email not confirmed/i.test(m))return 'Подтвердите e-mail по ссылке из письма';
   if(/already registered/i.test(m))return 'Такой e-mail уже зарегистрирован — войдите';
-  if(/Failed to fetch|NetworkError/i.test(m))return 'Нет связи с сервером. Проверьте интернет и адрес проекта';
-  if(/relation .* does not exist|students/i.test(m))return 'Таблица не найдена — выполните schema.sql в Supabase';
+  if(/Signups not allowed/i.test(m))return 'Регистрация закрыта';
+  if(/Failed to fetch|NetworkError/i.test(m))return 'Нет связи с сервером. Проверьте интернет';
+  if(/column|folders|schema cache/i.test(m))return 'Нужно обновить базу: выполните update.sql в Supabase';
   return m};
 
+// ---------- контакты ----------
+function links(c){
+  c=String(c||'');const out=[];
+  const tg=c.match(/(?:t\.me\/|@)([A-Za-z0-9_]{4,32})/);
+  if(tg)out.push(`<a href="https://t.me/${tg[1]}" target="_blank" rel="noopener">${ICON.tg}Telegram</a>`);
+  const digits=c.replace(/(?:t\.me\/|@)[A-Za-z0-9_]+/g,'').replace(/\D/g,'');
+  if(digits.length>=10&&digits.length<=15){
+    let n=digits;if(n.length===11&&n[0]==='8')n='7'+n.slice(1);if(n.length===10)n='7'+n;
+    out.push(`<a href="tel:+${n}">${ICON.call}Позвонить</a>`,`<a href="https://wa.me/${n}" target="_blank" rel="noopener">${ICON.wa}WhatsApp</a>`);
+  }
+  return out.join('');
+}
+
 // ---------- данные ----------
-const clean=r=>({id:r.id,name:String(r.name||'').trim(),grp:r.grp||r.group||'',contact:r.contact||'',topic:r.topic||'',status:SN[r.status]?r.status:'new',deadline:r.deadline||null,price:+r.price||0,paid:+r.paid||0,note:r.note||'',created:+r.created||Date.now()});
+const sumPay=p=>p.reduce((s,x)=>s+(+x.sum||0),0);
+function clean(r){
+  const o={id:String(r.id),name:String(r.name||'').trim(),grp:r.grp||r.group||'',contact:r.contact||'',topic:r.topic||'',status:SN[r.status]?r.status:'new',deadline:r.deadline||null,price:+r.price||0,note:r.note||'',created:+r.created||Date.now(),folder_id:r.folder_id||null,
+    payments:Array.isArray(r.payments)?r.payments.map(p=>({id:String(p.id||uid()),d:p.d||'',sum:+p.sum||0,note:p.note||''})):[],
+    fixes:Array.isArray(r.fixes)?r.fixes.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done})):[]};
+  if(!o.payments.length&&+r.paid>0)o.payments=[{id:uid(),d:'',sum:+r.paid,note:'внесено ранее'}];
+  o.paid=sumPay(o.payments);
+  return o;
+}
+const openFixes=r=>r.fixes.filter(x=>!x.done).length;
 async function load(){
-  const {data,error}=await sb.from('students').select('id,name,grp,contact,topic,status,deadline,price,paid,note,created');
-  if(error){$('sub').textContent=errText(error);return}
-  rows=data.map(clean);loaded=true;render();
+  const [s,f]=await Promise.all([sb.from('students').select('*'),sb.from('folders').select('*')]);
+  if(s.error){$('sub').textContent=errText(s.error);return}
+  rows=s.data.map(clean);
+  const needMig=!!f.error||(s.data.length&&!('payments' in s.data[0]));
+  $('mig').hidden=!needMig;
+  if(needMig)$('mig').innerHTML='<b>Обновите базу, чтобы работали папки, оплаты и правки.</b> В Supabase откройте «Редактор SQL», вставьте текст из файла <b>update.sql</b> (он есть в репозитории на GitHub) и нажмите «Выполнить». Потом обновите эту страницу.';
+  folders=f.error?[]:f.data.map(x=>({id:String(x.id),name:String(x.name||''),pos:+x.pos||0,created:+x.created||0})).sort((a,b)=>a.pos-b.pos||a.created-b.created);
+  if(folder!=='all'&&folder!=='none'&&!folders.some(x=>x.id===folder))folder='all';
+  loaded=true;render();
 }
 async function put(r){
   const row=clean(r);
-  const {error}=await sb.from('students').upsert(row);
+  const {error}=await sb.from('students').upsert({...row});
   if(error)throw error;
   const i=rows.findIndex(x=>x.id===row.id);if(i<0)rows.push(row);else rows[i]=row;render();
 }
@@ -228,47 +360,104 @@ async function drop(id){
   if(error)throw error;
   rows=rows.filter(r=>r.id!==id);render();
 }
+async function putFolder(f){
+  const {error}=await sb.from('folders').upsert(f);if(error)throw error;
+  const i=folders.findIndex(x=>x.id===f.id);if(i<0)folders.push(f);else folders[i]=f;render();
+}
+async function dropFolder(id){
+  const u=await sb.from('students').update({folder_id:null}).eq('folder_id',id);if(u.error)throw u.error;
+  const {error}=await sb.from('folders').delete().eq('id',id);if(error)throw error;
+  folders=folders.filter(x=>x.id!==id);rows.forEach(r=>{if(r.folder_id===id)r.folder_id=null});
+  if(folder===id)folder='all';render();
+}
 const oops=e=>toast('Не сохранилось: '+errText(e));
 
 // ---------- отрисовка ----------
 $('f-status').innerHTML=ST.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');
+const inFolder=r=>folder==='all'||(folder==='none'?!r.folder_id||!folders.some(f=>f.id===r.folder_id):r.folder_id===folder);
+const fname=id=>folders.find(f=>f.id===id)?.name||'';
+function renderFolders(){
+  const cnt=id=>rows.filter(r=>r.folder_id===id).length;
+  const none=rows.filter(r=>!r.folder_id||!folders.some(f=>f.id===r.folder_id)).length;
+  const it=(id,name,c,edit)=>`<div class="fi${folder===id?' on':''}"><button data-folder="${esc(id)}" aria-pressed="${folder===id}"><span>${esc(name)}</span><span class="c">${c}</span></button>${edit?`<button class="ed" data-fedit="${esc(id)}" aria-label="Изменить папку ${esc(name)}">···</button>`:''}</div>`;
+  $('folders').innerHTML=it('all','Все студенты',rows.length,false)+folders.map(f=>it(f.id,f.name,cnt(f.id),true)).join('')+(folders.length&&none?it('none','Без папки',none,false):'');
+}
 function render(){
-  const active=rows.filter(r=>r.status!=='done'&&r.status!=='pause');
+  renderFolders();
+  const scope=rows.filter(inFolder);
+  const active=scope.filter(r=>r.status!=='done'&&r.status!=='pause');
   $('k1').textContent=active.length;
   $('k2').textContent=active.filter(r=>{const d=days(r.deadline);return d!==null&&d<=7}).length;
-  $('k3').textContent=rub(rows.reduce((s,r)=>s+r.paid,0));
-  $('k4').textContent=rub(rows.reduce((s,r)=>s+Math.max(0,r.price-r.paid),0));
-  $('sub').textContent=!loaded?'Загрузка…':rows.length?`Всего ${rows.length} · нажмите на строку, чтобы изменить`:'Список пока пуст';
-  const n=k=>k==='all'?rows.length:rows.filter(r=>r.status===k).length;
+  $('k3').textContent=rub(scope.reduce((s,r)=>s+r.paid,0));
+  $('k4').textContent=rub(scope.reduce((s,r)=>s+Math.max(0,r.price-r.paid),0));
+  const fl=folder==='all'?'':folder==='none'?'Без папки · ':fname(folder)+' · ';
+  $('sub').textContent=!loaded?'Загрузка…':rows.length?`${fl}${scope.length} из ${rows.length} · нажмите на строку, чтобы открыть карточку`:'Список пока пуст';
+  const n=k=>k==='all'?scope.length:scope.filter(r=>r.status===k).length;
   $('chips').innerHTML=[["all","Все"],...ST].map(s=>`<button class="chip" data-f="${s[0]}" aria-pressed="${filter===s[0]}">${s[1]} · ${n(s[0])}</button>`).join('');
   const q=$('q').value.trim().toLowerCase();
-  const v=rows.filter(r=>(filter==='all'||r.status===filter)&&(!q||[r.name,r.grp,r.topic,r.contact,r.note].join(' ').toLowerCase().includes(q)));
+  const v=scope.filter(r=>(filter==='all'||r.status===filter)&&(!q||[r.name,r.grp,r.topic,r.contact,r.note,...r.fixes.map(x=>x.text)].join(' ').toLowerCase().includes(q)));
   const s=$('sort').value;
-  v.sort(s==='name'?(a,b)=>a.name.localeCompare(b.name,'ru'):s==='debt'?(a,b)=>(b.price-b.paid)-(a.price-a.paid):s==='created'?(a,b)=>b.created-a.created:(a,b)=>(a.deadline||'9999').localeCompare(b.deadline||'9999'));
-  if(!rows.length){
-    $('box').innerHTML=loaded?`<div class="empty"><h2>Добавьте первого студента</h2><p>ФИО, тема, срок и оплата — всё в одной строке.</p><div class="row"><button class="pri" data-a="add">+ Добавить студента</button></div></div>`:`<div class="empty"><p>Загружаю данные…</p></div>`;
+  v.sort(s==='name'?(a,b)=>a.name.localeCompare(b.name,'ru'):s==='debt'?(a,b)=>(b.price-b.paid)-(a.price-a.paid):s==='fixes'?(a,b)=>openFixes(b)-openFixes(a):s==='created'?(a,b)=>b.created-a.created:(a,b)=>(a.deadline||'9999').localeCompare(b.deadline||'9999'));
+  if(!scope.length){
+    $('box').innerHTML=!loaded?`<div class="empty"><p>Загружаю данные…</p></div>`:rows.length?`<div class="empty"><h2>В этой папке пусто</h2><p>Добавьте студента сюда или перенесите в папку из его карточки.</p><div class="row"><button class="pri" data-a="add">+ Добавить студента</button></div></div>`:`<div class="empty"><h2>Добавьте первого студента</h2><p>ФИО, тема, срок и оплата — всё в одной строке.</p><div class="row"><button class="pri" data-a="add">+ Добавить студента</button></div></div>`;
     return;
   }
   if(!v.length){$('box').innerHTML=`<div class="empty"><p>Ничего не найдено</p></div>`;return}
-  $('box').innerHTML=`<table class="stack"><thead><tr><th>Студент</th><th>Тема</th><th>Статус</th><th>Срок</th><th class="num">Оплата</th></tr></thead><tbody>${v.map(r=>{
+  $('box').innerHTML=`<table class="stack"><thead><tr><th>Студент</th><th>Тема и правки</th><th>Статус</th><th>Срок</th><th class="num">Оплата</th></tr></thead><tbody>${v.map(r=>{
     const st=SN[r.status],d=days(r.deadline),done=r.status==='done';
     const dl=r.deadline?`<div>${esc(fmt(r.deadline))}</div>`+(done?'':d<0?`<div class="late">просрочен на ${-d} дн.</div>`:d===0?`<div class="late">сегодня</div>`:d<=7?`<div class="soon">через ${d} дн.</div>`:`<div class="sm">через ${d} дн.</div>`):'—';
-    const debt=Math.max(0,r.price-r.paid);
-    const pay=r.price?`<div>${esc(rub(r.paid))} из ${esc(rub(r.price))}</div>`+(debt?`<div class="debt">долг ${esc(rub(debt))}</div>`:`<div class="paid">оплачено</div>`):'—';
-    return `<tr data-id="${esc(r.id)}" tabindex="0"><td><div class="nm">${esc(r.name)}</div><div class="sm">${esc([r.grp,r.contact].filter(Boolean).join(' · '))}</div></td><td>${esc(r.topic)||'—'}${r.note?`<div class="sm">${esc(r.note)}</div>`:''}</td><td><span class="st" style="color:${st[2]}">${st[1]}</span></td><td>${dl}</td><td class="num">${pay}</td></tr>`}).join('')}</tbody></table>`;
+    const debt=Math.max(0,r.price-r.paid),of=openFixes(r);
+    const lastPay=r.payments.filter(p=>p.d).sort((a,b)=>b.d.localeCompare(a.d))[0];
+    const pay=(r.price?`<div>${esc(rub(r.paid))} из ${esc(rub(r.price))}</div>`+(debt?`<div class="debt">долг ${esc(rub(debt))}</div>`:`<div class="paid">оплачено</div>`):r.paid?`<div>${esc(rub(r.paid))}</div>`:'<div class="sm">—</div>')
+      +(lastPay?`<div class="sm">последняя ${esc(fmt(lastPay.d,false))}</div>`:'')
+      +(debt||!r.price?`<div class="qa"><button data-pay="${esc(r.id)}">${ICON.pay}Оплата</button></div>`:'');
+    const ln=links(r.contact);
+    const tag=folder==='all'&&r.folder_id&&fname(r.folder_id)?`<span class="tag">${esc(fname(r.folder_id))}</span>`:'';
+    return `<tr data-id="${esc(r.id)}" tabindex="0"><td><div class="nm">${esc(r.name)}</div><div class="sm">${esc([r.grp,r.contact].filter(Boolean).join(' · '))}</div>${tag}${ln?`<div class="qa">${ln}</div>`:''}</td><td>${esc(r.topic)||'—'}${of?`<div class="fx">открытых правок: ${of}</div>`:r.fixes.length?`<div class="sm">правки исправлены</div>`:''}${r.note?`<div class="sm">${esc(r.note)}</div>`:''}</td><td><select class="qs" data-st="${esc(r.id)}" style="color:${st[2]}" aria-label="Статус ${esc(r.name)}">${ST.map(s=>`<option value="${s[0]}"${s[0]===r.status?' selected':''}>${s[1]}</option>`).join('')}</select></td><td>${dl}</td><td class="num">${pay}</td></tr>`}).join('')}</tbody></table>`;
 }
 
 // ---------- карточка ----------
+function renderDraft(){
+  const p=[...draft.payments].sort((a,b)=>(b.d||'').localeCompare(a.d||''));
+  $('p-list').innerHTML=p.length?p.map(x=>`<div class="li"><span class="pd">${x.d?esc(fmt(x.d)):'без даты'}</span><span><b>${esc(rub(x.sum))}</b>${x.note?` <span class="sm">· ${esc(x.note)}</span>`:''}</span><button type="button" class="x" data-prm="${esc(x.id)}" aria-label="Удалить оплату">×</button></div>`).join(''):'<div class="li none">Оплат пока нет</div>';
+  const price=+$('f-price').value||0,paid=sumPay(draft.payments);
+  $('p-sum').textContent=price?`${rub(paid)} из ${rub(price)}`+(price>paid?` · долг ${rub(price-paid)}`:' · оплачено'):paid?`всего ${rub(paid)}`:'';
+  const f=[...draft.fixes].sort((a,b)=>a.done-b.done);
+  $('x-list').innerHTML=f.length?f.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-xchk="${esc(x.id)}"${x.done?' checked':''} aria-label="Исправлено"><span><span class="t">${esc(x.text)}</span>${x.d?`<div class="d">${esc(fmt(x.d))}</div>`:''}</span><button type="button" class="x" data-xrm="${esc(x.id)}" aria-label="Удалить правку">×</button></div>`).join(''):'<div class="li none">Правок нет</div>';
+  const o=draft.fixes.filter(x=>!x.done).length;
+  $('x-sum').textContent=draft.fixes.length?`открыто ${o} из ${draft.fixes.length}`:'';
+}
 function open(r){
   editing=r||null;
+  draft={payments:(r?.payments||[]).map(x=>({...x})),fixes:(r?.fixes||[]).map(x=>({...x}))};
   $('dt').textContent=r?'Карточка студента':'Новый студент';
   $('rm').hidden=!r;
   for(const k of F)$('f-'+k).value=r?(r[k]??''):(k==='status'?'new':'');
-  $('dlg').showModal();$('f-name').focus();
+  $('f-folder').innerHTML='<option value="">Без папки</option>'+folders.map(f=>`<option value="${esc(f.id)}">${esc(f.name)}</option>`).join('');
+  $('f-folder').value=r?(r.folder_id&&folders.some(f=>f.id===r.folder_id)?r.folder_id:''):(folder!=='all'&&folder!=='none'?folder:'');
+  $('p-date').value=ymd(new Date());$('p-amt').value='';$('p-note').value='';$('x-text').value='';
+  renderDraft();
+  $('dlg').showModal();if(!r)$('f-name').focus();
 }
+$('f-price').addEventListener('input',()=>draft&&renderDraft());
+$('p-add').addEventListener('click',()=>{
+  const sum=+$('p-amt').value;if(!(sum>0)){$('p-amt').focus();return}
+  draft.payments.push({id:uid(),d:$('p-date').value||'',sum,note:$('p-note').value.trim()});
+  $('p-amt').value='';$('p-note').value='';renderDraft();
+});
+$('x-add').addEventListener('click',()=>{
+  const t=$('x-text').value.trim();if(!t){$('x-text').focus();return}
+  draft.fixes.push({id:uid(),text:t,d:ymd(new Date()),done:false});$('x-text').value='';renderDraft();$('x-text').focus();
+});
+$('x-text').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('x-add').click()}});
+$('p-amt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('p-add').click()}});
+$('p-list').addEventListener('click',e=>{const b=e.target.closest('[data-prm]');if(b){draft.payments=draft.payments.filter(x=>x.id!==b.dataset.prm);renderDraft()}});
+$('x-list').addEventListener('click',e=>{const b=e.target.closest('[data-xrm]');if(b){draft.fixes=draft.fixes.filter(x=>x.id!==b.dataset.xrm);renderDraft()}});
+$('x-list').addEventListener('change',e=>{const c=e.target.closest('[data-xchk]');if(c){const x=draft.fixes.find(x=>x.id===c.dataset.xchk);if(x){x.done=c.checked;renderDraft()}}});
+
 $('frm').addEventListener('submit',async e=>{
   e.preventDefault();
-  const r={id:editing?.id||(crypto.randomUUID?crypto.randomUUID():'s'+Date.now().toString(36)+Math.random().toString(36).slice(2)),created:editing?.created||Date.now()};
+  const r={id:editing?.id||uid(),created:editing?.created||Date.now(),payments:draft.payments,fixes:draft.fixes,folder_id:$('f-folder').value||null};
   for(const k of F)r[k]=$('f-'+k).value.trim();
   if(!r.name)return;
   r.deadline=r.deadline||null;
@@ -278,16 +467,64 @@ $('frm').addEventListener('submit',async e=>{
 });
 $('rm').addEventListener('click',async()=>{const r=editing;$('dlg').close();try{await drop(r.id);toast(`«${r.name}» удалён`,()=>put(r))}catch(x){oops(x)}});
 $('cancel').addEventListener('click',()=>$('dlg').close());
-$('undo').addEventListener('click',async()=>{const f=last;$('toast').hidden=true;last=null;if(f)try{await f()}catch(x){oops(x)}});
+
+// ---------- быстрые действия в строке ----------
+$('box').addEventListener('change',async e=>{
+  const s=e.target.closest('[data-st]');if(!s)return;
+  const r=rows.find(x=>x.id===s.dataset.st);if(!r)return;
+  const prev={...r};
+  try{await put({...r,status:s.value});toast(`«${r.name}»: ${SN[s.value][1]}`,()=>put(prev))}catch(x){oops(x);render()}
+});
+function openPay(r){
+  payFor=r;$('pq-who').textContent=r.name+(r.price?` · долг ${rub(Math.max(0,r.price-r.paid))}`:'');
+  $('pq-amt').value=r.price>r.paid?r.price-r.paid:'';$('pq-date').value=ymd(new Date());$('pq-note').value='';
+  $('pdlg').showModal();$('pq-amt').focus();$('pq-amt').select();
+}
+$('pfrm').addEventListener('submit',async e=>{
+  e.preventDefault();const r=payFor;const sum=+$('pq-amt').value;if(!r||!(sum>0))return;
+  const prev={...r,payments:r.payments.map(x=>({...x}))};
+  $('pdlg').close();
+  try{await put({...r,payments:[...r.payments,{id:uid(),d:$('pq-date').value,sum,note:$('pq-note').value.trim()}]});toast(`Оплата ${rub(sum)} добавлена`,()=>put(prev))}catch(x){oops(x)}
+});
+$('pq-cancel').addEventListener('click',()=>$('pdlg').close());
+
+$('box').addEventListener('click',e=>{
+  if(e.target.closest('[data-a=add]'))return open();
+  const pb=e.target.closest('[data-pay]');if(pb){openPay(rows.find(r=>r.id===pb.dataset.pay));return}
+  if(e.target.closest('a,select,button'))return;
+  const tr=e.target.closest('tr[data-id]');if(tr)open(rows.find(r=>r.id===tr.dataset.id));
+});
+$('box').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr[data-id]'))open(rows.find(r=>r.id===e.target.dataset.id))});
 $('add').addEventListener('click',()=>open());
 $('q').addEventListener('input',render);
 $('sort').addEventListener('change',render);
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;render()}});
-$('box').addEventListener('click',e=>{
-  if(e.target.closest('[data-a=add]'))return open();
-  const tr=e.target.closest('tr[data-id]');if(tr)open(rows.find(r=>r.id===tr.dataset.id));
+
+// ---------- папки ----------
+$('folders').addEventListener('click',e=>{
+  const ed=e.target.closest('[data-fedit]');if(ed){openFolder(folders.find(f=>f.id===ed.dataset.fedit));return}
+  const b=e.target.closest('[data-folder]');if(b){folder=b.dataset.folder;filter='all';render()}
 });
-$('box').addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest('tr[data-id]');if(tr)open(rows.find(r=>r.id===tr.dataset.id))}});
+function openFolder(f){
+  fEdit=f||null;$('ft').textContent=f?'Папка':'Новая папка';$('ff-name').value=f?f.name:'';
+  $('ff-rm').hidden=!f;$('ff-hint').hidden=!f;$('fdlg').showModal();$('ff-name').focus();
+}
+$('newf').addEventListener('click',()=>{
+  if(!$('mig').hidden){toast('Сначала обновите базу (update.sql)');return}
+  openFolder();
+});
+$('ffrm').addEventListener('submit',async e=>{
+  e.preventDefault();const name=$('ff-name').value.trim();if(!name)return;
+  const f=fEdit?{...fEdit,name}:{id:uid(),name,pos:folders.length?Math.max(...folders.map(x=>x.pos))+1:0,created:Date.now()};
+  $('fdlg').close();
+  try{await putFolder(f);if(!fEdit){folder=f.id;filter='all';render()}toast(fEdit?'Папка переименована':'Папка создана')}catch(x){oops(x)}
+});
+$('ff-rm').addEventListener('click',async()=>{
+  const f=fEdit;$('fdlg').close();
+  try{await dropFolder(f.id);toast(`Папка «${f.name}» удалена, студенты в «Без папки»`)}catch(x){oops(x)}
+});
+$('ff-cancel').addEventListener('click',()=>$('fdlg').close());
+$('undo').addEventListener('click',async()=>{const f=last;$('toast').hidden=true;last=null;if(f)try{await f()}catch(x){oops(x)}});
 
 // ---------- выгрузка и резервная копия ----------
 function download(name,text,type){
@@ -295,18 +532,23 @@ function download(name,text,type){
   document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
 }
 $('x-csv').addEventListener('click',()=>{
-  const head=['ФИО','Группа','Контакт','Тема','Статус','Срок','Стоимость','Оплачено','Долг','Заметки'];
+  const head=['ФИО','Папка','Группа','Контакт','Тема','Статус','Срок','Стоимость','Оплачено','Долг','Открытых правок','Заметки'];
   const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
-  const lines=[head,...rows.map(r=>[r.name,r.grp,r.contact,r.topic,SN[r.status][1],r.deadline||'',r.price,r.paid,Math.max(0,r.price-r.paid),r.note])].map(l=>l.map(q).join(';'));
+  const lines=[head,...rows.map(r=>[r.name,fname(r.folder_id),r.grp,r.contact,r.topic,SN[r.status][1],r.deadline||'',r.price,r.paid,Math.max(0,r.price-r.paid),openFixes(r),r.note])].map(l=>l.map(q).join(';'));
   download(`студенты-${ymd(new Date())}.csv`,'﻿'+lines.join('\r\n'),'text/csv;charset=utf-8');
 });
-$('x-json').addEventListener('click',()=>download(`студенты-копия-${ymd(new Date())}.json`,JSON.stringify(rows,null,1),'application/json'));
+$('x-json').addEventListener('click',()=>download(`студенты-копия-${ymd(new Date())}.json`,JSON.stringify({version:2,folders,students:rows},null,1),'application/json'));
 $('x-imp').addEventListener('click',()=>$('imp').click());
 $('imp').addEventListener('change',async()=>{
   const f=$('imp').files[0];$('imp').value='';if(!f)return;
   try{
-    const list=JSON.parse(await f.text());
+    const data=JSON.parse(await f.text());
+    const list=Array.isArray(data)?data:data.students;
     if(!Array.isArray(list))throw new Error('Это не файл резервной копии');
+    if(Array.isArray(data.folders)&&data.folders.length){
+      const fs=data.folders.filter(x=>x&&x.id&&x.name).map(x=>({id:String(x.id),name:String(x.name),pos:+x.pos||0,created:+x.created||Date.now()}));
+      const r=await sb.from('folders').upsert(fs);if(r.error)throw r.error;
+    }
     const good=list.filter(r=>r&&r.id&&r.name).map(clean);
     const {error}=await sb.from('students').upsert(good);if(error)throw error;
     await load();toast(`Загружено из копии: ${good.length}`);
@@ -317,14 +559,13 @@ $('imp').addEventListener('change',async()=>{
 function setMode(s){
   signup=s;
   $('l-title').textContent=s?'Регистрация':'Вход';
-  $('l-hint').textContent=s?'Придумайте пароль не короче 6 символов. Эти данные понадобятся на каждом устройстве.':'Войдите, чтобы открыть список студентов.';
+  $('l-hint').textContent=s?'Придумайте пароль не короче 6 символов.':'Войдите, чтобы открыть список студентов.';
   $('l-btn').textContent=s?'Создать учётную запись':'Войти';
   $('l-mode').textContent=s?'Уже есть учётная запись? Войти':'Первый раз? Создать учётную запись';
   $('l-pass').autocomplete=s?'new-password':'current-password';
   $('l-err').textContent='';
 }
 $('l-mode').addEventListener('click',()=>setMode(!signup));
-$('l-reset').addEventListener('click',()=>{try{localStorage.removeItem(CFG_KEY)}catch{}location.reload()});
 $('f-login').addEventListener('submit',async e=>{
   e.preventDefault();$('l-err').textContent='';$('l-btn').disabled=true;
   const cred={email:$('l-mail').value.trim(),password:$('l-pass').value};
@@ -341,13 +582,12 @@ function enter(session){
   const u=session?.user||null;
   if(u&&user&&u.id===user.id)return;
   user=u;
-  if(!u){rows=[];loaded=false;show('login');return}
+  if(!u){rows=[];folders=[];loaded=false;show('login');return}
   $('who').textContent='Вы вошли как '+u.email;
   show('app');render();load();
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user)load()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&!document.querySelector('dialog[open]'))load()});
 
-// ---------- запуск ----------
 function start(){
   const cfg=readCfg();
   if(!cfg){show('setup');return}
