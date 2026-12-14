@@ -557,8 +557,9 @@ tbody tr:hover .av{box-shadow:0 0 0 2px rgba(240,213,149,.7),0 0 22px rgba(240,2
 
   <h3>Правки и замечания <span id="x-sum"></span></h3>
   <div class="list" id="x-list"></div>
-  <div class="addf">
+  <div class="adds">
     <input id="x-text" placeholder="Например: переписать введение, добавить 5 источников" aria-label="Новая правка">
+    <input id="x-due" type="date" aria-label="Срок правки" title="Срок (необязательно)">
     <button type="button" id="x-add">+ Правка</button>
   </div>
 
@@ -688,7 +689,7 @@ function clean(r){
   const o={id:String(r.id),name:String(r.name||'').trim(),grp:r.grp||r.group||'',contact:r.contact||'',topic:r.topic||'',status:SN[r.status]?r.status:OLDST[r.status]||'work',deadline:r.deadline||null,price:+r.price||0,note:r.note||'',created:+r.created||Date.now(),folder_id:r.folder_id||null,kind:KN[r.kind]?r.kind:'',
     steps:Array.isArray(r.steps)?r.steps.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.pay?{pay:true}:{})})):[],
     payments:Array.isArray(r.payments)?r.payments.map(p=>({id:String(p.id||uid()),d:p.d||'',sum:+p.sum||0,note:p.note||''})):[],
-    fixes:Array.isArray(r.fixes)?r.fixes.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done})):[]};
+    fixes:Array.isArray(r.fixes)?r.fixes.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.due?{due:x.due}:{})})):[]};
   if(!o.payments.length&&+r.paid>0)o.payments=[{id:uid(),d:'',sum:+r.paid,note:'внесено ранее'}];
   o.paid=sumPay(o.payments);
   return o;
@@ -699,6 +700,7 @@ function events(r){
   if(isArc(r))return[];
   const due=debtOf(r)>0||!r.price;
   const e=r.steps.filter(x=>!x.done&&x.d&&(!x.pay||due)).map(x=>({r,id:x.id,text:x.pay?'Оплата'+(debtOf(r)?' '+rub(debtOf(r)):''):x.text||'Этап',d:x.d,step:true,pay:!!x.pay}));
+  for(const x of r.fixes)if(!x.done&&x.due)e.push({r,id:x.id,text:x.text||'Правка',d:x.due,step:true,fix:true});
   if(r.deadline)e.push({r,text:'Сдать работу',d:r.deadline,step:false});
   return e.sort((a,b)=>a.d.localeCompare(b.d));
 }
@@ -853,7 +855,7 @@ for(const b of document.querySelectorAll('.kpi'))b.addEventListener('click',()=>
 });
 async function stepDone(id,sid,v=true){
   const r=rows.find(x=>x.id===id);if(!r)return;const prev={...r};
-  try{await put({...r,steps:r.steps.map(x=>x.id===sid?{...x,done:v}:x)});if(v)toast('Отмечено как сделано',()=>put(prev))}catch(x){oops(x)}
+  try{await put({...r,steps:r.steps.map(x=>x.id===sid?{...x,done:v}:x),fixes:r.fixes.map(x=>x.id===sid?{...x,done:v}:x)});if(v)toast('Отмечено как сделано',()=>put(prev))}catch(x){oops(x)}
 }
 for(const bx of ['ubox','pbox']){
   $(bx).addEventListener('click',e=>{
@@ -873,7 +875,7 @@ function renderDraft(){
   const price=+$('f-price').value||0,paid=sumPay(draft.payments);
   $('p-sum').textContent=price?`${rub(paid)} из ${rub(price)}`+(price>paid?` · долг ${rub(price-paid)}`:' · оплачено'):paid?`всего ${rub(paid)}`:'';
   const f=[...draft.fixes].sort((a,b)=>a.done-b.done);
-  $('x-list').innerHTML=f.length?f.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-xchk="${esc(x.id)}"${x.done?' checked':''} aria-label="Исправлено"><span><span class="t">${esc(x.text)}</span>${x.d?`<div class="d">${esc(fmt(x.d))}</div>`:''}</span><button type="button" class="x" data-xrm="${esc(x.id)}" aria-label="Удалить правку">×</button></div>`).join(''):'<div class="li none">Правок нет</div>';
+  $('x-list').innerHTML=f.length?f.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-xchk="${esc(x.id)}"${x.done?' checked':''} aria-label="Исправлено"><span><span class="t">${esc(x.text)}</span>${x.due?`<div class="d">до ${esc(fmt(x.due))}${x.done?'':' · '+dlab(x.due)}</div>`:x.d?`<div class="d">добавлена ${esc(fmt(x.d,false))}</div>`:''}</span><button type="button" class="x" data-xrm="${esc(x.id)}" aria-label="Удалить правку">×</button></div>`).join(''):'<div class="li none">Правок нет</div>';
   const du=draft.steps.find(x=>x.pay&&!x.done);
   if(du)$('p-list').innerHTML+=`<div class="li due"><span class="pd">до ${esc(fmt(du.d))}</span><span><b>Срок оплаты</b> <span class="sm">· ${dlab(du.d)}</span></span><button type="button" class="x" data-srm="${esc(du.id)}" aria-label="Убрать срок оплаты">×</button></div>`;
   const big=BIG($('f-kind').value);$('s-box').hidden=!big;$('f-dlab').textContent=big?'Основной срок (сдать работу)':'Срок сдачи работы';
@@ -891,7 +893,7 @@ function open(r){
   for(const k of F)$('f-'+k).value=r?(r[k]??''):(k==='status'?'work':'');
   $('f-folder').value=r?(r.folder_id&&folders.some(f=>f.id===r.folder_id)?r.folder_id:''):(folder!=='all'&&folder!=='none'?folder:'');
   renderFChips();
-  $('s-text').value='';$('s-date').value='';$('p-amt').value='';$('p-due').value='';$('p-duerow').hidden=true;$('x-text').value='';
+  $('s-text').value='';$('s-date').value='';$('p-amt').value='';$('p-due').value='';$('p-duerow').hidden=true;$('x-text').value='';$('x-due').value='';
   renderDraft();
   $('dlg').showModal();if(!r)$('f-name').focus();
 }
@@ -922,7 +924,7 @@ $('p-add').addEventListener('click',()=>{
 });
 $('x-add').addEventListener('click',()=>{
   const t=$('x-text').value.trim();if(!t){$('x-text').focus();return}
-  draft.fixes.push({id:uid(),text:t,d:ymd(new Date()),done:false});$('x-text').value='';renderDraft();$('x-text').focus();
+  draft.fixes.push({id:uid(),text:t,d:ymd(new Date()),done:false,...($('x-due').value?{due:$('x-due').value}:{})});$('x-text').value='';$('x-due').value='';renderDraft();$('x-text').focus();
 });
 $('x-text').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('x-add').click()}});
 $('p-amt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('p-add').click()}});
@@ -970,15 +972,14 @@ function renderView(){
     ${r.topic?`<div class="vbox w"><div class="lb">Тема</div>${esc(r.topic)}</div>`:''}
     ${r.note?`<div class="vbox w"><div class="lb">Заметки</div><div style="white-space:pre-wrap">${esc(r.note)}</div></div>`:''}
   </div>
-  ${big?`<div class="v3"><h3>Сроки для правок и версий <span>${steps.length?`осталось ${steps.filter(x=>!x.done).length} из ${steps.length}`:''}</span></h3>
-  <div class="list">${steps.length?steps.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-vs="${esc(x.id)}"${x.done?' checked':''} aria-label="Сделано"><span><span class="t">${esc(x.text)}</span><div class="d">${x.d?esc(fmt(x.d))+(x.done?'':' · '+dlab(x.d)):'без даты'}</div></span><span></span></div>`).join(''):'<div class="li none">Сроков пока нет</div>'}</div>
-  <div class="adds"><input id="v-st-t" placeholder="Что отправить (например: правки)" aria-label="Что отправить" autocomplete="off"><input id="v-st-d" type="date" aria-label="Дата"><button type="button" id="v-sadd">+ Срок</button></div></div>`:''}
+  ${steps.length?`<div class="v3"><h3>Сроки <span>осталось ${steps.filter(x=>!x.done).length} из ${steps.length}</span></h3>
+  <div class="list">${steps.length?steps.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-vs="${esc(x.id)}"${x.done?' checked':''} aria-label="Сделано"><span><span class="t">${esc(x.text)}</span><div class="d">${x.d?esc(fmt(x.d))+(x.done?'':' · '+dlab(x.d)):'без даты'}</div></span><span></span></div>`).join(''):''}</div></div>`:''}
   <h3>Оплаты <span>${r.price?`${esc(rub(r.paid))} из ${esc(rub(r.price))}`:esc(rub(r.paid))}</span></h3>
   ${r.price?`<div class="pbar"><i style="width:${pct}%"></i></div><div class="sm" style="margin:-4px 0 10px">${debt?`<span class="debt">долг ${esc(rub(debt))}</span>`:'<span class="paid">оплачено полностью</span>'}</div>`:''}
   <div class="list">${pays.length?pays.map(x=>`<div class="li"><span class="pd">${x.d?esc(fmt(x.d)):'без даты'}</span><span><b>${esc(rub(x.sum))}</b>${x.note?` <span class="sm">· ${esc(x.note)}</span>`:''}</span><span></span></div>`).join(''):'<div class="li none">Оплат пока нет</div>'}${du&&(debt||!r.price)?`<div class="li due"><span class="pd">до ${esc(fmt(du.d))}</span><span><b>Срок оплаты</b> <span class="sm">· ${dlab(du.d)}</span></span><span></span></div>`:''}</div>
   <h3>Правки и замечания <span>${r.fixes.length?`открыто ${of} из ${r.fixes.length}`:''}</span></h3>
-  <div class="list">${fx.length?fx.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-vx="${esc(x.id)}"${x.done?' checked':''} aria-label="Исправлено"><span><span class="t">${esc(x.text)}</span>${x.d?`<div class="d">${esc(fmt(x.d))}</div>`:''}</span><span></span></div>`).join(''):'<div class="li none">Правок нет</div>'}</div>
-  <div class="addf"><input id="v-fx" placeholder="Новая правка" aria-label="Новая правка" autocomplete="off"><button type="button" id="v-fxadd">+ Правка</button></div>`;
+  <div class="list">${fx.length?fx.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-vx="${esc(x.id)}"${x.done?' checked':''} aria-label="Исправлено"><span><span class="t">${esc(x.text)}</span>${x.due?`<div class="d">до ${esc(fmt(x.due))}${x.done?'':' · '+dlab(x.due)}</div>`:x.d?`<div class="d">добавлена ${esc(fmt(x.d,false))}</div>`:''}</span><span></span></div>`).join(''):'<div class="li none">Правок нет</div>'}</div>
+  <div class="adds"><input id="v-fx" placeholder="Новая правка (например: отправить план)" aria-label="Новая правка" autocomplete="off"><input id="v-fxd" type="date" aria-label="Срок правки" title="Срок (необязательно)"><button type="button" id="v-fxadd">+ Правка</button></div>`;
 }
 const vr=()=>rows.find(x=>x.id===viewId);
 $('vbody').addEventListener('change',async e=>{
@@ -989,7 +990,7 @@ $('vbody').addEventListener('change',async e=>{
 });
 async function addViewFix(){
   const r=vr(),i=$('v-fx');const t=i&&i.value.trim();if(!r||!t){i&&i.focus();return}
-  try{await put({...r,fixes:[...r.fixes,{id:uid(),text:t,d:ymd(new Date()),done:false}]});toast('Правка добавлена');$('v-fx')?.focus()}catch(x){oops(x)}
+  const due=$('v-fxd').value;try{await put({...r,fixes:[...r.fixes,{id:uid(),text:t,d:ymd(new Date()),done:false,...(due?{due}:{})}]});toast(due?'Правка со сроком добавлена':'Правка добавлена');$('v-fx')?.focus()}catch(x){oops(x)}
 }
 async function addViewStep(){
   const r=vr(),t=$('v-st-t').value.trim()||'Отправить правки',d=$('v-st-d').value;if(!r)return;
@@ -997,7 +998,7 @@ async function addViewStep(){
   try{await put({...r,steps:[...r.steps,{id:uid(),text:t,d,done:false}]});toast('Срок добавлен')}catch(x){oops(x)}
 }
 $('vbody').addEventListener('click',e=>{if(e.target.id==='v-fxadd')addViewFix();if(e.target.id==='v-sadd')addViewStep();});
-$('vbody').addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='v-fx'){e.preventDefault();addViewFix()}if(e.target.id==='v-st-d'||e.target.id==='v-st-t'){e.preventDefault();addViewStep()}});
+$('vbody').addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='v-fx'||e.target.id==='v-fxd'){e.preventDefault();addViewFix()}if(e.target.id==='v-st-d'||e.target.id==='v-st-t'){e.preventDefault();addViewStep()}});
 $('v-close').addEventListener('click',()=>$('vdlg').close());
 $('v-edit').addEventListener('click',()=>{const r=vr();if(!r)return;fromView=r.id;$('vdlg').close();open(r)});
 $('v-pay').addEventListener('click',()=>{const r=vr();if(r)openPay(r)});
