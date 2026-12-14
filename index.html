@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261214213931">
+<meta name="build" content="20261214221326">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>
 // если на GitHub уже лежит новая версия сайта — тихо перезагрузиться на неё
@@ -100,6 +100,13 @@ tbody tr{cursor:pointer}
 tbody tr:hover{background:rgba(217,180,106,.05)}
 tbody tr:last-child td{border-bottom:0}
 .nm{font-weight:700;font-size:16.5px}
+.stale{display:inline-block;font-size:12px;font-weight:500;color:#9aa2bb;border:1px dashed rgba(154,162,187,.45);border-radius:6px;padding:0 7px;margin:4px 6px 0 0}
+.uqa{margin:4px 0 2px}.uqa a{font-size:12.5px;padding:4px 10px!important;min-height:0!important}
+.pchart{display:flex;gap:10px;align-items:stretch;height:170px;padding:16px 18px 10px;border-bottom:1px solid var(--line2)}
+.pc{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-width:0}
+.pc i{display:block;width:100%;max-width:56px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,rgba(242,216,152,.55),rgba(201,156,78,.25));border:1px solid rgba(216,178,103,.35)}
+.pc.now i{background:linear-gradient(180deg,#f4dca0,#c99c4e)}
+.pc .pv{font-size:12px;color:var(--gold2);white-space:nowrap}.pc .pn{font-size:12px;color:var(--mut)}
 .nm .sup{font-weight:300;font-size:13px;color:var(--mut);margin-left:8px;letter-spacing:.01em;white-space:nowrap}
 .opt{font-weight:400;color:var(--mut);font-size:12px}
 .who{display:flex;gap:12px;align-items:flex-start}
@@ -111,6 +118,7 @@ tbody tr:last-child td{border-bottom:0}
 .fpick .pre{margin-top:6px}.flb{font-size:13px;font-weight:600}
 #f-fchips .chip.new{border-style:dashed;color:var(--gold2)}
 .pdue{font-size:12.5px;color:var(--gold2)}
+.pdue.late{color:#ff8a7a}
 .qs{width:auto;min-height:34px;padding:2px 28px 2px 12px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid currentColor;background:rgba(0,0,0,.2);cursor:pointer}
 .qa{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .qa a,.qa button{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:rgba(217,180,106,.07);font-size:13px;font-weight:600;text-decoration:none;color:var(--ink)}
@@ -527,6 +535,7 @@ tbody tr:hover .av{box-shadow:0 0 0 2px rgba(240,213,149,.7),0 0 22px rgba(240,2
 </div></header>
 <main class="band" style="padding-top:8px"><div class="wrap">
   <div id="mig" class="warnbox" hidden></div>
+  <div id="mig2" class="warnbox" hidden></div>
   <nav class="fbar" aria-label="Папки"><svg aria-hidden="true"><use href="#i-folder"/></svg><div class="fl" id="folders"></div><button class="newf sm" id="newf">+ Новая папка</button></nav>
   <div id="pg-list">
       <div class="bar">
@@ -572,6 +581,7 @@ tbody tr:hover .av{box-shadow:0 0 0 2px rgba(240,213,149,.7),0 0 22px rgba(240,2
     <label class="w">Контакт (телефон, Telegram, ВК, почта)<input id="f-contact" autocomplete="off" placeholder="телефон, @telegram или ссылка vk.com/…"></label>
     <label>Статус<select id="f-status"></select></label>
     <label><span id="f-dlab">Срок сдачи работы</span><input id="f-deadline" type="date"></label>
+    <label class="v3">Дата защиты <input id="f-def" type="date" aria-label="Дата защиты"></label>
     <label class="w">Заметки<textarea id="f-note" rows="2"></textarea></label>
   </div>
 
@@ -660,7 +670,7 @@ const DEF={kinds:[{id:'vkr',name:'Диплом (ВКР)',big:true,price:0},{id:'
  statuses:[{id:'work',name:'В работе',color:'#8fb4ff'},{id:'fix',name:'Правки',color:'#f2c46b'},{id:'wait',name:'Ждём ответ',color:'#c6a8ff'},{id:'done',name:'Сдано',color:'#86d9a0'}],
  fixTpl:['Исправить сноски','Обновить судебную практику','Добавить источники 2025–2026','Проверить оформление'],
  msgTpl:[{name:'Напомнить об оплате',text:'Добрый день, {имя}! Напоминаю про оплату: осталось {долг}.[ Оплатить нужно до {дата оплаты}.] Спасибо!'},{name:'Работа готова',text:'{имя}, добрый день! Работа готова, отправляю. Осталось оплатить {долг}.'}],
- urgentDays:7,anim:{pc:true,phone:true},backupDays:30,sort:'new',fioAuto:true};
+ urgentDays:7,anim:{pc:true,phone:true},backupDays:30,sort:'new',fioAuto:true,staleDays:14};
 const cloneJ=o=>JSON.parse(JSON.stringify(o));
 const mergeCfg=d=>{const o={...cloneJ(DEF),...(d||{})};o.anim={...DEF.anim,...((d&&d.anim)||{})};
   if(!o.statuses.some(x=>x.id==='work'))o.statuses.unshift(cloneJ(DEF.statuses[0]));if(!o.statuses.some(x=>x.id==='done'))o.statuses.push(cloneJ(DEF.statuses[3]));return o};
@@ -696,6 +706,9 @@ drop policy if exists "own settings" on public.settings;
 create policy "own settings" on public.settings for all to authenticated
   using (auth.uid() = user_id) with check (auth.uid() = user_id);
 alter table public.students add column if not exists sup text not null default '';
+alter table public.students add column if not exists upd bigint not null default 0;
+notify pgrst, 'reload schema';`;
+const VUSQL=`alter table public.students add column if not exists upd bigint not null default 0;
 notify pgrst, 'reload schema';`;
 const V3SQL=`alter table public.students add column if not exists kind text not null default '';
 alter table public.students add column if not exists steps jsonb not null default '[]'::jsonb;
@@ -718,7 +731,7 @@ const ICON={
   pay:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
 };
 
-let mode='cur',viewId=null,fromView=null,page='list',pmode='in',hasV3=true,hasSup=true;
+let mode='cur',viewId=null,fromView=null,page='list',pmode='in',hasV3=true,hasSup=true,hasUpd=true;
 let sb=null,user=null,rows=[],folders=[],filter='all',folder='all',editing=null,draft=null,last=null,tt=null,loaded=false,signup=false,payFor=null,fEdit=null;
 
 function show(v){for(const k of ['setup','login','app'])$('v-'+k).hidden=k!==v}
@@ -787,8 +800,8 @@ async function saveSettings(d){
 // ---------- данные ----------
 const sumPay=p=>p.reduce((s,x)=>s+(+x.sum||0),0);
 function clean(r){
-  const o={id:String(r.id),name:normName(r.name),sup:String(r.sup||'').trim(),grp:r.grp||r.group||'',contact:r.contact||'',topic:r.topic||'',status:SN[r.status]?r.status:OLDST[r.status]||'work',deadline:r.deadline||null,price:+r.price||0,note:r.note||'',created:+r.created||Date.now(),folder_id:r.folder_id||null,kind:r.kind?String(r.kind):'',
-    steps:Array.isArray(r.steps)?r.steps.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.pay?{pay:true}:{})})):[],
+  const o={id:String(r.id),name:normName(r.name),sup:String(r.sup||'').trim(),upd:+r.upd||0,grp:r.grp||r.group||'',contact:r.contact||'',topic:r.topic||'',status:SN[r.status]?r.status:OLDST[r.status]||'work',deadline:r.deadline||null,price:+r.price||0,note:r.note||'',created:+r.created||Date.now(),folder_id:r.folder_id||null,kind:r.kind?String(r.kind):'',
+    steps:Array.isArray(r.steps)?r.steps.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.pay?{pay:true}:{}),...(x.def?{def:true}:{})})):[],
     payments:Array.isArray(r.payments)?r.payments.map(p=>({id:String(p.id||uid()),d:p.d||'',sum:+p.sum||0,note:p.note||''})):[],
     fixes:Array.isArray(r.fixes)?r.fixes.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.due?{due:x.due}:{})})):[]};
   if(!o.payments.length&&+r.paid>0)o.payments=[{id:uid(),d:'',sum:+r.paid,note:'внесено ранее'}];
@@ -806,6 +819,10 @@ function events(r){
   return e.sort((a,b)=>a.d.localeCompare(b.d));
 }
 const nextEv=r=>events(r)[0]||null;
+const t2ms=d=>{const x=pd(d);return x?+x:0};
+const lastAct=r=>Math.max(+r.upd||0,+r.created||0,...r.payments.map(x=>t2ms(x.d)),...r.fixes.map(x=>t2ms(x.d)));
+const staleN=r=>{const sd=+CFG.staleDays||0;if(!sd||isArc(r))return 0;const n=Math.floor((Date.now()-lastAct(r))/864e5);return n>=sd?n:0};
+const staleTag=r=>{const n=staleN(r);return n?`<span class="stale" title="По студенту ничего не менялось ${n} дн.">нет движения ${n>=60?'больше 2 мес.':n+' дн.'}</span>`:''};
 const dlab=d=>{const n=days(d);return n===null?'':n<0?`<span class="late">просрочено ${-n} дн.</span>`:n===0?`<span class="late">сегодня</span>`:n===1?`<span class="soon">завтра</span>`:n<=7?`<span class="soon">через ${n} дн.</span>`:`<span class="sm">через ${n} дн.</span>`};
 const ktag=r=>r.kind?`<span class="ktag">${esc(kname(r.kind))}</span>`:'';
 const debtOf=r=>Math.max(0,r.price-r.paid);
@@ -817,21 +834,23 @@ async function load(){
   await loadSettings();
   rows=s.data.map(clean);
   const pr=await sb.from('students').select('id,kind,steps').limit(1);hasV3=!pr.error;
-  const ps=await sb.from('students').select('id,sup').limit(1);hasSup=!ps.error;$('f-sup').disabled=!hasSup;$('f-suph').hidden=hasSup;
+  const ps=await sb.from('students').select('id,sup').limit(1);hasSup=!ps.error;
+  const pu=await sb.from('students').select('id,upd').limit(1);hasUpd=!pu.error;$('f-sup').disabled=!hasSup;$('f-suph').hidden=hasSup;
   document.body.classList.toggle('nov3',!hasV3);
   const needMig=!!f.error||(s.data.length&&!('payments' in s.data[0]));
   $('mig').hidden=!needMig;
   if(needMig)$('mig').innerHTML='<b>Обновите базу, чтобы работали папки, оплаты и правки.</b> В Supabase откройте «Редактор SQL», вставьте текст из файла <b>update.sql</b> (он есть в репозитории на GitHub) и нажмите «Выполнить». Потом обновите эту страницу.';
   else if(!hasV3){$('mig').hidden=false;$('mig').innerHTML=`<b>Один шаг, чтобы включить «Тип работы» и «Этапы и сроки».</b> В Supabase откройте «Редактор SQL» (SQL Editor), вставьте этот текст и нажмите «Выполнить» (Run). Потом обновите страницу.<div class="code"><pre>${esc(V3SQL)}</pre><button class="sm" id="cpsql">Скопировать</button></div>`}
+  $('mig2').hidden=hasUpd||!$('mig').hidden;if(!$('mig2').hidden)$('mig2').innerHTML=`<b>Ещё один короткий шаг для метки «нет движения».</b> В Supabase откройте «SQL Editor», вставьте этот текст и нажмите «Run». Потом обновите страницу.<div class="code"><pre>${esc(VUSQL)}</pre><button class="sm" id="cpsqlu">Скопировать</button></div>`;
   folders=f.error?[]:f.data.map(x=>({id:String(x.id),name:String(x.name||''),pos:+x.pos||0,created:+x.created||0})).sort((a,b)=>a.pos-b.pos||a.created-b.created);
   if(folder!=='all'&&folder!=='none'&&!folders.some(x=>x.id===folder))folder='all';
   loaded=true;render();
   try{const lb=+localStorage.getItem('lastBackup')||0;if(rows.length&&+CFG.backupDays>0&&Date.now()-lb>CFG.backupDays*864e5&&!sessionStorage.getItem('bkAsked')){sessionStorage.setItem('bkAsked','1');
     setTimeout(()=>toast(lb?'Резервной копии больше месяца. Сохранить новую?':'Резервной копии ещё нет. Сохранить на компьютер?',()=>$('x-json').click(),'Сохранить'),1500)}}catch{}
 }
-const strip=r=>{const o={...r};if(!hasV3){delete o.kind;delete o.steps}if(!hasSup)delete o.sup;return o};
+const strip=r=>{const o={...r};if(!hasV3){delete o.kind;delete o.steps}if(!hasSup)delete o.sup;if(!hasUpd)delete o.upd;return o};
 async function put(r){
-  const row=clean(r);
+  const row=clean({...r,upd:Date.now()});
   const {error}=await sb.from('students').upsert(strip(row));
   if(error)throw error;
   const i=rows.findIndex(x=>x.id===row.id);if(i<0)rows.push(row);else rows[i]=row;render();if(viewId===row.id&&$('vdlg').open)renderView();
@@ -904,11 +923,11 @@ function render(){
     const debt=debtOf(r),of=openFixes(r),ev=nextEv(r);
     const nx=ev&&ev.step&&!ev.pay?`<div class="nx">${esc(ev.text)}: ${esc(fmt(ev.d,false))} · ${dlab(ev.d)}</div>`:'';
     const du=r.steps.find(x=>x.pay&&!x.done&&x.d);
-    const dut=du&&debt?`<div class="pdue">оплата ${esc(fmt(du.d,false))}</div>`:'';
+    const dut=du&&debt?`<div class="pdue${days(du.d)<0?' late':''}">оплата ${esc(fmt(du.d,false))}${days(du.d)<0?' — просрочена':''}</div>`:'';
     const pay=debt?`<div class="debt"><button type="button" class="debtb" data-pay="${esc(r.id)}" title="Добавить оплату">Долг ${esc(rub(debt))}</button></div>${dut}`:(r.price||r.paid)?`<div class="paid">оплачено</div>`:'';
     const tag=folder==='all'&&r.folder_id&&fname(r.folder_id)?`<span class="tag">${esc(fname(r.folder_id))}</span>`:'';
-    const mob=`<div class="mob"><button type="button" class="stb" data-stb="${esc(r.id)}" style="--c:${st[2]}">${st[1]} ▾</button>`+(ev&&!ev.pay?(ev.step?`<span>${esc(ev.text.length>26?ev.text.slice(0,25)+'…':ev.text)}</span>`:'')+(days(ev.d)<=7?dlab(ev.d):`<span>до ${esc(fmt(ev.d,false))}</span>`):'')+(debt?`<button type="button" class="debtb" data-pay="${esc(r.id)}">долг ${esc(rub(debt))}</button>`+(du?`<span class="pdue">оплата ${esc(fmt(du.d,false))}</span>`:''):(r.price||r.paid)?`<span class="paid">оплачено</span>`:'')+(of?`<span class="fx">правок ${of}</span>`:'')+`</div>`;
-    return `<tr data-id="${esc(r.id)}" tabindex="0"><td><div class="who"><span class="av" aria-hidden="true">${esc(ini(r.name))}</span><div><div class="nm">${esc(r.name)}${r.sup?`<span class="sup" title="Научный руководитель">рук. ${esc(r.sup)}</span>`:''}<span class="kmob">${ktag(r)}</span></div>${mob}${tag}${links(r.contact)?`<div class="qa">${links(r.contact)}</div>`:''}</div><span class="chev" aria-hidden="true">›</span></div></td><td>${r.kind?esc(kname(r.kind)):''}${of?`<div class="fx">открытых правок: ${of}</div>`:''}</td><td><select class="stl" data-st="${esc(r.id)}" style="--c:${st[2]}" aria-label="Статус ${esc(r.name)}">${ST.map(s=>`<option value="${s[0]}"${s[0]===r.status?' selected':''}>${s[1]}</option>`).join('')}</select></td><td>${ev&&ev.step&&!ev.pay?`<div class="evm"><span class="t">${esc(ev.text)}</span></div><div>${esc(fmt(ev.d,false))} · ${dlab(ev.d)}</div>${r.deadline?`<div class="dmain">сдать работу: ${esc(fmt(r.deadline,false))}</div>`:''}`:dl}</td><td class="num">${pay}</td></tr>`}).join('')}</tbody></table>${hint}`;
+    const mob=`<div class="mob"><button type="button" class="stb" data-stb="${esc(r.id)}" style="--c:${st[2]}">${st[1]} ▾</button>`+(ev&&!ev.pay?(ev.step?`<span>${esc(ev.text.length>26?ev.text.slice(0,25)+'…':ev.text)}</span>`:'')+(days(ev.d)<=7?dlab(ev.d):`<span>до ${esc(fmt(ev.d,false))}</span>`):'')+(debt?`<button type="button" class="debtb" data-pay="${esc(r.id)}">долг ${esc(rub(debt))}</button>`+(du?`<span class="pdue${days(du.d)<0?' late':''}">оплата ${esc(fmt(du.d,false))}</span>`:''):(r.price||r.paid)?`<span class="paid">оплачено</span>`:'')+(of?`<span class="fx">правок ${of}</span>`:'')+`</div>`;
+    return `<tr data-id="${esc(r.id)}" tabindex="0"><td><div class="who"><span class="av" aria-hidden="true">${esc(ini(r.name))}</span><div><div class="nm">${esc(r.name)}${r.sup?`<span class="sup" title="Научный руководитель">рук. ${esc(r.sup)}</span>`:''}<span class="kmob">${ktag(r)}</span></div>${staleTag(r)}${mob}${tag}${links(r.contact)?`<div class="qa">${links(r.contact)}</div>`:''}</div><span class="chev" aria-hidden="true">›</span></div></td><td>${r.kind?esc(kname(r.kind)):''}${of?`<div class="fx">открытых правок: ${of}</div>`:''}</td><td><select class="stl" data-st="${esc(r.id)}" style="--c:${st[2]}" aria-label="Статус ${esc(r.name)}">${ST.map(s=>`<option value="${s[0]}"${s[0]===r.status?' selected':''}>${s[1]}</option>`).join('')}</select></td><td>${ev&&ev.step&&!ev.pay?`<div class="evm"><span class="t">${esc(ev.text)}</span></div><div>${esc(fmt(ev.d,false))} · ${dlab(ev.d)}</div>${r.deadline?`<div class="dmain">сдать работу: ${esc(fmt(r.deadline,false))}</div>`:''}`:dl}</td><td class="num">${pay}</td></tr>`}).join('')}</tbody></table>${hint}`;
 }
 
 function fixItem(r){const o=r.fixes.filter(x=>!x.done);if(!o.length||isArc(r))return null;
@@ -923,7 +942,7 @@ function renderUrgent(scope){
   const dn=e=>e.d?days(e.d):null,srt=l=>l.sort((a,b)=>(a.d||'9999').localeCompare(b.d||'9999'));
   const g=[['l','Просрочено',ev.filter(e=>e.d&&dn(e)<0)],['t','Сегодня и завтра',ev.filter(e=>e.d&&dn(e)>=0&&dn(e)<=1)],['w',UD()===7?'На этой неделе':`В ближайшие ${UD()} дн.`,ev.filter(e=>e.d&&dn(e)>1&&dn(e)<=UD())],['f','Правки позже',ev.filter(e=>e.d&&dn(e)>UD())],['f','Правки без срока',ev.filter(e=>!e.d)]];
   const mo=d=>pd(d).toLocaleDateString('ru-RU',{month:'short'}).replace('.','');
-  $('ubox').innerHTML=g.filter(x=>x[2].length).map(([c,t,l])=>`<div class="ug"><h3 class="ugh ${c}">${t}<span>${l.length}</span></h3><div class="tbl ul">${srt(l).map(e=>`<div class="ui" data-id="${esc(e.r.id)}" tabindex="0"><span class="udate">${e.d?`<b>${pd(e.d).getDate()}</b><small>${esc(mo(e.d))}</small>`:'<b>—</b>'}</span><div><div class="nm">${esc(e.r.name)}${ktag(e.r)}</div><div class="what${e.fixall?' fx':''}">${esc(e.text)}</div>${e.fixall?(e.sub?`<div class="sm">${esc(e.sub)}</div>`:''):e.r.topic?`<div class="sm">${esc(e.r.topic)}</div>`:''}</div><div class="ur">${e.d?dlab(e.d):''}${e.fixall?`<button data-fall="${esc(e.r.id)}">✓ Закрыть все правки</button>`:e.step?`<button data-sdone="${esc(e.r.id)}" data-sid="${esc(e.id)}">✓ Готово</button>`:''}</div></div>`).join('')}</div></div>`).join('');
+  $('ubox').innerHTML=g.filter(x=>x[2].length).map(([c,t,l])=>`<div class="ug"><h3 class="ugh ${c}">${t}<span>${l.length}</span></h3><div class="tbl ul">${srt(l).map(e=>`<div class="ui" data-id="${esc(e.r.id)}" tabindex="0"><span class="udate">${e.d?`<b>${pd(e.d).getDate()}</b><small>${esc(mo(e.d))}</small>`:'<b>—</b>'}</span><div><div class="nm">${esc(e.r.name)}${ktag(e.r)}</div>${links(e.r.contact)?`<div class="qa uqa">${links(e.r.contact)}</div>`:''}<div class="what${e.fixall?' fx':''}">${esc(e.text)}</div>${e.fixall?(e.sub?`<div class="sm">${esc(e.sub)}</div>`:''):e.r.topic?`<div class="sm">${esc(e.r.topic)}</div>`:''}</div><div class="ur">${e.d?dlab(e.d):''}${e.fixall?`<button data-fall="${esc(e.r.id)}">✓ Закрыть все правки</button>`:e.step?(e.pay&&days(e.d)<=0?`<button data-pmove="${esc(e.r.id)}" title="Перенести срок оплаты на неделю">+7 дней</button>`:'')+`<button data-sdone="${esc(e.r.id)}" data-sid="${esc(e.id)}">✓ Готово</button>`:''}</div></div>`).join('')}</div></div>`).join('');
 }
 async function closeFixes(id){const r=rows.find(x=>x.id===id);if(!r)return;const prev={...r,fixes:r.fixes.map(x=>({...x}))};const n=openFixes(r);
   try{await put({...r,fixes:r.fixes.map(x=>({...x,done:true}))});toast(`«${r.name}»: закрыто правок ${n}`,()=>put(prev))}catch(x){oops(x)}}
@@ -935,6 +954,10 @@ function perRange(){
   if(v==='y')return[ymd(new Date(y,0,1)),'9999'];
   return null;
 }
+function payChart(sc){const t=new Date(),ms=[];for(let i=5;i>=0;i--){const d=new Date(t.getFullYear(),t.getMonth()-i,1);ms.push({k:ymd(d).slice(0,7),n:d.toLocaleDateString('ru-RU',{month:'short'}).replace('.',''),v:0})}
+  for(const r of sc)for(const p of r.payments){const m=ms.find(x=>p.d&&p.d.startsWith(x.k));if(m)m.v+=+p.sum||0}
+  const mx=Math.max(...ms.map(x=>x.v));if(!mx)return'';
+  return `<div class="pchart" aria-label="Поступления по месяцам">${ms.map((x,i)=>`<div class="pc${i===5?' now':''}" title="${esc(x.n)}: ${esc(rub(x.v))}"><span class="pv">${x.v?esc(x.v>=1000?Math.round(x.v/1000)+' тыс.':rub(x.v)):''}</span><i style="height:${Math.max(x.v?4:0,Math.round(x.v/mx*100))}%"></i><span class="pn">${esc(x.n)}</span></div>`).join('')}</div>`}
 function renderPay(scope){
   const k=$('pp-kind').value||'all';
   const sc=scope.filter(r=>k==='all'||(k==='none'?!r.kind:r.kind===k));
@@ -950,11 +973,12 @@ function renderPay(scope){
     $('pbox').innerHTML=debtors.length?debtors.map(r=>{const ev=nextEv(r);return `<div class="pr" data-id="${esc(r.id)}" tabindex="0"><span class="pd">${(du=>du?'оплата '+esc(fmt(du.d,false))+' '+dlab(du.d):ev?'срок '+esc(fmt(ev.d,false))+' '+dlab(ev.d):isArc(r)?'работа сдана':'срок не указан')(r.steps.find(x=>x.pay&&!x.done&&x.d))}</span>${who(r)}<div class="sm">оплачено ${esc(rub(r.paid))} из ${esc(rub(r.price))}${isArc(r)?' · в архиве':''}</div></div><div class="amt"><span class="debt">${esc(rub(debtOf(r)))}</span><div class="qa"><button data-pay="${esc(r.id)}">${ICON.pay}Оплата</button></div></div></div>`}).join(''):`<div class="empty"><p>Все оплатили полностью</p></div>`;
     return;
   }
-  if(!pays.length){$('pbox').innerHTML=`<div class="empty"><p>За этот период оплат нет</p></div>`;return}
+  const chart=payChart(sc);
+  if(!pays.length){$('pbox').innerHTML=chart+`<div class="empty"><p>За этот период оплат нет</p></div>`;return}
   const mk=x=>x.p.d?x.p.d.slice(0,7):'';
   const groups=[];for(const x of pays){const key=mk(x);let g=groups[groups.length-1];if(!g||g.key!==key)groups.push(g={key,list:[]});g.list.push(x)}
   const mt=key=>{if(!key)return'Без даты';const[y,m]=key.split('-').map(Number);const t=new Date(y,m-1,1).toLocaleDateString('ru-RU',{month:'long',year:'numeric'}).replace(' г.','');return t[0].toUpperCase()+t.slice(1)};
-  $('pbox').innerHTML=groups.map(g=>`<div class="pm">${esc(mt(g.key))}<span>${esc(rub(g.list.reduce((s,x)=>s+x.p.sum,0)))}</span></div>`+g.list.map(({r,p})=>`<div class="pr" data-id="${esc(r.id)}" tabindex="0"><span class="pd">${p.d?esc(fmt(p.d)):'без даты'}</span>${who(r)}${p.note?`<div class="sm">${esc(p.note)}</div>`:''}</div><div class="amt">${esc(rub(p.sum))}</div></div>`).join('')).join('');
+  $('pbox').innerHTML=chart+groups.map(g=>`<div class="pm">${esc(mt(g.key))}<span>${esc(rub(g.list.reduce((s,x)=>s+x.p.sum,0)))}</span></div>`+g.list.map(({r,p})=>`<div class="pr" data-id="${esc(r.id)}" tabindex="0"><span class="pd">${p.d?esc(fmt(p.d)):'без даты'}</span>${who(r)}${p.note?`<div class="sm">${esc(p.note)}</div>`:''}</div><div class="amt">${esc(rub(p.sum))}</div></div>`).join('')).join('');
 }
 applySettings();
 $('pp-per').addEventListener('change',render);$('pp-kind').addEventListener('change',render);
@@ -969,6 +993,7 @@ async function stepDone(id,sid,v=true){
 }
 for(const bx of ['ubox','pbox']){
   $(bx).addEventListener('click',e=>{
+    const mp=e.target.closest('[data-pmove]');if(mp){movePay(mp.dataset.pmove);return}
     const sd=e.target.closest('[data-sdone]');if(sd){stepDone(sd.dataset.sdone,sd.dataset.sid);return}
     const fa=e.target.closest('[data-fall]');if(fa){closeFixes(fa.dataset.fall);return}
     const pb=e.target.closest('[data-pay]');if(pb){openPay(rows.find(r=>r.id===pb.dataset.pay));return}
@@ -977,6 +1002,7 @@ for(const bx of ['ubox','pbox']){
   });
   $(bx).addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-id]'))openView(e.target.dataset.id)});
 }
+$('mig2').addEventListener('click',async e=>{if(e.target.id==='cpsqlu'){try{await navigator.clipboard.writeText(VUSQL);toast('Скопировано. Вставьте в «SQL Editor» в Supabase')}catch{toast('Выделите текст и скопируйте вручную')}}});
 $('mig').addEventListener('click',async e=>{if(e.target.id==='cpsql'){try{await navigator.clipboard.writeText(V3SQL);toast('Скопировано. Вставьте в «Редактор SQL» в Supabase')}catch{toast('Выделите текст и скопируйте вручную')}}});
 
 // ---------- карточка ----------
@@ -1005,6 +1031,7 @@ function open(r){
   for(const k of F)$('f-'+k).value=r?(r[k]??''):(k==='status'?'work':'');
   $('f-folder').value=r?(r.folder_id&&folders.some(f=>f.id===r.folder_id)?r.folder_id:''):(folder!=='all'&&folder!=='none'?folder:'');
   renderFChips();
+  $('f-def').value=(draft.steps.find(x=>x.def&&!x.done)||{}).d||'';
   $('s-text').value='';$('s-date').value='';$('p-amt').value='';$('p-due').value='';$('p-duerow').hidden=true;$('x-text').value='';$('x-due').value='';
   renderDraft();
   $('dlg').showModal();if(!r)$('f-name').focus();
@@ -1053,6 +1080,7 @@ $('frm').addEventListener('submit',async e=>{
   if(+$('p-amt').value>0)$('p-add').click();
   if($('p-due').value&&!$('p-duerow').hidden)$('p-dueok').click();
   if($('x-text').value.trim())$('x-add').click();
+  {const dv=$('f-def').value,old=draft.steps.find(x=>x.def);draft.steps=draft.steps.filter(x=>!x.def);if(dv)draft.steps.push(old&&old.d===dv?old:{id:old?old.id:uid(),text:'Защита',d:dv,done:false,def:true})}
   const r={id:editing?.id||uid(),created:editing?.created||Date.now(),grp:editing?.grp||'',topic:editing?.topic||'',payments:draft.payments,fixes:draft.fixes,steps:draft.steps,folder_id:$('f-folder').value||null};
   for(const k of F)r[k]=$('f-'+k).value.trim();
   if(!r.name)return;
@@ -1062,7 +1090,7 @@ $('frm').addEventListener('submit',async e=>{
   try{await put(r);$('dlg').close();toast(prev?'Изменения сохранены':'Студент добавлен',prev?()=>put(prev):()=>drop(r.id))}catch(x){oops(x)}
   $('save').disabled=false;
 });
-$('rm').addEventListener('click',async()=>{const r=editing;$('dlg').close();try{await drop(r.id);toast(`«${r.name}» удалён`,()=>put(r))}catch(x){oops(x)}});
+$('rm').addEventListener('click',async()=>{const r=editing;if(!confirm(`Точно удалить «${r.name}»? Все оплаты и правки этого студента тоже удалятся.`))return;$('dlg').close();try{await drop(r.id);toast(`«${r.name}» удалён`,()=>put(r))}catch(x){oops(x)}});
 $('cancel').addEventListener('click',()=>$('dlg').close());
 
 // ---------- окно студента ----------
@@ -1158,8 +1186,13 @@ $('pfrm').addEventListener('submit',async e=>{
   e.preventDefault();const r=payFor;const sum=+$('pq-amt').value;if(!r||!(sum>0))return;
   const prev={...r,payments:r.payments.map(x=>({...x}))};
   $('pdlg').close();
-  try{await put({...r,payments:[...r.payments,{id:uid(),d:ymd(new Date()),sum,note:''}]});toast(`Оплата ${rub(sum)} добавлена`,()=>put(prev))}catch(x){oops(x)}
+  const nr={...r,payments:[...r.payments,{id:uid(),d:ymd(new Date()),sum,note:''}]};const sh=shiftPay(nr);
+  try{await put(nr);toast(`Оплата ${rub(sum)} добавлена`+(sh?`. Остаток — до ${fmt(sh,false)}`:''),()=>put(prev))}catch(x){oops(x)}
 });
+function shiftPay(r,force){const left=Math.max(0,r.price-sumPay(r.payments));const du=r.steps.find(x=>x.pay&&!x.done&&x.d);if(!du||!left||(!force&&days(du.d)>=0))return null;
+  const t=today();t.setDate(t.getDate()+7);const d=ymd(t);r.steps=r.steps.map(x=>x===du?{...x,d}:x);return d}
+async function movePay(id){const r=rows.find(x=>x.id===id);if(!r)return;const prev={...r};const nr={...r,steps:[...r.steps]};const d=shiftPay(nr,true);if(!d)return;
+  try{await put(nr);toast(`Срок оплаты перенесён на ${fmt(d,false)}`,()=>put(prev))}catch(x){oops(x)}}
 $('pq-cancel').addEventListener('click',()=>$('pdlg').close());
 
 $('box').addEventListener('click',e=>{
@@ -1218,12 +1251,13 @@ function renderCf(){
     <label>Сколько дней считать срочным<select data-o="urgentDays">${[3,5,7,10,14].map(n=>`<option value="${n}"${+SD.urgentDays===n?' selected':''}>${n} дней</option>`).join('')}</select></label>
     <label>Порядок студентов в списке<select data-os="sort">${SORTS.map(([k,t])=>`<option value="${k}"${(SD.sort||'new')===k?' selected':''}>${t}</option>`).join('')}</select></label>
     <div><div style="font-size:13px;font-weight:600;margin-bottom:8px">ФИО</div><label class="cfchk"><input type="checkbox" data-b="fioAuto"${SD.fioAuto?' checked':''}>Фамилию ставить первой автоматически («Анна Иванова» → «Иванова Анна»)</label></div>
+    <label>Метка «нет движения» через<select data-o="staleDays">${[[7,'7 дней'],[14,'14 дней'],[21,'21 день'],[30,'30 дней'],[0,'не показывать']].map(([n,t])=>`<option value="${n}"${+SD.staleDays===n?' selected':''}>${t}</option>`).join('')}</select></label>
     <label>Напоминать о резервной копии<select data-o="backupDays">${[[7,'раз в неделю'],[14,'раз в 2 недели'],[30,'раз в месяц'],[0,'никогда']].map(([n,t])=>`<option value="${n}"${+SD.backupDays===n?' selected':''}>${t}</option>`).join('')}</select></label>
     <div><div style="font-size:13px;font-weight:600;margin-bottom:8px">Живой фон и искры</div><label class="cfchk"><input type="checkbox" data-a="pc"${SD.anim.pc?' checked':''}>на компьютере</label><label class="cfchk" style="margin-top:8px"><input type="checkbox" data-a="phone"${SD.anim.phone?' checked':''}>на телефоне (экономит батарею, если выключить)</label></div></div>`;
   $('cfbody').innerHTML=h;
 }
 function openCf(){SD=cloneJ(CFG);cfTab='kinds';mOpen(false);
-  $('cfmig').hidden=hasSet&&hasSup;if(!hasSet||!hasSup)$('cfmig').innerHTML=`<b>${hasSet?'Чтобы включить поле «Научный руководитель»,':'Сейчас настройки сохраняются только в этом браузере.'}</b> ${hasSet?'':'Чтобы они были одинаковыми на телефоне и компьютере, и чтобы заработало поле «Научный руководитель»,'} один раз выполните этот текст в Supabase → «SQL Editor» → «Run», потом обновите страницу.<div class="code"><pre>${esc(V4SQL)}</pre><button type="button" class="sm" id="cpsql4">Скопировать</button></div>`;
+  $('cfmig').hidden=hasSet&&hasSup&&hasUpd;if(!hasSet||!hasSup||!hasUpd)$('cfmig').innerHTML=`<b>${hasSet?'Чтобы заработали все функции (руководитель, метка «нет движения»),':'Сейчас настройки сохраняются только в этом браузере.'}</b> ${hasSet?'':'Чтобы они были одинаковыми на телефоне и компьютере, и чтобы заработало поле «Научный руководитель»,'} один раз выполните этот текст в Supabase → «SQL Editor» → «Run», потом обновите страницу.<div class="code"><pre>${esc(V4SQL)}</pre><button type="button" class="sm" id="cpsql4">Скопировать</button></div>`;
   renderCf();$('cfdlg').showModal();}
 $('x-set').addEventListener('click',openCf);
 $('cf-cancel').addEventListener('click',()=>$('cfdlg').close());
