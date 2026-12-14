@@ -8,4 +8,5 @@ alter table public.settings enable row level security;
 drop policy if exists "own settings" on public.settings;
 create policy "own settings" on public.settings for all to authenticated
   using (auth.uid() = user_id) with check (auth.uid() = user_id);
+alter table public.students add column if not exists sup text not null default '';
 notify pgrst, 'reload schema';
