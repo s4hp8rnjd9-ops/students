@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261214210556">
+<meta name="build" content="20261214211152">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>
 // если на GitHub уже лежит новая версия сайта — тихо перезагрузиться на неё
@@ -365,6 +365,7 @@ body{min-height:100vh!important;min-height:100dvh!important}
 #v-app{overflow:visible!important}
 .hero .top{position:relative;z-index:6}.hero .kpis{position:relative;z-index:1}
 #aur{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+body::after{content:"";position:absolute;left:0;right:0;top:0;height:100vh;z-index:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse 65% 40% at 50% -8%,rgba(255,140,55,.64),rgba(255,140,55,.14) 55%,transparent 78%)}
 #grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
