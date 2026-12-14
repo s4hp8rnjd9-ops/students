@@ -311,6 +311,9 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 #v-app::before{display:none!important}
 #v-app>.hero{z-index:5!important}
+body{min-height:100vh!important;min-height:100dvh!important}
+#wmbox{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+#v-app{overflow:visible!important}
 .hero .top{position:relative;z-index:6}.hero .kpis{position:relative;z-index:1}
 #aur{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
 #grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
@@ -1162,7 +1165,7 @@ function frame(t){t/=1000;
  lightWm();
  if(!RM)requestAnimationFrame(frame)}
 // водяной знак
-const wm=document.createElement('div');wm.id='wm';wm.innerHTML='<i class="b"></i><i class="l"></i>';app.prepend(wm);
+const wmb=document.createElement('div');wmb.id='wmbox';const wm=document.createElement('div');wm.id='wm';wm.innerHTML='<i class="b"></i><i class="l"></i>';wmb.append(wm);document.body.prepend(wmb);
 function lightWm(){const r=wm.getBoundingClientRect();wm.style.setProperty('--wx',(M.x-r.left)+'px');wm.style.setProperty('--wy',(M.y-r.top)+'px');
  wm.style.transform=`translate(${(M.x/W-.5)*-30}px,${(M.y/H-.5)*-22}px)`}
 requestAnimationFrame(frame);
