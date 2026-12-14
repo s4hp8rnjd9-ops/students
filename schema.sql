@@ -16,6 +16,8 @@ create table if not exists public.students (
   folder_id  text,
   payments   jsonb not null default '[]'::jsonb,
   fixes      jsonb not null default '[]'::jsonb,
+  kind       text not null default '',
+  steps      jsonb not null default '[]'::jsonb,
   created    bigint,
   updated_at timestamptz not null default now()
 );
