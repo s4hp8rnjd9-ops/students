@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261214211152">
+<meta name="build" content="20261214213931">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>
 // если на GitHub уже лежит новая версия сайта — тихо перезагрузиться на неё
@@ -1123,9 +1123,9 @@ $('vbody').addEventListener('click',async e=>{if(e.target.closest('#v-pay')){con
     try{await navigator.clipboard.writeText(t);toast('Сообщение скопировано — вставьте его в ВК или WhatsApp')}catch{prompt('Скопируйте сообщение:',t)}}
 });
 function fillMsg(t,r){const p=r.name.trim().split(/\s+/),du=r.steps.find(x=>x.pay&&!x.done&&x.d);
-  const M={'имя':p.length>1?p[1]:p[0],'ФИО':r.name,'долг':rub(debtOf(r)),'сумма':rub(r.price),'оплачено':rub(r.paid),'дата оплаты':du?fmt(du.d,false):'',  'срок':r.deadline?fmt(r.deadline,false):'','тип':kname(r.kind)};
+  const M={'имя':p.length>1?p[1]:p[0],'ФИО':r.name,'долг':rub(debtOf(r)),'сумма':rub(r.price),'оплачено':rub(r.paid),'дата оплаты':du&&debtOf(r)>0?fmt(du.d,false):'',  'срок':r.deadline?fmt(r.deadline,false):'','тип':kname(r.kind)};
   const f=x=>x.replace(/\{([^}]+)\}/g,(m,k)=>k in M?M[k]:m);
-  return f(t.replace(/\[([^\]]*)\]/g,(m,inner)=>/\{([^}]+)\}/.test(inner)&&[...inner.matchAll(/\{([^}]+)\}/g)].some(x=>x[1] in M&&!M[x[1]])?'':inner))}
+  return f(t.replace(/\[([^\]]*)\]/g,(m,inner)=>/\{([^}]+)\}/.test(inner)&&[...inner.matchAll(/\{([^}]+)\}/g)].some(x=>x[1] in M&&!M[x[1]])?'':inner)).replace(/([^.])\.\.(?!\.)/g,'$1.')}
 $('dlg').addEventListener('close',()=>{if(fromView){const id=fromView;fromView=null;if(rows.some(r=>r.id===id))openView(id)}});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mode=b.dataset.m;render()}});
 
@@ -1144,11 +1144,11 @@ const stpop=document.createElement('div');stpop.id='stpop';stpop.hidden=true;doc
 $('box').addEventListener('click',e=>{const b=e.target.closest('[data-stb]');if(!b)return;e.stopPropagation();
   const r=rows.find(x=>x.id===b.dataset.stb);if(!r)return;
   stpop.innerHTML=ST.map(s=>`<button type="button" data-stv="${s[0]}" style="--c:${s[2]}"${s[0]===r.status?' aria-pressed="true"':''}>${s[1]}</button>`).join('');stpop.dataset.id=r.id;
-  const q=b.getBoundingClientRect();stpop.hidden=false;const h=stpop.offsetHeight;
+  const q=b.getBoundingClientRect();stpop.hidden=false;stY=scrollY;const h=stpop.offsetHeight;
   stpop.style.left=Math.min(q.left,innerWidth-stpop.offsetWidth-8)+'px';stpop.style.top=(q.bottom+h+8>innerHeight?q.top-h-6:q.bottom+6)+'px';},true);
 stpop.addEventListener('click',e=>{const b=e.target.closest('[data-stv]');if(!b)return;stpop.hidden=true;const r=rows.find(x=>x.id===stpop.dataset.id);if(r&&b.dataset.stv!==r.status)setStatus(r,b.dataset.stv)});
 document.addEventListener('click',e=>{if(!stpop.hidden&&!e.target.closest('#stpop,[data-stb]'))stpop.hidden=true});
-addEventListener('scroll',()=>{stpop.hidden=true},{passive:true});
+let stY=0;addEventListener('scroll',()=>{if(!stpop.hidden&&Math.abs(scrollY-stY)>40)stpop.hidden=true},{passive:true});
 function openPay(r){
   payFor=r;$('pq-who').textContent=r.name+(r.price?` · долг ${rub(Math.max(0,r.price-r.paid))}`:'');
   $('pq-amt').value=r.price>r.paid?r.price-r.paid:'';
@@ -1281,7 +1281,7 @@ $('x-csv').addEventListener('click',()=>{
   download(`студенты-${ymd(new Date())}.csv`,'﻿'+lines.join('\r\n'),'text/csv;charset=utf-8');
 });
 $('x-json').addEventListener('click',()=>{try{localStorage.setItem('lastBackup',String(Date.now()))}catch{}},true);
-$('x-json').addEventListener('click',()=>download(`студенты-копия-${ymd(new Date())}.json`,JSON.stringify({version:3,folders,students:rows},null,1),'application/json'));
+$('x-json').addEventListener('click',()=>download(`студенты-копия-${ymd(new Date())}.json`,JSON.stringify({version:4,folders,students:rows,settings:CFG},null,1),'application/json'));
 $('x-imp').addEventListener('click',()=>$('imp').click());
 $('imp').addEventListener('change',async()=>{
   const f=$('imp').files[0];$('imp').value='';if(!f)return;
@@ -1293,6 +1293,7 @@ $('imp').addEventListener('change',async()=>{
       const fs=data.folders.filter(x=>x&&x.id&&x.name).map(x=>({id:String(x.id),name:String(x.name),pos:+x.pos||0,created:+x.created||Date.now()}));
       const r=await sb.from('folders').upsert(fs);if(r.error)throw r.error;
     }
+    if(data.settings&&typeof data.settings==='object'){try{await saveSettings(data.settings)}catch{}}
     const good=list.filter(r=>r&&r.id&&r.name).map(clean);
     const {error}=await sb.from('students').upsert(good.map(strip));if(error)throw error;
     await load();toast(`Загружено из копии: ${good.length}`);
