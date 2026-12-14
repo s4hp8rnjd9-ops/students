@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261214222542">
+<meta name="build" content="20261214224048">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -449,6 +449,9 @@ tbody tr:hover .av{box-shadow:0 0 0 2px rgba(240,213,149,.7),0 0 22px rgba(240,2
 #vdlg .acts{justify-content:flex-end}#vdlg .vgap{flex:1}
 @media(max-width:560px){#vdlg .acts #v-edit,#vdlg .acts #v-save{flex:1}#vdlg .vgap{display:none}#vdlg .acts #v-del{order:3;width:100%}}
 html.light #add .ic,html.light .pri .ic{filter:brightness(0) invert(1)}
+.hello{border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin-bottom:16px;background:var(--card);box-shadow:var(--shadow)}
+.hello h3{margin:0 0 10px;font-family:var(--serif);font-size:22px;color:var(--gold2)}.hello ol{margin:0 0 10px;padding-left:20px;display:grid;gap:6px}.hello .pri{margin-top:6px}
+.lnote{color:var(--mut);margin-top:6px}
 /* ---------- светлая тема: белый и графит ---------- */
 html.light{color-scheme:light;--bodybg:radial-gradient(ellipse 60% 40% at 50% -8%,#fff,transparent 70%),radial-gradient(ellipse 45% 35% at 95% 5%,rgba(170,176,188,.25),transparent 70%),linear-gradient(180deg,#f7f8fa,#eceef1);--ink:#1e2126;--mut:#6b7079;--gold:#3a3f47;--gold2:#7b818c;--line:rgba(30,33,38,.16);--line2:rgba(30,33,38,.08);--card:linear-gradient(180deg,#fff,#f8f9fb);--card2:linear-gradient(180deg,#fff,#f8f9fb);--inset:#f1f2f5;--btn:#fff;--pri:linear-gradient(180deg,#3b4049,#22262c);--prifg:#fff;--inp:#fff;--dlg:linear-gradient(180deg,#fff,#f3f4f6);--soft2:rgba(30,33,38,.06);--shadow:0 12px 30px rgba(20,24,30,.08),inset 0 1px 0 #fff}
 html.light body{background-color:#f4f5f7!important}
@@ -537,14 +540,26 @@ html.light .warnbox{background:rgba(242,196,107,.15)}
     <button class="pri" type="submit" id="l-btn">Войти</button>
     <p class="err" id="l-err"></p>
   </form>
-  <p class="sm"><button class="link" id="l-mode">Первый раз? Создать учётную запись</button></p>
+  <p class="sm"><button class="link" id="l-mode">Забыли пароль?</button></p>
+  <p class="sm lnote" id="l-note">Доступ по приглашению. Если у вас ещё нет учётной записи, попросите владельца сайта прислать приглашение на вашу почту.</p>
+</div></section>
+<section id="v-pass" class="band" hidden><div class="card">
+  <img class="emb" src="emblem.jpg" alt="" onerror="this.onerror=null;this.src='emblem.png';this.classList.add('flat')">
+  <h1 id="np-title">Новый пароль</h1>
+  <p id="np-hint">Придумайте пароль не короче 6 символов. Дальше вы будете входить с ним.</p>
+  <form id="f-pass">
+    <label>Пароль<input id="np-1" type="password" required minlength="6" autocomplete="new-password"></label>
+    <label>Ещё раз<input id="np-2" type="password" required minlength="6" autocomplete="new-password"></label>
+    <button class="pri" type="submit" id="np-btn">Сохранить пароль</button>
+    <p class="err" id="np-err"></p>
+  </form>
 </div></section>
 
 <div id="v-app" hidden>
 <header class="hero band"><div class="art" aria-hidden="true"></div><div class="wrap">
   <div class="top">
     <div class="brand"><img class="emb" src="emblem.jpg" alt="" onerror="this.onerror=null;this.src='emblem.png';this.classList.add('flat')"><span class="div"></span>
-      <div><h1>Учёт студентов</h1><p class="tag2">Консультации студентов уголовного профиля</p><p class="sub" id="sub" hidden></p></div></div>
+      <div><h1 id="h-title">Учёт студентов</h1><p class="tag2" id="h-sub">Консультации студентов уголовного профиля</p><p class="sub" id="sub" hidden></p></div></div>
     <div class="acts">
       <button class="gold" id="add"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить студента</button>
       <div class="menu">
@@ -569,6 +584,7 @@ html.light .warnbox{background:rgba(242,196,107,.15)}
 <main class="band" style="padding-top:8px"><div class="wrap">
   <div id="mig" class="warnbox" hidden></div>
   <div id="mig2" class="warnbox" hidden></div>
+  <div id="hello" class="hello" hidden></div>
   <nav class="fbar" aria-label="Папки"><svg aria-hidden="true"><use href="#i-folder"/></svg><div class="fl" id="folders"></div><button class="newf sm" id="newf">+ Новая папка</button></nav>
   <div id="pg-list">
       <div class="bar">
@@ -703,7 +719,7 @@ const DEF={kinds:[{id:'vkr',name:'Диплом (ВКР)',big:true,price:0},{id:'
  statuses:[{id:'work',name:'В работе',color:'#8fb4ff'},{id:'fix',name:'Правки',color:'#f2c46b'},{id:'wait',name:'Ждём ответ',color:'#c6a8ff'},{id:'done',name:'Сдано',color:'#86d9a0'}],
  fixTpl:['Исправить сноски','Обновить судебную практику','Добавить источники 2025–2026','Проверить оформление'],
  msgTpl:[{name:'Напомнить об оплате',text:'Добрый день, {имя}! Напоминаю про оплату: осталось {долг}.[ Оплатить нужно до {дата оплаты}.] Спасибо!'},{name:'Работа готова',text:'{имя}, добрый день! Работа готова, отправляю. Осталось оплатить {долг}.'}],
- urgentDays:7,anim:{pc:true,phone:true},backupDays:30,sort:'new',fioAuto:true,staleDays:14,theme:'dark'};
+ urgentDays:7,anim:{pc:true,phone:true},backupDays:30,sort:'new',fioAuto:true,staleDays:14,theme:'dark',title:'Учёт студентов',sub:'Консультации студентов уголовного профиля',welcomed:false};
 const cloneJ=o=>JSON.parse(JSON.stringify(o));
 const mergeCfg=d=>{const o={...cloneJ(DEF),...(d||{})};o.anim={...DEF.anim,...((d&&d.anim)||{})};
   if(!o.statuses.some(x=>x.id==='work'))o.statuses.unshift(cloneJ(DEF.statuses[0]));if(!o.statuses.some(x=>x.id==='done'))o.statuses.push(cloneJ(DEF.statuses[3]));return o};
@@ -764,10 +780,12 @@ const ICON={
   pay:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
 };
 
+const AUTH_H=new URLSearchParams(location.hash.slice(1)),AUTH_TYPE=AUTH_H.get('type')||new URLSearchParams(location.search).get('type')||'',AUTH_ERR=AUTH_H.get('error_description')||AUTH_H.get('error')||'';if(AUTH_TYPE==='invite'||AUTH_TYPE==='recovery'){try{sessionStorage.setItem('needPass',AUTH_TYPE)}catch{}}
+let needPass=(()=>{try{return sessionStorage.getItem('needPass')||''}catch{return ''}})();
 let mode='cur',viewId=null,fromView=null,page='list',pmode='in',hasV3=true,hasSup=true,hasUpd=true;
 let sb=null,user=null,rows=[],folders=[],filter='all',folder='all',editing=null,draft=null,last=null,tt=null,loaded=false,signup=false,payFor=null,fEdit=null;
 
-function show(v){for(const k of ['setup','login','app'])$('v-'+k).hidden=k!==v}
+function show(v){for(const k of ['setup','login','pass','app'])$('v-'+k).hidden=k!==v}
 // работу с долгом нельзя сдать
 const whyNot=(debt,fx)=>[debt>0?`долг ${rub(debt)}`:'',fx>0?`открытых правок: ${fx}`:''].filter(Boolean).join(' и ');
 function noDone(r,v){if(v!=='done')return false;const debt=debtOf(r),fx=openFixes(r);if(debt<=0&&fx<=0)return false;
@@ -783,6 +801,9 @@ const errText=e=>{const m=(e&&e.message)||String(e);
   if(/Email not confirmed/i.test(m))return 'Подтвердите e-mail по ссылке из письма';
   if(/already registered/i.test(m))return 'Такой e-mail уже зарегистрирован — войдите';
   if(/Signups not allowed/i.test(m))return 'Регистрация закрыта';
+  if(/only request this after|rate limit/i.test(m))return 'Слишком часто. Подождите минуту и попробуйте снова';
+  if(/should be different/i.test(m))return 'Новый пароль должен отличаться от старого';
+  if(/Password should be/i.test(m))return 'Пароль слишком короткий — нужно не меньше 6 символов';
   if(/Failed to fetch|NetworkError/i.test(m))return 'Нет связи с сервером. Проверьте интернет';
   if(/column|folders|schema cache/i.test(m))return 'Нужно обновить базу: выполните update.sql в Supabase';
   return m};
@@ -816,7 +837,7 @@ function applySettings(){
   keep('f-kind','<option value="">Не указан</option>'+KD.map(k=>`<option value="${esc(k[0])}">${esc(k[1])}</option>`).join(''));
   keep('pp-kind','<option value="all">Все типы работ</option>'+KD.map(k=>`<option value="${esc(k[0])}">${esc(k[1])}</option>`).join('')+'<option value="none">Тип не указан</option>');
   const ud=UD();if($('k2s'))$('k2s').textContent=`сроки на ${ud} ${ud===1?'день':ud<5?'дня':'дней'} ›`;if($('ush'))$('ush').textContent=`всё, что нужно сдать или отправить в ближайшие ${ud} дн., просроченное и открытые правки`;
-  document.documentElement.classList.toggle('light',CFG.theme==='light');try{localStorage.setItem('stTheme',CFG.theme==='light'?'light':'dark')}catch{}
+  document.documentElement.classList.toggle('light',CFG.theme==='light');$('h-title').textContent=CFG.title||'Учёт студентов';$('h-sub').textContent=CFG.sub||'';$('h-sub').hidden=!CFG.sub;try{localStorage.setItem('stTheme',CFG.theme==='light'?'light':'dark')}catch{}
   const phone=matchMedia('(pointer:coarse)').matches;window.ANIM_OFF=!(phone?CFG.anim.phone:CFG.anim.pc);document.documentElement.classList.toggle('noanim',window.ANIM_OFF);if(!window.ANIM_OFF&&window.__animStart)window.__animStart();
 }
 async function loadSettings(){
@@ -879,6 +900,7 @@ async function load(){
   folders=f.error?[]:f.data.map(x=>({id:String(x.id),name:String(x.name||''),pos:+x.pos||0,created:+x.created||0})).sort((a,b)=>a.pos-b.pos||a.created-b.created);
   if(folder!=='all'&&folder!=='none'&&!folders.some(x=>x.id===folder))folder='all';
   loaded=true;render();
+  $('hello').hidden=!!(rows.length||CFG.welcomed);if(!$('hello').hidden)$('hello').innerHTML=`<h3>Добро пожаловать!</h3><ol><li><b>«+ Добавить студента»</b> — ФИО, контакт, тип работы, срок и сумма. Оплаты и правки добавляются там же.</li><li><b>«Срочные»</b> — всё, что нужно сдать или отправить в ближайшие дни, и неоплаченные сроки.</li><li><b>«Меню → Настройки»</b> — свои типы работ, статусы, шаблоны сообщений, заголовок сайта и тема оформления.</li></ol><p class="sm">Ваши данные видите только вы. Раз в месяц сайт напомнит сохранить резервную копию.</p><button class="pri" id="hello-ok">Понятно</button>`;
   try{const lb=+localStorage.getItem('lastBackup')||0;if(rows.length&&+CFG.backupDays>0&&Date.now()-lb>CFG.backupDays*864e5&&!sessionStorage.getItem('bkAsked')){sessionStorage.setItem('bkAsked','1');
     setTimeout(()=>toast(lb?'Резервной копии больше месяца. Сохранить новую?':'Резервной копии ещё нет. Сохранить на компьютер?',()=>$('x-json').click(),'Сохранить'),1500)}}catch{}
 }
@@ -923,7 +945,7 @@ function render(){
   $('k1').textContent=active.length;
   $('k2').textContent=new Set(urgent(scope).map(e=>e.r.id)).size;
   $('k3').textContent=rub(scope.reduce((s,r)=>s+debtOf(r),0));
-  {const n=new Set(urgent(rows).map(e=>e.r.id)).size;document.title=(n?`(${n}) `:'')+'Учёт студентов'}
+  {const n=new Set(urgent(rows).map(e=>e.r.id)).size;document.title=(n?`(${n}) `:'')+(CFG.title||'Учёт студентов')}
   for(const b of document.querySelectorAll('.kpi'))b.setAttribute('aria-pressed',b.dataset.page===page);
   $('pg-list').hidden=page!=='list';$('pg-urgent').hidden=page!=='urgent';$('pg-pay').hidden=page!=='pay';
   const fl=folder==='all'?'':folder==='none'?'Без папки · ':fname(folder)+' · ';
@@ -1036,6 +1058,7 @@ for(const bx of ['ubox','pbox']){
   });
   $(bx).addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-id]'))openView(e.target.dataset.id)});
 }
+$('hello').addEventListener('click',async e=>{if(e.target.id!=='hello-ok')return;$('hello').hidden=true;try{await saveSettings({...CFG,welcomed:true})}catch{}});
 $('mig2').addEventListener('click',async e=>{if(e.target.id==='cpsqlu'){try{await navigator.clipboard.writeText(VUSQL);toast('Скопировано. Вставьте в «SQL Editor» в Supabase')}catch{toast('Выделите текст и скопируйте вручную')}}});
 $('mig').addEventListener('click',async e=>{if(e.target.id==='cpsql'){try{await navigator.clipboard.writeText(V3SQL);toast('Скопировано. Вставьте в «Редактор SQL» в Supabase')}catch{toast('Выделите текст и скопируйте вручную')}}});
 
@@ -1286,6 +1309,8 @@ function renderCf(){
   if(cfTab==='folders')h=`<p class="cfhelp">Изменения в папках сохраняются сразу. Если удалить папку, студенты из неё перейдут в «Без папки».</p>`+(folders.length?folders.map((f,i)=>`<div class="cfrow"><div class="cff"><input data-fren="${esc(f.id)}" value="${esc(f.name)}" aria-label="Название папки"><span class="sm">студентов: ${rows.filter(r=>r.folder_id===f.id).length}</span></div><div class="cfb"><button type="button" data-fup="${i}" aria-label="Выше">↑</button><button type="button" data-fdn="${i}" aria-label="Ниже">↓</button><button type="button" data-fdel="${esc(f.id)}" aria-label="Удалить">×</button></div></div>`).join(''):'<div class="li none">Папок пока нет</div>')+($('mig').hidden?`<button type="button" data-fnew>+ Новая папка</button>`:'');
   if(cfTab==='other')h=`<div class="cfo">
     <label>Сколько дней считать срочным<select data-o="urgentDays">${[3,5,7,10,14].map(n=>`<option value="${n}"${+SD.urgentDays===n?' selected':''}>${n} дней</option>`).join('')}</select></label>
+    <label>Заголовок сайта<input data-os="title" value="${esc(SD.title||'')}" placeholder="Учёт студентов" maxlength="40"></label>
+    <label>Подпись под заголовком<input data-os="sub" value="${esc(SD.sub||'')}" placeholder="Например: Консультации по дипломам" maxlength="80"></label>
     <label>Тема оформления<select data-os="theme"><option value="dark"${SD.theme!=='light'?' selected':''}>Тёмная</option><option value="light"${SD.theme==='light'?' selected':''}>Светлая</option></select></label>
     <label>Порядок студентов в списке<select data-os="sort">${SORTS.map(([k,t])=>`<option value="${k}"${(SD.sort||'new')===k?' selected':''}>${t}</option>`).join('')}</select></label>
     <div><div style="font-size:13px;font-weight:600;margin-bottom:8px">ФИО</div><label class="cfchk"><input type="checkbox" data-b="fioAuto"${SD.fioAuto?' checked':''}>Фамилию ставить первой автоматически («Анна Иванова» → «Иванова Анна»)</label></div>
@@ -1329,7 +1354,7 @@ $('cffrm').addEventListener('submit',async e=>{e.preventDefault();
   SD.kinds=SD.kinds.filter(k=>k.name.trim()).map(k=>({...k,name:k.name.trim()}));
   SD.statuses=SD.statuses.filter(s=>s.name.trim()||s.id==='work'||s.id==='done').map(s=>({...s,name:s.name.trim()||(s.id==='work'?'В работе':'Сдано')}));
   const di=SD.statuses.findIndex(s=>s.id==='done');if(di>-1&&di!==SD.statuses.length-1)SD.statuses.push(SD.statuses.splice(di,1)[0]);
-  SD.fixTpl=SD.fixTpl.map(t=>t.trim()).filter(Boolean);SD.msgTpl=SD.msgTpl.filter(m=>m.name.trim()&&m.text.trim());
+  SD.fixTpl=SD.fixTpl.map(t=>t.trim()).filter(Boolean);SD.title=(SD.title||'').trim()||'Учёт студентов';SD.sub=(SD.sub||'').trim();SD.msgTpl=SD.msgTpl.filter(m=>m.name.trim()&&m.text.trim());
   $('cf-save').disabled=true;
   try{await saveSettings(SD);rows=rows.map(clean);render();$('cfdlg').close();toast(hasSet?'Настройки сохранены':'Настройки сохранены в этом браузере')}catch(x){oops(x)}
   $('cf-save').disabled=false});
@@ -1373,13 +1398,14 @@ $('imp').addEventListener('change',async()=>{
 });
 
 // ---------- вход ----------
+// signup теперь значит «восстановление пароля»
 function setMode(s){
   signup=s;
-  $('l-title').textContent=s?'Регистрация':'Вход';
-  $('l-hint').textContent=s?'Придумайте пароль не короче 6 символов.':'Войдите, чтобы открыть список студентов.';
-  $('l-btn').textContent=s?'Создать учётную запись':'Войти';
-  $('l-mode').textContent=s?'Уже есть учётная запись? Войти':'Первый раз? Создать учётную запись';
-  $('l-pass').autocomplete=s?'new-password':'current-password';
+  $('l-title').textContent=s?'Восстановить пароль':'Вход';
+  $('l-hint').textContent=s?'Укажите почту — пришлём ссылку, по которой можно задать новый пароль.':'Войдите, чтобы открыть список студентов.';
+  $('l-btn').textContent=s?'Прислать ссылку':'Войти';
+  $('l-mode').textContent=s?'Вспомнили пароль? Войти':'Забыли пароль?';
+  $('l-pass').closest('label').hidden=s;$('l-pass').required=!s;
   $('l-err').textContent='';
 }
 $('l-mode').addEventListener('click',()=>setMode(!signup));
@@ -1387,16 +1413,24 @@ $('f-login').addEventListener('submit',async e=>{
   e.preventDefault();$('l-err').textContent='';$('l-btn').disabled=true;
   const cred={email:$('l-mail').value.trim(),password:$('l-pass').value};
   try{
-    const {data,error}=signup?await sb.auth.signUp(cred):await sb.auth.signInWithPassword(cred);
-    if(error)throw error;
-    if(signup&&!data.session){setMode(false);$('l-err').textContent='Готово. Подтвердите e-mail по ссылке из письма, затем войдите.'}
+    if(signup){const {error}=await sb.auth.resetPasswordForEmail(cred.email,{redirectTo:location.origin+location.pathname});if(error)throw error;
+      setMode(false);$('l-err').textContent='Если такая почта есть, на неё пришло письмо со ссылкой. Откройте его и задайте новый пароль.'}
+    else{const {error}=await sb.auth.signInWithPassword(cred);if(error)throw error}
   }catch(x){$('l-err').textContent=errText(x)}
   $('l-btn').disabled=false;
 });
 $('out').addEventListener('click',()=>sb.auth.signOut());
 
+$('f-pass').addEventListener('submit',async e=>{
+  e.preventDefault();$('np-err').textContent='';const a=$('np-1').value,b=$('np-2').value;
+  if(a!==b){$('np-err').textContent='Пароли не совпадают';return}
+  $('np-btn').disabled=true;
+  try{const {error}=await sb.auth.updateUser({password:a});if(error)throw error;needPass='';try{sessionStorage.removeItem('needPass')}catch{};history.replaceState(null,'',location.pathname);const s=user;user=null;enter({user:s});toast('Пароль сохранён')}catch(x){$('np-err').textContent=errText(x)}
+  $('np-btn').disabled=false;
+});
 function enter(session){
   const u=session?.user||null;
+  if(u&&needPass){user=u;$('np-title').textContent=needPass==='invite'?'Добро пожаловать!':'Новый пароль';show('pass');return}
   if(u&&user&&u.id===user.id)return;
   user=u;
   if(!u){rows=[];folders=[];loaded=false;show('login');return}
@@ -1406,11 +1440,12 @@ function enter(session){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&!document.querySelector('dialog[open]'))load()});
 
 function start(){
+  if(AUTH_ERR){setMode(false);$('l-err').textContent=/expired|invalid/i.test(AUTH_ERR)?'Ссылка из письма устарела или уже использована. Нажмите «Забыли пароль?», чтобы получить новую.':'Не получилось войти по ссылке: '+AUTH_ERR;history.replaceState(null,'',location.pathname)}
   const cfg=readCfg();
   if(!cfg){show('setup');return}
   if(!window.supabase){show('setup');$('s-err').textContent='Не загрузилась библиотека Supabase. Проверьте интернет.';return}
   try{sb=window.supabase.createClient(cfg.url,cfg.key)}catch(x){show('setup');$('s-err').textContent='Неверный адрес проекта';return}
-  sb.auth.onAuthStateChange((_e,s)=>enter(s));
+  sb.auth.onAuthStateChange((ev,s)=>{if(ev==='PASSWORD_RECOVERY'){needPass='recovery';try{sessionStorage.setItem('needPass','recovery')}catch{};user=null}enter(s)});
   sb.auth.getSession().then(({data})=>enter(data.session));
 }
 $('f-setup').addEventListener('submit',e=>{
