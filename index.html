@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261214221326">
+<meta name="build" content="20261214222542">
 <meta http-equiv="Cache-Control" content="no-cache">
+<script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
 // если на GitHub уже лежит новая версия сайта — тихо перезагрузиться на неё
 (function(){try{const cur=document.querySelector('meta[name=build]').content;
@@ -444,6 +445,38 @@ tbody tr:hover .av{box-shadow:0 0 0 2px rgba(240,213,149,.7),0 0 22px rgba(240,2
 }
 @media(pointer:coarse){#cd,#cr{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#vdlg .acts{justify-content:flex-end}#vdlg .vgap{flex:1}
+@media(max-width:560px){#vdlg .acts #v-edit,#vdlg .acts #v-save{flex:1}#vdlg .vgap{display:none}#vdlg .acts #v-del{order:3;width:100%}}
+html.light #add .ic,html.light .pri .ic{filter:brightness(0) invert(1)}
+/* ---------- светлая тема: белый и графит ---------- */
+html.light{color-scheme:light;--bodybg:radial-gradient(ellipse 60% 40% at 50% -8%,#fff,transparent 70%),radial-gradient(ellipse 45% 35% at 95% 5%,rgba(170,176,188,.25),transparent 70%),linear-gradient(180deg,#f7f8fa,#eceef1);--ink:#1e2126;--mut:#6b7079;--gold:#3a3f47;--gold2:#7b818c;--line:rgba(30,33,38,.16);--line2:rgba(30,33,38,.08);--card:linear-gradient(180deg,#fff,#f8f9fb);--card2:linear-gradient(180deg,#fff,#f8f9fb);--inset:#f1f2f5;--btn:#fff;--pri:linear-gradient(180deg,#3b4049,#22262c);--prifg:#fff;--inp:#fff;--dlg:linear-gradient(180deg,#fff,#f3f4f6);--soft2:rgba(30,33,38,.06);--shadow:0 12px 30px rgba(20,24,30,.08),inset 0 1px 0 #fff}
+html.light body{background-color:#f4f5f7!important}
+html.light #aur{opacity:.35;filter:grayscale(1) invert(1)}
+html.light #grain{opacity:.04!important}
+html.light body::after{mix-blend-mode:normal;background:radial-gradient(ellipse 65% 40% at 50% -8%,rgba(255,255,255,.9),transparent 70%)}
+html.light #wmbox{opacity:.08;filter:grayscale(1)}
+html.light dialog{background:var(--dlg)!important;box-shadow:0 30px 80px rgba(30,40,70,.22)!important}
+html.light dialog::backdrop{background:rgba(30,36,60,.35)!important}
+html.light select option,html.light select.stl option{background:#fff!important;color:#1e2126!important}
+html.light select.stl{color:color-mix(in srgb,var(--c) 45%,#1e2126)!important;background-color:color-mix(in srgb,var(--c) 16%,#fff)!important;border-color:color-mix(in srgb,var(--c) 50%,#fff)!important}
+html.light button.stb{color:color-mix(in srgb,var(--c) 45%,#1e2126)!important}
+html.light #stpop button{color:#1e2126!important}
+html.light .debt,html.light .debt *,html.light .late,html.light button.debtb,html.light .pdue.late{color:#c4402f!important}
+html.light .paid{color:#2f8a55!important}
+html.light .soon,html.light .pdue{color:#3a3f47!important}
+html.light .fx{color:#b3741a!important}
+html.light .ktag{background:rgba(30,33,38,.06)!important;color:#3a3f47!important}
+html.light .av{background:var(--pri)!important;color:#fff!important}
+html.light .hero h1{background:linear-gradient(100deg,#1e2126 0%,#1e2126 40%,#7b818c 50%,#1e2126 60%,#1e2126 100%)!important;background-size:300% 100%!important;-webkit-background-clip:text!important;background-clip:text!important}
+html.light .tag2{color:#3a3f47!important}
+html.light #waves path:first-child{fill:#eceef1!important}
+html.light input::placeholder,html.light textarea::placeholder{color:#8a8f98!important}
+html.light .stale{color:#6b7079;border-color:rgba(30,33,38,.3)}
+html.light .pc i{background:linear-gradient(180deg,rgba(59,64,73,.35),rgba(59,64,73,.12));border-color:rgba(30,33,38,.2)}
+html.light .pc.now i{background:var(--pri)}
+html.light .pc .pv{color:#3a3f47}
+html.light .warnbox{background:rgba(242,196,107,.15)}
 </style>
 </head>
 <body>
@@ -627,7 +660,7 @@ tbody tr:hover .av{box-shadow:0 0 0 2px rgba(240,213,149,.7),0 0 22px rgba(240,2
 <!-- окно студента -->
 <dialog id="vdlg" class="view">
   <div class="vw"><div id="vbody"></div>
-  <div class="acts"><button type="button" id="v-edit">Изменить</button><button type="button" class="pri" id="v-save">Сохранить</button></div></div>
+  <div class="acts"><button type="button" class="ghost del" id="v-del">Удалить студента</button><span class="vgap"></span><button type="button" id="v-edit">Изменить</button><button type="button" class="pri" id="v-save">Сохранить</button></div></div>
 </dialog>
 
 <!-- быстрая оплата -->
@@ -670,7 +703,7 @@ const DEF={kinds:[{id:'vkr',name:'Диплом (ВКР)',big:true,price:0},{id:'
  statuses:[{id:'work',name:'В работе',color:'#8fb4ff'},{id:'fix',name:'Правки',color:'#f2c46b'},{id:'wait',name:'Ждём ответ',color:'#c6a8ff'},{id:'done',name:'Сдано',color:'#86d9a0'}],
  fixTpl:['Исправить сноски','Обновить судебную практику','Добавить источники 2025–2026','Проверить оформление'],
  msgTpl:[{name:'Напомнить об оплате',text:'Добрый день, {имя}! Напоминаю про оплату: осталось {долг}.[ Оплатить нужно до {дата оплаты}.] Спасибо!'},{name:'Работа готова',text:'{имя}, добрый день! Работа готова, отправляю. Осталось оплатить {долг}.'}],
- urgentDays:7,anim:{pc:true,phone:true},backupDays:30,sort:'new',fioAuto:true,staleDays:14};
+ urgentDays:7,anim:{pc:true,phone:true},backupDays:30,sort:'new',fioAuto:true,staleDays:14,theme:'dark'};
 const cloneJ=o=>JSON.parse(JSON.stringify(o));
 const mergeCfg=d=>{const o={...cloneJ(DEF),...(d||{})};o.anim={...DEF.anim,...((d&&d.anim)||{})};
   if(!o.statuses.some(x=>x.id==='work'))o.statuses.unshift(cloneJ(DEF.statuses[0]));if(!o.statuses.some(x=>x.id==='done'))o.statuses.push(cloneJ(DEF.statuses[3]));return o};
@@ -783,6 +816,7 @@ function applySettings(){
   keep('f-kind','<option value="">Не указан</option>'+KD.map(k=>`<option value="${esc(k[0])}">${esc(k[1])}</option>`).join(''));
   keep('pp-kind','<option value="all">Все типы работ</option>'+KD.map(k=>`<option value="${esc(k[0])}">${esc(k[1])}</option>`).join('')+'<option value="none">Тип не указан</option>');
   const ud=UD();if($('k2s'))$('k2s').textContent=`сроки на ${ud} ${ud===1?'день':ud<5?'дня':'дней'} ›`;if($('ush'))$('ush').textContent=`всё, что нужно сдать или отправить в ближайшие ${ud} дн., просроченное и открытые правки`;
+  document.documentElement.classList.toggle('light',CFG.theme==='light');try{localStorage.setItem('stTheme',CFG.theme==='light'?'light':'dark')}catch{}
   const phone=matchMedia('(pointer:coarse)').matches;window.ANIM_OFF=!(phone?CFG.anim.phone:CFG.anim.pc);document.documentElement.classList.toggle('noanim',window.ANIM_OFF);if(!window.ANIM_OFF&&window.__animStart)window.__animStart();
 }
 async function loadSettings(){
@@ -1144,6 +1178,9 @@ $('vbody').addEventListener('click',e=>{if(e.target.id==='v-fxadd')addViewFix();
 $('vbody').addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='v-fx'||e.target.id==='v-fxd'){e.preventDefault();addViewFix()}if(e.target.id==='v-st-d'||e.target.id==='v-st-t'){e.preventDefault();addViewStep()}});
 $('vdlg').addEventListener('click',e=>{if(e.target===$('vdlg'))$('vdlg').close()});
 $('v-save').addEventListener('click',async()=>{if($('v-fx')&&$('v-fx').value.trim())await addViewFix();$('vdlg').close()});
+$('v-del').addEventListener('click',async()=>{const r=vr();if(!r)return;
+  if(!confirm(`Удалить «${r.name}» полностью?\n\nУдалятся все данные: контакт, оплаты (${rub(r.paid)}), правки, сроки и заметки.`))return;
+  $('vdlg').close();try{await drop(r.id);toast(`«${r.name}» удалён`,()=>put(r))}catch(x){oops(x)}});
 $('v-edit').addEventListener('click',()=>{const r=vr();if(!r)return;fromView=r.id;$('vdlg').close();open(r)});
 $('vbody').addEventListener('click',async e=>{if(e.target.closest('#v-pay')){const r=vr();if(r)openPay(r)}
   const ft=e.target.closest('[data-ftpl]');if(ft){const r=vr();if(!r)return;const due=$('v-fxd').value;try{await put({...r,fixes:[...r.fixes,{id:uid(),text:ft.dataset.ftpl,d:ymd(new Date()),done:false,...(due?{due}:{})}]});toast('Правка добавлена')}catch(x){oops(x)}}
@@ -1249,6 +1286,7 @@ function renderCf(){
   if(cfTab==='folders')h=`<p class="cfhelp">Изменения в папках сохраняются сразу. Если удалить папку, студенты из неё перейдут в «Без папки».</p>`+(folders.length?folders.map((f,i)=>`<div class="cfrow"><div class="cff"><input data-fren="${esc(f.id)}" value="${esc(f.name)}" aria-label="Название папки"><span class="sm">студентов: ${rows.filter(r=>r.folder_id===f.id).length}</span></div><div class="cfb"><button type="button" data-fup="${i}" aria-label="Выше">↑</button><button type="button" data-fdn="${i}" aria-label="Ниже">↓</button><button type="button" data-fdel="${esc(f.id)}" aria-label="Удалить">×</button></div></div>`).join(''):'<div class="li none">Папок пока нет</div>')+($('mig').hidden?`<button type="button" data-fnew>+ Новая папка</button>`:'');
   if(cfTab==='other')h=`<div class="cfo">
     <label>Сколько дней считать срочным<select data-o="urgentDays">${[3,5,7,10,14].map(n=>`<option value="${n}"${+SD.urgentDays===n?' selected':''}>${n} дней</option>`).join('')}</select></label>
+    <label>Тема оформления<select data-os="theme"><option value="dark"${SD.theme!=='light'?' selected':''}>Тёмная</option><option value="light"${SD.theme==='light'?' selected':''}>Светлая</option></select></label>
     <label>Порядок студентов в списке<select data-os="sort">${SORTS.map(([k,t])=>`<option value="${k}"${(SD.sort||'new')===k?' selected':''}>${t}</option>`).join('')}</select></label>
     <div><div style="font-size:13px;font-weight:600;margin-bottom:8px">ФИО</div><label class="cfchk"><input type="checkbox" data-b="fioAuto"${SD.fioAuto?' checked':''}>Фамилию ставить первой автоматически («Анна Иванова» → «Иванова Анна»)</label></div>
     <label>Метка «нет движения» через<select data-o="staleDays">${[[7,'7 дней'],[14,'14 дней'],[21,'21 день'],[30,'30 дней'],[0,'не показывать']].map(([n,t])=>`<option value="${n}"${+SD.staleDays===n?' selected':''}>${t}</option>`).join('')}</select></label>
