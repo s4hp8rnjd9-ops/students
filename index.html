@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="build" content="20261214203240">
+<meta http-equiv="Cache-Control" content="no-cache">
+<script>
+// если на GitHub уже лежит новая версия сайта — тихо перезагрузиться на неё
+(function(){try{const cur=document.querySelector('meta[name=build]').content;
+fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/<meta name="build" content="([^"]+)"/);
+ if(m&&m[1]!==cur&&sessionStorage.getItem('reloadedFor')!==m[1]){sessionStorage.setItem('reloadedFor',m[1]);location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch(e){}})();
+</script>
 <meta name="theme-color" content="#0b1630">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="emblem.jpg">
@@ -312,6 +320,8 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 #v-app::before{display:none!important}
 #v-app>.hero{z-index:5!important}
+#pbox .pr{grid-template-columns:170px minmax(0,1fr) auto}#pbox .pr .pd{line-height:1.35}
+@media(max-width:700px){#pbox .pr{grid-template-columns:minmax(0,1fr) auto}.ui{grid-template-columns:auto minmax(0,1fr)}.ui .ur{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px 12px}}
 .li input.fxd{width:152px;min-height:36px!important;padding:4px 10px;font-size:13px;border-radius:10px}
 @media(max-width:560px){.li input.fxd{width:128px}}
 .tab{border-radius:12px 12px 0 0!important}
@@ -534,16 +544,7 @@ tbody tr:hover .av{box-shadow:0 0 0 2px rgba(240,213,149,.7),0 0 22px rgba(240,2
     <label class="w">Заметки<textarea id="f-note" rows="2"></textarea></label>
   </div>
 
-  <div id="s-box" class="v3" hidden>
-  <h3>Сроки для правок и версий <span id="s-sum"></span></h3>
-  <p class="sm" style="margin:-4px 0 8px">Когда отправить правки, версию и т. д. Эти сроки тоже попадают в «Срочные».</p>
-  <div class="list" id="s-list"></div>
-  <div class="adds">
-    <input id="s-text" placeholder="Что отправить (например: правки по главе 1)" aria-label="Что отправить">
-    <input id="s-date" type="date" aria-label="Дата">
-    <button type="button" id="s-add">+ Срок</button>
-  </div>
-  </div>
+  <div id="s-box" hidden><div id="s-list"></div><span id="s-sum"></span><input id="s-text" hidden><input id="s-date" hidden><button type="button" id="s-add" hidden></button></div>
 
   <h3>Оплата <span id="p-sum"></span></h3>
   <div class="g"><label class="w">Сумма работы, ₽<input id="f-price" type="number" min="0" inputmode="numeric" placeholder="Например: 30000"></label></div>
@@ -562,7 +563,7 @@ tbody tr:hover .av{box-shadow:0 0 0 2px rgba(240,213,149,.7),0 0 22px rgba(240,2
   <div class="list" id="x-list"></div>
   <div class="adds">
     <input id="x-text" placeholder="Например: переписать введение, добавить 5 источников" aria-label="Новая правка">
-    <input id="x-due" type="date" aria-label="Срок правки" title="Срок (необязательно)">
+    <input id="x-due" type="date" aria-label="Срок правки" title="Срок (необязательно, попадёт в «Срочные»)">
     <button type="button" id="x-add">Создать</button>
   </div>
 
@@ -881,7 +882,7 @@ function renderDraft(){
   $('x-list').innerHTML=f.length?f.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-xchk="${esc(x.id)}"${x.done?' checked':''} aria-label="Исправлено"><span><span class="t">${esc(x.text)}</span>${x.due?`<div class="d">до ${esc(fmt(x.due))}${x.done?'':' · '+dlab(x.due)}</div>`:x.d?`<div class="d">добавлена ${esc(fmt(x.d,false))}</div>`:''}</span><button type="button" class="x" data-xrm="${esc(x.id)}" aria-label="Удалить правку">×</button></div>`).join(''):'<div class="li none">Правок нет</div>';
   const du=draft.steps.find(x=>x.pay&&!x.done);
   if(du)$('p-list').innerHTML+=`<div class="li due"><span class="pd">до ${esc(fmt(du.d))}</span><span><b>Срок оплаты</b> <span class="sm">· ${dlab(du.d)}</span></span><button type="button" class="x" data-srm="${esc(du.id)}" aria-label="Убрать срок оплаты">×</button></div>`;
-  const big=BIG($('f-kind').value);$('s-box').hidden=!big;$('f-dlab').textContent=big?'Основной срок (сдать работу)':'Срок сдачи работы';
+  const big=BIG($('f-kind').value);$('f-dlab').textContent=big?'Основной срок (сдать работу)':'Срок сдачи работы';
   const ss=[...draft.steps.filter(x=>!x.pay)].sort((a,b)=>a.done-b.done||(a.d||'9999').localeCompare(b.d||'9999'));
   $('s-list').innerHTML=ss.length?ss.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-schk="${esc(x.id)}"${x.done?' checked':''} aria-label="Сделано"><span><span class="t">${esc(x.text)}</span><div class="d">${x.d?esc(fmt(x.d))+(x.done?'':' · '+dlab(x.d)):'без даты'}</div></span><button type="button" class="x" data-srm="${esc(x.id)}" aria-label="Удалить этап">×</button></div>`).join(''):'<div class="li none">Сроков пока нет</div>';
   const sn=draft.steps.filter(x=>!x.pay);$('s-sum').textContent=sn.length?`осталось ${sn.filter(x=>!x.done).length} из ${sn.length}`:'';
