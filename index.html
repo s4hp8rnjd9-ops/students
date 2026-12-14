@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261214205515">
+<meta name="build" content="20261214205834">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>
 // если на GitHub уже лежит новая версия сайта — тихо перезагрузиться на неё
@@ -289,6 +289,7 @@ button.pri,.chip[aria-pressed=true],.qa a.msg{background:var(--pri)!important;co
 input,select,textarea{background:var(--inp)!important;color:var(--ink)!important}
 select option{background:var(--inp)}
 dialog,.mpan{background:var(--dlg)!important;color:var(--ink)}
+dialog{background:linear-gradient(180deg,rgba(6,12,34,.35),rgba(4,8,24,.7)),url(silk.jpg) center top/cover #050a20!important}
 .fi.on{background:var(--soft2)!important}
 .pm{background:var(--soft2)!important}
 tbody tr:hover{background:var(--soft2)}
@@ -566,7 +567,7 @@ tbody tr:hover .av{box-shadow:0 0 0 2px rgba(240,213,149,.7),0 0 22px rgba(240,2
     <label class="w">ФИО<input id="f-name" required autocomplete="off"></label>
     <div class="w fpick"><span class="flb">Папка</span><div class="pre" id="f-fchips"></div><input type="hidden" id="f-folder"></div>
     <label class="v3">Тип работы<select id="f-kind"></select></label>
-    <label class="w">Научный руководитель <span class="opt">(необязательно)</span><input id="f-sup" autocomplete="off" placeholder="Фамилия, например: Смирнов"><span class="sm" id="f-suph" hidden>Поле включится после шага в «Меню → Настройки» (один SQL-запрос).</span></label>
+    <label class="w">Научный руководитель<input id="f-sup" autocomplete="off" placeholder="Фамилия, если нужно (например: Смирнов)"><span class="sm" id="f-suph" hidden>Поле включится после шага в «Меню → Настройки» (один SQL-запрос).</span></label>
     <label class="w">Контакт (телефон, Telegram, ВК, почта)<input id="f-contact" autocomplete="off" placeholder="телефон, @telegram или ссылка vk.com/…"></label>
     <label>Статус<select id="f-status"></select></label>
     <label><span id="f-dlab">Срок сдачи работы</span><input id="f-deadline" type="date"></label>
