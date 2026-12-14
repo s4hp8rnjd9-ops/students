@@ -311,6 +311,14 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 #v-app::before{display:none!important}
 #v-app>.hero{z-index:5!important}
+.tab{border-radius:12px 12px 0 0!important}
+button.debtb{all:unset;cursor:pointer;color:#ff8c7c!important;font-weight:700;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important;backdrop-filter:none!important}
+button.debtb:hover,button.debtb:focus-visible{text-decoration:underline dotted;text-underline-offset:3px}
+select.stl{appearance:none;-webkit-appearance:none;width:auto!important;field-sizing:content;max-width:100%;min-height:0;cursor:pointer;font:inherit;font-size:12.5px;font-weight:700;padding:4px 12px 4px 26px!important;color:var(--c)!important;background:color-mix(in srgb,var(--c) 13%,transparent) radial-gradient(circle at 13px 50%,var(--c) 0 3px,transparent 3.5px) no-repeat!important;border:1px solid color-mix(in srgb,var(--c) 38%,transparent)!important;border-radius:999px!important}
+select.stl:hover{border-color:var(--c)!important}
+select.stl option{color:#f1eadb}
+.evm{font-weight:600}.evm .t{color:var(--ink)}
+.dmain{font-size:12.5px;color:var(--mut)}
 body{min-height:100vh!important;min-height:100dvh!important}
 #wmbox{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
 #v-app{overflow:visible!important}
@@ -784,10 +792,10 @@ function render(){
     const nx=ev&&ev.step&&!ev.pay?`<div class="nx">${esc(ev.text)}: ${esc(fmt(ev.d,false))} · ${dlab(ev.d)}</div>`:'';
     const du=r.steps.find(x=>x.pay&&!x.done&&x.d);
     const dut=du&&debt?`<div class="pdue">оплата ${esc(fmt(du.d,false))}</div>`:'';
-    const pay=debt?`<div class="debt">Долг ${esc(rub(debt))}</div>${dut}`:(r.price||r.paid)?`<div class="paid">оплачено</div>`:'';
+    const pay=debt?`<div class="debt"><button type="button" class="debtb" data-pay="${esc(r.id)}" title="Добавить оплату">Долг ${esc(rub(debt))}</button></div>${dut}`:(r.price||r.paid)?`<div class="paid">оплачено</div>`:'';
     const tag=folder==='all'&&r.folder_id&&fname(r.folder_id)?`<span class="tag">${esc(fname(r.folder_id))}</span>`:'';
     const mob=`<div class="mob"><b style="color:${st[2]}">${st[1]}</b>`+(ev&&!ev.pay?(ev.step?`<span>${esc(ev.text.length>26?ev.text.slice(0,25)+'…':ev.text)}</span>`:'')+(days(ev.d)<=7?dlab(ev.d):`<span>до ${esc(fmt(ev.d,false))}</span>`):'')+(debt?`<span class="debt">долг ${esc(rub(debt))}</span>`+(du?`<span class="pdue">оплата ${esc(fmt(du.d,false))}</span>`:''):(r.price||r.paid)?`<span class="paid">оплачено</span>`:'')+(of?`<span class="fx">правок ${of}</span>`:'')+`</div>`;
-    return `<tr data-id="${esc(r.id)}" tabindex="0"><td><div class="who"><span class="av" aria-hidden="true">${esc(ini(r.name))}</span><div><div class="nm">${esc(r.name)}<span class="kmob">${ktag(r)}</span></div>${mob}${tag}</div><span class="chev" aria-hidden="true">›</span></div></td><td>${r.kind?esc(KN[r.kind]):''}${of?`<div class="fx">открытых правок: ${of}</div>`:''}</td><td><span class="stl" style="--c:${st[2]}">${st[1]}</span></td><td>${dl}${nx}</td><td class="num">${pay}</td></tr>`}).join('')}</tbody></table>${hint}`;
+    return `<tr data-id="${esc(r.id)}" tabindex="0"><td><div class="who"><span class="av" aria-hidden="true">${esc(ini(r.name))}</span><div><div class="nm">${esc(r.name)}<span class="kmob">${ktag(r)}</span></div>${mob}${tag}${links(r.contact)?`<div class="qa">${links(r.contact)}</div>`:''}</div><span class="chev" aria-hidden="true">›</span></div></td><td>${r.kind?esc(KN[r.kind]):''}${of?`<div class="fx">открытых правок: ${of}</div>`:''}</td><td><select class="stl" data-st="${esc(r.id)}" style="--c:${st[2]}" aria-label="Статус ${esc(r.name)}">${ST.map(s=>`<option value="${s[0]}"${s[0]===r.status?' selected':''}>${s[1]}</option>`).join('')}</select></td><td>${ev&&ev.step&&!ev.pay?`<div class="evm"><span class="t">${esc(ev.text)}</span></div><div>${esc(fmt(ev.d,false))} · ${dlab(ev.d)}</div>${r.deadline?`<div class="dmain">сдать работу: ${esc(fmt(r.deadline,false))}</div>`:''}`:dl}</td><td class="num">${pay}</td></tr>`}).join('')}</tbody></table>${hint}`;
 }
 
 function urgent(scope){return scope.flatMap(events).filter(e=>days(e.d)<=7)}
@@ -918,6 +926,10 @@ $('x-list').addEventListener('change',e=>{const c=e.target.closest('[data-xchk]'
 
 $('frm').addEventListener('submit',async e=>{
   e.preventDefault();
+  if($('s-date').value&&!$('s-box').hidden)$('s-add').click();
+  if(+$('p-amt').value>0)$('p-add').click();
+  if($('p-due').value&&!$('p-duerow').hidden)$('p-dueok').click();
+  if($('x-text').value.trim())$('x-add').click();
   const r={id:editing?.id||uid(),created:editing?.created||Date.now(),grp:editing?.grp||'',topic:editing?.topic||'',payments:draft.payments,fixes:draft.fixes,steps:draft.steps,folder_id:$('f-folder').value||null};
   for(const k of F)r[k]=$('f-'+k).value.trim();
   if(!r.name)return;
