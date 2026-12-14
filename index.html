@@ -643,6 +643,12 @@ let mode='cur',viewId=null,fromView=null,page='list',pmode='in',hasV3=true;
 let sb=null,user=null,rows=[],folders=[],filter='all',folder='all',editing=null,draft=null,last=null,tt=null,loaded=false,signup=false,payFor=null,fEdit=null;
 
 function show(v){for(const k of ['setup','login','app'])$('v-'+k).hidden=k!==v}
+// работу с долгом нельзя сдать
+const whyNot=(debt,fx)=>[debt>0?`долг ${rub(debt)}`:'',fx>0?`открытых правок: ${fx}`:''].filter(Boolean).join(' и ');
+function noDone(r,v){if(v!=='done')return false;const debt=debtOf(r),fx=openFixes(r);if(debt<=0&&fx<=0)return false;
+  const msg=`Нельзя сдать «${r.name}»: ${whyNot(debt,fx)}.`+(debt>0?' Сначала внесите оплату.':' Сначала закройте правки.');toast(msg);
+  if($('vdlg').open&&viewId===r.id&&fx>0&&debt<=0)setTimeout(()=>{const s=$('v-st');if(s){s.setCustomValidity(msg);s.reportValidity()}},80);
+  if(debt>0)setTimeout(()=>openPay(r),50);else if($('vdlg').open&&viewId===r.id)setTimeout(()=>{const x=document.querySelector('[data-vx]');x&&x.scrollIntoView({block:'center'})},50);else setTimeout(()=>openView(r.id),50);return true}
 function toast(msg,undo){
   $('tmsg').textContent=msg;last=undo||null;$('undo').hidden=!undo;$('toast').hidden=false;
   clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true;last=null},6000);
@@ -891,6 +897,7 @@ function open(r){
 }
 $('f-price').addEventListener('input',()=>draft&&renderDraft());
 $('f-kind').addEventListener('change',()=>draft&&renderDraft());
+$('f-status').addEventListener('change',()=>$('f-status').setCustomValidity(''));$('f-price').addEventListener('input',()=>$('f-status').setCustomValidity(''));$('p-add').addEventListener('click',()=>$('f-status').setCustomValidity(''));$('x-list').addEventListener('change',()=>$('f-status').setCustomValidity(''));$('save').addEventListener('click',()=>$('f-status').setCustomValidity(''));
 function renderFChips(){const v=$('f-folder').value;
   $('f-fchips').innerHTML=[['','Без папки'],...folders.map(f=>[f.id,f.name])].map(([id,n])=>`<button type="button" class="chip" data-ff="${esc(id)}" aria-pressed="${v===id}">${esc(n)}</button>`).join('')+($('mig').hidden?'<button type="button" class="chip new" id="f-newf">+ Новая папка</button>':'')}
 $('f-fchips').addEventListener('click',e=>{if(e.target.id==='f-newf'){fromForm=true;openFolder();return}
@@ -933,6 +940,7 @@ $('frm').addEventListener('submit',async e=>{
   const r={id:editing?.id||uid(),created:editing?.created||Date.now(),grp:editing?.grp||'',topic:editing?.topic||'',payments:draft.payments,fixes:draft.fixes,steps:draft.steps,folder_id:$('f-folder').value||null};
   for(const k of F)r[k]=$('f-'+k).value.trim();
   if(!r.name)return;
+  if(r.status==='done'){const debt=Math.max(0,(+r.price||0)-sumPay(r.payments)),fx=r.fixes.filter(x=>!x.done).length;if(debt>0||fx>0){const fs=$('f-status');fs.setCustomValidity(`Нельзя сдать работу: ${whyNot(debt,fx)}. ${debt>0?'Добавьте оплату':'Отметьте правки исправленными'} или выберите другой статус.`);fs.reportValidity();return}}
   r.deadline=r.deadline||null;
   const prev=editing;$('save').disabled=true;
   try{await put(r);$('dlg').close();toast(prev?'Изменения сохранены':'Студент добавлен',prev?()=>put(prev):()=>drop(r.id))}catch(x){oops(x)}
@@ -975,7 +983,7 @@ function renderView(){
 const vr=()=>rows.find(x=>x.id===viewId);
 $('vbody').addEventListener('change',async e=>{
   const r=vr();if(!r)return;
-  if(e.target.id==='v-st'){const prev={...r},v=e.target.value;try{await put({...r,status:v});toast(v==='done'?`«${r.name}» перенесён в архив`:prev.status==='done'?`«${r.name}» снова в работе`:`Статус: ${SN[v][1]}`,()=>put(prev))}catch(x){oops(x);renderView()}return}
+  if(e.target.id==='v-st'){const prev={...r},v=e.target.value;if(noDone(r,v)){renderView();return}try{await put({...r,status:v});toast(v==='done'?`«${r.name}» перенесён в архив`:prev.status==='done'?`«${r.name}» снова в работе`:`Статус: ${SN[v][1]}`,()=>put(prev))}catch(x){oops(x);renderView()}return}
   const cs=e.target.closest('[data-vs]');if(cs){stepDone(r.id,cs.dataset.vs,cs.checked);return}
   const c=e.target.closest('[data-vx]');if(c){try{await put({...r,fixes:r.fixes.map(x=>x.id===c.dataset.vx?{...x,done:c.checked}:x)})}catch(x){oops(x);renderView()}}
 });
@@ -1000,6 +1008,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b
 $('box').addEventListener('change',async e=>{
   const s=e.target.closest('[data-st]');if(!s)return;
   const r=rows.find(x=>x.id===s.dataset.st);if(!r)return;
+  if(noDone(r,s.value)){render();return}
   const prev={...r};
   try{await put({...r,status:s.value});toast(s.value==='done'?`«${r.name}» перенесён в архив`:prev.status==='done'?`«${r.name}» снова в работе`:`«${r.name}»: ${SN[s.value][1]}`,()=>put(prev))}catch(x){oops(x);render()}
 });
