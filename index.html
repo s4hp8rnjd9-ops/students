@@ -407,7 +407,8 @@ function clean(r){
 }
 const openFixes=r=>r.fixes.filter(x=>!x.done).length;
 async function load(){
-  const [s,f]=await Promise.all([sb.from('students').select('*'),sb.from('folders').select('*')]);
+  const all=async t=>{let out=[];for(let i=0;;i+=1000){const r=await sb.from(t).select('*').order('id').range(i,i+999);if(r.error)return{data:null,error:r.error};out=out.concat(r.data);if(r.data.length<1000)return{data:out,error:null}}};
+  const [s,f]=await Promise.all([all('students'),all('folders')]);
   if(s.error){$('sub').textContent=errText(s.error);return}
   rows=s.data.map(clean);
   const needMig=!!f.error||(s.data.length&&!('payments' in s.data[0]));
