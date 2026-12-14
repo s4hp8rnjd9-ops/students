@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261214203812">
+<meta name="build" content="20261214205048">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>
 // если на GitHub уже лежит новая версия сайта — тихо перезагрузиться на неё
@@ -320,6 +320,22 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 #v-app::before{display:none!important}
 #v-app>.hero{z-index:5!important}
+.noanim *,.noanim *::before,.noanim *::after{animation:none!important}.noanim #grain{display:none}
+.msgs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+#cfdlg{width:min(760px,calc(100vw - 24px))}
+.cftabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.cfrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px;border-radius:12px;background:rgba(2,5,16,.45);margin-bottom:8px}
+.cfrow .cff{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
+.cfrow .cff>input:not([type=checkbox]):not([type=color]),.cfrow .cff>textarea{flex:1 1 200px;min-width:0}
+.cfrow input.cfp{flex:0 0 130px!important}
+.cfrow input[type=color]{width:44px;height:40px;padding:2px;border-radius:10px;flex:none}
+.cfrow .cfb{display:flex;gap:4px}
+.cfrow .cfb button{min-width:40px;min-height:40px;padding:0 10px}
+.cfchk{display:flex;gap:8px;align-items:center;font-size:13px;line-height:1.3}
+.cfchk input{width:18px!important;height:18px;min-height:0!important;padding:0!important;margin:0;flex:none;accent-color:#e3c27a;box-shadow:none!important}
+.cff .cfchk{white-space:nowrap}
+.cfo{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.cfhelp{font-size:13px;color:var(--mut);margin:0 0 10px}
 button.stb{all:unset;cursor:pointer;color:var(--c)!important;font-weight:700;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important}
 .mob button.debtb{font-weight:600}
 #stpop{position:fixed;z-index:50;display:flex;flex-direction:column;min-width:180px;padding:6px;border-radius:14px;background:linear-gradient(180deg,#13265a,#081232);border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.6)}
@@ -490,6 +506,7 @@ tbody tr:hover .av{box-shadow:0 0 0 2px rgba(240,213,149,.7),0 0 22px rgba(240,2
         <button id="mbtn" aria-haspopup="true" aria-expanded="false" aria-controls="mpan" title="Меню"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="ml">Меню</span></button>
         <div class="mpan" id="mpan" hidden>
           <div class="mwho"><svg aria-hidden="true"><use href="#i-mail"/></svg><span><small>Вы вошли как</small><span id="who"></span></span></div>
+          <button id="x-set"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm7.4-2.5a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-1.7-1L15 3h-4l-.3 2.5a7.5 7.5 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 1.7 1L11 21h4l.3-2.5a7.5 7.5 0 0 0 1.7-1l2.4 1 2-3.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Настройки</button>
           <button id="x-csv"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Скачать для Excel</button>
           <button id="x-json"><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg>Резервная копия</button>
           <button id="x-imp"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Загрузить из копии</button>
@@ -500,7 +517,7 @@ tbody tr:hover .av{box-shadow:0 0 0 2px rgba(240,213,149,.7),0 0 22px rgba(240,2
   </div>
   <nav class="kpis" aria-label="Разделы">
     <button class="kpi" data-page="list" aria-pressed="true"><b id="k1">0</b><span>Студентов в работе</span><small>Весь список ›</small><svg aria-hidden="true"><use href="#i-users"/></svg></button>
-    <button class="kpi hot" data-page="urgent" aria-pressed="false"><b id="k2">0</b><span>Срочные</span><small>сроки на 7 дней ›</small><svg aria-hidden="true"><use href="#i-clock"/></svg></button>
+    <button class="kpi hot" data-page="urgent" aria-pressed="false"><b id="k2">0</b><span>Срочные</span><small id="k2s">сроки на 7 дней ›</small><svg aria-hidden="true"><use href="#i-clock"/></svg></button>
     <button class="kpi hot pay" data-page="pay" aria-pressed="false"><b id="k3">0 ₽</b><span>Оплаты: ещё должно поступить</span><small>все оплаты ›</small><svg aria-hidden="true"><use href="#i-coins"/></svg></button>
   </nav>
 </div></header>
@@ -523,7 +540,7 @@ tbody tr:hover .av{box-shadow:0 0 0 2px rgba(240,213,149,.7),0 0 22px rgba(240,2
       <div class="tbl" id="box"></div>
   </div>
   <section id="pg-urgent" hidden>
-    <div class="ph"><h2>Срочные</h2><span class="sm">всё, что нужно сдать или отправить в ближайшие 7 дней, и просроченное</span></div>
+    <div class="ph"><h2>Срочные</h2><span class="sm" id="ush">всё, что нужно сдать или отправить в ближайшие 7 дней, и просроченное</span></div>
     <div id="ubox"></div>
   </section>
   <section id="pg-pay" hidden>
@@ -575,11 +592,21 @@ tbody tr:hover .av{box-shadow:0 0 0 2px rgba(240,213,149,.7),0 0 22px rgba(240,2
     <input id="x-due" type="date" aria-label="Срок правки" title="Срок (необязательно, попадёт в «Срочные»)">
     <button type="button" id="x-add">Создать</button>
   </div>
+  <div class="pre" id="x-tpl"></div>
 
   <div class="acts">
     <button type="button" class="ghost del" id="rm">Удалить студента</button>
     <div><button type="button" id="cancel">Отмена</button><button type="submit" class="pri" id="save">Сохранить</button></div>
   </div>
+</form></dialog>
+
+<!-- настройки -->
+<dialog id="cfdlg"><form id="cffrm" method="dialog">
+  <h2>Настройки</h2>
+  <div id="cfmig" class="warnbox" hidden></div>
+  <div class="cftabs" id="cftabs"></div>
+  <div id="cfbody"></div>
+  <div class="acts"><span></span><div><button type="button" id="cf-cancel">Отмена</button><button type="submit" class="pri" id="cf-save">Сохранить</button></div></div>
 </form></dialog>
 
 <!-- окно студента -->
@@ -624,14 +651,34 @@ const CFG_KEY='students.cfg';
 const cfgFile=window.STUDENTS_CONFIG||{};
 const readCfg=()=>{if(cfgFile.url&&cfgFile.key)return cfgFile;try{return JSON.parse(localStorage.getItem(CFG_KEY)||'null')}catch{return null}};
 
-const ST=[["work","В работе","#8fb4ff"],["fix","Правки","#f2c46b"],["wait","Ждём ответ","#c6a8ff"],["done","Сдано","#86d9a0"]];
+const DEF={kinds:[{id:'vkr',name:'Диплом (ВКР)',big:true,price:0},{id:'mag',name:'Магистерская',big:true,price:0},{id:'kurs',name:'Курсовая',big:false,price:0},{id:'prak',name:'Отчёт по практике',big:false,price:0},{id:'other',name:'Другое',big:false,price:0}],
+ statuses:[{id:'work',name:'В работе',color:'#8fb4ff'},{id:'fix',name:'Правки',color:'#f2c46b'},{id:'wait',name:'Ждём ответ',color:'#c6a8ff'},{id:'done',name:'Сдано',color:'#86d9a0'}],
+ fixTpl:['Исправить сноски','Обновить судебную практику','Добавить источники 2025–2026','Проверить оформление'],
+ msgTpl:[{name:'Напомнить об оплате',text:'Добрый день, {имя}! Напоминаю про оплату: осталось {долг}.[ Оплатить нужно до {дата оплаты}.] Спасибо!'},{name:'Работа готова',text:'{имя}, добрый день! Работа готова, отправляю. Осталось оплатить {долг}.'}],
+ urgentDays:7,anim:{pc:true,phone:true},backupDays:30};
+const cloneJ=o=>JSON.parse(JSON.stringify(o));
+const mergeCfg=d=>{const o={...cloneJ(DEF),...(d||{})};o.anim={...DEF.anim,...((d&&d.anim)||{})};
+  if(!o.statuses.some(x=>x.id==='work'))o.statuses.unshift(cloneJ(DEF.statuses[0]));if(!o.statuses.some(x=>x.id==='done'))o.statuses.push(cloneJ(DEF.statuses[3]));return o};
+let CFG=mergeCfg(null),ST,SN,KD,KN,KB,hasSet=true;
+const UD=()=>+CFG.urgentDays||7;
 const OLDST={new:'work',pause:'wait'};
-const BIG=k=>k==='vkr'||k==='mag';
+const BIG=k=>!!(KB[k]&&KB[k].big);
+const kname=k=>k?(KN[k]||'Другое'):'';
 const ART='<svg class="cw l" aria-hidden="true"><use href="#cwave"/></svg><svg class="cw r" aria-hidden="true"><use href="#cwave"/></svg><svg class="cap" aria-hidden="true"><use href="#i-cap"/></svg>';
-const SN=Object.fromEntries(ST.map(s=>[s[0],s]));
+
 const F=['name','kind','contact','status','deadline','price','note'];
-const KD=[["vkr","Диплом (ВКР)"],["mag","Магистерская"],["kurs","Курсовая"],["prak","Отчёт по практике"],["other","Другое"]];
-const KN=Object.fromEntries(KD);
+
+const V4SQL=`create table if not exists public.settings (
+  user_id uuid primary key default auth.uid() references auth.users(id) on delete cascade,
+  data jsonb not null default '{}'::jsonb
+);
+grant select, insert, update, delete on public.settings to authenticated;
+revoke all on public.settings from anon;
+alter table public.settings enable row level security;
+drop policy if exists "own settings" on public.settings;
+create policy "own settings" on public.settings for all to authenticated
+  using (auth.uid() = user_id) with check (auth.uid() = user_id);
+notify pgrst, 'reload schema';`;
 const V3SQL=`alter table public.students add column if not exists kind text not null default '';
 alter table public.students add column if not exists steps jsonb not null default '[]'::jsonb;
 notify pgrst, 'reload schema';`;
@@ -696,10 +743,33 @@ function links(c){
 const shortC=c=>String(c||'').replace(/https?:\/\/(www\.|m\.)?/gi,'').replace(/\/+$/,'');
 const ini=n=>String(n||'').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?';
 
+// ---------- настройки ----------
+function applySettings(){
+  ST=CFG.statuses.map(s=>[s.id,s.name,s.color]);SN=Object.fromEntries(ST.map(s=>[s[0],s]));
+  KD=CFG.kinds.map(k=>[k.id,k.name]);KN=Object.fromEntries(KD);KB=Object.fromEntries(CFG.kinds.map(k=>[k.id,k]));
+  const keep=(id,html)=>{const el=$(id);if(!el)return;const v=el.value;el.innerHTML=html;if([...el.options].some(o=>o.value===v))el.value=v};
+  keep('f-status',ST.map(s=>`<option value="${esc(s[0])}">${esc(s[1])}</option>`).join(''));
+  keep('f-kind','<option value="">Не указан</option>'+KD.map(k=>`<option value="${esc(k[0])}">${esc(k[1])}</option>`).join(''));
+  keep('pp-kind','<option value="all">Все типы работ</option>'+KD.map(k=>`<option value="${esc(k[0])}">${esc(k[1])}</option>`).join('')+'<option value="none">Тип не указан</option>');
+  const ud=UD();if($('k2s'))$('k2s').textContent=`сроки на ${ud} ${ud===1?'день':ud<5?'дня':'дней'} ›`;if($('ush'))$('ush').textContent=`всё, что нужно сдать или отправить в ближайшие ${ud} дн., просроченное и открытые правки`;
+  const phone=matchMedia('(pointer:coarse)').matches;window.ANIM_OFF=!(phone?CFG.anim.phone:CFG.anim.pc);document.documentElement.classList.toggle('noanim',window.ANIM_OFF);if(!window.ANIM_OFF&&window.__animStart)window.__animStart();
+}
+async function loadSettings(){
+  let d=null;const r=await sb.from('settings').select('data').limit(1);
+  if(r.error){hasSet=false;try{d=JSON.parse(localStorage.getItem('stSettings')||'null')}catch{}}else{hasSet=true;d=r.data&&r.data[0]?r.data[0].data:null;
+    if(!d){try{d=JSON.parse(localStorage.getItem('stSettings')||'null')}catch{}}}
+  CFG=mergeCfg(d);applySettings();
+}
+async function saveSettings(d){
+  CFG=mergeCfg(d);applySettings();try{localStorage.setItem('stSettings',JSON.stringify(CFG))}catch{}
+  if(hasSet){const {error}=await sb.from('settings').upsert({user_id:user.id,data:CFG});if(error)throw error}
+  render();if($('vdlg').open)renderView();
+}
+
 // ---------- данные ----------
 const sumPay=p=>p.reduce((s,x)=>s+(+x.sum||0),0);
 function clean(r){
-  const o={id:String(r.id),name:String(r.name||'').trim(),grp:r.grp||r.group||'',contact:r.contact||'',topic:r.topic||'',status:SN[r.status]?r.status:OLDST[r.status]||'work',deadline:r.deadline||null,price:+r.price||0,note:r.note||'',created:+r.created||Date.now(),folder_id:r.folder_id||null,kind:KN[r.kind]?r.kind:'',
+  const o={id:String(r.id),name:String(r.name||'').trim(),grp:r.grp||r.group||'',contact:r.contact||'',topic:r.topic||'',status:SN[r.status]?r.status:OLDST[r.status]||'work',deadline:r.deadline||null,price:+r.price||0,note:r.note||'',created:+r.created||Date.now(),folder_id:r.folder_id||null,kind:r.kind?String(r.kind):'',
     steps:Array.isArray(r.steps)?r.steps.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.pay?{pay:true}:{})})):[],
     payments:Array.isArray(r.payments)?r.payments.map(p=>({id:String(p.id||uid()),d:p.d||'',sum:+p.sum||0,note:p.note||''})):[],
     fixes:Array.isArray(r.fixes)?r.fixes.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.due?{due:x.due}:{})})):[]};
@@ -719,13 +789,14 @@ function events(r){
 }
 const nextEv=r=>events(r)[0]||null;
 const dlab=d=>{const n=days(d);return n===null?'':n<0?`<span class="late">просрочено ${-n} дн.</span>`:n===0?`<span class="late">сегодня</span>`:n===1?`<span class="soon">завтра</span>`:n<=7?`<span class="soon">через ${n} дн.</span>`:`<span class="sm">через ${n} дн.</span>`};
-const ktag=r=>r.kind?`<span class="ktag">${esc(KN[r.kind])}</span>`:'';
+const ktag=r=>r.kind?`<span class="ktag">${esc(kname(r.kind))}</span>`:'';
 const debtOf=r=>Math.max(0,r.price-r.paid);
 const inMode=r=>mode==='arc'?isArc(r):!isArc(r);
 async function load(){
   const all=async t=>{let out=[];for(let i=0;;i+=1000){const r=await sb.from(t).select('*').order('id').range(i,i+999);if(r.error)return{data:null,error:r.error};out=out.concat(r.data);if(r.data.length<1000)return{data:out,error:null}}};
   const [s,f]=await Promise.all([all('students'),all('folders')]);
   if(s.error){$('sub').textContent=errText(s.error);$('sub').hidden=false;return}
+  await loadSettings();
   rows=s.data.map(clean);
   const pr=await sb.from('students').select('id,kind,steps').limit(1);hasV3=!pr.error;
   document.body.classList.toggle('nov3',!hasV3);
@@ -736,7 +807,7 @@ async function load(){
   folders=f.error?[]:f.data.map(x=>({id:String(x.id),name:String(x.name||''),pos:+x.pos||0,created:+x.created||0})).sort((a,b)=>a.pos-b.pos||a.created-b.created);
   if(folder!=='all'&&folder!=='none'&&!folders.some(x=>x.id===folder))folder='all';
   loaded=true;render();
-  try{const lb=+localStorage.getItem('lastBackup')||0;if(rows.length&&Date.now()-lb>30*864e5&&!sessionStorage.getItem('bkAsked')){sessionStorage.setItem('bkAsked','1');
+  try{const lb=+localStorage.getItem('lastBackup')||0;if(rows.length&&+CFG.backupDays>0&&Date.now()-lb>CFG.backupDays*864e5&&!sessionStorage.getItem('bkAsked')){sessionStorage.setItem('bkAsked','1');
     setTimeout(()=>toast(lb?'Резервной копии больше месяца. Сохранить новую?':'Резервной копии ещё нет. Сохранить на компьютер?',()=>$('x-json').click(),'Сохранить'),1500)}}catch{}
 }
 const strip=r=>{const o={...r};if(!hasV3){delete o.kind;delete o.steps}return o};
@@ -764,7 +835,6 @@ async function dropFolder(id){
 const oops=e=>toast('Не сохранилось: '+errText(e));
 
 // ---------- отрисовка ----------
-$('f-status').innerHTML=ST.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');
 const inFolder=r=>folder==='all'||(folder==='none'?!r.folder_id||!folders.some(f=>f.id===r.folder_id):r.folder_id===folder);
 const fname=id=>folders.find(f=>f.id===id)?.name||'';
 function renderFolders(){
@@ -819,20 +889,20 @@ function render(){
     const pay=debt?`<div class="debt"><button type="button" class="debtb" data-pay="${esc(r.id)}" title="Добавить оплату">Долг ${esc(rub(debt))}</button></div>${dut}`:(r.price||r.paid)?`<div class="paid">оплачено</div>`:'';
     const tag=folder==='all'&&r.folder_id&&fname(r.folder_id)?`<span class="tag">${esc(fname(r.folder_id))}</span>`:'';
     const mob=`<div class="mob"><button type="button" class="stb" data-stb="${esc(r.id)}" style="--c:${st[2]}">${st[1]} ▾</button>`+(ev&&!ev.pay?(ev.step?`<span>${esc(ev.text.length>26?ev.text.slice(0,25)+'…':ev.text)}</span>`:'')+(days(ev.d)<=7?dlab(ev.d):`<span>до ${esc(fmt(ev.d,false))}</span>`):'')+(debt?`<button type="button" class="debtb" data-pay="${esc(r.id)}">долг ${esc(rub(debt))}</button>`+(du?`<span class="pdue">оплата ${esc(fmt(du.d,false))}</span>`:''):(r.price||r.paid)?`<span class="paid">оплачено</span>`:'')+(of?`<span class="fx">правок ${of}</span>`:'')+`</div>`;
-    return `<tr data-id="${esc(r.id)}" tabindex="0"><td><div class="who"><span class="av" aria-hidden="true">${esc(ini(r.name))}</span><div><div class="nm">${esc(r.name)}<span class="kmob">${ktag(r)}</span></div>${mob}${tag}${links(r.contact)?`<div class="qa">${links(r.contact)}</div>`:''}</div><span class="chev" aria-hidden="true">›</span></div></td><td>${r.kind?esc(KN[r.kind]):''}${of?`<div class="fx">открытых правок: ${of}</div>`:''}</td><td><select class="stl" data-st="${esc(r.id)}" style="--c:${st[2]}" aria-label="Статус ${esc(r.name)}">${ST.map(s=>`<option value="${s[0]}"${s[0]===r.status?' selected':''}>${s[1]}</option>`).join('')}</select></td><td>${ev&&ev.step&&!ev.pay?`<div class="evm"><span class="t">${esc(ev.text)}</span></div><div>${esc(fmt(ev.d,false))} · ${dlab(ev.d)}</div>${r.deadline?`<div class="dmain">сдать работу: ${esc(fmt(r.deadline,false))}</div>`:''}`:dl}</td><td class="num">${pay}</td></tr>`}).join('')}</tbody></table>${hint}`;
+    return `<tr data-id="${esc(r.id)}" tabindex="0"><td><div class="who"><span class="av" aria-hidden="true">${esc(ini(r.name))}</span><div><div class="nm">${esc(r.name)}<span class="kmob">${ktag(r)}</span></div>${mob}${tag}${links(r.contact)?`<div class="qa">${links(r.contact)}</div>`:''}</div><span class="chev" aria-hidden="true">›</span></div></td><td>${r.kind?esc(kname(r.kind)):''}${of?`<div class="fx">открытых правок: ${of}</div>`:''}</td><td><select class="stl" data-st="${esc(r.id)}" style="--c:${st[2]}" aria-label="Статус ${esc(r.name)}">${ST.map(s=>`<option value="${s[0]}"${s[0]===r.status?' selected':''}>${s[1]}</option>`).join('')}</select></td><td>${ev&&ev.step&&!ev.pay?`<div class="evm"><span class="t">${esc(ev.text)}</span></div><div>${esc(fmt(ev.d,false))} · ${dlab(ev.d)}</div>${r.deadline?`<div class="dmain">сдать работу: ${esc(fmt(r.deadline,false))}</div>`:''}`:dl}</td><td class="num">${pay}</td></tr>`}).join('')}</tbody></table>${hint}`;
 }
 
 function fixItem(r){const o=r.fixes.filter(x=>!x.done);if(!o.length||isArc(r))return null;
   const dd=o.map(x=>x.due).filter(Boolean).sort();const t=o.map(x=>x.text).filter(Boolean);
   return{r,fixall:true,n:o.length,d:dd[0]||null,text:`Правки: ${o.length}`,sub:t.slice(0,2).join(' · ')+(t.length>2?` и ещё ${t.length-2}`:'')}}
-function urgent(scope){return[...scope.flatMap(events).filter(e=>!e.fix&&days(e.d)<=7),...scope.map(fixItem).filter(Boolean)]}
+function urgent(scope){return[...scope.flatMap(events).filter(e=>!e.fix&&days(e.d)<=UD()),...scope.map(fixItem).filter(Boolean)]}
 function renderUrgent(scope){
   const ev=urgent(scope);
   if(!ev.length){
     const nx=scope.flatMap(events).sort((a,b)=>a.d.localeCompare(b.d))[0];
     $('ubox').innerHTML=`<div class="tbl"><div class="empty">${ART}<h2>На неделю срочного нет</h2><p>${nx?`Ближайший срок: <b>${esc(nx.r.name)}</b>: ${esc(nx.text.toLowerCase())}, ${esc(fmt(nx.d))}`:'Укажите студентам срок сдачи и правки, и они появятся здесь.'}</p></div></div>`;return}
   const dn=e=>e.d?days(e.d):null,srt=l=>l.sort((a,b)=>(a.d||'9999').localeCompare(b.d||'9999'));
-  const g=[['l','Просрочено',ev.filter(e=>e.d&&dn(e)<0)],['t','Сегодня и завтра',ev.filter(e=>e.d&&dn(e)>=0&&dn(e)<=1)],['w','На этой неделе',ev.filter(e=>e.d&&dn(e)>1&&dn(e)<=7)],['f','Правки позже',ev.filter(e=>e.d&&dn(e)>7)],['f','Правки без срока',ev.filter(e=>!e.d)]];
+  const g=[['l','Просрочено',ev.filter(e=>e.d&&dn(e)<0)],['t','Сегодня и завтра',ev.filter(e=>e.d&&dn(e)>=0&&dn(e)<=1)],['w',UD()===7?'На этой неделе':`В ближайшие ${UD()} дн.`,ev.filter(e=>e.d&&dn(e)>1&&dn(e)<=UD())],['f','Правки позже',ev.filter(e=>e.d&&dn(e)>UD())],['f','Правки без срока',ev.filter(e=>!e.d)]];
   const mo=d=>pd(d).toLocaleDateString('ru-RU',{month:'short'}).replace('.','');
   $('ubox').innerHTML=g.filter(x=>x[2].length).map(([c,t,l])=>`<div class="ug"><h3 class="ugh ${c}">${t}<span>${l.length}</span></h3><div class="tbl ul">${srt(l).map(e=>`<div class="ui" data-id="${esc(e.r.id)}" tabindex="0"><span class="udate">${e.d?`<b>${pd(e.d).getDate()}</b><small>${esc(mo(e.d))}</small>`:'<b>—</b>'}</span><div><div class="nm">${esc(e.r.name)}${ktag(e.r)}</div><div class="what${e.fixall?' fx':''}">${esc(e.text)}</div>${e.fixall?(e.sub?`<div class="sm">${esc(e.sub)}</div>`:''):e.r.topic?`<div class="sm">${esc(e.r.topic)}</div>`:''}</div><div class="ur">${e.d?dlab(e.d):''}${e.fixall?`<button data-fall="${esc(e.r.id)}">✓ Закрыть все правки</button>`:e.step?`<button data-sdone="${esc(e.r.id)}" data-sid="${esc(e.id)}">✓ Готово</button>`:''}</div></div>`).join('')}</div></div>`).join('');
 }
@@ -867,8 +937,7 @@ function renderPay(scope){
   const mt=key=>{if(!key)return'Без даты';const[y,m]=key.split('-').map(Number);const t=new Date(y,m-1,1).toLocaleDateString('ru-RU',{month:'long',year:'numeric'}).replace(' г.','');return t[0].toUpperCase()+t.slice(1)};
   $('pbox').innerHTML=groups.map(g=>`<div class="pm">${esc(mt(g.key))}<span>${esc(rub(g.list.reduce((s,x)=>s+x.p.sum,0)))}</span></div>`+g.list.map(({r,p})=>`<div class="pr" data-id="${esc(r.id)}" tabindex="0"><span class="pd">${p.d?esc(fmt(p.d)):'без даты'}</span>${who(r)}${p.note?`<div class="sm">${esc(p.note)}</div>`:''}</div><div class="amt">${esc(rub(p.sum))}</div></div>`).join('')).join('');
 }
-$('pp-kind').innerHTML='<option value="all">Все типы работ</option>'+KD.map(k=>`<option value="${k[0]}">${k[1]}</option>`).join('')+'<option value="none">Тип не указан</option>';
-$('f-kind').innerHTML='<option value="">Не указан</option>'+KD.map(k=>`<option value="${k[0]}">${k[1]}</option>`).join('');
+applySettings();
 $('pp-per').addEventListener('change',render);$('pp-kind').addEventListener('change',render);
 $('ptabs').addEventListener('click',e=>{const b=e.target.closest('[data-pm]');if(b){pmode=b.dataset.pm;render()}});
 for(const b of document.querySelectorAll('.kpi'))b.addEventListener('click',()=>{
@@ -905,6 +974,7 @@ function renderDraft(){
   const ss=[...draft.steps.filter(x=>!x.pay)].sort((a,b)=>a.done-b.done||(a.d||'9999').localeCompare(b.d||'9999'));
   $('s-list').innerHTML=ss.length?ss.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-schk="${esc(x.id)}"${x.done?' checked':''} aria-label="Сделано"><span><span class="t">${esc(x.text)}</span><div class="d">${x.d?esc(fmt(x.d))+(x.done?'':' · '+dlab(x.d)):'без даты'}</div></span><button type="button" class="x" data-srm="${esc(x.id)}" aria-label="Удалить этап">×</button></div>`).join(''):'<div class="li none">Сроков пока нет</div>';
   const sn=draft.steps.filter(x=>!x.pay);$('s-sum').textContent=sn.length?`осталось ${sn.filter(x=>!x.done).length} из ${sn.length}`:'';
+  $('x-tpl').innerHTML=CFG.fixTpl.map(t=>`<button type="button" class="chip" data-xtpl="${esc(t)}">+ ${esc(t)}</button>`).join('');
   const o=draft.fixes.filter(x=>!x.done).length;
   $('x-sum').textContent=draft.fixes.length?`открыто ${o} из ${draft.fixes.length}`:'';
 }
@@ -921,7 +991,7 @@ function open(r){
   $('dlg').showModal();if(!r)$('f-name').focus();
 }
 $('f-price').addEventListener('input',()=>draft&&renderDraft());
-$('f-kind').addEventListener('change',()=>draft&&renderDraft());
+$('f-kind').addEventListener('change',()=>{const k=KB[$('f-kind').value];if(k&&+k.price>0&&!(+$('f-price').value))$('f-price').value=k.price;draft&&renderDraft()});
 $('f-status').addEventListener('change',()=>$('f-status').setCustomValidity(''));$('f-price').addEventListener('input',()=>$('f-status').setCustomValidity(''));$('p-add').addEventListener('click',()=>$('f-status').setCustomValidity(''));$('x-list').addEventListener('change',()=>$('f-status').setCustomValidity(''));$('save').addEventListener('click',()=>$('f-status').setCustomValidity(''));
 function renderFChips(){const v=$('f-folder').value;
   $('f-fchips').innerHTML=[['','Без папки'],...folders.map(f=>[f.id,f.name])].map(([id,n])=>`<button type="button" class="chip" data-ff="${esc(id)}" aria-pressed="${v===id}">${esc(n)}</button>`).join('')+($('mig').hidden?'<button type="button" class="chip new" id="f-newf">+ Новая папка</button>':'')}
@@ -949,6 +1019,7 @@ $('x-add').addEventListener('click',()=>{
   const t=$('x-text').value.trim();if(!t){$('x-text').focus();return}
   draft.fixes.push({id:uid(),text:t,d:ymd(new Date()),done:false,...($('x-due').value?{due:$('x-due').value}:{})});$('x-text').value='';$('x-due').value='';renderDraft();$('x-text').focus();
 });
+$('x-tpl').addEventListener('click',e=>{const b=e.target.closest('[data-xtpl]');if(!b)return;draft.fixes.push({id:uid(),text:b.dataset.xtpl,d:ymd(new Date()),done:false,...($('x-due').value?{due:$('x-due').value}:{})});renderDraft()});
 $('x-text').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('x-add').click()}});
 $('p-amt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('p-add').click()}});
 $('p-list').addEventListener('click',e=>{const b=e.target.closest('[data-prm]');if(b){draft.payments=draft.payments.filter(x=>x.id!==b.dataset.prm);renderDraft()}
@@ -987,8 +1058,8 @@ function renderView(){
   const fx=[...r.fixes].sort((a,b)=>a.done-b.done);
   const big=BIG(r.kind)||r.steps.some(x=>!x.pay),du=r.steps.find(x=>x.pay&&!x.done);
   const steps=[...r.steps.filter(x=>!x.pay)].sort((a,b)=>a.done-b.done||(a.d||'9999').localeCompare(b.d||'9999'));
-  $('vbody').innerHTML=`<div class="vhead"><span class="av big" aria-hidden="true">${esc(ini(r.name))}</span><div><h2>${esc(r.name)}</h2><div class="sm">${esc([KN[r.kind],r.grp,fname(r.folder_id)].filter(Boolean).join(' · '))||'&nbsp;'}</div></div></div>
-  ${ln?`<div class="qa" style="margin-top:14px">${ln}</div>`:''}
+  $('vbody').innerHTML=`<div class="vhead"><span class="av big" aria-hidden="true">${esc(ini(r.name))}</span><div><h2>${esc(r.name)}</h2><div class="sm">${esc([kname(r.kind),r.grp,fname(r.folder_id)].filter(Boolean).join(' · '))||'&nbsp;'}</div></div></div>
+  ${ln?`<div class="qa" style="margin-top:14px">${ln}</div>`:''}${CFG.msgTpl.length?`<div class="msgs"><span class="sm">Сообщение:</span>${CFG.msgTpl.map((m,i)=>`<button type="button" class="chip" data-msg="${i}">⧉ ${esc(m.name)}</button>`).join('')}</div>`:''}
   <div class="vgrid">
     <div class="vbox"><div class="lb">Статус</div><select id="v-st" style="color:${st[2]}" aria-label="Статус">${ST.map(s=>`<option value="${s[0]}"${s[0]===r.status?' selected':''}>${s[1]}</option>`).join('')}</select></div>
     <div class="vbox"><div class="lb">${BIG(r.kind)?'Основной срок':'Сдать работу'}</div>${dl}</div>
@@ -1003,7 +1074,7 @@ function renderView(){
   <div class="list">${pays.length?pays.map(x=>`<div class="li"><span class="pd">${x.d?esc(fmt(x.d)):'без даты'}</span><span><b>${esc(rub(x.sum))}</b>${x.note?` <span class="sm">· ${esc(x.note)}</span>`:''}</span><span></span></div>`).join(''):'<div class="li none">Оплат пока нет</div>'}${du&&(debt||!r.price)?`<div class="li due"><span class="pd">до ${esc(fmt(du.d))}</span><span><b>Срок оплаты</b> <span class="sm">· ${dlab(du.d)}</span></span><span></span></div>`:''}</div>
   <h3>Правки и замечания <span>${r.fixes.length?`открыто ${of} из ${r.fixes.length}`:''}</span></h3>
   <div class="list">${fx.length?fx.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-vx="${esc(x.id)}"${x.done?' checked':''} aria-label="Исправлено"><span><span class="t">${esc(x.text)}</span>${x.due?`<div class="d">до ${esc(fmt(x.due))}${x.done?'':' · '+dlab(x.due)}</div>`:x.d?`<div class="d">добавлена ${esc(fmt(x.d,false))}</div>`:''}</span>${x.done?'<span></span>':`<input type="date" class="fxd" data-vfd="${esc(x.id)}" value="${esc(x.due||'')}" title="Срок правки" aria-label="Срок правки">`}</div>`).join(''):'<div class="li none">Правок нет</div>'}</div>
-  <div class="adds"><input id="v-fx" placeholder="Новая правка (например: отправить план)" aria-label="Новая правка" autocomplete="off"><input id="v-fxd" type="date" aria-label="Срок правки" title="Срок (необязательно)"><button type="button" id="v-fxadd">Создать</button></div>`;
+  <div class="adds"><input id="v-fx" placeholder="Новая правка (например: отправить план)" aria-label="Новая правка" autocomplete="off"><input id="v-fxd" type="date" aria-label="Срок правки" title="Срок (необязательно)"><button type="button" id="v-fxadd">Создать</button></div>${CFG.fixTpl.length?`<div class="pre">${CFG.fixTpl.map(t=>`<button type="button" class="chip" data-ftpl="${esc(t)}">+ ${esc(t)}</button>`).join('')}</div>`:''}`;
 }
 const vr=()=>rows.find(x=>x.id===viewId);
 $('vbody').addEventListener('change',async e=>{
@@ -1027,7 +1098,15 @@ $('vbody').addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.
 $('vdlg').addEventListener('click',e=>{if(e.target===$('vdlg'))$('vdlg').close()});
 $('v-save').addEventListener('click',async()=>{if($('v-fx')&&$('v-fx').value.trim())await addViewFix();$('vdlg').close()});
 $('v-edit').addEventListener('click',()=>{const r=vr();if(!r)return;fromView=r.id;$('vdlg').close();open(r)});
-$('vbody').addEventListener('click',e=>{if(e.target.closest('#v-pay')){const r=vr();if(r)openPay(r)}});
+$('vbody').addEventListener('click',async e=>{if(e.target.closest('#v-pay')){const r=vr();if(r)openPay(r)}
+  const ft=e.target.closest('[data-ftpl]');if(ft){const r=vr();if(!r)return;const due=$('v-fxd').value;try{await put({...r,fixes:[...r.fixes,{id:uid(),text:ft.dataset.ftpl,d:ymd(new Date()),done:false,...(due?{due}:{})}]});toast('Правка добавлена')}catch(x){oops(x)}}
+  const mb=e.target.closest('[data-msg]');if(mb){const r=vr(),m=CFG.msgTpl[+mb.dataset.msg];if(!r||!m)return;const t=fillMsg(m.text,r);
+    try{await navigator.clipboard.writeText(t);toast('Сообщение скопировано — вставьте его в ВК или WhatsApp')}catch{prompt('Скопируйте сообщение:',t)}}
+});
+function fillMsg(t,r){const p=r.name.trim().split(/\s+/),du=r.steps.find(x=>x.pay&&!x.done&&x.d);
+  const M={'имя':p.length>1?p[1]:p[0],'ФИО':r.name,'долг':rub(debtOf(r)),'сумма':rub(r.price),'оплачено':rub(r.paid),'дата оплаты':du?fmt(du.d,false):'',  'срок':r.deadline?fmt(r.deadline,false):'','тип':kname(r.kind)};
+  const f=x=>x.replace(/\{([^}]+)\}/g,(m,k)=>k in M?M[k]:m);
+  return f(t.replace(/\[([^\]]*)\]/g,(m,inner)=>/\{([^}]+)\}/.test(inner)&&[...inner.matchAll(/\{([^}]+)\}/g)].some(x=>x[1] in M&&!M[x[1]])?'':inner))}
 $('dlg').addEventListener('close',()=>{if(fromView){const id=fromView;fromView=null;if(rows.some(r=>r.id===id))openView(id)}});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mode=b.dataset.m;render()}});
 
@@ -1103,6 +1182,63 @@ $('ff-rm').addEventListener('click',async()=>{
   try{await dropFolder(f.id);toast(`Папка «${f.name}» удалена, студенты в «Без папки»`)}catch(x){oops(x)}
 });
 $('ff-cancel').addEventListener('click',()=>$('fdlg').close());
+// ---------- окно настроек ----------
+let SD=null,cfTab='kinds';
+const CFT=[['kinds','Типы работ'],['statuses','Статусы'],['fixes','Шаблоны правок'],['msgs','Сообщения'],['folders','Папки'],['other','Прочее']];
+const cfList=()=>cfTab==='kinds'?SD.kinds:cfTab==='statuses'?SD.statuses:cfTab==='fixes'?SD.fixTpl:cfTab==='msgs'?SD.msgTpl:null;
+const cfBtns=(i,del=true)=>`<div class="cfb"><button type="button" data-cup="${i}" aria-label="Выше" title="Выше">↑</button><button type="button" data-cdn="${i}" aria-label="Ниже" title="Ниже">↓</button>${del?`<button type="button" data-cdel="${i}" aria-label="Удалить" title="Удалить">×</button>`:'<span style="width:40px"></span>'}</div>`;
+function renderCf(){
+  $('cftabs').innerHTML=CFT.map(([k,t])=>`<button type="button" class="chip" data-cft="${k}" aria-pressed="${cfTab===k}">${t}</button>`).join('');
+  const used=k=>rows.filter(r=>r.kind===k).length,useds=k=>rows.filter(r=>r.status===k).length;let h='';
+  if(cfTab==='kinds')h=`<p class="cfhelp">«Длинная работа» — в форме будет «Основной срок», как у диплома. Цена подставится сама при выборе типа (её можно изменить).</p>`+SD.kinds.map((k,i)=>`<div class="cfrow"><div class="cff"><input data-i="${i}" data-f="name" value="${esc(k.name)}" placeholder="Название" aria-label="Название типа"><input class="cfp" type="number" min="0" inputmode="numeric" data-i="${i}" data-f="price" value="${+k.price||''}" placeholder="Цена, ₽" aria-label="Цена по умолчанию"><label class="cfchk"><input type="checkbox" data-i="${i}" data-f="big"${k.big?' checked':''}>Длинная работа</label>${used(k.id)?`<span class="sm">студентов: ${used(k.id)}</span>`:''}</div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить тип работы</button>`;
+  if(cfTab==='statuses')h=`<p class="cfhelp">«В работе» и «Сдано» удалить нельзя: «Сдано» переносит студента в архив. Цвет — кружок слева.</p>`+SD.statuses.map((s,i)=>`<div class="cfrow"><div class="cff"><input type="color" data-i="${i}" data-f="color" value="${esc(s.color)}" aria-label="Цвет"><input data-i="${i}" data-f="name" value="${esc(s.name)}" placeholder="Название" aria-label="Название статуса">${useds(s.id)?`<span class="sm">студентов: ${useds(s.id)}</span>`:''}</div>${cfBtns(i,s.id!=='work'&&s.id!=='done')}</div>`).join('')+`<button type="button" data-cadd>+ Добавить статус</button>`;
+  if(cfTab==='fixes')h=`<p class="cfhelp">Частые правки. В окне студента и в форме они появятся кнопками — правка добавляется в одно нажатие.</p>`+SD.fixTpl.map((t,i)=>`<div class="cfrow"><div class="cff"><input data-i="${i}" value="${esc(t)}" placeholder="Текст правки" aria-label="Текст правки"></div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить шаблон</button>`;
+  if(cfTab==='msgs')h=`<p class="cfhelp">В окне студента нажмите на шаблон — сообщение скопируется с подставленными данными. Можно использовать: {имя} (второе слово ФИО), {ФИО}, {долг}, {сумма}, {оплачено}, {дата оплаты}, {срок}, {тип}. Часть в [квадратных скобках] пропадёт, если для неё нет данных — например, [ до {дата оплаты}] без назначенного срока оплаты.</p>`+SD.msgTpl.map((m,i)=>`<div class="cfrow"><div class="cff" style="flex-direction:column;align-items:stretch"><input data-i="${i}" data-f="name" value="${esc(m.name)}" placeholder="Название кнопки" aria-label="Название"><textarea data-i="${i}" data-f="text" rows="3" placeholder="Текст сообщения" aria-label="Текст">${esc(m.text)}</textarea></div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить шаблон сообщения</button>`;
+  if(cfTab==='folders')h=`<p class="cfhelp">Изменения в папках сохраняются сразу. Если удалить папку, студенты из неё перейдут в «Без папки».</p>`+(folders.length?folders.map((f,i)=>`<div class="cfrow"><div class="cff"><input data-fren="${esc(f.id)}" value="${esc(f.name)}" aria-label="Название папки"><span class="sm">студентов: ${rows.filter(r=>r.folder_id===f.id).length}</span></div><div class="cfb"><button type="button" data-fup="${i}" aria-label="Выше">↑</button><button type="button" data-fdn="${i}" aria-label="Ниже">↓</button><button type="button" data-fdel="${esc(f.id)}" aria-label="Удалить">×</button></div></div>`).join(''):'<div class="li none">Папок пока нет</div>')+($('mig').hidden?`<button type="button" data-fnew>+ Новая папка</button>`:'');
+  if(cfTab==='other')h=`<div class="cfo">
+    <label>Сколько дней считать срочным<select data-o="urgentDays">${[3,5,7,10,14].map(n=>`<option value="${n}"${+SD.urgentDays===n?' selected':''}>${n} дней</option>`).join('')}</select></label>
+    <label>Напоминать о резервной копии<select data-o="backupDays">${[[7,'раз в неделю'],[14,'раз в 2 недели'],[30,'раз в месяц'],[0,'никогда']].map(([n,t])=>`<option value="${n}"${+SD.backupDays===n?' selected':''}>${t}</option>`).join('')}</select></label>
+    <div><div style="font-size:13px;font-weight:600;margin-bottom:8px">Живой фон и искры</div><label class="cfchk"><input type="checkbox" data-a="pc"${SD.anim.pc?' checked':''}>на компьютере</label><label class="cfchk" style="margin-top:8px"><input type="checkbox" data-a="phone"${SD.anim.phone?' checked':''}>на телефоне (экономит батарею, если выключить)</label></div></div>`;
+  $('cfbody').innerHTML=h;
+}
+function openCf(){SD=cloneJ(CFG);cfTab='kinds';mOpen(false);
+  $('cfmig').hidden=hasSet;if(!hasSet)$('cfmig').innerHTML=`<b>Сейчас настройки сохраняются только в этом браузере.</b> Чтобы они были одинаковыми на телефоне и компьютере, один раз выполните этот текст в Supabase → «SQL Editor» → «Run», потом обновите страницу.<div class="code"><pre>${esc(V4SQL)}</pre><button type="button" class="sm" id="cpsql4">Скопировать</button></div>`;
+  renderCf();$('cfdlg').showModal();}
+$('x-set').addEventListener('click',openCf);
+$('cf-cancel').addEventListener('click',()=>$('cfdlg').close());
+$('cfdlg').addEventListener('click',async e=>{
+  if(e.target.id==='cpsql4'){try{await navigator.clipboard.writeText(V4SQL);toast('Скопировано')}catch{}return}
+  const t=e.target.closest('[data-cft]');if(t){cfTab=t.dataset.cft;renderCf();return}
+  const L=cfList();
+  if(e.target.closest('[data-cadd]')&&L){const nid=p=>p+Date.now().toString(36);
+    if(cfTab==='kinds')L.push({id:nid('k'),name:'',big:false,price:0});else if(cfTab==='statuses')L.splice(L.length-1,0,{id:nid('s'),name:'',color:'#9ec5ff'});else if(cfTab==='fixes')L.push('');else L.push({name:'',text:''});
+    renderCf();const ins=$('cfbody').querySelectorAll('input[data-f=name],.cff>input:not([data-f])');const target=cfTab==='statuses'?ins[ins.length-2]:ins[ins.length-1];target&&target.focus();return}
+  const up=e.target.closest('[data-cup]'),dn=e.target.closest('[data-cdn]'),del=e.target.closest('[data-cdel]');
+  if((up||dn)&&L){const i=+(up||dn).dataset[up?'cup':'cdn'],j=up?i-1:i+1;if(j>=0&&j<L.length){[L[i],L[j]]=[L[j],L[i]];renderCf()}return}
+  if(del&&L){const i=+del.dataset.cdel,it=L[i];
+    if(cfTab==='kinds'){const n=rows.filter(r=>r.kind===it.id).length;if(n&&!confirm(`У ${n} студ. этот тип работы. После удаления у них будет написано «Другое». Удалить?`))return}
+    if(cfTab==='statuses'){const n=rows.filter(r=>r.status===it.id).length;if(n&&!confirm(`У ${n} студ. этот статус. Они станут «В работе». Удалить?`))return}
+    L.splice(i,1);renderCf();return}
+  const fd=e.target.closest('[data-fdel]');if(fd){const f=folders.find(x=>x.id===fd.dataset.fdel);if(f&&confirm(`Удалить папку «${f.name}»? Студенты перейдут в «Без папки».`)){try{await dropFolder(f.id);renderCf();toast('Папка удалена')}catch(x){oops(x)}}return}
+  const fu=e.target.closest('[data-fup]'),fdn=e.target.closest('[data-fdn]');if(fu||fdn){const i=+(fu?fu.dataset.fup:fdn.dataset.fdn),j=fu?i-1:i+1;if(j<0||j>=folders.length)return;
+    const a={...folders[i],pos:j},b={...folders[j],pos:i};try{folders.forEach((f,k)=>f.pos=k);await putFolder({...a});await putFolder({...b});folders.sort((x,y)=>x.pos-y.pos);renderCf()}catch(x){oops(x)}return}
+  if(e.target.closest('[data-fnew]')){fromForm=false;openFolder();$('fdlg').addEventListener('close',()=>setTimeout(()=>{if($('cfdlg').open)renderCf()},300),{once:true})}
+});
+$('cfdlg').addEventListener('input',e=>{const el=e.target,L=cfList();
+  if(el.dataset.o){SD[el.dataset.o]=+el.value;return}
+  if(el.dataset.a){SD.anim[el.dataset.a]=el.checked;return}
+  if(el.dataset.i!==undefined&&L){const i=+el.dataset.i,f=el.dataset.f;if(cfTab==='fixes')L[i]=el.value;else L[i][f]=f==='big'?el.checked:f==='price'?(+el.value||0):el.value}});
+$('cfdlg').addEventListener('change',async e=>{const el=e.target;
+  if(el.dataset.fren){const f=folders.find(x=>x.id===el.dataset.fren),n=el.value.trim();if(f&&n&&n!==f.name){try{await putFolder({...f,name:n});toast('Папка переименована')}catch(x){oops(x)}}}});
+$('cffrm').addEventListener('submit',async e=>{e.preventDefault();
+  SD.kinds=SD.kinds.filter(k=>k.name.trim()).map(k=>({...k,name:k.name.trim()}));
+  SD.statuses=SD.statuses.filter(s=>s.name.trim()||s.id==='work'||s.id==='done').map(s=>({...s,name:s.name.trim()||(s.id==='work'?'В работе':'Сдано')}));
+  const di=SD.statuses.findIndex(s=>s.id==='done');if(di>-1&&di!==SD.statuses.length-1)SD.statuses.push(SD.statuses.splice(di,1)[0]);
+  SD.fixTpl=SD.fixTpl.map(t=>t.trim()).filter(Boolean);SD.msgTpl=SD.msgTpl.filter(m=>m.name.trim()&&m.text.trim());
+  $('cf-save').disabled=true;
+  try{await saveSettings(SD);rows=rows.map(clean);render();$('cfdlg').close();toast(hasSet?'Настройки сохранены':'Настройки сохранены в этом браузере')}catch(x){oops(x)}
+  $('cf-save').disabled=false});
+
 $('undo').addEventListener('click',async()=>{const f=last;$('toast').hidden=true;last=null;if(f)try{await f()}catch(x){oops(x)}});
 
 // ---------- выгрузка и резервная копия ----------
@@ -1118,7 +1254,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mpan').hidden){
 $('x-csv').addEventListener('click',()=>{
   const head=['ФИО','Тип работы','Папка','Группа','Контакт','Тема','Статус','Срок','Стоимость','Оплачено','Долг','Открытых правок','Ближайший этап','Заметки'];
   const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
-  const lines=[head,...rows.map(r=>[r.name,KN[r.kind]||'',fname(r.folder_id),r.grp,r.contact,r.topic,SN[r.status][1],r.deadline||'',r.price,r.paid,Math.max(0,r.price-r.paid),openFixes(r),(e=>e?e.text+' '+e.d:'')(nextEv(r)),r.note])].map(l=>l.map(q).join(';'));
+  const lines=[head,...rows.map(r=>[r.name,kname(r.kind),fname(r.folder_id),r.grp,r.contact,r.topic,SN[r.status][1],r.deadline||'',r.price,r.paid,Math.max(0,r.price-r.paid),openFixes(r),(e=>e?e.text+' '+e.d:'')(nextEv(r)),r.note])].map(l=>l.map(q).join(';'));
   download(`студенты-${ymd(new Date())}.csv`,'﻿'+lines.join('\r\n'),'text/csv;charset=utf-8');
 });
 $('x-json').addEventListener('click',()=>{try{localStorage.setItem('lastBackup',String(Date.now()))}catch{}},true);
@@ -1205,7 +1341,8 @@ const M={x:innerWidth*.7,y:innerHeight*.3,tx:innerWidth*.7,ty:innerHeight*.3,act
 const N=Math.round(Math.min(110,innerWidth/12));
 const P=[...Array(N)].map(()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:0,vy:0,r:Math.random()*1.6+.3,s:Math.random()*.25+.05,t:Math.random()*6.28,h:Math.random()<.7}));
 function blob(x,y,r,c){const gr=ctx.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,c);gr.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gr;ctx.fillRect(x-r,y-r,r*2,r*2)}
-function frame(t){t/=1000;
+let animOn=true;window.__animStart=()=>{if(!animOn){animOn=true;requestAnimationFrame(frame)}};
+function frame(t){if(window.ANIM_OFF){ctx.clearRect(0,0,W,H);animOn=false;return}t/=1000;
  if(!FINE||performance.now()-M.last>4000){ // без курсора свет гуляет сам
   M.tx=W*(.55+.3*Math.sin(t*.23))+W*.1*Math.sin(t*.61);M.ty=H*(.35+.22*Math.sin(t*.17+1))}
  M.x+=(M.tx-M.x)*.06;M.y+=(M.ty-M.y)*.06;
