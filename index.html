@@ -37,7 +37,7 @@ input::placeholder,textarea::placeholder{color:#7f8aa3}
 select option{background:#0e1c3d;color:var(--ink)}
 
 /* шапка */
-.hero{position:relative;overflow:hidden;border-bottom:1px solid rgba(217,180,106,.12)}
+.hero{position:relative;z-index:5;border-bottom:1px solid rgba(217,180,106,.12)}
 .hero .art{position:absolute;right:0;top:0;height:min(100%,320px);width:min(64%,900px);background:url(hero.jpg) right center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%),linear-gradient(180deg,#000 62%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 38%),linear-gradient(180deg,#000 62%,transparent);mask-composite:intersect}
 .top{position:relative;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;min-height:150px}
 .brand{display:flex;align-items:center;gap:clamp(14px,2.4vw,28px)}
@@ -109,6 +109,19 @@ tbody tr:last-child td{border-bottom:0}
 .empty h2{position:relative;font-variant-numeric:lining-nums;margin:0 0 6px;font-size:clamp(22px,2.6vw,30px)}
 .empty p{position:relative;color:#c9d0de;margin:0 0 20px}
 .row{position:relative;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.acts{display:flex;gap:10px;align-items:center}
+.menu{position:relative}
+#mbtn{display:inline-flex;align-items:center;gap:8px;min-height:46px;background:rgba(11,22,48,.85);border-color:rgba(217,180,106,.45);color:#f0d595}
+#mbtn[aria-expanded="true"]{background:rgba(217,180,106,.14)}
+.mpan{position:absolute;right:0;top:calc(100% + 8px);z-index:50;width:min(290px,calc(100vw - 32px));display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:16px;background:#0e1c3c;border:1px solid rgba(217,180,106,.35);box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.mpan[hidden]{display:none}
+.mpan button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;justify-content:flex-start;font-size:15px;font-weight:500;background:transparent;border-color:transparent;text-align:left}
+.mpan button:hover,.mpan button:focus-visible{background:rgba(217,180,106,.1);border-color:rgba(217,180,106,.25)}
+.mpan .mout{margin-top:4px;border-top:1px solid var(--line);border-radius:0 0 10px 10px;color:#f2a7a0}
+.mwho{display:flex;gap:10px;align-items:center;padding:4px 8px 10px;border-bottom:1px solid var(--line);margin-bottom:4px;font-size:14px;color:#e6eaf2;word-break:break-all}
+.mwho svg{width:22px;height:18px;flex:none}
+.mwho small{display:block;font-size:12px;color:#9aa5bb}
+@media(max-width:700px){.acts{width:100%}.acts #add{flex:1}#mbtn .ml{display:none}#mbtn{min-width:52px;justify-content:center}}
 .foot{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;margin-top:22px;font-size:14px;color:#c9d0de}
 .foot>span{display:inline-flex;align-items:center;gap:12px}
 .foot>span svg{width:26px;height:20px;flex:none}
@@ -155,6 +168,43 @@ label{display:grid;gap:5px;font-size:14px;color:#c9d0de;font-weight:500}
 .del{color:var(--acc2)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#f3ecdc;color:#0b1630;padding:8px 8px 8px 18px;border-radius:14px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.5);max-width:calc(100vw - 32px);min-height:52px;z-index:10;font-weight:500}
 .toast button{min-height:36px;background:transparent;color:#0b1630;border-color:#0b1630}
+.tabs{display:flex;gap:0;margin:0 0 12px;border-bottom:1px solid var(--line2)}
+.tab{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;padding:0 18px;min-height:46px;font-family:var(--serif);font-size:18px;color:var(--mut)}
+.tab span{font-family:Manrope,system-ui,sans-serif;font-size:13px;margin-left:6px;opacity:.8}
+.tab[aria-pressed=true]{color:var(--gold2);border-bottom-color:var(--gold)}
+.hint{padding:12px 16px;border-top:1px solid var(--line2);color:var(--mut);font-size:14px}
+.hint button{min-height:32px;padding:0 10px;font-size:13px;margin-left:8px}
+.mob,.chev{display:none}
+dialog.view{width:min(680px,calc(100vw - 24px))}
+.vh{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:10px 12px 0;pointer-events:none}
+.vx{pointer-events:auto;width:44px;padding:0;border-radius:50%;font-size:24px;line-height:1;background:rgba(10,20,46,.85)}
+.vw{padding:0 24px 24px;margin-top:-34px}
+.vhead{display:flex;gap:16px;align-items:center;padding-right:48px}
+.vhead h2{margin:0;font-size:clamp(22px,4vw,28px);line-height:1.15}
+.av.big{width:64px;height:64px;font-size:22px}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.vbox{background:rgba(6,13,30,.35);border:1px solid var(--line2);border-radius:12px;padding:10px 14px}
+.vbox .lb{font-size:13px;color:var(--gold);margin-bottom:2px}
+.vbox select{min-height:38px;padding:4px 10px}
+.vbox.w{grid-column:1/-1}
+.pbar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:4px 0 10px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,#c8984a,#f4d998);border-radius:99px}
+@media(max-width:700px){
+  dialog#dlg,dialog.view{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;border:0}
+  .vw{padding:0 16px 24px}
+  .vgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .stack td:not(:first-child){display:none!important}
+  .stack td:first-child{padding:0!important}
+  .stack td:first-child::before{display:none}
+  .stack td:first-child .ct,.stack td:first-child .tag,.stack td:first-child .qa{display:none}
+  .stack tr{padding:12px 14px}
+  .who{align-items:center}
+  .who>div{flex:1}
+  .mob{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13px;margin-top:3px;color:var(--mut)}
+  .mob b{font-weight:700}
+  .chev{display:block;color:var(--gold);font-size:26px;line-height:1;flex:none}
+  .tab{padding:0 12px;font-size:17px}
+}
 @media(max-width:700px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:12px 16px;border-bottom:1px solid var(--line2)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--gold);font-size:13px}.stack td:empty{display:none}.stack td.num{text-align:start}.num .qa{justify-content:flex-start}}
 @media(prefers-reduced-motion:no-preference){button,.fi{transition:border-color .15s,background .15s}}
 </style>
@@ -225,12 +275,24 @@ label{display:grid;gap:5px;font-size:14px;color:#c9d0de;font-weight:500}
   <div class="top">
     <div class="brand"><img class="emb" src="emblem.jpg" alt="" onerror="this.onerror=null;this.src='emblem.png';this.classList.add('flat')"><span class="div"></span>
       <div><h1>Учёт студентов</h1><p class="tag2">Консультации студентов уголовного профиля</p><p class="sub" id="sub">Загрузка…</p></div></div>
-    <button class="gold" id="add"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить студента</button>
+    <div class="acts">
+      <button class="gold" id="add"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить студента</button>
+      <div class="menu">
+        <button id="mbtn" aria-haspopup="true" aria-expanded="false" aria-controls="mpan" title="Меню"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="ml">Меню</span></button>
+        <div class="mpan" id="mpan" hidden>
+          <div class="mwho"><svg aria-hidden="true"><use href="#i-mail"/></svg><span><small>Вы вошли как</small><span id="who"></span></span></div>
+          <button id="x-csv"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Скачать для Excel</button>
+          <button id="x-json"><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg>Резервная копия</button>
+          <button id="x-imp"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Загрузить из копии</button>
+          <button id="out" class="mout"><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg>Выйти</button>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="kpis">
     <div class="kpi"><b id="k1">0</b><span>Студентов в работе</span><svg aria-hidden="true"><use href="#i-users"/></svg></div>
     <div class="kpi hot"><b id="k2">0</b><span>Срок прошёл или ≤ 7 дней</span><svg aria-hidden="true"><use href="#i-clock"/></svg></div>
-    <div class="kpi"><b id="k3">0 ₽</b><span>Получено оплат</span><svg aria-hidden="true"><use href="#i-card"/></svg></div>
+    <div class="kpi"><b id="k3">0 ₽</b><span>Получено оплат (всего)</span><svg aria-hidden="true"><use href="#i-card"/></svg></div>
     <div class="kpi hot"><b id="k4">0 ₽</b><span>Ожидается доплат</span><svg aria-hidden="true"><use href="#i-coins"/></svg></div>
   </div>
 </div></header>
@@ -247,17 +309,9 @@ label{display:grid;gap:5px;font-size:14px;color:#c9d0de;font-weight:500}
           <option value="created">Сначала новые</option>
         </select>
       </div>
+      <div class="tabs" id="tabs" role="tablist"></div>
       <div class="chips" id="chips"></div>
       <div class="tbl" id="box"></div>
-  <div class="foot">
-    <span><svg aria-hidden="true"><use href="#i-mail"/></svg><span id="who"></span></span>
-    <div>
-      <button id="x-csv"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Скачать для Excel</button>
-      <button id="x-json"><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg>Резервная копия</button>
-      <button id="x-imp"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Загрузить из копии</button>
-      <button id="out"><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg>Выйти</button>
-    </div>
-  </div>
   <input type="file" id="imp" accept=".json,application/json" hidden>
 </div></main>
 </div>
@@ -298,6 +352,12 @@ label{display:grid;gap:5px;font-size:14px;color:#c9d0de;font-weight:500}
     <div><button type="button" id="cancel">Отмена</button><button type="submit" class="pri" id="save">Сохранить</button></div>
   </div>
 </form></dialog>
+
+<!-- окно студента -->
+<dialog id="vdlg" class="view"><div class="vh"><button type="button" class="vx" id="v-close" aria-label="Закрыть">×</button></div>
+  <div class="vw"><div id="vbody"></div>
+  <div class="acts"><button type="button" id="v-edit">Изменить</button><button type="button" class="pri" id="v-pay">+ Оплата</button></div></div>
+</dialog>
 
 <!-- быстрая оплата -->
 <dialog id="pdlg" class="small"><form id="pfrm" method="dialog">
@@ -359,6 +419,7 @@ const ICON={
   pay:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
 };
 
+let mode='cur',viewId=null,fromView=null;
 let sb=null,user=null,rows=[],folders=[],filter='all',folder='all',editing=null,draft=null,last=null,tt=null,loaded=false,signup=false,payFor=null,fEdit=null;
 
 function show(v){for(const k of ['setup','login','app'])$('v-'+k).hidden=k!==v}
@@ -406,6 +467,8 @@ function clean(r){
   return o;
 }
 const openFixes=r=>r.fixes.filter(x=>!x.done).length;
+const isArc=r=>r.status==='done';
+const inMode=r=>mode==='arc'?isArc(r):!isArc(r);
 async function load(){
   const all=async t=>{let out=[];for(let i=0;;i+=1000){const r=await sb.from(t).select('*').order('id').range(i,i+999);if(r.error)return{data:null,error:r.error};out=out.concat(r.data);if(r.data.length<1000)return{data:out,error:null}}};
   const [s,f]=await Promise.all([all('students'),all('folders')]);
@@ -422,12 +485,12 @@ async function put(r){
   const row=clean(r);
   const {error}=await sb.from('students').upsert({...row});
   if(error)throw error;
-  const i=rows.findIndex(x=>x.id===row.id);if(i<0)rows.push(row);else rows[i]=row;render();
+  const i=rows.findIndex(x=>x.id===row.id);if(i<0)rows.push(row);else rows[i]=row;render();if(viewId===row.id&&$('vdlg').open)renderView();
 }
 async function drop(id){
   const {error}=await sb.from('students').delete().eq('id',id);
   if(error)throw error;
-  rows=rows.filter(r=>r.id!==id);render();
+  rows=rows.filter(r=>r.id!==id);render();if(viewId===id&&$('vdlg').open)$('vdlg').close();
 }
 async function putFolder(f){
   const {error}=await sb.from('folders').upsert(f);if(error)throw error;
@@ -446,10 +509,11 @@ $('f-status').innerHTML=ST.map(s=>`<option value="${s[0]}">${s[1]}</option>`).jo
 const inFolder=r=>folder==='all'||(folder==='none'?!r.folder_id||!folders.some(f=>f.id===r.folder_id):r.folder_id===folder);
 const fname=id=>folders.find(f=>f.id===id)?.name||'';
 function renderFolders(){
-  const cnt=id=>rows.filter(r=>r.folder_id===id).length;
-  const none=rows.filter(r=>!r.folder_id||!folders.some(f=>f.id===r.folder_id)).length;
+  const mr=rows.filter(inMode);
+  const cnt=id=>mr.filter(r=>r.folder_id===id).length;
+  const none=mr.filter(r=>!r.folder_id||!folders.some(f=>f.id===r.folder_id)).length;
   const it=(id,name,c,edit)=>`<div class="fi${folder===id?' on':''}"><button data-folder="${esc(id)}" aria-pressed="${folder===id}"><span>${esc(name)}</span><span class="c">${c}</span></button>${edit?`<button class="ed" data-fedit="${esc(id)}" aria-label="Изменить папку ${esc(name)}">···</button>`:''}</div>`;
-  $('folders').innerHTML=it('all','Все студенты',rows.length,false)+folders.map(f=>it(f.id,f.name,cnt(f.id),true)).join('')+(folders.length&&none?it('none','Без папки',none,false):'');
+  $('folders').innerHTML=it('all','Все студенты',mr.length,false)+folders.map(f=>it(f.id,f.name,cnt(f.id),true)).join('')+(folders.length&&none?it('none','Без папки',none,false):'');
 }
 function render(){
   renderFolders();
@@ -460,18 +524,29 @@ function render(){
   $('k3').textContent=rub(scope.reduce((s,r)=>s+r.paid,0));
   $('k4').textContent=rub(scope.reduce((s,r)=>s+Math.max(0,r.price-r.paid),0));
   const fl=folder==='all'?'':folder==='none'?'Без папки · ':fname(folder)+' · ';
-  $('sub').textContent=!loaded?'Загрузка…':rows.length?`${fl}${scope.length} из ${rows.length} · нажмите на строку, чтобы открыть карточку`:'Список пока пуст';
-  const n=k=>k==='all'?scope.length:scope.filter(r=>r.status===k).length;
-  $('chips').innerHTML=[["all","Все"],...ST].map(s=>`<button class="chip" data-f="${s[0]}" aria-pressed="${filter===s[0]}">${s[1]} · ${n(s[0])}</button>`).join('');
+  const cur=scope.filter(r=>!isArc(r)),arc=scope.filter(isArc),ls=mode==='arc'?arc:cur;
+  $('sub').textContent=!loaded?'Загрузка…':rows.length?`${fl}в работе ${cur.length} · в архиве ${arc.length} · нажмите на студента, чтобы открыть`:'Список пока пуст';
+  $('tabs').innerHTML=`<button class="tab" data-m="cur" aria-pressed="${mode==='cur'}">В работе<span>${cur.length}</span></button><button class="tab" data-m="arc" aria-pressed="${mode==='arc'}">Архив<span>${arc.length}</span></button>`;
+  if(mode==='arc'||filter==='done')filter='all';
+  const n=k=>k==='all'?cur.length:cur.filter(r=>r.status===k).length;
+  $('chips').hidden=mode==='arc';
+  $('chips').innerHTML=[["all","Все"],...ST.filter(s=>s[0]!=='done')].map(s=>`<button class="chip" data-f="${s[0]}" aria-pressed="${filter===s[0]}">${s[1]} · ${n(s[0])}</button>`).join('');
   const q=$('q').value.trim().toLowerCase();
-  const v=scope.filter(r=>(filter==='all'||r.status===filter)&&(!q||[r.name,r.grp,r.topic,r.contact,r.note,...r.fixes.map(x=>x.text)].join(' ').toLowerCase().includes(q)));
+  const hit=r=>!q||[r.name,r.grp,r.topic,r.contact,r.note,...r.fixes.map(x=>x.text)].join(' ').toLowerCase().includes(q);
+  const v=ls.filter(r=>(filter==='all'||r.status===filter)&&hit(r));
+  const other=q?(mode==='arc'?cur:arc).filter(hit).length:0;
+  const hint=other?`<div class="hint">Ещё ${other} ${mode==='arc'?'в работе':'в архиве'}<button data-m="${mode==='arc'?'cur':'arc'}">Показать</button></div>`:'';
   const s=$('sort').value;
   v.sort(s==='name'?(a,b)=>a.name.localeCompare(b.name,'ru'):s==='debt'?(a,b)=>(b.price-b.paid)-(a.price-a.paid):s==='fixes'?(a,b)=>openFixes(b)-openFixes(a):s==='created'?(a,b)=>b.created-a.created:(a,b)=>(a.deadline||'9999').localeCompare(b.deadline||'9999'));
+  if(!ls.length&&rows.length&&loaded&&!(mode==='cur'&&!scope.length)){
+    $('box').innerHTML=mode==='arc'?`<div class="empty">${ART}<h2>Архив пуст</h2><p>Сюда автоматически попадают студенты со статусом «Сдано». Все их оплаты и правки сохраняются.</p></div>${hint}`:`<div class="empty">${ART}<h2>Все студенты в архиве</h2><p>Текущих работ нет. Завершённые — во вкладке «Архив».</p><div class="row"><button class="pri" data-a="add">+ Добавить студента</button></div></div>${hint}`;
+    return;
+  }
   if(!scope.length){
     $('box').innerHTML=!loaded?`<div class="empty"><p>Загружаю данные…</p></div>`:rows.length?`<div class="empty">${ART}<h2>В этой папке пусто</h2><p>Добавьте студента сюда или перенесите в папку из его карточки.</p><div class="row"><button class="pri" data-a="add">+ Добавить студента</button></div></div>`:`<div class="empty">${ART}<h2>Добавьте первого студента</h2><p>ФИО, тема, срок и оплата — всё в одной строке.</p><div class="row"><button class="pri" data-a="add">+ Добавить студента</button></div></div>`;
     return;
   }
-  if(!v.length){$('box').innerHTML=`<div class="empty"><p>Ничего не найдено</p></div>`;return}
+  if(!v.length){$('box').innerHTML=`<div class="empty"><p>Ничего не найдено</p></div>${hint}`;return}
   $('box').innerHTML=`<table class="stack"><thead><tr><th>Студент</th><th>Тема и правки</th><th>Статус</th><th>Срок</th><th class="num">Оплата</th></tr></thead><tbody>${v.map(r=>{
     const st=SN[r.status],d=days(r.deadline),done=r.status==='done';
     const dl=r.deadline?`<div>${esc(fmt(r.deadline))}</div>`+(done?'':d<0?`<div class="late">просрочен на ${-d} дн.</div>`:d===0?`<div class="late">сегодня</div>`:d<=7?`<div class="soon">через ${d} дн.</div>`:`<div class="sm">через ${d} дн.</div>`):'—';
@@ -482,7 +557,8 @@ function render(){
       +(debt||!r.price?`<div class="qa"><button data-pay="${esc(r.id)}">${ICON.pay}Оплата</button></div>`:'');
     const ln=links(r.contact);
     const tag=folder==='all'&&r.folder_id&&fname(r.folder_id)?`<span class="tag">${esc(fname(r.folder_id))}</span>`:'';
-    return `<tr data-id="${esc(r.id)}" tabindex="0"><td><div class="who"><span class="av" aria-hidden="true">${esc(ini(r.name))}</span><div><div class="nm">${esc(r.name)}</div><div class="sm ct">${esc([r.grp,shortC(r.contact)].filter(Boolean).join(' · '))}</div>${tag}${ln?`<div class="qa">${ln}</div>`:''}</div></div></td><td>${esc(r.topic)||'—'}${of?`<div class="fx">открытых правок: ${of}</div>`:r.fixes.length?`<div class="sm">правки исправлены</div>`:''}${r.note?`<div class="sm">${esc(r.note)}</div>`:''}</td><td><select class="qs" data-st="${esc(r.id)}" style="color:${st[2]}" aria-label="Статус ${esc(r.name)}">${ST.map(s=>`<option value="${s[0]}"${s[0]===r.status?' selected':''}>${s[1]}</option>`).join('')}</select></td><td>${dl}</td><td class="num">${pay}</td></tr>`}).join('')}</tbody></table>`;
+    const mob=`<div class="mob"><b style="color:${st[2]}">${st[1]}</b>`+(r.deadline&&!done?(d<0?`<span class="late">просрочен ${-d} дн.</span>`:d<=7?`<span class="soon">${d?'через '+d+' дн.':'сегодня'}</span>`:`<span>до ${esc(fmt(r.deadline,false))}</span>`):'')+(debt?`<span class="debt">долг ${esc(rub(debt))}</span>`:r.price?`<span class="paid">оплачено</span>`:'')+(of?`<span class="fx">правок ${of}</span>`:'')+`</div>`;
+    return `<tr data-id="${esc(r.id)}" tabindex="0"><td><div class="who"><span class="av" aria-hidden="true">${esc(ini(r.name))}</span><div><div class="nm">${esc(r.name)}</div>${mob}<div class="sm ct">${esc([r.grp,shortC(r.contact)].filter(Boolean).join(' · '))}</div>${tag}${ln?`<div class="qa">${ln}</div>`:''}</div><span class="chev" aria-hidden="true">›</span></div></td><td>${esc(r.topic)||'—'}${of?`<div class="fx">открытых правок: ${of}</div>`:r.fixes.length?`<div class="sm">правки исправлены</div>`:''}${r.note?`<div class="sm">${esc(r.note)}</div>`:''}</td><td><select class="qs" data-st="${esc(r.id)}" style="color:${st[2]}" aria-label="Статус ${esc(r.name)}">${ST.map(s=>`<option value="${s[0]}"${s[0]===r.status?' selected':''}>${s[1]}</option>`).join('')}</select></td><td>${dl}</td><td class="num">${pay}</td></tr>`}).join('')}</tbody></table>${hint}`;
 }
 
 // ---------- карточка ----------
@@ -499,7 +575,7 @@ function renderDraft(){
 function open(r){
   editing=r||null;
   draft={payments:(r?.payments||[]).map(x=>({...x})),fixes:(r?.fixes||[]).map(x=>({...x}))};
-  $('dt').textContent=r?'Карточка студента':'Новый студент';
+  $('dt').textContent=r?'Изменить данные':'Новый студент';
   $('rm').hidden=!r;
   for(const k of F)$('f-'+k).value=r?(r[k]??''):(k==='status'?'new':'');
   $('f-folder').innerHTML='<option value="">Без папки</option>'+folders.map(f=>`<option value="${esc(f.id)}">${esc(f.name)}</option>`).join('');
@@ -537,12 +613,56 @@ $('frm').addEventListener('submit',async e=>{
 $('rm').addEventListener('click',async()=>{const r=editing;$('dlg').close();try{await drop(r.id);toast(`«${r.name}» удалён`,()=>put(r))}catch(x){oops(x)}});
 $('cancel').addEventListener('click',()=>$('dlg').close());
 
+// ---------- окно студента ----------
+function openView(id){viewId=id;renderView();if(!$('vdlg').open)$('vdlg').showModal();$('vdlg').scrollTop=0}
+function renderView(){
+  const r=rows.find(x=>x.id===viewId);if(!r){$('vdlg').close();return}
+  const st=SN[r.status],d=days(r.deadline),done=r.status==='done',debt=Math.max(0,r.price-r.paid),of=openFixes(r);
+  const ln=links(r.contact);
+  const dl=r.deadline?`${esc(fmt(r.deadline))}`+(done?'':d<0?`<div class="late">просрочен на ${-d} дн.</div>`:d===0?`<div class="late">сегодня</div>`:d<=7?`<div class="soon">через ${d} дн.</div>`:`<div class="sm">через ${d} дн.</div>`):'<span class="sm">не указан</span>';
+  const pct=r.price?Math.min(100,Math.round(r.paid/r.price*100)):0;
+  const pays=[...r.payments].sort((a,b)=>(b.d||'').localeCompare(a.d||''));
+  const fx=[...r.fixes].sort((a,b)=>a.done-b.done);
+  $('vbody').innerHTML=`<div class="vhead"><span class="av big" aria-hidden="true">${esc(ini(r.name))}</span><div><h2>${esc(r.name)}</h2><div class="sm">${esc([r.grp,fname(r.folder_id)].filter(Boolean).join(' · '))||'&nbsp;'}</div></div></div>
+  ${ln?`<div class="qa" style="margin-top:14px">${ln}</div>`:''}
+  <div class="vgrid">
+    <div class="vbox"><div class="lb">Статус</div><select id="v-st" style="color:${st[2]}" aria-label="Статус">${ST.map(s=>`<option value="${s[0]}"${s[0]===r.status?' selected':''}>${s[1]}</option>`).join('')}</select></div>
+    <div class="vbox"><div class="lb">Срок сдачи</div>${dl}</div>
+    ${r.contact?`<div class="vbox w"><div class="lb">Контакт</div><div class="ct">${esc(r.contact)}</div></div>`:''}
+    <div class="vbox w"><div class="lb">Тема</div>${esc(r.topic)||'<span class="sm">не указана</span>'}</div>
+    ${r.note?`<div class="vbox w"><div class="lb">Заметки</div><div style="white-space:pre-wrap">${esc(r.note)}</div></div>`:''}
+  </div>
+  <h3>Оплаты <span>${r.price?`${esc(rub(r.paid))} из ${esc(rub(r.price))}`:esc(rub(r.paid))}</span></h3>
+  ${r.price?`<div class="pbar"><i style="width:${pct}%"></i></div><div class="sm" style="margin:-4px 0 10px">${debt?`<span class="debt">долг ${esc(rub(debt))}</span>`:'<span class="paid">оплачено полностью</span>'}</div>`:''}
+  <div class="list">${pays.length?pays.map(x=>`<div class="li"><span class="pd">${x.d?esc(fmt(x.d)):'без даты'}</span><span><b>${esc(rub(x.sum))}</b>${x.note?` <span class="sm">· ${esc(x.note)}</span>`:''}</span><span></span></div>`).join(''):'<div class="li none">Оплат пока нет</div>'}</div>
+  <h3>Правки и замечания <span>${r.fixes.length?`открыто ${of} из ${r.fixes.length}`:''}</span></h3>
+  <div class="list">${fx.length?fx.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-vx="${esc(x.id)}"${x.done?' checked':''} aria-label="Исправлено"><span><span class="t">${esc(x.text)}</span>${x.d?`<div class="d">${esc(fmt(x.d))}</div>`:''}</span><span></span></div>`).join(''):'<div class="li none">Правок нет</div>'}</div>
+  <div class="addf"><input id="v-fx" placeholder="Новая правка" aria-label="Новая правка" autocomplete="off"><button type="button" id="v-fxadd">+ Правка</button></div>`;
+}
+const vr=()=>rows.find(x=>x.id===viewId);
+$('vbody').addEventListener('change',async e=>{
+  const r=vr();if(!r)return;
+  if(e.target.id==='v-st'){const prev={...r},v=e.target.value;try{await put({...r,status:v});toast(v==='done'?`«${r.name}» перенесён в архив`:prev.status==='done'?`«${r.name}» снова в работе`:`Статус: ${SN[v][1]}`,()=>put(prev))}catch(x){oops(x);renderView()}return}
+  const c=e.target.closest('[data-vx]');if(c){try{await put({...r,fixes:r.fixes.map(x=>x.id===c.dataset.vx?{...x,done:c.checked}:x)})}catch(x){oops(x);renderView()}}
+});
+async function addViewFix(){
+  const r=vr(),i=$('v-fx');const t=i&&i.value.trim();if(!r||!t){i&&i.focus();return}
+  try{await put({...r,fixes:[...r.fixes,{id:uid(),text:t,d:ymd(new Date()),done:false}]});toast('Правка добавлена');$('v-fx')?.focus()}catch(x){oops(x)}
+}
+$('vbody').addEventListener('click',e=>{if(e.target.id==='v-fxadd')addViewFix()});
+$('vbody').addEventListener('keydown',e=>{if(e.target.id==='v-fx'&&e.key==='Enter'){e.preventDefault();addViewFix()}});
+$('v-close').addEventListener('click',()=>$('vdlg').close());
+$('v-edit').addEventListener('click',()=>{const r=vr();if(!r)return;fromView=r.id;$('vdlg').close();open(r)});
+$('v-pay').addEventListener('click',()=>{const r=vr();if(r)openPay(r)});
+$('dlg').addEventListener('close',()=>{if(fromView){const id=fromView;fromView=null;if(rows.some(r=>r.id===id))openView(id)}});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mode=b.dataset.m;render()}});
+
 // ---------- быстрые действия в строке ----------
 $('box').addEventListener('change',async e=>{
   const s=e.target.closest('[data-st]');if(!s)return;
   const r=rows.find(x=>x.id===s.dataset.st);if(!r)return;
   const prev={...r};
-  try{await put({...r,status:s.value});toast(`«${r.name}»: ${SN[s.value][1]}`,()=>put(prev))}catch(x){oops(x);render()}
+  try{await put({...r,status:s.value});toast(s.value==='done'?`«${r.name}» перенесён в архив`:prev.status==='done'?`«${r.name}» снова в работе`:`«${r.name}»: ${SN[s.value][1]}`,()=>put(prev))}catch(x){oops(x);render()}
 });
 function openPay(r){
   payFor=r;$('pq-who').textContent=r.name+(r.price?` · долг ${rub(Math.max(0,r.price-r.paid))}`:'');
@@ -559,11 +679,12 @@ $('pq-cancel').addEventListener('click',()=>$('pdlg').close());
 
 $('box').addEventListener('click',e=>{
   if(e.target.closest('[data-a=add]'))return open();
+  const mb=e.target.closest('[data-m]');if(mb){mode=mb.dataset.m;render();return}
   const pb=e.target.closest('[data-pay]');if(pb){openPay(rows.find(r=>r.id===pb.dataset.pay));return}
   if(e.target.closest('a,select,button'))return;
-  const tr=e.target.closest('tr[data-id]');if(tr)open(rows.find(r=>r.id===tr.dataset.id));
+  const tr=e.target.closest('tr[data-id]');if(tr)openView(tr.dataset.id);
 });
-$('box').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr[data-id]'))open(rows.find(r=>r.id===e.target.dataset.id))});
+$('box').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr[data-id]'))openView(e.target.dataset.id)});
 $('add').addEventListener('click',()=>open());
 $('q').addEventListener('input',render);
 $('sort').addEventListener('change',render);
@@ -600,6 +721,11 @@ function download(name,text,type){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;
   document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
 }
+const mOpen=o=>{$('mpan').hidden=!o;$('mbtn').setAttribute('aria-expanded',o)};
+$('mbtn').addEventListener('click',e=>{e.stopPropagation();mOpen($('mpan').hidden)});
+$('mpan').addEventListener('click',e=>{if(e.target.closest('button'))mOpen(false)});
+document.addEventListener('click',e=>{if(!e.target.closest('.menu'))mOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mpan').hidden){mOpen(false);$('mbtn').focus()}});
 $('x-csv').addEventListener('click',()=>{
   const head=['ФИО','Папка','Группа','Контакт','Тема','Статус','Срок','Стоимость','Оплачено','Долг','Открытых правок','Заметки'];
   const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
@@ -652,7 +778,7 @@ function enter(session){
   if(u&&user&&u.id===user.id)return;
   user=u;
   if(!u){rows=[];folders=[];loaded=false;show('login');return}
-  $('who').textContent='Вы вошли как: '+u.email;
+  $('who').textContent=u.email;
   show('app');render();load();
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&!document.querySelector('dialog[open]'))load()});
