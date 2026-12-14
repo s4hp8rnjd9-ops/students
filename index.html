@@ -560,7 +560,7 @@ tbody tr:hover .av{box-shadow:0 0 0 2px rgba(240,213,149,.7),0 0 22px rgba(240,2
   <div class="adds">
     <input id="x-text" placeholder="Например: переписать введение, добавить 5 источников" aria-label="Новая правка">
     <input id="x-due" type="date" aria-label="Срок правки" title="Срок (необязательно)">
-    <button type="button" id="x-add">+ Правка</button>
+    <button type="button" id="x-add">Создать</button>
   </div>
 
   <div class="acts">
@@ -979,7 +979,7 @@ function renderView(){
   <div class="list">${pays.length?pays.map(x=>`<div class="li"><span class="pd">${x.d?esc(fmt(x.d)):'без даты'}</span><span><b>${esc(rub(x.sum))}</b>${x.note?` <span class="sm">· ${esc(x.note)}</span>`:''}</span><span></span></div>`).join(''):'<div class="li none">Оплат пока нет</div>'}${du&&(debt||!r.price)?`<div class="li due"><span class="pd">до ${esc(fmt(du.d))}</span><span><b>Срок оплаты</b> <span class="sm">· ${dlab(du.d)}</span></span><span></span></div>`:''}</div>
   <h3>Правки и замечания <span>${r.fixes.length?`открыто ${of} из ${r.fixes.length}`:''}</span></h3>
   <div class="list">${fx.length?fx.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-vx="${esc(x.id)}"${x.done?' checked':''} aria-label="Исправлено"><span><span class="t">${esc(x.text)}</span>${x.due?`<div class="d">до ${esc(fmt(x.due))}${x.done?'':' · '+dlab(x.due)}</div>`:x.d?`<div class="d">добавлена ${esc(fmt(x.d,false))}</div>`:''}</span><span></span></div>`).join(''):'<div class="li none">Правок нет</div>'}</div>
-  <div class="adds"><input id="v-fx" placeholder="Новая правка (например: отправить план)" aria-label="Новая правка" autocomplete="off"><input id="v-fxd" type="date" aria-label="Срок правки" title="Срок (необязательно)"><button type="button" id="v-fxadd">+ Правка</button></div>`;
+  <div class="adds"><input id="v-fx" placeholder="Новая правка (например: отправить план)" aria-label="Новая правка" autocomplete="off"><input id="v-fxd" type="date" aria-label="Срок правки" title="Срок (необязательно)"><button type="button" id="v-fxadd">Создать</button></div>`;
 }
 const vr=()=>rows.find(x=>x.id===viewId);
 $('vbody').addEventListener('change',async e=>{
