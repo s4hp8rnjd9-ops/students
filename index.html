@@ -311,6 +311,8 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 #v-app::before{display:none!important}
 #v-app>.hero{z-index:5!important}
+.li input.fxd{width:152px;min-height:36px!important;padding:4px 10px;font-size:13px;border-radius:10px}
+@media(max-width:560px){.li input.fxd{width:128px}}
 .tab{border-radius:12px 12px 0 0!important}
 button.debtb{all:unset;cursor:pointer;color:#ff8c7c!important;font-weight:700;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important;backdrop-filter:none!important}
 button.debtb:hover,button.debtb:focus-visible{text-decoration:underline dotted;text-underline-offset:3px}
@@ -978,7 +980,7 @@ function renderView(){
   ${r.price?`<div class="pbar"><i style="width:${pct}%"></i></div><div class="sm" style="margin:-4px 0 10px">${debt?`<span class="debt">долг ${esc(rub(debt))}</span>`:'<span class="paid">оплачено полностью</span>'}</div>`:''}
   <div class="list">${pays.length?pays.map(x=>`<div class="li"><span class="pd">${x.d?esc(fmt(x.d)):'без даты'}</span><span><b>${esc(rub(x.sum))}</b>${x.note?` <span class="sm">· ${esc(x.note)}</span>`:''}</span><span></span></div>`).join(''):'<div class="li none">Оплат пока нет</div>'}${du&&(debt||!r.price)?`<div class="li due"><span class="pd">до ${esc(fmt(du.d))}</span><span><b>Срок оплаты</b> <span class="sm">· ${dlab(du.d)}</span></span><span></span></div>`:''}</div>
   <h3>Правки и замечания <span>${r.fixes.length?`открыто ${of} из ${r.fixes.length}`:''}</span></h3>
-  <div class="list">${fx.length?fx.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-vx="${esc(x.id)}"${x.done?' checked':''} aria-label="Исправлено"><span><span class="t">${esc(x.text)}</span>${x.due?`<div class="d">до ${esc(fmt(x.due))}${x.done?'':' · '+dlab(x.due)}</div>`:x.d?`<div class="d">добавлена ${esc(fmt(x.d,false))}</div>`:''}</span><span></span></div>`).join(''):'<div class="li none">Правок нет</div>'}</div>
+  <div class="list">${fx.length?fx.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-vx="${esc(x.id)}"${x.done?' checked':''} aria-label="Исправлено"><span><span class="t">${esc(x.text)}</span>${x.due?`<div class="d">до ${esc(fmt(x.due))}${x.done?'':' · '+dlab(x.due)}</div>`:x.d?`<div class="d">добавлена ${esc(fmt(x.d,false))}</div>`:''}</span>${x.done?'<span></span>':`<input type="date" class="fxd" data-vfd="${esc(x.id)}" value="${esc(x.due||'')}" title="Срок правки" aria-label="Срок правки">`}</div>`).join(''):'<div class="li none">Правок нет</div>'}</div>
   <div class="adds"><input id="v-fx" placeholder="Новая правка (например: отправить план)" aria-label="Новая правка" autocomplete="off"><input id="v-fxd" type="date" aria-label="Срок правки" title="Срок (необязательно)"><button type="button" id="v-fxadd">Создать</button></div>`;
 }
 const vr=()=>rows.find(x=>x.id===viewId);
@@ -986,6 +988,7 @@ $('vbody').addEventListener('change',async e=>{
   const r=vr();if(!r)return;
   if(e.target.id==='v-st'){const prev={...r},v=e.target.value;if(noDone(r,v)){renderView();return}try{await put({...r,status:v});toast(v==='done'?`«${r.name}» перенесён в архив`:prev.status==='done'?`«${r.name}» снова в работе`:`Статус: ${SN[v][1]}`,()=>put(prev))}catch(x){oops(x);renderView()}return}
   const cs=e.target.closest('[data-vs]');if(cs){stepDone(r.id,cs.dataset.vs,cs.checked);return}
+  const fd=e.target.closest('[data-vfd]');if(fd){const v=fd.value;try{await put({...r,fixes:r.fixes.map(x=>{if(x.id!==fd.dataset.vfd)return x;const y={...x};if(v)y.due=v;else delete y.due;return y})});toast(v?`Срок правки: ${fmt(v)}`:'Срок правки убран')}catch(x){oops(x);renderView()}return}
   const c=e.target.closest('[data-vx]');if(c){try{await put({...r,fixes:r.fixes.map(x=>x.id===c.dataset.vx?{...x,done:c.checked}:x)})}catch(x){oops(x);renderView()}}
 });
 async function addViewFix(){
