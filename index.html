@@ -36,15 +36,17 @@ select option{background:#0e1c3d;color:var(--ink)}
 
 /* шапка */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid rgba(217,180,106,.12)}
-.hero .art{position:absolute;right:0;top:0;height:min(100%,300px);width:min(66%,760px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%);opacity:.95}
+.hero .art{position:absolute;right:0;top:0;height:min(100%,320px);width:min(64%,900px);background:url(hero.jpg) right center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%),linear-gradient(180deg,#000 62%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 38%),linear-gradient(180deg,#000 62%,transparent);mask-composite:intersect}
 .top{position:relative;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;min-height:150px}
 .brand{display:flex;align-items:center;gap:clamp(14px,2.4vw,28px)}
-.brand>svg{width:clamp(76px,9vw,112px);height:clamp(76px,9vw,112px);flex:none;filter:drop-shadow(0 4px 14px rgba(217,180,106,.25))}
+.emb{display:block;width:clamp(84px,10vw,128px);height:clamp(84px,10vw,128px);flex:none;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(240,213,149,.7),0 0 0 6px rgba(217,180,106,.1),0 10px 34px rgba(217,180,106,.28)}
+.emb.flat{border-radius:0;box-shadow:none;object-fit:contain;filter:drop-shadow(0 4px 14px rgba(217,180,106,.3))}
 .brand .div{width:1px;align-self:stretch;margin-block:10px;background:linear-gradient(transparent,var(--gold),transparent)}
 .tag2{color:var(--gold);font-family:var(--serif);font-size:clamp(15px,1.7vw,19px);margin:8px 0 0}
 #sub{font-size:14px}
 .kpis{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,18px);margin-top:20px}
 .kpi{position:relative;background:linear-gradient(180deg,rgba(26,46,92,.94),rgba(14,28,60,.96));border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.25)}
+.kpi::before{content:"";position:absolute;left:18px;right:18px;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(246,223,164,.9),transparent)}
 .kpi b{display:block;white-space:nowrap;font-family:var(--serif);font-variant-numeric:lining-nums tabular-nums;font-size:clamp(26px,3.3vw,38px);line-height:1.1;font-weight:700;padding-right:44px}
 .kpi span{color:#c9d0de;font-size:14px}
 .kpi svg{position:absolute;right:16px;top:18px;width:clamp(28px,3vw,36px);height:clamp(28px,3vw,36px)}
@@ -79,13 +81,18 @@ td{padding:14px 16px;border-bottom:1px solid var(--line2);vertical-align:top}
 tbody tr{cursor:pointer}
 tbody tr:hover{background:rgba(217,180,106,.05)}
 tbody tr:last-child td{border-bottom:0}
-.nm{font-weight:700}
+.nm{font-weight:700;font-size:16.5px}
+.who{display:flex;gap:12px;align-items:flex-start}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:16px;color:#1a1305;background:linear-gradient(160deg,#f6dfa4,#c8984a 60%,#9c7230);box-shadow:0 0 0 3px rgba(217,180,106,.16),0 4px 14px rgba(0,0,0,.35)}
+.ct{overflow-wrap:anywhere}
 .sm{color:var(--mut);font-size:14px}
 .qs{width:auto;min-height:34px;padding:2px 28px 2px 12px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid currentColor;background:rgba(0,0,0,.2);cursor:pointer}
 .qa{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .qa a,.qa button{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:rgba(217,180,106,.07);font-size:13px;font-weight:600;text-decoration:none;color:var(--ink)}
 .qa a:hover,.qa button:hover{border-color:var(--gold)}
-.qa svg{width:15px;height:15px;flex:none;color:var(--gold)}
+.qa svg{width:16px;height:16px;flex:none;color:var(--gold2)}
+.qa a.msg{background:linear-gradient(180deg,#f4d998,#c8984a);color:#1a1305;border-color:#e7c47c}
+.qa a.msg svg{color:#1a1305}
 .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .num .qa{justify-content:flex-end}
 .late,.debt{color:var(--acc2);font-weight:700}
@@ -109,7 +116,7 @@ tbody tr:last-child td{border-bottom:0}
 
 /* вход */
 .card{position:relative;max-width:460px;margin:clamp(24px,7vh,80px) auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
-.card>svg{width:88px;height:88px;display:block;margin:0 auto 8px}
+.card>.emb{width:132px;height:132px;margin:0 auto 14px}
 .card h1{font-size:clamp(30px,6vw,38px);text-align:center}
 .card>p{color:var(--mut);text-align:center}
 .card label{margin-top:12px}
@@ -187,7 +194,7 @@ label{display:grid;gap:5px;font-size:14px;color:#c9d0de;font-weight:500}
 </svg>
 
 <section id="v-setup" class="band" hidden><div class="card">
-  <svg aria-hidden="true"><use href="#emblem"/></svg>
+  <img class="emb" src="emblem.jpg" alt="" onerror="this.onerror=null;this.src='emblem.png';this.classList.add('flat')">
   <h1>Подключение</h1>
   <p>Вставьте адрес проекта и публичный ключ из Supabase: Project Settings → API.</p>
   <form id="f-setup">
@@ -199,7 +206,7 @@ label{display:grid;gap:5px;font-size:14px;color:#c9d0de;font-weight:500}
 </div></section>
 
 <section id="v-login" class="band" hidden><div class="card">
-  <svg aria-hidden="true"><use href="#emblem"/></svg>
+  <img class="emb" src="emblem.jpg" alt="" onerror="this.onerror=null;this.src='emblem.png';this.classList.add('flat')">
   <h1 id="l-title">Вход</h1>
   <p id="l-hint">Войдите, чтобы открыть список студентов.</p>
   <form id="f-login">
@@ -212,47 +219,9 @@ label{display:grid;gap:5px;font-size:14px;color:#c9d0de;font-weight:500}
 </div></section>
 
 <div id="v-app" hidden>
-<header class="hero band"><svg class="art" viewBox="0 0 640 270" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
-<defs>
-<radialGradient id="glow" cx=".62" cy=".45" r=".55"><stop offset="0" stop-color="#3b5fae" stop-opacity=".55"/><stop offset="1" stop-color="#0b1630" stop-opacity="0"/></radialGradient>
-<linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c3163"/><stop offset="1" stop-color="#0b1630"/></linearGradient>
-<linearGradient id="pages" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2e6c4"/><stop offset="1" stop-color="#b9a479"/></linearGradient>
-<linearGradient id="board" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3a5e"/><stop offset=".5" stop-color="#121b31"/><stop offset="1" stop-color="#070c18"/></linearGradient>
-<linearGradient id="capb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#05080f"/><stop offset=".45" stop-color="#1b2540"/><stop offset="1" stop-color="#06090f"/></linearGradient>
-</defs>
-<rect width="640" height="270" fill="url(#glow)"/>
-<g opacity="0.55"><rect x="150" y="27" width="16" height="91" rx="1.5" fill="#22396b"/><rect x="150" y="37" width="16" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="150" y="104" width="16" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="155.0" y="63.4" width="6" height="16.4" rx="1" fill="url(#gold)" opacity=".25"/><rect x="168" y="30" width="21" height="88" rx="1.5" fill="#14264d"/><rect x="168" y="40" width="21" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="168" y="104" width="21" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="175.5" y="65.2" width="6" height="15.8" rx="1" fill="url(#gold)" opacity=".25"/><rect x="191" y="28" width="19" height="90" rx="1.5" fill="#0f1e40"/><rect x="191" y="38" width="19" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="191" y="104" width="19" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="197.5" y="64.0" width="6" height="16.2" rx="1" fill="url(#gold)" opacity=".25"/><rect x="212" y="30" width="20" height="88" rx="1.5" fill="#2a2440"/><rect x="212" y="40" width="20" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="212" y="104" width="20" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="219.0" y="65.2" width="6" height="15.8" rx="1" fill="url(#gold)" opacity=".25"/><rect x="234" y="30" width="14" height="88" rx="1.5" fill="#14264d"/><rect x="234" y="40" width="14" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="234" y="104" width="14" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="238.0" y="65.2" width="6" height="15.8" rx="1" fill="url(#gold)" opacity=".25"/><rect x="250" y="18" width="17" height="100" rx="1.5" fill="#14264d"/><rect x="250" y="28" width="17" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="250" y="104" width="17" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="255.5" y="58.0" width="6" height="18.0" rx="1" fill="url(#gold)" opacity=".25"/><rect x="269" y="29" width="14" height="89" rx="1.5" fill="#2a2440"/><rect x="269" y="39" width="14" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="269" y="104" width="14" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="273.0" y="64.6" width="6" height="16.0" rx="1" fill="url(#gold)" opacity=".25"/><rect x="285" y="30" width="17" height="88" rx="1.5" fill="#2a2440"/><rect x="285" y="40" width="17" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="285" y="104" width="17" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="290.5" y="65.2" width="6" height="15.8" rx="1" fill="url(#gold)" opacity=".25"/><rect x="304" y="24" width="12" height="94" rx="1.5" fill="#1b2a4a"/><rect x="304" y="34" width="12" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="304" y="104" width="12" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="307.0" y="61.6" width="6" height="16.9" rx="1" fill="url(#gold)" opacity=".25"/><rect x="318" y="13" width="21" height="105" rx="1.5" fill="#14264d"/><rect x="318" y="23" width="21" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="318" y="104" width="21" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="325.5" y="55.0" width="6" height="18.9" rx="1" fill="url(#gold)" opacity=".25"/><rect x="341" y="13" width="20" height="105" rx="1.5" fill="#22396b"/><rect x="341" y="23" width="20" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="341" y="104" width="20" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="348.0" y="55.0" width="6" height="18.9" rx="1" fill="url(#gold)" opacity=".25"/><rect x="363" y="24" width="11" height="94" rx="1.5" fill="#14264d"/><rect x="363" y="34" width="11" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="363" y="104" width="11" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="365.5" y="61.6" width="6" height="16.9" rx="1" fill="url(#gold)" opacity=".25"/><rect x="376" y="27" width="19" height="91" rx="1.5" fill="#0f1e40"/><rect x="376" y="37" width="19" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="376" y="104" width="19" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="382.5" y="63.4" width="6" height="16.4" rx="1" fill="url(#gold)" opacity=".25"/><rect x="397" y="27" width="17" height="91" rx="1.5" fill="#2a2440"/><rect x="397" y="37" width="17" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="397" y="104" width="17" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="402.5" y="63.4" width="6" height="16.4" rx="1" fill="url(#gold)" opacity=".25"/><rect x="416" y="13" width="12" height="105" rx="1.5" fill="#0f1e40"/><rect x="416" y="23" width="12" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="416" y="104" width="12" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="419.0" y="55.0" width="6" height="18.9" rx="1" fill="url(#gold)" opacity=".25"/><rect x="430" y="10" width="19" height="108" rx="1.5" fill="#1a2f5c"/><rect x="430" y="20" width="19" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="430" y="104" width="19" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="436.5" y="53.2" width="6" height="19.4" rx="1" fill="url(#gold)" opacity=".25"/><rect x="451" y="13" width="12" height="105" rx="1.5" fill="#2a2440"/><rect x="451" y="23" width="12" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="451" y="104" width="12" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="454.0" y="55.0" width="6" height="18.9" rx="1" fill="url(#gold)" opacity=".25"/><rect x="465" y="25" width="21" height="93" rx="1.5" fill="#0f1e40"/><rect x="465" y="35" width="21" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="465" y="104" width="21" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="472.5" y="62.2" width="6" height="16.7" rx="1" fill="url(#gold)" opacity=".25"/><rect x="488" y="14" width="12" height="104" rx="1.5" fill="#1b2a4a"/><rect x="488" y="24" width="12" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="488" y="104" width="12" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="491.0" y="55.6" width="6" height="18.7" rx="1" fill="url(#gold)" opacity=".25"/><rect x="502" y="13" width="12" height="105" rx="1.5" fill="#14264d"/><rect x="502" y="23" width="12" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="502" y="104" width="12" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="505.0" y="55.0" width="6" height="18.9" rx="1" fill="url(#gold)" opacity=".25"/><rect x="516" y="25" width="20" height="93" rx="1.5" fill="#22396b"/><rect x="516" y="35" width="20" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="516" y="104" width="20" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="523.0" y="62.2" width="6" height="16.7" rx="1" fill="url(#gold)" opacity=".25"/><rect x="538" y="14" width="21" height="104" rx="1.5" fill="#22396b"/><rect x="538" y="24" width="21" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="538" y="104" width="21" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="545.5" y="55.6" width="6" height="18.7" rx="1" fill="url(#gold)" opacity=".25"/><rect x="561" y="17" width="16" height="101" rx="1.5" fill="#2a2440"/><rect x="561" y="27" width="16" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="561" y="104" width="16" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="566.0" y="57.4" width="6" height="18.2" rx="1" fill="url(#gold)" opacity=".25"/><rect x="579" y="20" width="18" height="98" rx="1.5" fill="#0f1e40"/><rect x="579" y="30" width="18" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="579" y="104" width="18" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="585.0" y="59.2" width="6" height="17.6" rx="1" fill="url(#gold)" opacity=".25"/><rect x="599" y="6" width="14" height="112" rx="1.5" fill="#1a2f5c"/><rect x="599" y="16" width="14" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="599" y="104" width="14" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="603.0" y="50.8" width="6" height="20.2" rx="1" fill="url(#gold)" opacity=".25"/><rect x="615" y="7" width="22" height="111" rx="1.5" fill="#1a2f5c"/><rect x="615" y="17" width="22" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="615" y="104" width="22" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="623.0" y="51.4" width="6" height="20.0" rx="1" fill="url(#gold)" opacity=".25"/><rect x="639" y="13" width="12" height="105" rx="1.5" fill="#0f1e40"/><rect x="639" y="23" width="12" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="639" y="104" width="12" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="642.0" y="55.0" width="6" height="18.9" rx="1" fill="url(#gold)" opacity=".25"/></g>
-<rect x="150" y="118" width="490" height="7" fill="#1c2e58" opacity=".7"/>
-<g opacity="0.35"><rect x="250" y="132" width="19" height="64" rx="1.5" fill="#0f1e40"/><rect x="250" y="142" width="19" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="250" y="182" width="19" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="256.5" y="157.6" width="6" height="11.5" rx="1" fill="url(#gold)" opacity=".25"/><rect x="271" y="133" width="22" height="63" rx="1.5" fill="#0f1e40"/><rect x="271" y="143" width="22" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="271" y="182" width="22" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="279.0" y="158.2" width="6" height="11.3" rx="1" fill="url(#gold)" opacity=".25"/><rect x="295" y="145" width="20" height="51" rx="1.5" fill="#14264d"/><rect x="295" y="155" width="20" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="295" y="182" width="20" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="302.0" y="165.4" width="6" height="9.2" rx="1" fill="url(#gold)" opacity=".25"/><rect x="317" y="134" width="19" height="62" rx="1.5" fill="#1a2f5c"/><rect x="317" y="144" width="19" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="317" y="182" width="19" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="323.5" y="158.8" width="6" height="11.2" rx="1" fill="url(#gold)" opacity=".25"/><rect x="338" y="143" width="16" height="53" rx="1.5" fill="#22396b"/><rect x="338" y="153" width="16" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="338" y="182" width="16" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="343.0" y="164.2" width="6" height="9.5" rx="1" fill="url(#gold)" opacity=".25"/><rect x="356" y="146" width="17" height="50" rx="1.5" fill="#1b2a4a"/><rect x="356" y="156" width="17" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="356" y="182" width="17" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="361.5" y="166.0" width="6" height="9.0" rx="1" fill="url(#gold)" opacity=".25"/><rect x="375" y="137" width="12" height="59" rx="1.5" fill="#0f1e40"/><rect x="375" y="147" width="12" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="375" y="182" width="12" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="378.0" y="160.6" width="6" height="10.6" rx="1" fill="url(#gold)" opacity=".25"/><rect x="389" y="136" width="22" height="60" rx="1.5" fill="#2a2440"/><rect x="389" y="146" width="22" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="389" y="182" width="22" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="397.0" y="160.0" width="6" height="10.8" rx="1" fill="url(#gold)" opacity=".25"/><rect x="413" y="133" width="18" height="63" rx="1.5" fill="#14264d"/><rect x="413" y="143" width="18" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="413" y="182" width="18" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="419.0" y="158.2" width="6" height="11.3" rx="1" fill="url(#gold)" opacity=".25"/><rect x="433" y="139" width="12" height="57" rx="1.5" fill="#22396b"/><rect x="433" y="149" width="12" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="433" y="182" width="12" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="436.0" y="161.8" width="6" height="10.3" rx="1" fill="url(#gold)" opacity=".25"/><rect x="447" y="145" width="22" height="51" rx="1.5" fill="#14264d"/><rect x="447" y="155" width="22" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="447" y="182" width="22" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="455.0" y="165.4" width="6" height="9.2" rx="1" fill="url(#gold)" opacity=".25"/><rect x="471" y="138" width="22" height="58" rx="1.5" fill="#1b2a4a"/><rect x="471" y="148" width="22" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="471" y="182" width="22" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="479.0" y="161.2" width="6" height="10.4" rx="1" fill="url(#gold)" opacity=".25"/><rect x="495" y="133" width="20" height="63" rx="1.5" fill="#0f1e40"/><rect x="495" y="143" width="20" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="495" y="182" width="20" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="502.0" y="158.2" width="6" height="11.3" rx="1" fill="url(#gold)" opacity=".25"/><rect x="517" y="135" width="22" height="61" rx="1.5" fill="#1b2a4a"/><rect x="517" y="145" width="22" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="517" y="182" width="22" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="525.0" y="159.4" width="6" height="11.0" rx="1" fill="url(#gold)" opacity=".25"/><rect x="541" y="147" width="16" height="49" rx="1.5" fill="#22396b"/><rect x="541" y="157" width="16" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="541" y="182" width="16" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="546.0" y="166.6" width="6" height="8.8" rx="1" fill="url(#gold)" opacity=".25"/><rect x="559" y="142" width="16" height="54" rx="1.5" fill="#2a2440"/><rect x="559" y="152" width="16" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="559" y="182" width="16" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="564.0" y="163.6" width="6" height="9.7" rx="1" fill="url(#gold)" opacity=".25"/><rect x="577" y="132" width="12" height="64" rx="1.5" fill="#14264d"/><rect x="577" y="142" width="12" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="577" y="182" width="12" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="580.0" y="157.6" width="6" height="11.5" rx="1" fill="url(#gold)" opacity=".25"/><rect x="591" y="138" width="14" height="58" rx="1.5" fill="#1a2f5c"/><rect x="591" y="148" width="14" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="591" y="182" width="14" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="595.0" y="161.2" width="6" height="10.4" rx="1" fill="url(#gold)" opacity=".25"/><rect x="607" y="140" width="22" height="56" rx="1.5" fill="#22396b"/><rect x="607" y="150" width="22" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="607" y="182" width="22" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="615.0" y="162.4" width="6" height="10.1" rx="1" fill="url(#gold)" opacity=".25"/><rect x="631" y="132" width="17" height="64" rx="1.5" fill="#14264d"/><rect x="631" y="142" width="17" height="2.2" fill="url(#gold)" opacity=".55"/><rect x="631" y="182" width="17" height="2.2" fill="url(#gold)" opacity=".45"/><rect x="636.5" y="157.6" width="6" height="11.5" rx="1" fill="url(#gold)" opacity=".25"/></g>
-<rect x="0" y="198" width="640" height="72" fill="url(#desk)"/>
-<rect x="0" y="198" width="640" height="1.5" fill="#e9c97f" opacity=".25"/>
-<ellipse cx="430" cy="232" rx="200" ry="14" fill="#050a17" opacity=".7"/>
-<g>
- <rect x="300" y="196" width="250" height="30" rx="3" fill="#1a2b52"/><rect x="306" y="200" width="238" height="20" fill="url(#pages)"/>
- <g stroke="#9c8a62" stroke-width=".6" opacity=".6"><path d="M306 205h238M306 210h238M306 215h238"/></g>
- <rect x="300" y="196" width="10" height="30" fill="#c99a4b" opacity=".75"/>
- <rect x="318" y="166" width="220" height="30" rx="3" fill="#3a2a22"/><rect x="324" y="170" width="208" height="20" fill="url(#pages)"/>
- <g stroke="#9c8a62" stroke-width=".6" opacity=".6"><path d="M324 175h208M324 180h208M324 185h208"/></g>
- <rect x="528" y="166" width="10" height="30" fill="#c99a4b" opacity=".75"/>
- <rect x="330" y="140" width="200" height="27" rx="3" fill="#15264b"/><rect x="336" y="144" width="188" height="17" fill="url(#pages)"/>
- <g stroke="#9c8a62" stroke-width=".6" opacity=".6"><path d="M336 149h188M336 154h188"/></g>
- <rect x="330" y="140" width="9" height="27" fill="#c99a4b" opacity=".75"/>
-</g>
-<g>
- <path d="M372 112 Q430 100 490 112 L486 146 Q430 158 376 146Z" fill="url(#capb)"/>
- <path d="M310 92 L440 52 L580 88 L448 130Z" fill="url(#board)"/>
- <path d="M310 92 L448 130 L448 135 L310 96Z" fill="#05080f"/>
- <path d="M448 130 L580 88 L580 92 L448 135Z" fill="#0d1426"/>
- <path d="M310 92 L440 52 L580 88" fill="none" stroke="#56688f" stroke-width="1.2" opacity=".8"/>
- <ellipse cx="444" cy="90" rx="7" ry="3.5" fill="url(#gold)"/>
- <path d="M444 90 Q500 92 548 96 L548 150" fill="none" stroke="url(#gold)" stroke-width="2.6"/>
- <rect x="543" y="146" width="10" height="9" rx="2" fill="url(#gold)"/>
- <path d="M542 155 L554 155 L558 206 L538 206Z" fill="url(#gold)"/>
- <g stroke="#8a6526" stroke-width=".8" opacity=".7"><path d="M542 160 L540 205M546 160 L545 205M550 160 L551 205M554 160 L556 205"/></g>
-</g>
-</svg><div class="wrap">
+<header class="hero band"><div class="art" aria-hidden="true"></div><div class="wrap">
   <div class="top">
-    <div class="brand"><svg aria-hidden="true"><use href="#emblem"/></svg><span class="div"></span>
+    <div class="brand"><img class="emb" src="emblem.jpg" alt="" onerror="this.onerror=null;this.src='emblem.png';this.classList.add('flat')"><span class="div"></span>
       <div><h1>Учёт студентов</h1><p class="tag2">Консультации студентов уголовного профиля</p><p class="sub" id="sub">Загрузка…</p></div></div>
     <button class="gold" id="add"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить студента</button>
   </div>
@@ -297,7 +266,7 @@ label{display:grid;gap:5px;font-size:14px;color:#c9d0de;font-weight:500}
   <div class="g">
     <label class="w">ФИО<input id="f-name" required autocomplete="off"></label>
     <label>Группа / курс<input id="f-grp" autocomplete="off"></label>
-    <label>Контакт (телефон, @telegram)<input id="f-contact" autocomplete="off" placeholder="+7 900 000-00-00 или @ник"></label>
+    <label>Контакт (телефон, Telegram, ВК, почта)<input id="f-contact" autocomplete="off" placeholder="телефон, @telegram или ссылка vk.com/…"></label>
     <label class="w">Тема / предмет<input id="f-topic" autocomplete="off"></label>
     <label>Статус<select id="f-status"></select></label>
     <label>Папка<select id="f-folder"></select></label>
@@ -383,6 +352,8 @@ const ICON={
   tg:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.5ZM8.3 13.5l9.6-6.1c.5-.3.9-.1.5.2l-8 7.3-.3 3.4-1.8-4.8Z"/></svg>',
   call:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>',
   wa:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>',
+  vk:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.8 18C6.4 18 2.8 13.6 2.6 6.3h3.2c.1 5.4 2.5 7.6 4.4 8.1V6.3h3v4.6c1.9-.2 3.8-2.3 4.5-4.6h3c-.5 2.8-2.6 4.9-4.1 5.8 1.5.7 3.9 2.6 4.8 5.9h-3.3c-.7-2.2-2.5-3.9-4.9-4.2V18z"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>',
   pay:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
 };
 
@@ -405,15 +376,22 @@ const errText=e=>{const m=(e&&e.message)||String(e);
 // ---------- контакты ----------
 function links(c){
   c=String(c||'');const out=[];
-  const tg=c.match(/(?:t\.me\/|@)([A-Za-z0-9_]{4,32})/);
-  if(tg)out.push(`<a href="https://t.me/${tg[1]}" target="_blank" rel="noopener">${ICON.tg}Telegram</a>`);
-  const digits=c.replace(/(?:t\.me\/|@)[A-Za-z0-9_]+/g,'').replace(/\D/g,'');
+  const vk=c.match(/vk\.(?:com|ru|me)\/([A-Za-z0-9_.]{2,64})/i);
+  if(vk)out.push(`<a class="msg" href="https://vk.me/${vk[1]}" target="_blank" rel="noopener">${ICON.vk}Написать ВК</a>`,`<a href="https://vk.com/${vk[1]}" target="_blank" rel="noopener">${ICON.vk}Профиль</a>`);
+  const tg=c.match(/t\.me\/([A-Za-z0-9_]{4,32})/i)||c.match(/(?:^|[\s,;(])@([A-Za-z0-9_]{4,32})\b/);
+  if(tg)out.push(`<a class="${vk?'':'msg'}" href="https://t.me/${tg[1]}" target="_blank" rel="noopener">${ICON.tg}Написать в Telegram</a>`);
+  const em=c.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/);
+  if(em)out.push(`<a href="mailto:${em[0]}">${ICON.mail}Письмо</a>`);
+  const rest=c.replace(/https?:\/\/\S+|(?:vk\.(?:com|ru|me)|t\.me)\/\S+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|@[A-Za-z0-9_]+/gi,' ');
+  const digits=rest.replace(/\D/g,'');
   if(digits.length>=10&&digits.length<=15){
     let n=digits;if(n.length===11&&n[0]==='8')n='7'+n.slice(1);if(n.length===10)n='7'+n;
     out.push(`<a href="tel:+${n}">${ICON.call}Позвонить</a>`,`<a href="https://wa.me/${n}" target="_blank" rel="noopener">${ICON.wa}WhatsApp</a>`);
   }
   return out.join('');
 }
+const shortC=c=>String(c||'').replace(/https?:\/\/(www\.|m\.)?/gi,'').replace(/\/+$/,'');
+const ini=n=>String(n||'').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?';
 
 // ---------- данные ----------
 const sumPay=p=>p.reduce((s,x)=>s+(+x.sum||0),0);
@@ -501,7 +479,7 @@ function render(){
       +(debt||!r.price?`<div class="qa"><button data-pay="${esc(r.id)}">${ICON.pay}Оплата</button></div>`:'');
     const ln=links(r.contact);
     const tag=folder==='all'&&r.folder_id&&fname(r.folder_id)?`<span class="tag">${esc(fname(r.folder_id))}</span>`:'';
-    return `<tr data-id="${esc(r.id)}" tabindex="0"><td><div class="nm">${esc(r.name)}</div><div class="sm">${esc([r.grp,r.contact].filter(Boolean).join(' · '))}</div>${tag}${ln?`<div class="qa">${ln}</div>`:''}</td><td>${esc(r.topic)||'—'}${of?`<div class="fx">открытых правок: ${of}</div>`:r.fixes.length?`<div class="sm">правки исправлены</div>`:''}${r.note?`<div class="sm">${esc(r.note)}</div>`:''}</td><td><select class="qs" data-st="${esc(r.id)}" style="color:${st[2]}" aria-label="Статус ${esc(r.name)}">${ST.map(s=>`<option value="${s[0]}"${s[0]===r.status?' selected':''}>${s[1]}</option>`).join('')}</select></td><td>${dl}</td><td class="num">${pay}</td></tr>`}).join('')}</tbody></table>`;
+    return `<tr data-id="${esc(r.id)}" tabindex="0"><td><div class="who"><span class="av" aria-hidden="true">${esc(ini(r.name))}</span><div><div class="nm">${esc(r.name)}</div><div class="sm ct">${esc([r.grp,shortC(r.contact)].filter(Boolean).join(' · '))}</div>${tag}${ln?`<div class="qa">${ln}</div>`:''}</div></div></td><td>${esc(r.topic)||'—'}${of?`<div class="fx">открытых правок: ${of}</div>`:r.fixes.length?`<div class="sm">правки исправлены</div>`:''}${r.note?`<div class="sm">${esc(r.note)}</div>`:''}</td><td><select class="qs" data-st="${esc(r.id)}" style="color:${st[2]}" aria-label="Статус ${esc(r.name)}">${ST.map(s=>`<option value="${s[0]}"${s[0]===r.status?' selected':''}>${s[1]}</option>`).join('')}</select></td><td>${dl}</td><td class="num">${pay}</td></tr>`}).join('')}</tbody></table>`;
 }
 
 // ---------- карточка ----------
