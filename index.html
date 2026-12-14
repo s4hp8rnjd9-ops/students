@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261214224409">
+<meta name="build" content="20261214225904">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -884,13 +884,19 @@ const ktag=r=>r.kind?`<span class="ktag">${esc(kname(r.kind))}</span>`:'';
 const debtOf=r=>Math.max(0,r.price-r.paid);
 const inMode=r=>mode==='arc'?isArc(r):!isArc(r);
 async function load(){
+  if(load.busy){load.again=true;return}load.busy=true;try{do{load.again=false;await load1()}while(load.again)}finally{load.busy=false}}
+async function load1(){
   const all=async t=>{let out=[];for(let i=0;;i+=1000){const r=await sb.from(t).select('*').order('id').range(i,i+999);if(r.error)return{data:null,error:r.error};out=out.concat(r.data);if(r.data.length<1000)return{data:out,error:null}}};
-  const [s,f]=await Promise.all([all('students'),all('folders')]);
+  const get=()=>Promise.all([all('students'),all('folders')]);
+  let [s,f]=await get();
+  // телефон после сна: сеть и вход оживают не сразу — обновляем вход и пробуем ещё несколько раз
+  for(const w of [700,2500,6000]){
+    if(!s.error||!/permission denied|JWT|token|401|403|fetch|network|load failed/i.test(s.error.message||''))break;
+    await new Promise(z=>setTimeout(z,w));try{await sb.auth.refreshSession()}catch{}
+    [s,f]=await get()}
   if(s.error){
-    // вход мог устареть, пока сайт был в фоне: обновляем вход и пробуем ещё раз
-    if(!load.retry&&/permission denied|JWT|token|401|403/i.test(s.error.message||'')){load.retry=true;try{await sb.auth.refreshSession()}catch{}const r=await load();load.retry=false;return r}
     if(rows.length){toast('Не удалось обновить список: '+errText(s.error));return}
-    $('sub').textContent=errText(s.error);$('sub').hidden=false;return}
+    $('sub').innerHTML=esc(errText(s.error))+' <button class="sm" id="sub-re">Повторить</button>';$('sub').hidden=false;$('sub-re').onclick=()=>load();return}
   $('sub').hidden=true;
   await loadSettings();
   rows=s.data.map(clean);
