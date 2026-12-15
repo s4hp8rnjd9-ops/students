@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Вариант 1 · Путь при прокрутке</title>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:dark;--ink:#f1eadb;--mut:#aaa49a;--gold:#d8b267;--gold2:#f2d898;--line:rgba(216,178,103,.3);--line2:rgba(230,220,200,.12);--card:linear-gradient(180deg,rgba(46,44,41,.6),rgba(24,23,21,.7));--serif:"PT Serif",Georgia,serif}
+*{box-sizing:border-box}html,body{margin:0}body{color:var(--ink);font:16px/1.55 "PT Sans",system-ui,sans-serif;background:radial-gradient(ellipse 60% 38% at 50% -6%,rgba(255,160,70,.18),transparent 78%),linear-gradient(180deg,#1a1918,#121211 50%,#0b0b0a);background-attachment:fixed;min-height:100vh;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+.vn{position:fixed;top:12px;left:50%;translate:-50% 0;z-index:50;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:rgba(16,15,14,.85);border:1px solid var(--line);border-radius:14px;padding:6px;backdrop-filter:blur(8px);max-width:calc(100% - 20px)}
+.vn a{color:var(--mut);text-decoration:none;font-size:13px;padding:5px 10px;border-radius:9px}.vn a.on{background:linear-gradient(180deg,#f2d898,#d2a957);color:#1a1405;font-weight:700}
+.w{width:min(1132px,calc(100% - 40px));margin:0 auto}
+h2{font:700 clamp(30px,4vw,44px)/1.1 var(--serif);margin:0 0 8px}.sh{color:var(--mut);margin:0 0 30px;max-width:680px}
+h3{font:700 28px/1.15 var(--serif);margin:0 0 8px}.n{font-weight:700;font-size:14px;color:var(--gold);margin-bottom:4px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cols div{border:1px solid var(--line2);border-radius:16px;padding:12px 16px;background:rgba(255,255,255,.025)}
+.cols h4{margin:0 0 6px;font-size:13px;color:var(--gold2)}.cols ul{margin:0;padding-left:18px;color:#d8d2c6;font-size:14.5px}.cols li+li{margin-top:3px}
+.fade{animation:fd .45s ease}@keyframes fd{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pad{padding:90px 0 80px}.more{color:var(--mut);text-align:center;padding:60px 0 120px}
+@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.pa{height:380vh;position:relative}.stk{position:sticky;top:0;height:100vh;display:grid;align-content:center;gap:10px;padding-top:40px}
+.pth{width:100%;height:auto;overflow:visible}.pth path{fill:none;stroke-linecap:round}#bg{stroke:rgba(230,220,200,.12);stroke-width:2;stroke-dasharray:2 8}
+#fg{stroke:url(#gg);stroke-width:3;filter:drop-shadow(0 0 6px rgba(255,180,90,.5))}
+.stp circle{fill:#1d1c1a;stroke:var(--line);stroke-width:1.5;transition:all .4s}.stp text{fill:var(--mut);font:700 18px "PT Serif";text-anchor:middle;dominant-baseline:central;transition:fill .4s}
+.stp .lb{font:700 15px "PT Sans";fill:var(--mut)}.stp.dn circle{fill:rgba(216,178,103,.2);stroke:var(--gold)}.stp.dn text{fill:var(--gold2)}
+.stp.on circle{fill:#e7c47a;stroke:#f2d898;stroke-width:2}.stp.on text.nm{fill:#1a1405}.stp.on .lb{fill:var(--ink)}
+.pcard{border:1px solid var(--line);border-radius:22px;padding:22px 26px;background:var(--card);display:grid;grid-template-columns:1fr 1.25fr;gap:26px;align-items:center;min-height:170px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.pcard p{color:var(--mut);margin:0}.hint{text-align:center;color:var(--mut);font-size:13px}.hint b{color:var(--gold2)}
+@media(max-width:760px){.pcard{grid-template-columns:1fr;gap:12px}.stp .lb{display:none}}</style></head><body><div class="vn"><a href="1.html" class="on">1 · Путь при прокрутке</a><a href="2.html" class="">2 · Весы</a><a href="3.html" class="">3 · Колода карточек</a><a href="4.html" class="">4 · Циферблат</a></div><div class="w pad" style="padding-bottom:0"><h2>Как проходит сопровождение</h2><p class="sh">Прокручивайте страницу — пройдите путь от знакомства до защиты.</p></div>
+<section class="pa" id="pa"><div class="stk w"><svg class="pth" viewBox="0 0 1300 330"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#b8873a"/><stop offset="1" stop-color="#f2d898"/></linearGradient><clipPath id="cc"><circle r="24"/></clipPath></defs>
+<path id="bg" d="M60 170 C 180 40, 300 40, 400 170 S 620 300, 700 170 S 900 40, 1000 170 S 1180 290, 1240 170"/><path id="fg" d="M60 170 C 180 40, 300 40, 400 170 S 620 300, 700 170 S 900 40, 1000 170 S 1180 290, 1240 170"/>
+<g id="stops"></g><g id="tok"><circle r="30" fill="rgba(255,170,80,.18)"/><image href="../emblem.jpg" x="-24" y="-24" width="48" height="48" clip-path="url(#cc)"/><circle r="24" fill="none" stroke="#d8b267" stroke-width="2"/></g></svg>
+<div class="pcard" id="pc"></div><div class="hint">Прокрутка: <b id="pct">0%</b> пути</div></div></section><div class="more w">…дальше остальная страница…</div>
+<script>const ST=[{"t": "Знакомство", "s": "тема, вуз, сроки", "d": "Обсуждаем тему, требования вуза и сроки. Смотрим, на каком вы этапе и что уже готово.", "you": ["прислать тему и методичку", "назвать срок сдачи и защиты"], "me": ["оценить объём консультаций", "предложить план работы и стоимость"]}, {"t": "Бронь", "s": "закрепляем место", "d": "Бронь закрепляет за вами место в графике сезона и согласованные сроки.", "you": ["внести бронь 2 000 ₽"], "me": ["закрепить сроки", "составить график консультаций"]}, {"t": "План и источники", "s": "основа работы", "d": "Разбираемся со структурой и литературой: какие главы нужны и на что опираться.", "you": ["обсудить план с руководителем", "задать вопросы по источникам"], "me": ["помочь выстроить логику плана", "подсказать актуальные НПА и практику"]}, {"t": "Консультации", "s": "разбор замечаний", "d": "Основная часть: вы пишете, я объясняю, что и как доработать, и помогаю разобраться с замечаниями руководителя.", "you": ["готовить разделы самостоятельно", "присылать замечания руководителя"], "me": ["разбирать замечания по пунктам", "объяснять, как исправить и почему"]}, {"t": "Проверка и оформление", "s": "финальный этап", "d": "Проверяем оформление по методичке и ГОСТ, сноски, список литературы.", "you": ["прислать итоговый вариант"], "me": ["указать, что поправить в оформлении", "проверить список источников"]}, {"t": "Подготовка к защите", "s": "речь и вопросы", "d": "Готовимся к выступлению: доклад, презентация, возможные вопросы комиссии.", "you": ["подготовить доклад", "потренироваться отвечать"], "me": ["разобрать вероятные вопросы", "подсказать, как держаться на защите"]}];const R=['I','II','III','IV','V','VI'];const $=id=>document.getElementById(id);
+const cols=s=>`<div class="cols"><div><h4>Что делаете вы</h4><ul>${s.you.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4>Что делаю я</h4><ul>${s.me.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`;
+const fg=$('fg'),L=fg.getTotalLength();fg.style.strokeDasharray=L;fg.style.strokeDashoffset=L;
+const P=ST.map((s,i)=>fg.getPointAtLength(L*i/5));
+$('stops').innerHTML=P.map((p,i)=>`<g class="stp" id="s${i}" transform="translate(${p.x},${p.y})"><circle r="26"/><text class="nm">${i+1}</text><text class="lb" y="${i%2?50:-48}">${ST[i].t}</text></g>`).join('');
+let tp=0,cp=0,act=-1;const sec=$('pa');
+function tgt(){const r=sec.getBoundingClientRect();tp=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
+addEventListener('scroll',tgt,{passive:true});tgt();
+function show(i){act=i;const s=ST[i];$('pc').innerHTML=`<div class="fade"><div class="n">Этап ${i+1} из 6</div><h3>${s.t}</h3><p>${s.d}</p></div><div class="fade">${cols(s)}</div>`;
+ for(let k=0;k<6;k++){$('s'+k).classList.toggle('on',k===i);$('s'+k).classList.toggle('dn',k<i)}}
+(function loop(){cp+=(tp-cp)*.12;fg.style.strokeDashoffset=L*(1-cp);const p=fg.getPointAtLength(L*cp);$('tok').setAttribute('transform',`translate(${p.x},${p.y})`);
+ const i=Math.min(5,Math.floor(cp*5+.12));if(i!==act)show(i);$('pct').textContent=Math.round(cp*100)+'%';requestAnimationFrame(loop)})();</script></body></html>

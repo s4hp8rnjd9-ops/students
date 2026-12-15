@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Вариант 3 · Колода карточек</title>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:dark;--ink:#f1eadb;--mut:#aaa49a;--gold:#d8b267;--gold2:#f2d898;--line:rgba(216,178,103,.3);--line2:rgba(230,220,200,.12);--card:linear-gradient(180deg,rgba(46,44,41,.6),rgba(24,23,21,.7));--serif:"PT Serif",Georgia,serif}
+*{box-sizing:border-box}html,body{margin:0}body{color:var(--ink);font:16px/1.55 "PT Sans",system-ui,sans-serif;background:radial-gradient(ellipse 60% 38% at 50% -6%,rgba(255,160,70,.18),transparent 78%),linear-gradient(180deg,#1a1918,#121211 50%,#0b0b0a);background-attachment:fixed;min-height:100vh;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+.vn{position:fixed;top:12px;left:50%;translate:-50% 0;z-index:50;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:rgba(16,15,14,.85);border:1px solid var(--line);border-radius:14px;padding:6px;backdrop-filter:blur(8px);max-width:calc(100% - 20px)}
+.vn a{color:var(--mut);text-decoration:none;font-size:13px;padding:5px 10px;border-radius:9px}.vn a.on{background:linear-gradient(180deg,#f2d898,#d2a957);color:#1a1405;font-weight:700}
+.w{width:min(1132px,calc(100% - 40px));margin:0 auto}
+h2{font:700 clamp(30px,4vw,44px)/1.1 var(--serif);margin:0 0 8px}.sh{color:var(--mut);margin:0 0 30px;max-width:680px}
+h3{font:700 28px/1.15 var(--serif);margin:0 0 8px}.n{font-weight:700;font-size:14px;color:var(--gold);margin-bottom:4px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cols div{border:1px solid var(--line2);border-radius:16px;padding:12px 16px;background:rgba(255,255,255,.025)}
+.cols h4{margin:0 0 6px;font-size:13px;color:var(--gold2)}.cols ul{margin:0;padding-left:18px;color:#d8d2c6;font-size:14.5px}.cols li+li{margin-top:3px}
+.fade{animation:fd .45s ease}@keyframes fd{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pad{padding:90px 0 80px}.more{color:var(--mut);text-align:center;padding:60px 0 120px}
+@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.dk{position:relative;height:420px;perspective:1400px;margin:10px auto 0;width:min(620px,100%)}
+.cd{position:absolute;left:0;right:0;top:0;height:380px;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s;touch-action:none;user-select:none}
+.cd .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.9,.3,1)}.cd.fl .in{transform:rotateY(180deg)}
+.fc{position:absolute;inset:0;border-radius:24px;border:1px solid var(--line);background:linear-gradient(160deg,#2b2926,#161514 70%);box-shadow:0 30px 70px rgba(0,0,0,.55);backface-visibility:hidden;padding:30px 32px;overflow:hidden}
+.fc.bk{transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center}
+.fc:after{content:"";position:absolute;right:-60px;bottom:-60px;width:240px;height:240px;background:url(../femida.png) center/contain no-repeat;opacity:.05;pointer-events:none}
+.rn{font:700 86px/1 var(--serif);color:transparent;-webkit-text-stroke:1.5px rgba(216,178,103,.6);margin-bottom:10px}
+.fc p{color:var(--mut);margin:0 0 16px}.tap{position:absolute;left:32px;bottom:24px;font-size:13px;color:var(--gold2);display:flex;gap:6px;align-items:center}
+.stamp{position:absolute;right:28px;top:26px;width:64px;height:64px;border-radius:50%;background:url(../emblem.jpg) center/cover;box-shadow:0 0 0 1.5px rgba(216,178,103,.7);transform:rotate(-12deg);opacity:.9}
+.ctl{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:6px}.ctl button{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:18px}
+.dots{display:flex;gap:8px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line2);transition:all .3s}.dots i.on{background:var(--gold);width:26px;border-radius:6px}
+@media(max-width:640px){.cd{height:460px}.dk{height:500px}.rn{font-size:60px}}</style></head><body><div class="vn"><a href="1.html" class="">1 · Путь при прокрутке</a><a href="2.html" class="">2 · Весы</a><a href="3.html" class="on">3 · Колода карточек</a><a href="4.html" class="">4 · Циферблат</a></div><div class="w pad"><h2>Как проходит сопровождение</h2><p class="sh">Смахните карточку или нажмите «→», чтобы перейти к следующему этапу. Нажмите на карточку — она перевернётся и покажет, кто что делает.</p>
+<div class="dk" id="dk"></div><div class="ctl"><button id="pv">←</button><div class="dots" id="dots"></div><button id="nx">→</button></div></div><div class="more w">…дальше остальная страница…</div>
+<script>const ST=[{"t": "Знакомство", "s": "тема, вуз, сроки", "d": "Обсуждаем тему, требования вуза и сроки. Смотрим, на каком вы этапе и что уже готово.", "you": ["прислать тему и методичку", "назвать срок сдачи и защиты"], "me": ["оценить объём консультаций", "предложить план работы и стоимость"]}, {"t": "Бронь", "s": "закрепляем место", "d": "Бронь закрепляет за вами место в графике сезона и согласованные сроки.", "you": ["внести бронь 2 000 ₽"], "me": ["закрепить сроки", "составить график консультаций"]}, {"t": "План и источники", "s": "основа работы", "d": "Разбираемся со структурой и литературой: какие главы нужны и на что опираться.", "you": ["обсудить план с руководителем", "задать вопросы по источникам"], "me": ["помочь выстроить логику плана", "подсказать актуальные НПА и практику"]}, {"t": "Консультации", "s": "разбор замечаний", "d": "Основная часть: вы пишете, я объясняю, что и как доработать, и помогаю разобраться с замечаниями руководителя.", "you": ["готовить разделы самостоятельно", "присылать замечания руководителя"], "me": ["разбирать замечания по пунктам", "объяснять, как исправить и почему"]}, {"t": "Проверка и оформление", "s": "финальный этап", "d": "Проверяем оформление по методичке и ГОСТ, сноски, список литературы.", "you": ["прислать итоговый вариант"], "me": ["указать, что поправить в оформлении", "проверить список источников"]}, {"t": "Подготовка к защите", "s": "речь и вопросы", "d": "Готовимся к выступлению: доклад, презентация, возможные вопросы комиссии.", "you": ["подготовить доклад", "потренироваться отвечать"], "me": ["разобрать вероятные вопросы", "подсказать, как держаться на защите"]}];const R=['I','II','III','IV','V','VI'];const $=id=>document.getElementById(id);
+const cols=s=>`<div class="cols"><div><h4>Что делаете вы</h4><ul>${s.you.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4>Что делаю я</h4><ul>${s.me.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`;
+let cur=0;const dk=$('dk');
+dk.innerHTML=ST.map((s,i)=>`<div class="cd" data-i="${i}"><div class="in"><div class="fc"><div class="stamp"></div><div class="rn">${R[i]}</div><div class="n">Этап ${i+1} из 6</div><h3>${s.t}</h3><p>${s.d}</p><div class="tap">↻ Нажмите, чтобы перевернуть</div></div><div class="fc bk"><div class="n">${R[i]} · ${s.t}</div><h3 style="margin-bottom:16px">Кто что делает</h3>${cols(s)}<div class="tap">↻ Перевернуть обратно</div></div></div></div>`).join('');
+$('dots').innerHTML=ST.map(()=>'<i></i>').join('');const C=[...dk.children];
+function lay(){C.forEach((c,i)=>{const d=i-cur;c.style.zIndex=10-Math.abs(d);c.style.pointerEvents=d===0?'auto':'none';
+ if(d<0){c.style.transform=`translateX(-130%) rotate(-16deg)`;c.style.opacity=0}else{c.style.transform=`translateY(${d*16}px) scale(${1-d*.05}) rotate(${d===0?0:(d%2?2:-2)}deg)`;c.style.opacity=d>3?0:1-d*.15}
+ if(d!==0)c.classList.remove('fl')});[...$('dots').children].forEach((x,i)=>x.classList.toggle('on',i===cur))}
+function go(i){cur=Math.max(0,Math.min(5,i));lay()}
+$('pv').onclick=()=>go(cur-1);$('nx').onclick=()=>go(cur+1);addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+let sx=null,dx=0,moved=false;
+dk.addEventListener('pointerdown',e=>{const c=C[cur];if(!c.contains(e.target))return;sx=e.clientX;dx=0;moved=false;c.style.transition='none';c.setPointerCapture(e.pointerId)});
+dk.addEventListener('pointermove',e=>{const c=C[cur];if(sx===null){const r=c.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){c.querySelector('.in').style.transform='';return}
+ const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.querySelector('.in').style.transform=`${c.classList.contains('fl')?'rotateY(180deg) ':''}rotateY(${x*10}deg) rotateX(${-y*8}deg)`;return}
+ dx=e.clientX-sx;if(Math.abs(dx)>6)moved=true;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`});
+dk.addEventListener('pointerup',e=>{const c=C[cur];if(sx===null)return;sx=null;c.style.transition='';
+ if(!moved){c.classList.toggle('fl');c.querySelector('.in').style.transform='';return}
+ if(dx<-110&&cur<5)go(cur+1);else if(dx>110&&cur>0)go(cur-1);else lay()});
+dk.addEventListener('pointerleave',()=>{C[cur].querySelector('.in').style.transform=''});
+lay();</script></body></html>
