@@ -99,9 +99,13 @@ h2{font:700 clamp(30px,3.4vw,42px)/1.1 var(--serif);margin:0 0 8px}
 .ndt{color:var(--mut);font-size:13px}.nrd{color:var(--gold2);font-size:14px;font-weight:700;margin-top:14px}
 .nbig{padding:0;display:grid;grid-template-rows:auto 1fr}.nbig .im{height:190px;background:radial-gradient(ellipse at 50% 60%,rgba(255,150,60,.25),transparent 70%),#1a1918;display:grid;place-items:center;border-bottom:1px solid var(--line2)}
 .nbig .im i{width:130px;height:130px;border-radius:50%;background:url(emblem.jpg) center/cover;box-shadow:0 0 0 2px rgba(216,178,103,.6),0 0 60px rgba(255,150,60,.3);transition:transform .6s}.nbig:hover .im i{transform:rotate(-8deg) scale(1.04)}
+.nbig .im.ph{background:#1a1918 center/cover no-repeat;height:230px}.nbig:hover .im.ph{filter:brightness(1.06)}
+.nsm .nc.hth{grid-template-columns:66px minmax(0,1fr) 84px}.nth{width:84px;height:84px;border-radius:12px;background:#1a1918 center/cover no-repeat;border:1px solid var(--line2)}
+.ngal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}.ngal a:first-child{grid-column:1/-1}.ngal img{display:block;width:100%;height:110px;object-fit:cover;border-radius:12px;border:1px solid var(--line2)}.ngal a:first-child img{height:auto;max-height:360px}.ngal.one img{max-height:420px}
+@media(max-width:560px){.nsm .nc.hth{grid-template-columns:56px minmax(0,1fr) 64px}.nth{width:64px;height:64px}.ngal img{height:80px}}
 .nbig .tx{padding:24px}.nbig h3{font-size:27px}.nbig p{-webkit-line-clamp:4}
 .nsm .nc{display:grid;grid-template-columns:66px minmax(0,1fr);gap:16px;align-items:start}.ndd{text-align:center;border:1px solid var(--line);border-radius:14px;padding:8px 0}.ndd b{display:block;font:700 26px/1 var(--serif);color:var(--gold2)}.ndd span{font-size:12px;color:var(--mut)}
-.nmod{border:1px solid var(--line);border-radius:22px;padding:28px;width:min(640px,calc(100vw - 24px));background:linear-gradient(180deg,#22201d,#141312);color:var(--ink);box-shadow:0 30px 90px rgba(0,0,0,.7)}
+.nmod{border:1px solid var(--line);border-radius:22px;padding:28px;max-height:calc(100vh - 40px);overflow:auto;width:min(640px,calc(100vw - 24px));background:linear-gradient(180deg,#22201d,#141312);color:var(--ink);box-shadow:0 30px 90px rgba(0,0,0,.7)}
 .nmod::backdrop{background:rgba(5,5,4,.7);backdrop-filter:blur(4px)}.nmod h3{font:700 28px/1.2 var(--serif);margin:10px 0 12px}.nmod .txt{color:#d8d2c6;white-space:pre-line;margin-bottom:20px}.nmod form{text-align:right}
 @media(max-width:860px){.ng{grid-template-columns:minmax(0,1fr)}}
 /* faq */
@@ -327,16 +331,17 @@ const ntag=t=>`<span class="ntg" style="--c:${NC[t]||'#d8b267'}">${nesc(t)}</spa
 const nday=d=>{const [y,m,dd]=String(d).split('-');return {d:dd,m:MON[+m-1]||'',y}};
 const NDEMO=[{id:1,d:'2026-12-12',tag:'Запись',title:'Открыта запись на сопровождение ВКР к защите 2027',body:'Пример новости. Осталось 5 мест на весенний сезон. Бронь — 2 000 ₽, она закрепляет за вами место и сроки.'},{id:2,d:'2026-12-05',tag:'Важно',title:'Свежие изменения уголовного закона',body:'Пример новости. Короткий обзор: какие статьи изменились и что проверить в первой главе.'},{id:3,d:'2026-11-28',tag:'Совет',title:'Как отвечать на вопросы комиссии',body:'Пример новости. Три правила, которые помогают спокойно держаться на защите.'},{id:4,d:'2026-11-20',tag:'Новости',title:'Поздравляю выпускников осенней защиты!',body:'Пример новости. Спасибо за доверие и труд.'}];
 let NEWS=[];
+const nimgs=x=>{const c=window.STUDENTS_CONFIG||{};return (Array.isArray(x.images)?x.images:[]).filter(u=>c.url&&String(u).startsWith(c.url+'/storage/v1/object/public/news/')).slice(0,6)};
 async function loadNews(){const c=window.STUDENTS_CONFIG||{};
- try{if(c.url&&c.key){const r=await fetch(`${c.url}/rest/v1/news?select=id,d,tag,title,body,pinned&order=pinned.desc,d.desc,id.desc&limit=4`,{headers:{apikey:c.key}});if(r.ok)NEWS=await r.json()}}catch(e){}
+ try{if(c.url&&c.key){const q=f=>fetch(`${c.url}/rest/v1/news?select=${f}&order=pinned.desc,d.desc,id.desc&limit=4`,{headers:{apikey:c.key}});let r=await q('id,d,tag,title,body,pinned,images');if(!r.ok)r=await q('id,d,tag,title,body,pinned');if(r.ok)NEWS=await r.json()}}catch(e){}
  if(!NEWS.length&&/[?&]news=demo/.test(location.search))NEWS=NDEMO;
  if(!NEWS.length)return;
  const [f,...rest]=NEWS,fd=nday(f.d);
- $('ng').innerHTML=`<button type="button" class="nc nbig" data-n="0"><div class="im"><i></i></div><div class="tx">${ntag(f.tag)} <span class="ndt">· ${+fd.d} ${fd.m} ${fd.y}</span><h3>${nesc(f.title)}</h3><p>${nesc(f.body)}</p><div class="nrd">Подробнее →</div></div></button>`+
-  (rest.length?`<div class="nsm">${rest.map((x,i)=>{const q=nday(x.d);return `<button type="button" class="nc" data-n="${i+1}"><div class="ndd"><b>${q.d}</b><span>${q.m}</span></div><div>${ntag(x.tag)}<h3>${nesc(x.title)}</h3><p>${nesc(x.body)}</p></div></button>`}).join('')}</div>`:'');
+ $('ng').innerHTML=`<button type="button" class="nc nbig" data-n="0">${(()=>{const u=nimgs(f)[0];return u?`<div class="im ph" style="background-image:url('${nesc(u)}')"></div>`:`<div class="im"><i></i></div>`})()}<div class="tx">${ntag(f.tag)} <span class="ndt">· ${+fd.d} ${fd.m} ${fd.y}</span><h3>${nesc(f.title)}</h3><p>${nesc(f.body)}</p><div class="nrd">Подробнее →</div></div></button>`+
+  (rest.length?`<div class="nsm">${rest.map((x,i)=>{const q=nday(x.d);return `<button type="button" class="nc${nimgs(x).length?' hth':''}" data-n="${i+1}"><div class="ndd"><b>${q.d}</b><span>${q.m}</span></div><div>${ntag(x.tag)}<h3>${nesc(x.title)}</h3><p>${nesc(x.body)}</p></div>${nimgs(x).length?`<div class="nth" style="background-image:url('${nesc(nimgs(x)[0])}')"></div>`:''}</button>`}).join('')}</div>`:'');
  $('news').hidden=false;$('nnav').hidden=false}
 $('ng').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const x=NEWS[+b.dataset.n],q=nday(x.d);
- $('nmb').innerHTML=`${ntag(x.tag)} <span class="ndt">· ${+q.d} ${q.m} ${q.y}</span><h3>${nesc(x.title)}</h3><div class="txt">${nesc(x.body)}</div>`;$('nmod').showModal()});
+ $('nmb').innerHTML=`${ntag(x.tag)} <span class="ndt">· ${+q.d} ${q.m} ${q.y}</span><h3>${nesc(x.title)}</h3>${(()=>{const g=nimgs(x);return g.length?`<div class="ngal${g.length===1?' one':''}">${g.map(u=>`<a href="${nesc(u)}" target="_blank" rel="noopener"><img src="${nesc(u)}" alt="" loading="lazy"></a>`).join('')}</div>`:''})()}<div class="txt">${nesc(x.body)}</div>`;$('nmod').showModal()});
 $('nmod').addEventListener('click',e=>{if(e.target===$('nmod'))$('nmod').close()});
 loadNews();
 

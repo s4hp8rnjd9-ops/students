@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261215154536">
+<meta name="build" content="20261215155610">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -489,6 +489,8 @@ html.light .pc.now i{background:var(--pri)}
 html.light .pc .pv{color:#3a3f47}
 html.light .warnbox{background:rgba(242,196,107,.15)}
 #nlist .nrow{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}#nlist .nrow b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nlist .nrow.on{background:rgba(216,178,103,.08)}.nh{margin:26px 0 6px;font-size:18px}.nck{display:flex!important;flex-direction:row!important;align-items:center;gap:10px}.nck input{width:18px;height:18px;flex:none}
+.nimw{display:grid;gap:8px}.nlb{font-size:14px}.nimgs{display:flex;flex-wrap:wrap;gap:10px}.nimgs:empty{display:none}.nim{position:relative;width:92px;height:92px;border-radius:12px;background:#0b0b0a center/cover;border:1px solid var(--line);cursor:pointer}.nim.cv{outline:2px solid #e2bd72;outline-offset:2px}.nim.cv:after{content:"обложка";position:absolute;left:4px;bottom:4px;font-size:10px;background:rgba(0,0,0,.7);color:#f2d898;border-radius:6px;padding:1px 5px}.nim button{position:absolute;right:-8px;top:-8px;width:26px;height:26px;min-height:0;padding:0;border-radius:50%;font-size:13px;line-height:1}.nim.up{opacity:.5;cursor:wait}.naddimg{display:inline-flex!important;flex-direction:row!important;align-items:center;justify-content:center;min-height:44px;border:1px dashed var(--line);border-radius:12px;padding:0 16px;cursor:pointer;width:max-content}.naddimg.off{opacity:.4;pointer-events:none}
+#site{display:inline-flex;align-items:center;justify-content:center;width:46px;min-height:46px;border-radius:14px;border:1px solid rgba(217,180,106,.45);background:var(--btn,rgba(11,22,48,.85));color:var(--gold2,#f0d595);backdrop-filter:blur(10px);box-shadow:0 0 18px rgba(220,182,108,.12);text-decoration:none;flex:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}#site:hover{transform:translateY(-2px);box-shadow:0 0 24px rgba(220,182,108,.3)}#site .ic{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -571,6 +573,7 @@ html.light .warnbox{background:rgba(242,196,107,.15)}
       <div><h1 id="h-title">Учёт студентов</h1><p class="tag2" id="h-sub">Консультации студентов уголовного профиля</p><p class="sub" id="sub" hidden></p></div></div>
     <div class="acts">
       <button class="gold" id="add"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить студента</button>
+      <a id="site" href="main/" target="_blank" rel="noopener" title="Открыть сайт (главную страницу)" aria-label="Открыть сайт"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <div class="menu">
         <button id="mbtn" aria-haspopup="true" aria-expanded="false" aria-controls="mpan" title="Меню"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="ml">Меню</span></button>
         <div class="mpan" id="mpan" hidden>
@@ -712,6 +715,7 @@ html.light .warnbox{background:rgba(242,196,107,.15)}
   <div class="g">
     <label class="w">Заголовок<input id="n-title" required maxlength="200" autocomplete="off" placeholder="Например: Открыта запись на сезон 2027"></label>
     <label class="w">Текст<textarea id="n-body" rows="5" maxlength="5000" placeholder="Можно в несколько абзацев"></textarea></label>
+    <div class="w nimw"><span class="nlb">Картинки <span class="sm">— первая будет обложкой, нажмите на картинку, чтобы сделать её первой. До 6 шт.</span></span><div class="nimgs" id="nimgs"></div><label class="naddimg" id="n-addimg"><input type="file" id="n-file" accept="image/*" multiple hidden>+ Добавить картинки</label></div>
     <label>Метка<select id="n-tag"><option>Запись</option><option>Важно</option><option>Совет</option><option selected>Новости</option><option>Сроки</option></select></label>
     <label>Дата<input id="n-d" type="date" required></label>
     <label class="w nck"><input type="checkbox" id="n-pin"> Закрепить — показывать первой, крупно</label>
@@ -1439,21 +1443,29 @@ function openCf(){SD=cloneJ(CFG);cfTab='kinds';mOpen(false);
   renderCf();$('cfdlg').showModal();}
 $('x-set').addEventListener('click',openCf);
 /* новости на сайте */
-let nEdit=null,NEWS=[];
+let nEdit=null,NEWS=[],nImgs=[],nNew=[],nRm=[];
+const nPath=u=>String(u).split('/object/public/news/')[1];
+async function nShrink(f){let img;try{img=await createImageBitmap(f)}catch(e){throw new Error('Не удалось открыть «'+f.name+'» — нужна картинка JPG или PNG')}const k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
+function nImgsR(){$('nimgs').innerHTML=nImgs.map((u,i)=>`<div class="nim${i===0?' cv':''}${u.startsWith('blob:')?' up':''}" data-ni="${i}" style="background-image:url('${esc(u)}')" title="${i?'Сделать обложкой':'Обложка'}"><button type="button" data-nx="${i}" aria-label="Убрать картинку">✕</button></div>`).join('');$('n-addimg').classList.toggle('off',nImgs.length>=6)}
+async function nDrop(paths){paths=paths.filter(Boolean);if(paths.length)try{await sb.storage.from('news').remove(paths)}catch(e){}}
 async function nLoad(){$('nlist').innerHTML='<p class="sm">Загружаю…</p>';const {data,error}=await sb.from('news').select('*').order('pinned',{ascending:false}).order('d',{ascending:false}).order('id',{ascending:false});
  if(error){NEWS=[];$('nerr').hidden=false;$('nerr').textContent=/relation|does not exist|schema cache|not find/i.test(error.message||'')?'Таблица новостей ещё не создана в базе. Выполните SQL из инструкции (Supabase → SQL Editor), затем откройте это окно снова.':errText(error)}else{$('nerr').hidden=true;NEWS=data||[]}
  nList()}
-function nList(){$('nlist').innerHTML=NEWS.length?NEWS.map(n=>`<div class="nrow${n.id===nEdit?' on':''}"><span class="sm">${esc(String(n.d).split('-').reverse().join('.'))}</span><b title="${esc(n.title)}">${n.pinned?'📌 ':''}${esc(n.title)} <span class="sm">· ${esc(n.tag)}</span></b><button type="button" data-ne="${n.id}">Изменить</button></div>`).join(''):(($('nerr').hidden)?'<p class="sm">Пока нет новостей — напишите первую выше.</p>':'')}
-function nForm(n){nEdit=n?n.id:null;$('n-title').value=n?.title||'';$('n-body').value=n?.body||'';$('n-tag').value=n?.tag||'Новости';$('n-d').value=n?.d||ymd(new Date());$('n-pin').checked=!!n?.pinned;$('n-del').hidden=!n;$('n-new').hidden=!n;$('n-save').textContent=n?'Сохранить':'Опубликовать';$('nt').textContent=n?'Изменить новость':'Новости на сайте';nList()}
+function nList(){$('nlist').innerHTML=NEWS.length?NEWS.map(n=>`<div class="nrow${n.id===nEdit?' on':''}"><span class="sm">${esc(String(n.d).split('-').reverse().join('.'))}</span><b title="${esc(n.title)}">${n.pinned?'📌 ':''}${(n.images||[]).length?'🖼 ':''}${esc(n.title)} <span class="sm">· ${esc(n.tag)}</span></b><button type="button" data-ne="${n.id}">Изменить</button></div>`).join(''):(($('nerr').hidden)?'<p class="sm">Пока нет новостей — напишите первую выше.</p>':'')}
+function nForm(n){if(nNew.length){nDrop(nNew.map(nPath));nNew=[]}nRm=[];nImgs=[...(n?.images||[])];nImgsR();nEdit=n?n.id:null;$('n-title').value=n?.title||'';$('n-body').value=n?.body||'';$('n-tag').value=n?.tag||'Новости';$('n-d').value=n?.d||ymd(new Date());$('n-pin').checked=!!n?.pinned;$('n-del').hidden=!n;$('n-new').hidden=!n;$('n-save').textContent=n?'Сохранить':'Опубликовать';$('nt').textContent=n?'Изменить новость':'Новости на сайте';nList()}
 $('x-news').addEventListener('click',()=>{nForm(null);$('ndlg').showModal();nLoad()});
 $('nlist').addEventListener('click',e=>{const b=e.target.closest('[data-ne]');if(!b)return;nForm(NEWS.find(n=>String(n.id)===b.dataset.ne));$('ndlg').querySelector('form').scrollTop=0;$('n-title').focus()});
 $('n-new').addEventListener('click',()=>nForm(null));$('n-cancel').addEventListener('click',()=>$('ndlg').close());
-$('nfrm').addEventListener('submit',async e=>{e.preventDefault();const v={title:$('n-title').value.trim(),body:$('n-body').value.trim(),tag:$('n-tag').value,d:$('n-d').value,pinned:$('n-pin').checked};if(!v.title)return;
+$('ndlg').addEventListener('close',()=>{if(nNew.length){nDrop(nNew.map(nPath));nNew=[]}});
+$('n-file').addEventListener('change',async e=>{const fs=[...e.target.files].slice(0,6-nImgs.length);e.target.value='';for(const f of fs){const tmp=URL.createObjectURL(f);nImgs.push(tmp);nImgsR();try{const blob=await nShrink(f);const path=`${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}.jpg`;const {error}=await sb.storage.from('news').upload(path,blob,{contentType:'image/jpeg',cacheControl:'31536000'});if(error)throw error;const url=sb.storage.from('news').getPublicUrl(path).data.publicUrl;nNew.push(url);nImgs[nImgs.indexOf(tmp)]=url}catch(x){nImgs=nImgs.filter(u=>u!==tmp);toast(/bucket|not found/i.test(x.message||'')?'Хранилище картинок ещё не создано — выполните SQL для картинок':'Картинка не загрузилась: '+errText(x))}URL.revokeObjectURL(tmp);nImgsR()}});
+$('nimgs').addEventListener('click',e=>{const x=e.target.closest('[data-nx]');if(x){const u=nImgs.splice(+x.dataset.nx,1)[0];if(nNew.includes(u)){nNew=nNew.filter(v=>v!==u);nDrop([nPath(u)])}else nRm.push(u);nImgsR();return}const t=e.target.closest('[data-ni]');if(t&&+t.dataset.ni>0){const u=nImgs.splice(+t.dataset.ni,1)[0];nImgs.unshift(u);nImgsR()}});
+$('nfrm').addEventListener('submit',async e=>{e.preventDefault();if(nImgs.some(u=>u.startsWith('blob:'))){toast('Подождите — картинки ещё загружаются');return}
+ const v={title:$('n-title').value.trim(),body:$('n-body').value.trim(),tag:$('n-tag').value,d:$('n-d').value,pinned:$('n-pin').checked};if(nImgs.length||nEdit&&(NEWS.find(n=>n.id===nEdit)?.images||[]).length)v.images=nImgs;if(!v.title)return;
  $('n-save').disabled=true;
  try{if(v.pinned){const u=await sb.from('news').update({pinned:false}).eq('pinned',true).neq('id',nEdit??-1);if(u.error)throw u.error}
   const r=nEdit?await sb.from('news').update(v).eq('id',nEdit):await sb.from('news').insert(v);if(r.error)throw r.error;
-  toast(nEdit?'Новость сохранена — на сайте обновится сразу':'Новость опубликована на сайте');nForm(null);await nLoad()}catch(x){oops(x)}finally{$('n-save').disabled=false}});
-$('n-del').addEventListener('click',async()=>{if(!nEdit||!confirm('Удалить эту новость с сайта?'))return;const {error}=await sb.from('news').delete().eq('id',nEdit);if(error)return oops(error);toast('Новость удалена');nForm(null);nLoad()});
+  nNew=[];nDrop(nRm.map(nPath));nRm=[];toast(nEdit?'Новость сохранена — на сайте обновится сразу':'Новость опубликована на сайте');nForm(null);await nLoad()}catch(x){/images/i.test(x.message||'')?toast('Для картинок нужно выполнить SQL для картинок (колонка images)'):oops(x)}finally{$('n-save').disabled=false}});
+$('n-del').addEventListener('click',async()=>{if(!nEdit||!confirm('Удалить эту новость с сайта?'))return;const imgs=NEWS.find(n=>n.id===nEdit)?.images||[];const {error}=await sb.from('news').delete().eq('id',nEdit);if(error)return oops(error);nDrop([...imgs,...nNew].map(nPath));nNew=[];toast('Новость удалена');nForm(null);nLoad()});
 
 $('cf-cancel').addEventListener('click',()=>$('cfdlg').close());
 $('cfdlg').addEventListener('click',async e=>{
