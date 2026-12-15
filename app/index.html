@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261215223216">
+<meta name="build" content="20261215224705">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -204,6 +204,7 @@ tbody tr:last-child td{border-bottom:0}
 #pg-pay .bar select{flex:1 1 150px}
 .nov3 .v3{display:none!important}
 @media(max-width:700px){.psum{grid-template-columns:repeat(2,minmax(0,1fr))}.psum .ps:first-child{grid-column:1/-1}.pr{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.pr .pd{grid-column:1/-1;order:-1}.ui{gap:12px;padding:12px 14px}.udate{width:48px;height:48px}.adds{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.adds input:first-child{grid-column:1/-1}.code{flex-direction:column}}
+.top .acts{position:relative}.accl{position:absolute;top:calc(100% + 9px);right:4px;white-space:nowrap;font-size:12.5px;color:var(--mut)}.accl i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px;background:#8fd0a5}.accl.w i{background:#f0b36a}.accl.x i{background:#ef8a80}.accl.w{color:#f0b36a}.accl.x{color:#ef8a80}html.light .accl.w{color:#a3541c}html.light .accl.x{color:#b3392f}@media(max-width:700px){.accl{position:static;flex-basis:100%;white-space:normal;margin-top:2px}.top .acts{flex-wrap:wrap}}
 .accb{display:flex;gap:14px;align-items:center;border:1px solid var(--line2);border-radius:16px;padding:12px 16px;margin:0 0 14px;background:rgba(143,208,165,.06)}
 .accb .ai{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;border:1.5px solid #8fd0a5;color:#8fd0a5;font-weight:700}
 .accb b{display:block}.accb span:not(.ai){color:var(--mut);font-size:14px}
@@ -451,7 +452,7 @@ button.kpi b,button.kpi svg{transform:translateZ(30px)}
 button.kpi svg{transition:filter .4s!important}
 button.kpi:hover svg{filter:drop-shadow(0 0 10px rgba(255,232,175,1)) drop-shadow(0 0 32px rgba(225,185,110,.8))!important}
 /* кнопки: магнит + блик */
-#add,#mbtn,#site{transition:box-shadow .3s,background .3s,border-color .3s!important;transform:none!important}
+#add,#mbtn,#site,#help{transition:box-shadow .3s,background .3s,border-color .3s!important;transform:none!important}
 #add{position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(217,180,106,.3)!important}
 #add:hover{box-shadow:0 14px 44px rgba(240,200,120,.55)!important}
 #add::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:glint 5s ease-in-out 2s infinite}
@@ -518,7 +519,7 @@ html.light .pc .pv{color:#3a3f47}
 html.light .warnbox{background:rgba(242,196,107,.15)}
 #nlist .nrow{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}#nlist .nrow b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nlist .nrow.on{background:rgba(216,178,103,.08)}.nh{margin:26px 0 6px;font-size:18px}.nck{display:flex!important;flex-direction:row!important;align-items:center;gap:10px}.nck input{width:18px;height:18px;flex:none}
 .nimw{display:grid;gap:8px}.nlb{font-size:14px}.nimgs{display:flex;flex-wrap:wrap;gap:10px}.nimgs:empty{display:none}.nim{position:relative;width:92px;height:92px;border-radius:12px;background:#0b0b0a center/cover;border:1px solid var(--line);cursor:pointer}.nim.cv{outline:2px solid #e2bd72;outline-offset:2px}.nim.cv:after{content:"обложка";position:absolute;left:4px;bottom:4px;font-size:10px;background:rgba(0,0,0,.7);color:#f2d898;border-radius:6px;padding:1px 5px}.nim button{position:absolute;right:-8px;top:-8px;width:26px;height:26px;min-height:0;padding:0;border-radius:50%;font-size:13px;line-height:1}.nim.up{opacity:.5;cursor:wait}.naddimg{display:inline-flex!important;flex-direction:row!important;align-items:center;justify-content:center;min-height:44px;border:1px dashed var(--line);border-radius:12px;padding:0 16px;cursor:pointer;width:max-content}.naddimg.off{opacity:.4;pointer-events:none}
-#site{display:inline-flex;align-items:center;justify-content:center;width:46px;min-height:46px;border-radius:14px;border:1px solid rgba(217,180,106,.45);background:var(--btn,rgba(11,22,48,.85));color:var(--gold2,#f0d595);backdrop-filter:blur(10px);box-shadow:0 0 18px rgba(220,182,108,.12);text-decoration:none;flex:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}#site:hover{transform:translateY(-2px);box-shadow:0 0 24px rgba(220,182,108,.3)}#site .ic{width:20px;height:20px}
+#site,#help{display:inline-flex;cursor:pointer;font:inherit;align-items:center;justify-content:center;width:46px;min-height:46px;border-radius:14px;border:1px solid rgba(217,180,106,.45);background:var(--btn,rgba(11,22,48,.85));color:var(--gold2,#f0d595);backdrop-filter:blur(10px);box-shadow:0 0 18px rgba(220,182,108,.12);text-decoration:none;flex:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}#site:hover,#help:hover{transform:translateY(-2px);box-shadow:0 0 24px rgba(220,182,108,.3)}#site .ic,#help .ic{width:20px;height:20px}
 /* оформление как на сайте: графит + золото; светлая — белая с чёрными кнопками */
 :root{--bodybg:radial-gradient(ellipse 60% 38% at 50% -6%,rgba(255,160,70,.2),rgba(255,160,70,.05) 55%,transparent 78%),radial-gradient(ellipse 45% 35% at 95% 8%,rgba(255,255,255,.04),transparent 70%),linear-gradient(180deg,#1a1918,#121211 50%,#0b0b0a)!important;--ink:#f1eadb!important;--mut:#aaa49a!important;--line:rgba(216,178,103,.3)!important;--line2:rgba(230,220,200,.12)!important;--card:linear-gradient(180deg,rgba(46,44,41,.6),rgba(24,23,21,.7))!important;--card2:linear-gradient(180deg,rgba(40,38,35,.55),rgba(20,19,18,.65))!important;--inset:rgba(10,10,9,.5)!important;--btn:rgba(20,19,18,.75)!important;--inp:rgba(10,10,9,.6)!important;--dlg:linear-gradient(180deg,#22201d,#141312)!important;--solid:#1c1b19!important;--bg:#121211!important}
 body{font-family:"PT Sans",system-ui,sans-serif!important;background:var(--bodybg)!important;background-color:#121211!important}
@@ -623,7 +624,7 @@ html.light .waves{display:none!important}
       <div><h1 id="h-title">Учёт студентов</h1><p class="tag2" id="h-sub">Консультации студентов уголовного профиля</p><p class="sub" id="sub" hidden></p></div></div>
     <div class="acts">
       <button class="gold" id="add"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить студента</button>
-      <a id="site" href="../" target="_blank" rel="noopener" title="Открыть сайт (главную страницу)" aria-label="Открыть сайт"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a id="site" href="../" target="_blank" rel="noopener" title="Открыть сайт (главную страницу)" aria-label="Открыть сайт"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button id="help" type="button" title="Обучение: пройти подсказки заново" aria-label="Обучение"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.4"/><path d="M12 17h.01"/></svg></button>
       <div class="menu">
         <button id="mbtn" aria-haspopup="true" aria-expanded="false" aria-controls="mpan" title="Меню"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="ml">Меню</span></button>
         <div class="mpan" id="mpan" hidden>
@@ -638,6 +639,7 @@ html.light .waves{display:none!important}
           <button id="out" class="mout"><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg>Выйти</button>
         </div>
       </div>
+      <div class="accl" id="accl" hidden></div>
     </div>
   </div>
   <nav class="kpis" aria-label="Разделы">
@@ -807,7 +809,7 @@ html.light .waves{display:none!important}
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document.body,{childList:true,subtree:true});
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<script src="../config.js"></script>
+<script src="../config.js?v=2"></script>
 <script>
 {
 const CFG_KEY='students.cfg';
@@ -1665,7 +1667,7 @@ function tourSteps(){const ro=RO,L=[
   L.push({t:'Удалим тренировочного',d:'Он был нужен только для примера. Нажмите кнопку — я удалю его, и можно начинать работу.',go:'Удалить и продолжить',fn:tUndemo})}
  else L.push({s:'#accb',t:'Режим просмотра',d:'Сейчас доступ не открыт, поэтому добавлять студентов нельзя. Как только владелец кабинета откроет доступ, появится кнопка «Добавить студента».'});
  L.push({s:'#mbtn',t:'Меню',d:'Настройки (типы работ, статусы, шаблоны сообщений, тема), выгрузка в Excel, резервная копия и это обучение — его можно пройти заново.'});
- L.push({s:'#site',t:'Главная сайта',d:'Эта кнопка открывает сайт в новой вкладке.'});
+ L.push({s:'#site',t:'Главная сайта',d:'Эта кнопка открывает сайт в новой вкладке.'});L.push({s:'#help',t:'Обучение',d:'Кнопка с вопросом запускает эти подсказки заново — в любой момент.'});
  L.push({t:'Готово!',d:'Начните с кнопки «Добавить студента». Если что-то забудется — «Меню → Обучение».',go:'Начать работу'});
  return L}
 async function tDemo(){if(TDEMO)return;const d=new Date();d.setDate(d.getDate()+30);TDEMO=uid();
@@ -1684,7 +1686,7 @@ async function tEnd(){$('tour').hidden=true;await tUndemo();try{localStorage.set
 $('tNext').addEventListener('click',async()=>{const st=TS[TI];if(st.fn){$('tNext').disabled=true;await st.fn();$('tNext').disabled=false}if(TI>=TS.length-1)return tEnd();TI++;tShow()});
 $('tPrev').addEventListener('click',()=>{if(TI>0){TI--;tShow()}});
 $('tSkip').addEventListener('click',tEnd);
-$('x-tour').addEventListener('click',tStart);
+$('x-tour').addEventListener('click',tStart);$('help').addEventListener('click',tStart);
 addEventListener('resize',()=>{if(!$('tour').hidden)tShow()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tour').hidden)tEnd()});
 function tAuto(){let done=false;try{done=!!localStorage.getItem(TOURK())}catch{}if(done||CFG.welcomed||rows.length||!$('tour').hidden)return;setTimeout(()=>{if(!rows.length&&$('tour').hidden&&!document.querySelector('dialog[open]'))tStart()},700)}
@@ -1694,14 +1696,14 @@ let RO=false,ISOWN=true;
 const dLeft=d=>{const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(d+'T00:00:00')-t)/864e5)};
 const dRu=d=>new Date(d+'T00:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:new Date(d).getFullYear()!==new Date().getFullYear()?'numeric':undefined});
 const dPl=(n,a,b,c)=>n%10==1&&n%100!=11?a:[2,3,4].includes(n%10)&&(n%100<10||n%100>20)?b:c;
-function setAcc(cls,ic,t,sub){const b=$('accb');b.className='accb'+(cls?' '+cls:'');$('accI').textContent=ic;$('accT').textContent=t;$('accS').textContent=sub;b.hidden=false}
-async function loadAccess(){RO=false;document.body.classList.remove('ro');$('accb').hidden=true;if(ISOWN||!user)return;
+function setAcc(cls,t,tip){const b=$('accl');b.className='accl'+(cls?' '+cls:'');b.innerHTML='<i></i>'+esc(t);b.title=tip||'';b.hidden=false}
+async function loadAccess(){RO=false;document.body.classList.remove('ro');$('accb').hidden=true;$('accl').hidden=true;if(!user)return;
+ try{const o=await sb.rpc('is_owner');if(!o.error&&typeof o.data==='boolean'){ISOWN=o.data;$('x-news').hidden=!ISOWN;$('x-team').hidden=!ISOWN}}catch(e){}
+ if(ISOWN)return;
  let until=null;try{const r=await sb.from('access').select('until').eq('user_id',user.id).maybeSingle();if(r.error)return;until=r.data&&r.data.until}catch(e){return}
- if(!until||dLeft(until)<0){RO=true;document.body.classList.add('ro');
-  setAcc('x','🔒',until?`Доступ закончился ${dRu(until)} — включён режим просмотра`:'Доступ ещё не открыт — включён режим просмотра','Ваши данные сохранены: их можно смотреть, но не менять. Чтобы продлить, напишите владельцу кабинета.');return}
- const n=dLeft(until);
- if(n<=3)setAcc('w','!',n==0?`Доступ заканчивается сегодня — ${dRu(until)}`:`Доступ заканчивается через ${n} ${dPl(n,'день','дня','дней')} — ${dRu(until)}`,'Чтобы не потерять возможность вносить изменения, продлите доступ у владельца кабинета.');
- else setAcc('','✓',`Доступ открыт до ${dRu(until)}`,`Осталось ${n} ${dPl(n,'день','дня','дней')}.`)}
+ const tip='Чтобы продлить доступ, напишите владельцу кабинета.';
+ if(!until||dLeft(until)<0){RO=true;document.body.classList.add('ro');const B=$('accb');B.className='accb x';$('accI').textContent='🔒';$('accT').textContent=until?`Доступ закрыт с ${dRu(until)} — включён режим просмотра`:'Доступ ещё не открыт — включён режим просмотра';$('accS').textContent='Ваши данные сохранены: их можно смотреть, но не менять. '+tip;B.hidden=false;render();return}
+ const n=dLeft(until);setAcc(n<=3?'w':'',`Доступ до ${dRu(until)} · ${n?`осталось ${n} ${dPl(n,'день','дня','дней')}`:'последний день'}`,n<=3?tip:'');render()}
 let TM=[];
 function tRender(){const L=$('tlist');if(!TM.length){L.innerHTML='<p class="sm">Пока никого нет. Пригласите коллегу — инструкция ниже.</p>';return}
  L.innerHTML=TM.map((c,i)=>{const n=c.until?dLeft(c.until):null,cl=n==null||n<0?'x':n<=3?'w':'ok';
