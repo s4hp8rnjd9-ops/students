@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261215221420">
+<meta name="build" content="20261215223216">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -210,7 +210,7 @@ tbody tr:last-child td{border-bottom:0}
 .accb.w{border-color:rgba(240,179,106,.55);background:rgba(240,179,106,.08)}.accb.w .ai{border-color:#f0b36a;color:#f0b36a}
 .accb.x{border-color:rgba(239,138,128,.55);background:rgba(239,138,128,.08)}.accb.x .ai{border-color:#ef8a80;color:#ef8a80}
 html.light .accb .ai{color:#2f7a4b;border-color:#2f7a4b}html.light .accb.w .ai{color:#a3541c;border-color:#a3541c}html.light .accb.x .ai{color:#b3392f;border-color:#b3392f}
-body.ro #add{display:none!important}
+body.ro #add,body.ro [data-a=add],body.ro #newf{display:none!important}
 .tm{border:1px solid var(--line2);border-radius:14px;padding:12px 14px;margin-bottom:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center}
 .tm.w{border-color:rgba(240,179,106,.55)}.tm.x{border-color:rgba(239,138,128,.5)}
 .tm .em{font-weight:700;overflow-wrap:anywhere}.tm .st{font-size:13.5px;color:var(--mut)}
@@ -221,6 +221,17 @@ html.light .tm.ok .st b{color:#2f7a4b}html.light .tm.w .st b{color:#a3541c}html.
 .tm .tmore select,.tm .tmore input{min-height:38px;width:auto}
 .thelp{margin:10px 0 4px}.thelp summary{cursor:pointer;color:var(--gold2,#f0d595);font-weight:700;font-size:14px}
 @media(max-width:560px){.tm{grid-template-columns:1fr}.tm .ta{justify-content:flex-start}}
+#tour{position:fixed;inset:0;z-index:9000}
+#tour .tspot{position:fixed;border-radius:16px;box-shadow:0 0 0 200vmax rgba(5,5,4,.72),0 0 0 2px var(--gold2,#f0d595),0 0 30px rgba(240,213,149,.35);transition:all .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+#tour .tspot.c{width:0;height:0;left:50%;top:45%;box-shadow:0 0 0 200vmax rgba(5,5,4,.72)}
+#tour .tcard{position:fixed;width:min(400px,calc(100vw - 24px));border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--dlg,linear-gradient(180deg,#22201d,#141312));box-shadow:0 30px 80px rgba(0,0,0,.6);transition:top .35s,left .35s}
+#tour .tn{font-size:12.5px;font-weight:700;color:var(--gold2,#f0d595)}
+#tour h3{margin:4px 0 6px;font-size:20px}#tour p{margin:0 0 14px;color:var(--mut);font-size:14.5px;line-height:1.5}
+#tour .tb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#tour .tb span{flex:1}
+html.light #tour .tcard{background:#fff;box-shadow:0 30px 80px rgba(30,30,30,.25)}
+@media(max-width:560px){#tour .tcard{left:12px!important;right:12px;width:auto;top:auto!important;bottom:12px}}
+.cfphr{display:flex;gap:14px;align-items:center}.cfphi{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--line)}.cfphb{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:12px;border:1px solid var(--line);cursor:pointer;margin-right:6px;font-weight:600;font-size:14px}
+img.emb.own{object-fit:cover}
 .warnbox{background:rgba(242,196,107,.1);border:1px solid var(--warn);border-radius:12px;padding:12px 16px;margin-bottom:14px}
 
 /* вход */
@@ -620,6 +631,7 @@ html.light .waves{display:none!important}
           <button id="x-set"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>Настройки</button>
           <button id="x-news"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>Новости на сайте</button>
           <button id="x-team" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.8.2 5 2.5 5 5.8"/></svg>Коллеги и доступ</button>
+          <button id="x-tour"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg>Обучение</button>
           <button id="x-csv"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Скачать для Excel</button>
           <button id="x-json"><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg>Резервная копия</button>
           <button id="x-imp"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Загрузить из копии</button>
@@ -765,6 +777,7 @@ html.light .waves{display:none!important}
   <h3 class="nh">Опубликованные</h3><div id="nlist"></div>
 </form></dialog>
 
+<div id="tour" hidden><div class="tspot" id="tspot"></div><div class="tcard" id="tcard" role="dialog" aria-modal="true" aria-labelledby="tT"><div class="tn" id="tN"></div><h3 id="tT"></h3><p id="tD"></p><div class="tb"><button type="button" class="ghost sm" id="tSkip">Пропустить обучение</button><span></span><button type="button" class="sm" id="tPrev">Назад</button><button type="button" class="pri sm" id="tNext">Далее</button></div></div></div>
 <!-- коллеги и доступ -->
 <dialog id="tdlg"><form method="dialog">
   <h2>Коллеги и доступ</h2>
@@ -923,6 +936,7 @@ const ini=n=>String(n||'').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join(
 
 // ---------- настройки ----------
 function applySettings(){
+  document.querySelectorAll('img.emb').forEach(im=>{if(!im.dataset.src0)im.dataset.src0=im.getAttribute('src');const want=CFG.photo||im.dataset.src0;if(im.getAttribute('src')!==want){im.classList.remove('flat');im.src=want}im.classList.toggle('own',!!CFG.photo)});
   ST=CFG.statuses.map(s=>[s.id,s.name,s.color]);SN=Object.fromEntries(ST.map(s=>[s[0],s]));
   KD=CFG.kinds.map(k=>[k.id,k.name]);KN=Object.fromEntries(KD);KB=Object.fromEntries(CFG.kinds.map(k=>[k.id,k]));
   const keep=(id,html)=>{const el=$(id);if(!el)return;const v=el.value;el.innerHTML=html;if([...el.options].some(o=>o.value===v))el.value=v};
@@ -1004,8 +1018,8 @@ async function load1(){
   $('mig2').hidden=hasUpd||!$('mig').hidden;if(!$('mig2').hidden)$('mig2').innerHTML=`<b>Ещё один короткий шаг для метки «нет движения».</b> В Supabase откройте «SQL Editor», вставьте этот текст и нажмите «Run». Потом обновите страницу.<div class="code"><pre>${esc(VUSQL)}</pre><button class="sm" id="cpsqlu">Скопировать</button></div>`;
   folders=f.error?[]:f.data.map(x=>({id:String(x.id),name:String(x.name||''),pos:+x.pos||0,created:+x.created||0})).sort((a,b)=>a.pos-b.pos||a.created-b.created);
   if(folder!=='all'&&folder!=='none'&&!folders.some(x=>x.id===folder))folder='all';
-  loaded=true;render();
-  $('hello').hidden=!!(rows.length||CFG.welcomed);if(!$('hello').hidden)$('hello').innerHTML=`<h3>Добро пожаловать!</h3><ol><li><b>«+ Добавить студента»</b> — ФИО, контакт, тип работы, срок и сумма. Оплаты и правки добавляются там же.</li><li><b>«Срочные»</b> — всё, что нужно сдать или отправить в ближайшие дни, и неоплаченные сроки.</li><li><b>«Меню → Настройки»</b> — свои типы работ, статусы, шаблоны сообщений, заголовок сайта и тема оформления.</li></ol><p class="sm">Ваши данные видите только вы. Раз в месяц сайт напомнит сохранить резервную копию.</p><button class="pri" id="hello-ok">Понятно</button>`;
+  loaded=true;render();tAuto();
+  $('hello').hidden=true;if(false)if(!$('hello').hidden)$('hello').innerHTML=`<h3>Добро пожаловать!</h3><ol><li><b>«+ Добавить студента»</b> — ФИО, контакт, тип работы, срок и сумма. Оплаты и правки добавляются там же.</li><li><b>«Срочные»</b> — всё, что нужно сдать или отправить в ближайшие дни, и неоплаченные сроки.</li><li><b>«Меню → Настройки»</b> — свои типы работ, статусы, шаблоны сообщений, заголовок сайта и тема оформления.</li></ol><p class="sm">Ваши данные видите только вы. Раз в месяц сайт напомнит сохранить резервную копию.</p><button class="pri" id="hello-ok">Понятно</button>`;
   try{const lb=+localStorage.getItem('lastBackup')||0;if(rows.length&&+CFG.backupDays>0&&Date.now()-lb>CFG.backupDays*864e5&&!sessionStorage.getItem('bkAsked')){sessionStorage.setItem('bkAsked','1');
     setTimeout(()=>toast(lb?'Резервной копии больше месяца. Сохранить новую?':'Резервной копии ещё нет. Сохранить на компьютер?',()=>$('x-json').click(),'Сохранить'),1500)}}catch{}
 }
@@ -1214,6 +1228,7 @@ function renderDraft(){
   $('x-sum').textContent=draft.fixes.length?`открыто ${o} из ${draft.fixes.length}`:'';
 }
 function open(r){
+  if(RO&&!r){toast('Доступ ещё не открыт или закончился — сейчас только просмотр. Чтобы продлить, напишите владельцу кабинета');return}
   editing=r||null;
   draft={payments:(r?.payments||[]).map(x=>({...x})),fixes:(r?.fixes||[]).map(x=>({...x})),steps:(r?.steps||[]).map(x=>({...x}))};
   $('dt').textContent=r?'Изменить данные':'Новый студент';newFor=null;
@@ -1487,6 +1502,7 @@ function renderCf(){
     <label>Быстрый срок сдачи (кнопка у поля «Срок сдачи работы»)<input type="date" data-os="quickDue" value="${esc(SD.quickDue||'')}"></label>
     <label>Сумма брони (кнопка «+ Бронь»), ₽<input type="number" min="0" step="500" inputmode="numeric" data-o="deposit" value="${+SD.deposit||0}" placeholder="0 — кнопку не показывать"></label>
     <label>Заголовок сайта<input data-os="title" value="${esc(SD.title||'')}" placeholder="Учёт студентов" maxlength="40"></label>
+    <div class="cfph"><div style="font-size:13px;font-weight:600;margin-bottom:8px">Фото вместо эмблемы</div><div class="cfphr"><img class="cfphi" src="${esc(SD.photo||'emblem.jpg')}" alt=""><div><label class="b sm cfphb">Загрузить фото<input type="file" accept="image/*" id="cf-photo" hidden></label>${SD.photo?'<button type="button" class="sm ghost" id="cf-photo-rm">Вернуть эмблему</button>':''}<p class="sm" style="margin:6px 0 0">Фото обрежется в круг. Лучше квадратное, лицо по центру.</p></div></div></div>
     <label>Подпись под заголовком<input data-os="sub" value="${esc(SD.sub||'')}" placeholder="Например: Консультации по дипломам" maxlength="80"></label>
     <label>Тема оформления<select data-os="theme"><option value="dark"${SD.theme!=='light'?' selected':''}>Тёмная</option><option value="light"${SD.theme==='light'?' selected':''}>Светлая</option></select></label>
     <label>Порядок студентов в списке<select data-os="sort">${SORTS.map(([k,t])=>`<option value="${k}"${(SD.sort||'new')===k?' selected':''}>${t}</option>`).join('')}</select></label>
@@ -1545,6 +1561,9 @@ $('cfdlg').addEventListener('click',async e=>{
     const a={...folders[i],pos:j},b={...folders[j],pos:i};try{folders.forEach((f,k)=>f.pos=k);await putFolder({...a});await putFolder({...b});folders.sort((x,y)=>x.pos-y.pos);renderCf()}catch(x){oops(x)}return}
   if(e.target.closest('[data-fnew]')){fromForm=false;openFolder();$('fdlg').addEventListener('close',()=>setTimeout(()=>{if($('cfdlg').open)renderCf()},300),{once:true})}
 });
+$('cfdlg').addEventListener('change',async e=>{if(e.target.id!=='cf-photo')return;const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const img=await createImageBitmap(f),z=Math.min(img.width,img.height),N=320,c=document.createElement('canvas');c.width=c.height=N;c.getContext('2d').drawImage(img,(img.width-z)/2,(img.height-z)/2,z,z,0,0,N,N);SD.photo=c.toDataURL('image/jpeg',.85);renderCf();toast('Фото выбрано — нажмите «Сохранить»')}catch(x){toast('Не удалось открыть картинку — нужен JPG или PNG')}});
+$('cfdlg').addEventListener('click',e=>{if(e.target.id==='cf-photo-rm'){SD.photo='';renderCf()}});
 $('cfdlg').addEventListener('input',e=>{const el=e.target,L=cfList();
   if(el.dataset.o){SD[el.dataset.o]=+el.value;return}
   if(el.dataset.os){SD[el.dataset.os]=el.value;return}
@@ -1632,6 +1651,44 @@ $('f-pass').addEventListener('submit',async e=>{
   try{const {error}=await sb.auth.updateUser({password:a});if(error)throw error;needPass='';try{sessionStorage.removeItem('needPass')}catch{};history.replaceState(null,'',location.pathname);const s=user;user=null;enter({user:s});toast('Пароль сохранён')}catch(x){$('np-err').textContent=errText(x)}
   $('np-btn').disabled=false;
 });
+/* обучение */
+const TOURK=()=>'tourDone:'+(user&&user.id||'');let TS=[],TI=0,TDEMO=null;
+const tEl=sel=>{const e=typeof sel==='function'?sel():document.querySelector(sel);return e&&e.offsetParent!==null?e:null};
+function tourSteps(){const ro=RO,L=[
+ {t:'Добро пожаловать!',d:'Это ваш кабинет для учёта студентов. За минуту покажу, где что находится. Ваши данные видите только вы.'},
+ {s:'.kpis',t:'Три главные плашки',d:'Студенты в работе, срочные дела на ближайшие дни и оплаты, которые ещё должны поступить. Нажмите на плашку — откроется этот раздел.'},
+ {s:'.fbar',t:'Папки',d:'Раскладывайте студентов по папкам, например «Дипломы 2027» или «Курсовые». «+ Новая папка» — создать свою.'},
+ {s:'#q',t:'Поиск',d:'Ищите студента по фамилии или по ссылке на страницу.'},
+ {s:'#tabs',t:'В работе и архив',d:'Сданные работы сами уходят в архив. Ниже — фильтры по статусам: в работе, правки, ждём ответ.'}];
+ if(!ro){L.push({s:'#add',t:'Добавим первого студента',d:'Кнопка «Добавить студента» открывает анкету: ФИО, контакт, тип работы, срок и сумма. Сейчас я создам тренировочного студента, чтобы показать, как он выглядит.',go:'Создать тренировочного',fn:tDemo});
+  L.push({s:()=>TDEMO&&[...document.querySelectorAll('#box tbody tr')].find(tr=>tr.textContent.includes('Тренировочный')),t:'Так выглядит студент',d:'В строке — тип работы, статус, срок и оплата, а под именем — кнопки, чтобы сразу написать студенту. Нажмите на строку — откроется карточка: там правки, оплаты, этапы и заметки.'});
+  L.push({t:'Удалим тренировочного',d:'Он был нужен только для примера. Нажмите кнопку — я удалю его, и можно начинать работу.',go:'Удалить и продолжить',fn:tUndemo})}
+ else L.push({s:'#accb',t:'Режим просмотра',d:'Сейчас доступ не открыт, поэтому добавлять студентов нельзя. Как только владелец кабинета откроет доступ, появится кнопка «Добавить студента».'});
+ L.push({s:'#mbtn',t:'Меню',d:'Настройки (типы работ, статусы, шаблоны сообщений, тема), выгрузка в Excel, резервная копия и это обучение — его можно пройти заново.'});
+ L.push({s:'#site',t:'Главная сайта',d:'Эта кнопка открывает сайт в новой вкладке.'});
+ L.push({t:'Готово!',d:'Начните с кнопки «Добавить студента». Если что-то забудется — «Меню → Обучение».',go:'Начать работу'});
+ return L}
+async function tDemo(){if(TDEMO)return;const d=new Date();d.setDate(d.getDate()+30);TDEMO=uid();
+ try{await put({id:TDEMO,name:'Тренировочный Студент',contact:'+7 900 000-00-00',topic:'Пример темы работы',status:(CFG.statuses&&CFG.statuses[0]&&CFG.statuses[0].id)||'work',kind:(CFG.kinds&&CFG.kinds[0]&&CFG.kinds[0].id)||'',deadline:d.toLocaleDateString('sv-SE'),price:20000,paid:5000,payments:[],fixes:[],created:Date.now()})}catch(e){TDEMO=null;toast(errText(e))}}
+async function tUndemo(){if(!TDEMO)return;const id=TDEMO;TDEMO=null;try{await drop(id)}catch(e){}}
+function tShow(){const st=TS[TI],T=$('tour'),sp=$('tspot'),c=$('tcard');$('tN').textContent=`Шаг ${TI+1} из ${TS.length}`;$('tT').textContent=st.t;$('tD').textContent=st.d;
+ $('tPrev').hidden=TI===0;$('tNext').textContent=st.go||(TI===TS.length-1?'Готово':'Далее');$('tSkip').hidden=TI===TS.length-1;
+ const el=st.s&&tEl(st.s);T.hidden=false;
+ if(!el){sp.className='tspot c';sp.style.cssText='';c.style.left=Math.max(12,(innerWidth-c.offsetWidth)/2)+'px';c.style.top=Math.max(12,(innerHeight-c.offsetHeight)/2)+'px';return}
+ el.scrollIntoView({block:'center',behavior:'instant'});requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),p=8;sp.className='tspot';
+  sp.style.cssText=`left:${r.left-p}px;top:${r.top-p}px;width:${r.width+2*p}px;height:${r.height+2*p}px`;
+  const ch=c.offsetHeight,cw=c.offsetWidth;let top=r.bottom+p+14;if(top+ch>innerHeight-12)top=Math.max(12,r.top-p-14-ch);
+  c.style.top=top+'px';c.style.left=Math.min(Math.max(12,r.left),innerWidth-cw-12)+'px'})}
+function tStart(){mOpen(false);TS=tourSteps();TI=0;tShow();$('tNext').focus()}
+async function tEnd(){$('tour').hidden=true;await tUndemo();try{localStorage.setItem(TOURK(),'1')}catch{};if(!RO&&!CFG.welcomed)try{await saveSettings({...CFG,welcomed:true})}catch{}}
+$('tNext').addEventListener('click',async()=>{const st=TS[TI];if(st.fn){$('tNext').disabled=true;await st.fn();$('tNext').disabled=false}if(TI>=TS.length-1)return tEnd();TI++;tShow()});
+$('tPrev').addEventListener('click',()=>{if(TI>0){TI--;tShow()}});
+$('tSkip').addEventListener('click',tEnd);
+$('x-tour').addEventListener('click',tStart);
+addEventListener('resize',()=>{if(!$('tour').hidden)tShow()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tour').hidden)tEnd()});
+function tAuto(){let done=false;try{done=!!localStorage.getItem(TOURK())}catch{}if(done||CFG.welcomed||rows.length||!$('tour').hidden)return;setTimeout(()=>{if(!rows.length&&$('tour').hidden&&!document.querySelector('dialog[open]'))tStart()},700)}
+
 /* доступ коллег */
 let RO=false,ISOWN=true;
 const dLeft=d=>{const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(d+'T00:00:00')-t)/864e5)};
