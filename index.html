@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261215125933">
+<meta name="build" content="20261215131225">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -637,7 +637,7 @@ html.light .warnbox{background:rgba(242,196,107,.15)}
     <label class="w">Контакт (телефон, Telegram, ВК, почта)<input id="f-contact" autocomplete="off" placeholder="телефон, @telegram или ссылка vk.com/…"></label>
     <label>Статус<select id="f-status"></select></label>
     <label><span id="f-dlab">Срок сдачи работы</span><input id="f-deadline" type="date"></label>
-    <label class="v3">Дата защиты <input id="f-def" type="date" aria-label="Дата защиты"></label>
+    <input id="f-def" type="hidden">
     <label class="w">Заметки<textarea id="f-note" rows="2"></textarea></label>
   </div>
 
@@ -881,7 +881,7 @@ const isArc=r=>r.status==='done';
 function events(r){
   if(isArc(r))return[];
   const due=debtOf(r)>0||!r.price;
-  const e=r.steps.filter(x=>!x.done&&x.d&&(!x.pay||due)).map(x=>({r,id:x.id,text:x.pay?'Оплата'+(debtOf(r)?' '+rub(debtOf(r)):''):x.text||'Этап',d:x.d,step:true,pay:!!x.pay}));
+  const e=r.steps.filter(x=>!x.done&&x.d&&!x.def&&(!x.pay||due)).map(x=>({r,id:x.id,text:x.pay?'Оплата'+(debtOf(r)?' '+rub(debtOf(r)):''):x.text||'Этап',d:x.d,step:true,pay:!!x.pay}));
   for(const x of r.fixes)if(!x.done&&x.due)e.push({r,id:x.id,text:x.text||'Правка',d:x.due,step:true,fix:true});
   if(r.deadline&&!r.steps.some(x=>x.sent&&x.d===r.deadline))e.push({r,text:'Сдать работу',d:r.deadline,step:false,work:true});
   return e.sort((a,b)=>a.d.localeCompare(b.d));
@@ -1013,7 +1013,7 @@ function render(){
 function fixItem(r){const o=r.fixes.filter(x=>!x.done);if(!o.length||isArc(r))return null;
   const dd=o.map(x=>x.due).filter(Boolean).sort();const t=o.map(x=>x.text).filter(Boolean);
   return{r,fixall:true,n:o.length,d:dd[0]||null,text:`Правки: ${o.length}`,sub:t.slice(0,2).join(' · ')+(t.length>2?` и ещё ${t.length-2}`:'')}}
-function urgent(scope){return[...scope.flatMap(events).filter(e=>!e.fix&&days(e.d)<=(e.work&&BIG(e.r.kind)?BD():UD())),...scope.map(fixItem).filter(Boolean),...scope.filter(isPdf).map(r=>({r,pdf:true,d:null,text:SN[r.status][1]}))]}
+function urgent(scope){return[...scope.flatMap(events).filter(e=>!e.fix&&days(e.d)<=(e.work?BD():UD())),...scope.map(fixItem).filter(Boolean),...scope.filter(isPdf).map(r=>({r,pdf:true,d:null,text:SN[r.status][1]}))]}
 // что сделать: тема, открытые правки, заметка
 function udesc(e){const r=e.r;let h=r.topic?`<div class="sm">${esc(r.topic)}</div>`:'';
   if(e.work){const o=r.fixes.filter(x=>!x.done).map(x=>x.text).filter(Boolean);
@@ -1228,7 +1228,6 @@ function renderView(){
   <div class="vgrid">
     <div class="vbox"><div class="lb">Статус</div><select id="v-st" style="color:${st[2]}" aria-label="Статус">${ST.map(s=>`<option value="${s[0]}"${s[0]===r.status?' selected':''}>${s[1]}</option>`).join('')}</select></div>
     <div class="vbox"><div class="lb">Срок сдачи работы</div>${dl}</div>
-    ${defd?`<div class="vbox"><div class="lb">Защита</div>${esc(fmt(defd.d))}${defd.done?'':'<div class="sm">'+dlab(defd.d)+'</div>'}</div>`:''}
     ${r.contact?`<div class="vbox w"><div class="lb">Контакт</div><div class="ct">${esc(r.contact)}</div></div>`:''}
     ${r.topic?`<div class="vbox w"><div class="lb">Тема</div>${esc(r.topic)}</div>`:''}
     ${r.note?`<div class="vbox w"><div class="lb">Заметки</div><div style="white-space:pre-wrap">${esc(r.note)}</div></div>`:''}
@@ -1374,7 +1373,7 @@ const cfBtns=(i,del=true)=>`<div class="cfb"><button type="button" data-cup="${i
 function renderCf(){
   $('cftabs').innerHTML=CFT.map(([k,t])=>`<button type="button" class="chip" data-cft="${k}" aria-pressed="${cfTab===k}">${t}</button>`).join('');
   const used=k=>rows.filter(r=>r.kind===k).length,useds=k=>rows.filter(r=>r.status===k).length;let h='';
-  if(cfTab==='kinds')h=`<p class="cfhelp">«Длинная работа» — срок сдачи попадает в «Срочные» заранее, за число дней из вкладки «Прочее» (по умолчанию за 3 дня). Цена подставится сама при выборе типа (её можно изменить).</p>`+SD.kinds.map((k,i)=>`<div class="cfrow"><div class="cff"><input data-i="${i}" data-f="name" value="${esc(k.name)}" placeholder="Название" aria-label="Название типа"><input class="cfp" type="number" min="0" inputmode="numeric" data-i="${i}" data-f="price" value="${+k.price||''}" placeholder="Цена, ₽" aria-label="Цена по умолчанию"><label class="cfchk"><input type="checkbox" data-i="${i}" data-f="big"${k.big?' checked':''}>Длинная работа</label>${used(k.id)?`<span class="sm">студентов: ${used(k.id)}</span>`:''}</div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить тип работы</button>`;
+  if(cfTab==='kinds')h=`<p class="cfhelp">Срок сдачи любой работы попадает в «Срочные» за число дней из вкладки «Прочее» (по умолчанию за 3 дня). Цена подставится сама при выборе типа (её можно изменить).</p>`+SD.kinds.map((k,i)=>`<div class="cfrow"><div class="cff"><input data-i="${i}" data-f="name" value="${esc(k.name)}" placeholder="Название" aria-label="Название типа"><input class="cfp" type="number" min="0" inputmode="numeric" data-i="${i}" data-f="price" value="${+k.price||''}" placeholder="Цена, ₽" aria-label="Цена по умолчанию"><label class="cfchk"><input type="checkbox" data-i="${i}" data-f="big"${k.big?' checked':''}>Длинная работа</label>${used(k.id)?`<span class="sm">студентов: ${used(k.id)}</span>`:''}</div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить тип работы</button>`;
   if(cfTab==='statuses')h=`<p class="cfhelp">«В работе» и «Сдано» удалить нельзя: «Сдано» переносит студента в архив. Цвет — кружок слева.</p>`+SD.statuses.map((s,i)=>`<div class="cfrow"><div class="cff"><input type="color" data-i="${i}" data-f="color" value="${esc(s.color)}" aria-label="Цвет"><input data-i="${i}" data-f="name" value="${esc(s.name)}" placeholder="Название" aria-label="Название статуса">${useds(s.id)?`<span class="sm">студентов: ${useds(s.id)}</span>`:''}</div>${cfBtns(i,s.id!=='work'&&s.id!=='done')}</div>`).join('')+`<button type="button" data-cadd>+ Добавить статус</button>`;
   if(cfTab==='fixes')h=`<p class="cfhelp">Частые правки. В окне студента и в форме они появятся кнопками — правка добавляется в одно нажатие.</p>`+SD.fixTpl.map((t,i)=>`<div class="cfrow"><div class="cff"><input data-i="${i}" value="${esc(t)}" placeholder="Текст правки" aria-label="Текст правки"></div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить шаблон</button>`;
   if(cfTab==='msgs')h=`<p class="cfhelp">В окне студента нажмите на шаблон — сообщение скопируется с подставленными данными. Можно использовать: {имя} (второе слово ФИО), {ФИО}, {долг}, {сумма}, {оплачено}, {дата оплаты}, {срок}, {тип}. Часть в [квадратных скобках] пропадёт, если для неё нет данных — например, [ до {дата оплаты}] без назначенного срока оплаты.</p>`+SD.msgTpl.map((m,i)=>`<div class="cfrow"><div class="cff" style="flex-direction:column;align-items:stretch"><input data-i="${i}" data-f="name" value="${esc(m.name)}" placeholder="Название кнопки" aria-label="Название"><textarea data-i="${i}" data-f="text" rows="3" placeholder="Текст сообщения" aria-label="Текст">${esc(m.text)}</textarea></div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить шаблон сообщения</button>`;
@@ -1387,7 +1386,7 @@ function renderCf(){
     <label>Тема оформления<select data-os="theme"><option value="dark"${SD.theme!=='light'?' selected':''}>Тёмная</option><option value="light"${SD.theme==='light'?' selected':''}>Светлая</option></select></label>
     <label>Порядок студентов в списке<select data-os="sort">${SORTS.map(([k,t])=>`<option value="${k}"${(SD.sort||'new')===k?' selected':''}>${t}</option>`).join('')}</select></label>
     <div><div style="font-size:13px;font-weight:600;margin-bottom:8px">ФИО</div><label class="cfchk"><input type="checkbox" data-b="fioAuto"${SD.fioAuto?' checked':''}>Фамилию ставить первой автоматически («Анна Иванова» → «Иванова Анна»)</label></div>
-    <label>Срок сдачи длинных работ (ВКР, магистерская) попадает в срочные за<select data-o="bigDays">${[1,2,3,5,7,10,14].map(n=>`<option value="${n}"${+(SD.bigDays||3)===n?' selected':''}>${n} ${n===1?'день':n<5?'дня':'дней'}</option>`).join('')}</select></label>
+    <label>Срок сдачи работы попадает в срочные за<select data-o="bigDays">${[1,2,3,5,7,10,14].map(n=>`<option value="${n}"${+(SD.bigDays||3)===n?' selected':''}>${n} ${n===1?'день':n<5?'дня':'дней'}</option>`).join('')}</select></label>
     <label>Метка «нет движения» через<select data-o="staleDays">${[[7,'7 дней'],[14,'14 дней'],[21,'21 день'],[30,'30 дней'],[0,'не показывать']].map(([n,t])=>`<option value="${n}"${+SD.staleDays===n?' selected':''}>${t}</option>`).join('')}</select></label>
     <label>Напоминать о резервной копии<select data-o="backupDays">${[[7,'раз в неделю'],[14,'раз в 2 недели'],[30,'раз в месяц'],[0,'никогда']].map(([n,t])=>`<option value="${n}"${+SD.backupDays===n?' selected':''}>${t}</option>`).join('')}</select></label>
     <div><div style="font-size:13px;font-weight:600;margin-bottom:8px">Живой фон и искры</div><label class="cfchk"><input type="checkbox" data-a="pc"${SD.anim.pc?' checked':''}>на компьютере</label><label class="cfchk" style="margin-top:8px"><input type="checkbox" data-a="phone"${SD.anim.phone?' checked':''}>на телефоне (экономит батарею, если выключить)</label></div></div>`;
