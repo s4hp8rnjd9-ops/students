@@ -101,6 +101,28 @@ h2{font:700 clamp(30px,3.4vw,42px)/1.1 var(--serif);margin:0 0 8px}
 .nmod{border:1px solid var(--line);border-radius:22px;padding:28px;max-height:calc(100vh - 40px);overflow:auto;width:min(640px,calc(100vw - 24px));background:linear-gradient(180deg,#22201d,#141312);color:var(--ink);box-shadow:0 30px 90px rgba(0,0,0,.7)}
 .nmod::backdrop{background:rgba(5,5,4,.7);backdrop-filter:blur(4px)}.nmod h3{font:700 28px/1.2 var(--serif);margin:10px 0 12px}.nmod .txt{color:#d8d2c6;white-space:pre-line;margin-bottom:20px}.nmod form{text-align:right}
 @media(max-width:860px){.ng{grid-template-columns:minmax(0,1fr)}}
+/* долго ли */
+.dg{padding:0 22px 22px}.dg .dg-in{color:var(--mut);margin:0 0 16px;padding:0}
+.dg-seg{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);margin-bottom:20px}
+.dg-seg button{border:0;background:none;color:var(--mut);font:700 15px "PT Sans",sans-serif;padding:10px 18px;border-radius:10px;cursor:pointer;min-height:44px}
+.dg-seg button.on{background:linear-gradient(180deg,#e2bd72,#c79c4f);color:#1a1405}
+.dg-g{display:grid;grid-template-columns:240px minmax(0,1fr);gap:26px;align-items:center}
+.dg-book{position:relative;width:190px;height:246px;margin:0 auto;border-radius:6px 16px 16px 6px;border:2px solid var(--line);overflow:hidden;background:#171614;box-shadow:inset 10px 0 0 rgba(216,178,103,.12),0 20px 50px rgba(0,0,0,.5)}
+.dg-lq{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#b88d45,#f2d898);transition:height .7s cubic-bezier(.3,.7,.2,1)}
+.dg-lq:before{content:"";position:absolute;left:-20%;right:-20%;top:-8px;height:16px;border-radius:50%;background:#f6e2ad;opacity:.6;animation:dgw 3s ease-in-out infinite}
+@keyframes dgw{50%{transform:translateX(6%)}}
+.dg-t{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:700 42px/1 "PT Serif",serif;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
+.dg-t small{display:block;font:700 13px "PT Sans",sans-serif;margin-top:6px}
+.dg-l{display:grid;gap:6px}
+.dg-r{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 14px;border:1px solid var(--line2);border-radius:12px;background:rgba(255,255,255,.02);cursor:pointer;color:var(--ink);font:inherit;text-align:left;min-height:44px;transition:border-color .25s}
+.dg-r:hover{border-color:var(--line)}
+.dg-r i{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px;color:transparent;transition:all .25s}
+.dg-r b{font-weight:600;font-size:15px}.dg-r em{font-style:normal;color:var(--mut);font-size:13px;white-space:nowrap}
+.dg-r.dn{border-color:var(--line)}.dg-r.dn i{background:var(--gold);border-color:var(--gold);color:#1a1405}.dg-r.dn b{color:var(--gold2);text-decoration:line-through;text-decoration-color:rgba(242,216,152,.4)}
+.dg-s{margin-top:14px;font-size:15px}.dg-s b{color:var(--gold2)}
+.dg .dg-n{font-size:13px;color:var(--mut);margin:16px 0 0;padding:0}
+@media(max-width:700px){.dg{padding:0 16px 18px}.dg-g{grid-template-columns:1fr;gap:18px}.dg-book{width:140px;height:180px}.dg-t{font-size:32px}.dg-seg{display:flex}.dg-seg button{flex:1;padding:10px 4px;font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){.dg-lq,.dg-lq:before{transition:none;animation:none}}
 /* faq */
 .faq{display:grid;gap:10px}
 details{border:1px solid var(--line2);border-radius:18px;background:var(--card);transition:border-color .2s}
@@ -264,7 +286,7 @@ html{overflow-x:clip}
 <section class="xpb reveal" id="pillars">
 <h2>От колледжа до магистратуры</h2><p class="ex-lead">Работаю со студентами юрфака — и не только — на любом уровне.</p>
 <div class="ex-g"><div class="ex-st"><div class="ex-steps"><div>СПО</div><div>Бакалавр&shy;иат</div><div>Специа&shy;литет</div><div>Магистра&shy;тура</div></div><div class="ex-base"></div></div>
-<div class="ex-tx"><div class="ex-c ex-row"><div><b>2020</b><span>в юриспруденции</span></div><div><b>2023</b><span>консультирую с конца года</span></div><div><b class="sm">2-е</b><span>юридическое образование — получаю сейчас</span></div></div>
+<div class="ex-tx"><div class="ex-c ex-row"><div><b>2020</b><span>в юриспруденции</span></div><div><b>2023</b><span>консультирую с 2023 года</span></div><div><b class="sm">2-е</b><span>юридическое образование — получаю сейчас</span></div></div>
 <div class="ex-c"><span class="ex-k">С чем помогаю</span><span class="ex-ch">Дипломные (ВКР)</span><span class="ex-ch">Магистерские</span><span class="ex-ch">НИР</span><span class="ex-ch">Курсовые</span><span class="ex-ch">Отчёты по практике</span><span class="ex-ch">Доклады</span><span class="ex-ch">Рефераты</span><span class="ex-ch">Презентации</span></div></div></div>
 <div class="ex-c ex-site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/><path d="m9 9-2 2 2 2M15 9l2 2-2 2"/></svg><div><b>Этот сайт — тоже моя работа</b><span>Сделала его сама, от первой строчки до последней кнопки.</span></div></div>
 </section>
@@ -295,7 +317,7 @@ html{overflow-x:clip}
 <div class="btns"><a class="b g" href="https://vk.ru/write423265216" target="_blank" rel="noopener">Написать в ВК</a><a class="b" href="https://vk.ru/ug_consult" target="_blank" rel="noopener">Отзывы в группе</a><a class="b" href="mailto:petrova.y104@yandex.ru">Написать на почту</a></div>
 </section>
 
-<p class="disc">Услуги носят консультационный и методический характер. Работы за студентов не выполняются: студент готовит работу самостоятельно, а консультант помогает разобраться в требованиях, источниках и замечаниях руководителя.</p>
+<p class="disc">Услуги носят консультационный и методический характер.</p>
 </div>
 </main>
 <footer><div class="w"><span>© 2026 · Консультации студентов уголовного профиля</span><div class="soc"><a href="https://vk.ru/ug_consult" target="_blank" rel="noopener" title="Группа ВКонтакте" aria-label="Группа ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><text x="12" y="15.6" text-anchor="middle">VK</text></svg></a><a href="mailto:petrova.y104@yandex.ru" title="Написать на почту petrova.y104@yandex.ru" aria-label="Написать на почту"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></a></div><a href="app/" style="color:inherit">Вход</a></div></footer>
@@ -308,11 +330,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* этапы */
 const ST=[
  {t:'Знакомство',s:'тема, вуз, сроки',d:'Обсуждаем тему, требования вуза и сроки. Смотрим, на каком вы этапе и что уже готово.',you:['прислать тему и методичку','назвать срок сдачи и защиты'],me:['оценить объём консультаций','предложить план работы и стоимость']},
- {t:'Бронь',s:'закрепляем место',d:'Бронь закрепляет за вами место в графике сезона и согласованные сроки.',you:['внести бронь 2 000 ₽'],me:['закрепить сроки','составить график консультаций']},
+ {t:'Бронь',s:'закрепляем место',d:'Бронь закрепляет за вами место в графике сезона и согласованные сроки.',you:['вносите бронь'],me:['составляю график консультаций','помогаю собрать начальный пакет данных и документов']},
  {t:'План и источники',s:'основа работы',d:'Разбираемся со структурой и литературой: какие главы нужны и на что опираться.',you:['обсудить план с руководителем','задать вопросы по источникам'],me:['помочь выстроить логику плана','подсказать актуальные НПА и практику']},
- {t:'Консультации',s:'разбор замечаний',d:'Основная часть: вы пишете, я объясняю, что и как доработать, и помогаю разобраться с замечаниями руководителя.',you:['готовить разделы самостоятельно','присылать замечания руководителя'],me:['разбирать замечания по пунктам','объяснять, как исправить и почему']},
- {t:'Проверка и оформление',s:'финальный этап',d:'Проверяем оформление по методичке и ГОСТ, сноски, список литературы.',you:['прислать итоговый вариант'],me:['указать, что поправить в оформлении','проверить список источников']},
- {t:'Подготовка к защите',s:'речь и вопросы',d:'Готовимся к выступлению: доклад, презентация, возможные вопросы комиссии.',you:['подготовить доклад','потренироваться отвечать'],me:['разобрать вероятные вопросы','подсказать, как держаться на защите']}
+ {t:'Консультации',s:'разбор замечаний',d:'Проводится основной консультационный процесс: собираем структуру работы, выходим на связь с руководителем.',you:['коммуницируете с руководителем'],me:['сопровождаю','разбираю замечания по пунктам','объясняю каждый шаг']},
+ {t:'Проверка и оформление',s:'финальный этап',d:'Проверяем оформление по методичке и ГОСТ, сноски, список литературы.',you:['прислать итоговый вариант'],me:['проверить текст работы и оформление','разобрать замечания']},
+ {t:'Подготовка к защите',s:'речь и вопросы',d:'Готовимся к выступлению: доклад, презентация, возможные вопросы комиссии.',you:['подготовиться к докладу','потренироваться отвечать'],me:['разобрать вероятные вопросы','подсказать, как держаться на защите']}
 ];
 let cur=0;
 const pth=$('pth'),pfg=$('pfg'),pbg=$('pbg');let PL=0,PP=[],cp=0,tp=0,mob=null;
@@ -340,7 +362,7 @@ const MON=['янв','фев','мар','апр','мая','июн','июл','ав�
 const nesc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ntag=t=>`<span class="ntg" style="--c:${NC[t]||'#d8b267'}">${nesc(t)}</span>`;
 const nday=d=>{const [y,m,dd]=String(d).split('-');return {d:dd,m:MON[+m-1]||'',y}};
-const NDEMO=[{id:1,d:'2026-12-12',tag:'Запись',title:'Открыта запись на сопровождение ВКР к защите 2027',body:'Пример новости. Осталось 5 мест на весенний сезон. Бронь — 2 000 ₽, она закрепляет за вами место и сроки.'},{id:2,d:'2026-12-05',tag:'Важно',title:'Свежие изменения уголовного закона',body:'Пример новости. Короткий обзор: какие статьи изменились и что проверить в первой главе.'},{id:3,d:'2026-11-28',tag:'Совет',title:'Как отвечать на вопросы комиссии',body:'Пример новости. Три правила, которые помогают спокойно держаться на защите.'},{id:4,d:'2026-11-20',tag:'Новости',title:'Поздравляю выпускников осенней защиты!',body:'Пример новости. Спасибо за доверие и труд.'}];
+const NDEMO=[{id:1,d:'2026-12-12',tag:'Запись',title:'Открыта запись на сопровождение ВКР к защите 2027',body:'Пример новости. Осталось 5 мест на весенний сезон. Бронь закрепляет за вами место и сроки.'},{id:2,d:'2026-12-05',tag:'Важно',title:'Свежие изменения уголовного закона',body:'Пример новости. Короткий обзор: какие статьи изменились и что проверить в первой главе.'},{id:3,d:'2026-11-28',tag:'Совет',title:'Как отвечать на вопросы комиссии',body:'Пример новости. Три правила, которые помогают спокойно держаться на защите.'},{id:4,d:'2026-11-20',tag:'Новости',title:'Поздравляю выпускников осенней защиты!',body:'Пример новости. Спасибо за доверие и труд.'}];
 let NEWS=[];
 const nimgs=x=>{const c=window.STUDENTS_CONFIG||{};return (Array.isArray(x.images)?x.images:[]).filter(u=>c.url&&String(u).startsWith(c.url+'/storage/v1/object/public/news/')).slice(0,6)};
 async function loadNews(){const c=window.STUDENTS_CONFIG||{};
@@ -357,8 +379,18 @@ $('nmod').addEventListener('click',e=>{if(e.target===$('nmod'))$('nmod').close()
 loadNews();
 
 /* вопросы */
-const F=[['Вы пишете работу за меня?','Нет. Я консультирую: объясняю требования, помогаю с планом, источниками и замечаниями руководителя, готовлю к защите. Работу вы пишете сами.'],['Как проходит оплата?','Сначала бронь 2 000 ₽ — она закрепляет место и сроки. Остальное — по договорённости, частями по ходу сопровождения.'],['Руководитель вернул с замечаниями — что делать?','Пришлите замечания: разберём каждое по пунктам, объясню, что именно поправить и почему.'],['Можно начать за месяц до защиты?','Можно, но график будет плотнее. Чем раньше начнём, тем спокойнее пройдёт подготовка.'],['Работаете с разными вузами?','Да, ориентируемся на методичку именно вашего вуза и требования вашей кафедры.']];
-$('faqs').innerHTML=F.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('');
+const F=[['Как проходит оплата?','Сначала бронь — она закрепляет место и сроки. Остальное — по договорённости, частями по ходу сопровождения.'],['Руководитель вернул с замечаниями — что делать?','Пришлите замечания: разберём каждое по пунктам, объясню, что именно не устраивает руководителя и почему.'],['Можно начать за месяц до защиты?','Можно, но график будет плотнее. Чем раньше начнём, тем спокойнее пройдёт подготовка.'],['Работаете с разными вузами?','Да, ориентируемся на методичку именно вашего вуза и требования вашей кафедры.']];
+$('faqs').innerHTML=F.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')+`<details id="dlq"><summary>Долго ли?</summary><div class="dg"><p class="dg-in">Зависит от вида работы и от того, что у вас уже готово. Выберите свою работу и отмечайте готовые этапы — книга наполнится, когда работа будет готова к защите.</p><div class="dg-seg" id="dgseg"><button data-k="d" class="on">Диплом (ВКР)</button><button data-k="m">Магистерская</button><button data-k="k">Курсовая</button></div><div id="dgbx"></div><p class="dg-n">Сроки примерные — точный график составим на первой консультации.</p></div></details>`;
+{const W={d:[['Тема и план',7],['Изучение теории',14],['Изучение НПА',7],['Свежая литература',7],['Судебная практика',14],['Сравнение позиций судов',7],['Статистика и данные',5],['Выводы и предложения',7],['Проверка руководителя / правки',14],['Оформление по ГОСТ',5],['Антиплагиат',3],['Подготовка к защите',7]],
+m:[['Тема и план',7],['Изучение теории',21],['Изучение НПА',7],['Зарубежный опыт',7],['Свежая литература',7],['Судебная практика',14],['Сравнение позиций судов',10],['Эмпирическое исследование',14],['Научная новизна',7],['Научная статья',14],['Проверка руководителя / правки',14],['Оформление по ГОСТ',5],['Подготовка к защите',7]],
+k:[['Тема и план',3],['Изучение теории',5],['Изучение НПА',3],['Свежая литература',3],['Судебная практика',5],['Проверка руководителя / правки',5],['Оформление по ГОСТ',2],['Сдача и защита',3]]};
+let k='d';const S={d:new Set(),m:new Set(),k:new Set()},seg=$('dgseg'),bx=$('dgbx');
+const fmt=d=>d<7?`${d} ${d==1?'день':d<5?'дня':'дней'}`:(w=>`${w} ${w%10==1&&w!=11?'неделя':[2,3,4].includes(w%10)&&(w<10||w>20)?'недели':'недель'}`)(Math.round(d/7));
+const draw=()=>{const L=W[k],s=S[k],all=L.reduce((a,x)=>a+x[1],0),dn=L.reduce((a,x,i)=>a+(s.has(i)?x[1]:0),0),p=Math.round(dn/all*100);
+for(const b of seg.children)b.classList.toggle('on',b.dataset.k==k);
+bx.innerHTML=`<div class="dg-g"><div class="dg-book"><div class="dg-lq" style="height:${p}%"></div><div class="dg-t"><div>${p}%<small>${p==100?'готово к защите':'ваша работа'}</small></div></div></div><div><div class="dg-l">${L.map((x,i)=>`<button type="button" class="dg-r${s.has(i)?' dn':''}" data-i="${i}" aria-pressed="${s.has(i)}"><i>✓</i><b>${x[0]}</b><em>≈ ${fmt(x[1])}</em></button>`).join('')}</div><div class="dg-s">${p==100?'<b>Всё готово!</b> Осталось уверенно выступить.':`Осталось примерно <b>${fmt(all-dn)}</b> из ${fmt(all)}`}</div></div></div>`};
+seg.onclick=e=>{const b=e.target.closest('button');if(b){k=b.dataset.k;draw()}};
+bx.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;S[k].has(i)?S[k].delete(i):S[k].add(i);draw()};draw()}
 $('faqs').addEventListener('toggle',e=>{if(e.target.open)for(const d of $('faqs').children)if(d!==e.target)d.open=false},true);
 
 /* появление при прокрутке */
