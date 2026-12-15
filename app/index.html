@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261215231612">
+<meta name="build" content="20261215232616">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -1144,7 +1144,7 @@ async function pdfDone(id){const r=rows.find(x=>x.id===id);if(!r)return;
 async function markSent(id){const r=rows.find(x=>x.id===id);if(!r||!r.deadline)return;const prev={...r,steps:r.steps.map(x=>({...x}))};
   try{await put({...r,status:'wait',steps:[...r.steps.filter(x=>!x.sent),{id:uid(),text:'Работа отправлена',d:r.deadline,done:true,sent:true}]});toast(`«${r.name}»: работа отправлена, ждём ответ`,()=>put(prev))}catch(x){oops(x)}}
 async function closeFixes(id){const r=rows.find(x=>x.id===id);if(!r)return;const prev={...r,fixes:r.fixes.map(x=>({...x}))};const n=openFixes(r);
-  const w=(CFG.statuses.find(x=>x.id==='wait')||CFG.statuses.find(x=>/жд[её]м/i.test(x.name))||{}).id;const ns=w&&r.status!=='done'?w:r.status;
+  const w=(CFG.statuses.find(x=>x.id==='wait')||CFG.statuses.find(x=>/жд[её]м/i.test(x.name))||{}).id;const mv=['work','fix'].includes(r.status)||/правк|в работе/i.test((SN[r.status]||[])[1]||'');const ns=w&&mv?w:r.status;
   try{await put({...r,status:ns,fixes:r.fixes.map(x=>({...x,done:true}))});toast(`«${r.name}»: закрыто правок ${n}`+(ns!==r.status?` · ${SN[ns][1]}`:''),()=>put(prev))}catch(x){oops(x)}}
 function perRange(){
   const v=$('pp-per').value,t=new Date(),y=t.getFullYear(),m=t.getMonth();
@@ -1655,7 +1655,7 @@ $('f-pass').addEventListener('submit',async e=>{
   $('np-btn').disabled=false;
 });
 /* обучение */
-const TOURK=()=>'tourDone:'+(user&&user.id||'');let TS=[],TI=0,TDEMO=null;
+const TOURK=()=>'tourDone:'+(user&&user.id||'');let TS=[],TI=0,TDEMO=null,TBUSY=null;
 const tEl=sel=>{const e=typeof sel==='function'?sel():document.querySelector(sel);return e&&e.offsetParent!==null?e:null};
 function tourSteps(){const ro=RO,L=[
  {t:'Добро пожаловать!',d:'Это ваш кабинет для учёта студентов. Покажу по шагам, где что находится и как всем пользоваться. Ваши данные видите только вы.'},
@@ -1716,9 +1716,9 @@ function tShow(){const st=TS[TI],T=$('tour'),sp=$('tspot'),c=$('tcard');tState(s
   sp.style.cssText=`left:${r.left-p}px;top:${r.top-p}px;width:${r.width+2*p}px;height:${r.height+2*p}px`;
   const ch=c.offsetHeight,cw=c.offsetWidth;let top=r.bottom+p+14;if(top+ch>innerHeight-12)top=Math.max(12,r.top-p-14-ch);
   c.style.top=top+'px';c.style.left=Math.min(Math.max(12,r.left),innerWidth-cw-12)+'px'})}
-function tStart(){mOpen(false);TS=tourSteps();TI=0;tShow();$('tNext').focus()}
-async function tEnd(){const T=$('tour');try{T.hidePopover()}catch{}T.hidden=true;document.body.appendChild(T);tState({});await tUndemo();try{localStorage.setItem(TOURK(),'1')}catch{};if(!RO&&!CFG.welcomed)try{await saveSettings({...CFG,welcomed:true})}catch{}}
-$('tNext').addEventListener('click',async()=>{const st=TS[TI];if(st.fn){$('tNext').disabled=true;await st.fn();$('tNext').disabled=false}if(TI>=TS.length-1)return tEnd();TI++;tShow()});
+function tStart(){mOpen(false);for(const d of document.querySelectorAll('dialog[open]'))d.close();page='list';mode='cur';filter='all';folder='all';$('q').value='';render();TS=tourSteps();TI=0;tShow();$('tNext').focus()}
+async function tEnd(){const T=$('tour');if(TBUSY)await TBUSY;try{T.hidePopover()}catch{}T.hidden=true;document.body.appendChild(T);tState({});await tUndemo();try{localStorage.setItem(TOURK(),'1')}catch{};if(!RO&&!CFG.welcomed)try{await saveSettings({...CFG,welcomed:true})}catch{}}
+$('tNext').addEventListener('click',async()=>{const st=TS[TI];if(st.fn){$('tNext').disabled=true;TBUSY=Promise.resolve(st.fn()).catch(()=>{});await TBUSY;TBUSY=null;$('tNext').disabled=false;if($('tour').hidden)return}if(TI>=TS.length-1)return tEnd();TI++;tShow()});
 $('tPrev').addEventListener('click',()=>{if(TI>0){TI--;tShow()}});
 $('tSkip').addEventListener('click',tEnd);
 $('x-tour').addEventListener('click',tStart);$('help').addEventListener('click',tStart);
