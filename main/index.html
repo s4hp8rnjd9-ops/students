@@ -14,8 +14,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .w{max-width:1180px;margin:0 auto;padding:0 24px}
 canvas#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 main,nav,footer{position:relative;z-index:1}
-nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:rgba(16,15,14,.72);border-bottom:1px solid transparent;transition:border-color .3s}
-nav.sc{border-color:var(--line2)}
+nav{position:sticky;top:0;z-index:5;background:transparent;transition:background .4s}
+nav.sc{background:linear-gradient(180deg,rgba(14,13,12,.94),rgba(14,13,12,.75) 65%,rgba(14,13,12,0))}
 nav .w{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
 .lg{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--serif);font-size:18px;line-height:1.15}
 .lg img{width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 2px rgba(216,178,103,.5)}
@@ -125,30 +125,71 @@ details p{margin:0;padding:0 22px 20px;color:var(--mut)}
 .cta{text-align:center;border:1px solid var(--line);border-radius:28px;padding:48px 24px;background:radial-gradient(ellipse 60% 80% at 50% 0,rgba(255,140,55,.16),transparent 70%),var(--card)}
 .cta .sh{margin:0 auto 24px}
 .disc{color:var(--mut);font-size:13px;max-width:860px;margin:0 0 24px}
-footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:13px;padding:24px;border-top:1px solid var(--line2)}
+footer .w{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:13px;padding:24px;border-top:1px solid var(--line2)}
 footer button{border:1px solid var(--line2);border-radius:8px;padding:2px 12px;background:none;color:var(--mut);font-size:13px;min-height:28px}
 .ex{position:fixed;left:12px;bottom:12px;z-index:9;background:rgba(16,15,14,.85);border:1px solid var(--line);color:var(--gold2);font-size:12px;padding:6px 12px;border-radius:10px}
 
+.soc{display:flex;gap:8px;align-items:center}.soc a{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);color:var(--gold2);transition:background .2s,transform .2s}.soc a:hover{background:rgba(216,178,103,.1);transform:translateY(-2px)}.soc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}.soc text{fill:currentColor;stroke:none;font:700 8.6px "PT Sans",sans-serif}nav .soc{margin-left:auto;margin-right:-4px}
 /* intro */
 #intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(ellipse 60% 45% at 50% 45%,rgba(255,140,55,.16),transparent 70%),linear-gradient(180deg,#1a1918,#0b0b0a);transition:opacity .7s ease .15s,visibility 0s linear .9s;cursor:pointer}
 #intro.out{opacity:0;visibility:hidden}
-#intro .box{display:grid;justify-items:center;gap:22px;text-align:center}
+#intro .box{display:grid;justify-items:center;gap:0;text-align:center}#intro .med{margin-bottom:22px}#intro .t2{margin-top:6px}#intro .ln{margin-top:12px}
 #intro .med{position:relative;width:170px;height:170px}
 #intro .em{position:absolute;inset:14px;border-radius:50%;background:url(emblem.jpg) center/cover;opacity:0;transform:scale(.6) rotate(-25deg);filter:blur(10px) brightness(.6);animation:emIn 1.1s cubic-bezier(.2,.8,.2,1) .25s forwards;box-shadow:0 0 80px rgba(255,150,60,.35);overflow:hidden;transition:transform .8s cubic-bezier(.6,0,.2,1)}
 #intro .em:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,236,190,.55) 50%,transparent 65%);transform:translateX(-120%);animation:shine 1s ease 1.2s forwards}
-#intro svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-#intro circle{fill:none;stroke:url(#ig);stroke-width:2;stroke-dasharray:500;stroke-dashoffset:500;animation:ring 1.3s cubic-bezier(.6,0,.2,1) .1s forwards}
+#intro .v1 svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+#intro .v1 circle{fill:none;stroke:url(#ig);stroke-width:2;stroke-dasharray:500;stroke-dashoffset:500;animation:ring 1.3s cubic-bezier(.6,0,.2,1) .1s forwards}
 #intro .t1{font:700 clamp(22px,4vw,34px)/1.1 var(--serif);color:var(--ink);letter-spacing:.5em;opacity:0;animation:tIn 1s ease .9s forwards}
 #intro .t2{font:600 13px "PT Sans";color:var(--gold);text-transform:uppercase;letter-spacing:.9em;opacity:0;animation:tIn2 1s ease 1.15s forwards}
 #intro .ln{width:180px;height:1px;background:var(--line2);overflow:hidden}
 #intro .ln i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d2a957,#f2d898);animation:ln 1.7s ease .2s forwards}
-#intro.fly .t1,#intro.fly .t2,#intro.fly .ln,#intro.fly svg{opacity:0!important;transition:opacity .35s}
+#intro.fly .em{animation:none;opacity:1;filter:none}#intro.fly .em:after{display:none}#intro.fly .t1,#intro.fly .t2,#intro.fly .ln,#intro.fly svg{opacity:0!important;transition:opacity .35s}
 @keyframes emIn{to{opacity:1;transform:none;filter:none}}
 @keyframes shine{to{transform:translateX(120%)}}
 @keyframes ring{to{stroke-dashoffset:0}}
 @keyframes tIn{from{opacity:0;letter-spacing:.5em}to{opacity:1;letter-spacing:.02em}}
 @keyframes tIn2{from{opacity:0;letter-spacing:.9em}to{opacity:1;letter-spacing:.28em}}
 @keyframes ln{to{width:100%}}
+
+html:not([data-iv="1"]) #intro>.v1,html:not([data-iv="2"]) #intro>.v2,html:not([data-iv="3"]) #intro>.v3,html:not([data-iv="4"]) #intro>.v4,html:not([data-iv="5"]) #intro>.v5{display:none}
+#replay{display:none;position:fixed;right:14px;bottom:14px;z-index:9;border:1px solid var(--line);background:rgba(16,15,14,.85);color:var(--gold2);border-radius:10px;padding:8px 14px;font:600 13px "PT Sans";cursor:pointer}html[data-demo] #replay{display:block}
+#intro.fly [data-fly]{animation:none!important;opacity:1!important;filter:none!important;transition:transform .8s cubic-bezier(.6,0,.2,1)}
+#intro.fly .box>:not(.med):not(.st):not(.em5),#intro.fly .st>:not(.em3){opacity:0!important;transition:opacity .35s}
+.v2 .sc{width:220px;height:170px;margin-bottom:14px;overflow:visible}
+.v2 path,.v2 circle{fill:none;stroke:url(#ig2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1s ease .1s forwards}
+.v2 .beam path,.v2 .beam circle{animation-delay:.45s}.v2 .pl path,.v2 .pr path{animation-delay:.75s}
+.v2 .beam{transform-box:view-box;transform-origin:110px 40px;animation:sw 1.6s cubic-bezier(.4,0,.3,1) 1s both}
+.v2 .pl{transform-box:view-box;transform-origin:38px 40px;animation:swr 1.6s cubic-bezier(.4,0,.3,1) 1s both}
+.v2 .pr{transform-box:view-box;transform-origin:182px 40px;animation:swr 1.6s cubic-bezier(.4,0,.3,1) 1s both}
+.v2 .t1{animation-delay:1.3s}.v2 .t2{margin-top:6px;animation-delay:1.55s}
+@keyframes dr{to{stroke-dashoffset:0}}
+@keyframes sw{0%{transform:rotate(-14deg)}35%{transform:rotate(9deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(1.5deg)}100%{transform:none}}
+@keyframes swr{0%{transform:rotate(14deg)}35%{transform:rotate(-9deg)}60%{transform:rotate(4deg)}80%{transform:rotate(-1.5deg)}100%{transform:none}}
+.v3 .st{position:relative;width:150px;height:150px;margin-bottom:24px;animation:shk .35s ease .72s}
+.v3 .em3{position:absolute;inset:0;border-radius:50%;background:url(emblem.jpg) center/cover;box-shadow:0 0 0 2px rgba(216,178,103,.7),0 0 70px rgba(255,150,60,.35);opacity:0;animation:stamp .6s cubic-bezier(.5,0,.75,0) .15s forwards}
+.v3 .sw{position:absolute;inset:0;border:2px solid var(--gold);border-radius:50%;opacity:0;animation:wave 1.1s ease-out .74s}.v3 .s2{animation-delay:.92s;border-width:1px}
+.v3 .st i{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#f2d898;box-shadow:0 0 8px #ffb45a;opacity:0;transform:rotate(var(--a)) translateX(60px);animation:burst .9s ease-out .74s}
+.v3 .t1{animation-delay:1s}.v3 .t2{margin-top:6px;animation-delay:1.2s}
+@keyframes stamp{0%{opacity:0;transform:scale(3);filter:blur(6px)}70%{opacity:1;filter:none}88%{transform:scale(.93)}100%{opacity:1;transform:none}}
+@keyframes wave{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.7)}}
+@keyframes burst{0%{opacity:1;transform:rotate(var(--a)) translateX(60px)}100%{opacity:0;transform:rotate(var(--a)) translateX(170px)}}
+@keyframes shk{0%,100%{transform:none}25%{transform:translate(2px,1px)}50%{transform:translate(-2px,-1px)}75%{transform:translate(1px,-1px)}}
+html[data-iv="4"] #intro{background:none}
+.v4{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+.v4 .dl,.v4 .dr{position:absolute;top:0;bottom:0;width:50.5%;background:radial-gradient(ellipse 90% 50% at 100% 45%,rgba(255,150,60,.14),transparent 70%),linear-gradient(180deg,#1a1918,#0b0b0a);transition:transform 1.25s cubic-bezier(.75,0,.2,1)}
+.v4 .dl{left:0;box-shadow:inset -1px 0 0 rgba(216,178,103,.55)}.v4 .dr{right:0;transform:scaleX(-1);box-shadow:inset -1px 0 0 rgba(216,178,103,.55)}
+.v4 .c4{position:relative;display:grid;justify-items:center;transition:opacity .45s,transform .6s}
+.v4 .em4{width:130px;height:130px;border-radius:50%;background:url(emblem.jpg) center/cover;box-shadow:0 0 0 2px rgba(216,178,103,.7),0 0 80px rgba(255,150,60,.35);margin-bottom:22px;opacity:0;animation:emIn 1s cubic-bezier(.2,.8,.2,1) .2s forwards;transform:scale(.7)}
+.v4 .t1{animation-delay:.7s}.v4 .t2{margin-top:6px;animation-delay:.95s}
+html[data-iv="4"] #intro.out{opacity:1;visibility:hidden;transition:visibility 0s linear 1.3s}
+html[data-iv="4"] #intro.out .dl{transform:translateX(-101%)}html[data-iv="4"] #intro.out .dr{transform:scaleX(-1) translateX(-101%)}
+html[data-iv="4"] #intro.out .c4{opacity:0;transform:scale(.92)}
+.v5 .em5{width:70px;height:70px;border-radius:50%;background:url(emblem.jpg) center/cover;box-shadow:0 0 0 1.5px rgba(216,178,103,.7),0 0 50px rgba(255,150,60,.3);margin-bottom:22px;opacity:0;animation:emIn .9s ease 1.5s forwards;transform:scale(.6)}
+.v5 .t5{font:700 clamp(24px,4.4vw,40px)/1.1 var(--serif);color:var(--ink);white-space:nowrap}
+.v5 .t5 span{display:inline-block;opacity:0;animation:lt .55s ease calc(var(--i)*45ms + .15s) forwards}
+.v5 .t2{margin-top:8px;animation-delay:1.25s}
+.v5 .sig{width:260px;height:36px;margin-top:6px}.v5 .sig path{fill:none;stroke:url(#ig);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dr .9s ease 1.45s forwards}
+@keyframes lt{from{opacity:0;transform:translateY(.45em);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
 html.intro nav,html.intro .hero>*:not(.fem){opacity:0;transform:translateY(22px)}
 html.intro nav{transform:translateY(-100%)}
 html.intro .hero>.fem{opacity:0}
@@ -157,17 +198,18 @@ html.go .hero>.fem{transition:opacity 2s ease}
 html.go .hero>:nth-child(3){transition-delay:.1s}html.go .hero>:nth-child(4){transition-delay:.18s}html.go .hero>:nth-child(5){transition-delay:.26s}html.go .hero>:nth-child(6){transition-delay:.34s}html.go .hero>:nth-child(7){transition-delay:.42s}html.go .hero>:nth-child(8){transition-delay:.5s}html.go .hero>:nth-child(n+9){transition-delay:.58s}
 @media(max-width:860px){.mn{display:none}.proc,.calc{grid-template-columns:minmax(0,1fr)}.panel{position:relative;top:0}.k4{grid-template-columns:1fr 1fr}.k4 div:nth-child(3){border-left:0}.k4 div:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:560px){.cols{grid-template-columns:1fr}.pills{border:0;gap:6px;font-size:10.5px}.pills span{border:1px solid var(--line);border-radius:999px;padding:6px 10px}.pills span+span{border-left:1px solid var(--line)}.btns .b{flex:1 1 30%}.hero{min-height:0;padding-top:28px}.res .big{font-size:38px}nav .b{display:none}}
+@media(max-width:560px){.soc{gap:6px}.soc a{width:34px;height:34px;border-radius:10px}.soc svg{width:17px;height:17px}.lg span{font-size:15px}}
 @media(max-width:400px){.k4 b{font-size:12px;letter-spacing:.02em}.k4 div{padding:20px 10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
-<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('intro')</script>
+<script>(function(){var H=document.documentElement,m=location.search.match(/intro=([1-5])/);H.dataset.iv=m?m[1]:'1';if(m)H.dataset.demo='1';if(!matchMedia('(prefers-reduced-motion:reduce)').matches)H.classList.add('intro')})()</script>
 </head><body>
-<div id="intro" aria-hidden="true"><div class="box"><div class="med"><svg viewBox="0 0 170 170"><defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d898"/><stop offset="1" stop-color="#a8823d"/></linearGradient></defs><circle cx="85" cy="85" r="79"/></svg><div class="em"></div></div><div class="t1">Консультации студентов</div><div class="t2">уголовного профиля</div><div class="ln"><i></i></div></div></div>
+<div id="intro" aria-hidden="true"><div class="box v1"><div class="med"><svg viewBox="0 0 170 170"><defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d898"/><stop offset="1" stop-color="#a8823d"/></linearGradient></defs><circle cx="85" cy="85" r="79"/></svg><div class="em" data-fly></div></div><div class="t1">Консультации студентов</div><div class="t2">уголовного профиля</div><div class="ln"><i></i></div></div><div class="box v2"><svg class="sc" viewBox="0 0 220 170"><defs><linearGradient id="ig2" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="160"><stop offset="0" stop-color="#f2d898"/><stop offset="1" stop-color="#b8873a"/></linearGradient></defs><path pathLength="1" d="M110 40 V150"/><path pathLength="1" d="M78 152 H142"/><path pathLength="1" d="M96 152 Q110 138 124 152"/><g class="beam"><path pathLength="1" d="M38 40 H182"/><circle pathLength="1" cx="110" cy="40" r="5"/><g class="pl"><path pathLength="1" d="M38 40 L20 96 M38 40 L56 96"/><path pathLength="1" d="M12 96 Q38 122 64 96 Z"/></g><g class="pr"><path pathLength="1" d="M182 40 L164 96 M182 40 L200 96"/><path pathLength="1" d="M156 96 Q182 122 208 96 Z"/></g></g></svg><div class="t1">Консультации студентов</div><div class="t2">уголовного профиля</div></div><div class="box v3"><div class="st"><div class="sw"></div><div class="sw s2"></div><i style="--a:0deg"></i><i style="--a:30deg"></i><i style="--a:60deg"></i><i style="--a:90deg"></i><i style="--a:120deg"></i><i style="--a:150deg"></i><i style="--a:180deg"></i><i style="--a:210deg"></i><i style="--a:240deg"></i><i style="--a:270deg"></i><i style="--a:300deg"></i><i style="--a:330deg"></i><div class="em3" data-fly></div></div><div class="t1">Консультации студентов</div><div class="t2">уголовного профиля</div></div><div class="box v4"><div class="dl"></div><div class="dr"></div><div class="c4"><div class="em4"></div><div class="t1">Консультации студентов</div><div class="t2">уголовного профиля</div></div></div><div class="box v5"><div class="em5" data-fly></div><div class="t5"><span style="--i:0">К</span><span style="--i:1">о</span><span style="--i:2">н</span><span style="--i:3">с</span><span style="--i:4">у</span><span style="--i:5">л</span><span style="--i:6">ь</span><span style="--i:7">т</span><span style="--i:8">а</span><span style="--i:9">ц</span><span style="--i:10">и</span><span style="--i:11">и</span><span style="--i:12">&nbsp;</span><span style="--i:13">с</span><span style="--i:14">т</span><span style="--i:15">у</span><span style="--i:16">д</span><span style="--i:17">е</span><span style="--i:18">н</span><span style="--i:19">т</span><span style="--i:20">о</span><span style="--i:21">в</span></div><div class="t2">уголовного профиля</div><svg class="sig" viewBox="0 0 300 40"><path pathLength="1" d="M10 26 C60 8, 95 34, 145 22 S235 8, 290 18"/></svg></div></div><button id="replay" type="button">↻ Заставка ещё раз</button>
 <canvas id="dust" aria-hidden="true"></canvas>
 <nav id="nav"><div class="w">
 <a class="lg" href="#top"><img src="emblem.jpg" alt=""><span>Консультации студентов<small>уголовного профиля</small></span></a>
 <div class="mn"><a href="#process">Как проходит</a><a href="#calc">Стоимость</a><a href="#topics">Темы</a><a href="#faq">Вопросы</a></div>
-<a class="b g" style="min-height:42px" href="https://vk.com/ug_consult">Написать</a>
+<div class="soc"><a href="https://vk.ru/ug_consult" target="_blank" rel="noopener" title="Группа ВКонтакте" aria-label="Группа ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><text x="12" y="15.6" text-anchor="middle">VK</text></svg></a><a href="mailto:petrova.y104@yandex.ru" title="Написать на почту petrova.y104@yandex.ru" aria-label="Написать на почту"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></a></div><a class="b g" style="min-height:42px" href="https://vk.ru/write423265216" target="_blank" rel="noopener">Написать</a>
 </div></nav>
 <main id="top">
 <div class="w">
@@ -178,8 +220,8 @@ html.go .hero>:nth-child(3){transition-delay:.1s}html.go .hero>:nth-child(4){tra
 <h1>Консультации студентов<br><em>уголовного профиля</em></h1>
 <p class="h1s">Сопровождение ВКР, магистерских и курсовых — до самой защиты</p>
 <p class="lead">Помогаю выстроить план, подобрать источники и судебную практику, разобраться с замечаниями руководителя и уверенно выступить на защите.</p>
-<div class="btns"><a class="b g" href="https://vk.com/ug_consult">Написать в ВК</a><a class="b" href="#process">Как проходит сопровождение</a></div>
-<div><a class="rate" href="https://vk.com/ug_consult"><span class="st">★★★★★</span><b>5,0</b><span>· 25 отзывов в группе ВК</span></a></div>
+<div class="btns"><a class="b g" href="https://vk.ru/write423265216" target="_blank" rel="noopener">Написать в ВК</a><a class="b" href="#process">Как проходит сопровождение</a></div>
+<div><a class="rate" href="https://vk.ru/ug_consult" target="_blank" rel="noopener"><span class="st">★★★★★</span><b>5,0</b><span>· 25 отзывов в группе ВК</span></a></div>
 <a class="down" href="#pillars" aria-label="Листать вниз"></a>
 </header>
 
@@ -237,13 +279,13 @@ html.go .hero>:nth-child(3){transition-delay:.1s}html.go .hero>:nth-child(4){tra
 <section class="cta reveal">
 <h2>Обсудим вашу работу?</h2>
 <p class="sh">Напишите тему, вуз и срок защиты — отвечу и предложу план консультаций.</p>
-<div class="btns"><a class="b g" href="https://vk.com/ug_consult">Написать в ВК</a><a class="b" href="https://vk.com/ug_consult">Отзывы в группе</a></div>
+<div class="btns"><a class="b g" href="https://vk.ru/write423265216" target="_blank" rel="noopener">Написать в ВК</a><a class="b" href="https://vk.ru/ug_consult" target="_blank" rel="noopener">Отзывы в группе</a><a class="b" href="mailto:petrova.y104@yandex.ru">Написать на почту</a></div>
 </section>
 
 <p class="disc">Услуги носят консультационный и методический характер. Работы за студентов не выполняются: студент готовит работу самостоятельно, а консультант помогает разобраться в требованиях, источниках и замечаниях руководителя.</p>
 </div>
 </main>
-<footer><div class="w"><span>© 2026 · Консультации студентов уголовного профиля · vk.com/ug_consult</span><a href="../" style="color:inherit">Вход</a></div></footer>
+<footer><div class="w"><span>© 2026 · Консультации студентов уголовного профиля</span><div class="soc"><a href="https://vk.ru/ug_consult" target="_blank" rel="noopener" title="Группа ВКонтакте" aria-label="Группа ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><text x="12" y="15.6" text-anchor="middle">VK</text></svg></a><a href="mailto:petrova.y104@yandex.ru" title="Написать на почту petrova.y104@yandex.ru" aria-label="Написать на почту"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></a></div><a href="../" style="color:inherit">Вход</a></div></footer>
 <div class="ex">Макет главной · тексты и цены — пример</div>
 <script>
 {
@@ -290,7 +332,7 @@ function calc(){const k=K.find(x=>x.id===kind),m=+$('months').value;
 $('kind').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;kind=b.dataset.k;for(const x of $('kind').children)x.setAttribute('aria-pressed',x===b);calc()});
 $('months').addEventListener('input',calc);$('extra').addEventListener('change',calc);
 $('send').addEventListener('click',async()=>{const r=calc();const ex=[...document.querySelectorAll('[data-x]:checked')].map(c=>X.find(x=>x.id===c.dataset.x).n.toLowerCase()).join(', ');
- const t=`Здравствуйте! Хочу сопровождение: ${r.k.n}, до защиты ${r.m} ${mword(r.m)}${ex?', нужно: '+ex:''}. Ориентир по калькулятору — от ${rub(r.s)}.`;
+ const w=window.open('https://vk.ru/write423265216','_blank');const t=`Здравствуйте! Хочу сопровождение: ${r.k.n}, до защиты ${r.m} ${mword(r.m)}${ex?', нужно: '+ex:''}. Ориентир по калькулятору — от ${rub(r.s)}.`;
  try{await navigator.clipboard.writeText(t);$('okm').textContent='Текст скопирован — вставьте его в сообщение в ВК'}catch{$('okm').textContent=t}});
 calc();
 
@@ -328,15 +370,15 @@ function tick(){cx.clearRect(0,0,innerWidth,innerHeight);for(const p of P){const
 size();addEventListener('resize',size);if(!reduce)tick();
 }
 
-(function(){const H=document.documentElement,I=document.getElementById('intro');
+(function(){const H=document.documentElement,I=document.getElementById('intro');document.getElementById('replay').onclick=()=>location.reload();
  if(!H.classList.contains('intro')){I.remove();return}
  let done=false;const t0=performance.now();
  function finish(fast){if(done)return;done=true;
-  const em=I.querySelector('.em'),c=document.getElementById('coin');
-  if(!fast&&c&&scrollY<200){const a=em.getBoundingClientRect(),b=c.getBoundingClientRect();
+  const em=I.querySelector('.v'+H.dataset.iv+' [data-fly]'),c=document.getElementById('coin');
+  if(!fast&&em&&c&&scrollY<200){const a=em.getBoundingClientRect(),b=c.getBoundingClientRect();
    I.classList.add('fly');em.style.transform=`translate(${b.left+b.width/2-(a.left+a.width/2)}px,${b.top+b.height/2-(a.top+a.height/2)}px) scale(${b.width/a.width})`}
-  setTimeout(()=>{H.classList.add('go');H.classList.remove('intro');I.classList.add('out');setTimeout(()=>{I.remove();H.classList.remove('go')},1600)},fast?0:650)}
- function ready(){setTimeout(()=>finish(false),Math.max(0,2300-(performance.now()-t0)))}
+  setTimeout(()=>{H.classList.add('go');H.classList.remove('intro');I.classList.add('out');setTimeout(()=>{I.remove();H.classList.remove('go')},1600)},fast||!em?0:650)}
+ function ready(){setTimeout(()=>finish(false),Math.max(0,({1:2300,2:2900,3:2300,4:2300,5:2800}[H.dataset.iv]||2300)-(performance.now()-t0)))}
  if(document.readyState==='complete')ready();else addEventListener('load',ready);
  setTimeout(()=>finish(false),4500);
  I.addEventListener('click',()=>finish(true));addEventListener('keydown',()=>finish(true),{once:true})})();
