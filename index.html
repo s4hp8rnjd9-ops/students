@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261215122503">
+<meta name="build" content="20261215123127">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -1028,8 +1028,14 @@ function renderUrgent(scope){
   const dn=e=>e.d?days(e.d):null,srt=l=>l.sort((a,b)=>(a.d||'9999').localeCompare(b.d||'9999'));
   const g=[['p',esc((ev.find(e=>e.pdf)||{}).text||'ПДФ'),ev.filter(e=>e.pdf)],['l','Просрочено',ev.filter(e=>e.d&&dn(e)<0)],['t','Сегодня и завтра',ev.filter(e=>e.d&&dn(e)>=0&&dn(e)<=1)],['w',UD()===7?'На этой неделе':`В ближайшие ${UD()} дн.`,ev.filter(e=>e.d&&dn(e)>1&&dn(e)<=UD())],['f','Правки позже',ev.filter(e=>e.d&&dn(e)>UD())],['f','Правки без срока',ev.filter(e=>!e.d&&!e.pdf)]];
   const mo=d=>pd(d).toLocaleDateString('ru-RU',{month:'short'}).replace('.','');
-  $('ubox').innerHTML=g.filter(x=>x[2].length).map(([c,t,l])=>`<div class="ug"><h3 class="ugh ${c}">${t}<span>${l.length}</span></h3><div class="tbl ul">${srt(l).map(e=>`<div class="ui" data-id="${esc(e.r.id)}" tabindex="0"><span class="udate">${e.d?`<b>${pd(e.d).getDate()}</b><small>${esc(mo(e.d))}</small>`:'<b>—</b>'}</span><div><div class="nm">${esc(e.r.name)}${ktag(e.r)}</div>${links(e.r.contact)?`<div class="qa uqa">${links(e.r.contact)}</div>`:''}<div class="what${e.fixall||e.pdf?' fx':''}">${esc(e.text)}</div></div><div class="udesc">${e.fixall?(e.sub?`<div class="sm">${esc(e.sub)}</div>`:''):udesc(e)}</div><div class="ur">${e.d?dlab(e.d):''}${e.pdf?`<button data-pdfok="${esc(e.r.id)}" title="ПДФ собран — статус станет «Ждём ответ»">✓ ПДФ собран</button>`:e.fixall?`<button data-fall="${esc(e.r.id)}">✓ Закрыть все правки</button>`:e.step?(e.pay&&days(e.d)<=0?`<button data-pmove="${esc(e.r.id)}" title="Перенести срок оплаты на неделю">+7 дней</button>`:'')+`<button data-sdone="${esc(e.r.id)}" data-sid="${esc(e.id)}">✓ Готово</button>`:e.work?`<span class="ubt"><button data-sent="${esc(e.r.id)}" title="Работа отправлена студенту — статус «Ждём ответ», строка уйдёт из срочных">✓ Отправлено</button><button data-wdone="${esc(e.r.id)}" title="Работа полностью сдана — студент уйдёт в архив">✓ Сдано</button></span>`:''}</div></div>`).join('')}</div></div>`).join('');
+  $('ubox').innerHTML=g.filter(x=>x[2].length).map(([c,t,l])=>`<div class="ug"><h3 class="ugh ${c}">${t}<span>${l.length}</span></h3><div class="tbl ul">${srt(l).map(e=>`<div class="ui" data-id="${esc(e.r.id)}" tabindex="0"><span class="udate">${e.d?`<b>${pd(e.d).getDate()}</b><small>${esc(mo(e.d))}</small>`:'<b>—</b>'}</span><div><div class="nm">${esc(e.r.name)}${ktag(e.r)}</div>${links(e.r.contact)?`<div class="qa uqa">${links(e.r.contact)}</div>`:''}<div class="what${e.fixall||e.pdf?' fx':''}">${esc(e.text)}</div></div><div class="udesc">${e.fixall?(e.sub?`<div class="sm">${esc(e.sub)}</div>`:''):udesc(e)}</div><div class="ur">${e.d?dlab(e.d):''}${e.pdf?`<button data-pdfok="${esc(e.r.id)}" title="ПДФ собран — статус станет «Готовится к защите», студент останется в работе">✓ ПДФ собран</button>`:e.fixall?`<button data-fall="${esc(e.r.id)}">✓ Закрыть все правки</button>`:e.step?(e.pay&&days(e.d)<=0?`<button data-pmove="${esc(e.r.id)}" title="Перенести срок оплаты на неделю">+7 дней</button>`:'')+`<button data-sdone="${esc(e.r.id)}" data-sid="${esc(e.id)}">✓ Готово</button>`:e.work?`<span class="ubt"><button data-sent="${esc(e.r.id)}" title="Работа отправлена студенту — статус «Ждём ответ», строка уйдёт из срочных">✓ Отправлено</button><button data-wdone="${esc(e.r.id)}" title="Работа полностью сдана — студент уйдёт в архив">✓ Сдано</button></span>`:''}</div></div>`).join('')}</div></div>`).join('');
 }
+// ПДФ собран → «Готовится к защите» (статус создаётся сам, если его нет)
+async function pdfDone(id){const r=rows.find(x=>x.id===id);if(!r)return;
+  let s=CFG.statuses.find(x=>/защит/i.test(x.name));
+  if(!s){s={id:'prep',name:'Готовится к защите',color:'#7fd1c7'};const ss=[...CFG.statuses];const di=ss.findIndex(x=>x.id==='done');ss.splice(di<0?ss.length:di,0,s);
+    try{await saveSettings({...CFG,statuses:ss})}catch(x){oops(x);return}}
+  setStatus(r,s.id)}
 async function markSent(id){const r=rows.find(x=>x.id===id);if(!r||!r.deadline)return;const prev={...r,steps:r.steps.map(x=>({...x}))};
   try{await put({...r,status:'wait',steps:[...r.steps.filter(x=>!x.sent),{id:uid(),text:'Работа отправлена',d:r.deadline,done:true,sent:true}]});toast(`«${r.name}»: работа отправлена, ждём ответ`,()=>put(prev))}catch(x){oops(x)}}
 async function closeFixes(id){const r=rows.find(x=>x.id===id);if(!r)return;const prev={...r,fixes:r.fixes.map(x=>({...x}))};const n=openFixes(r);
@@ -1084,7 +1090,7 @@ for(const bx of ['ubox','pbox']){
     const mp=e.target.closest('[data-pmove]');if(mp){movePay(mp.dataset.pmove);return}
     const sd=e.target.closest('[data-sdone]');if(sd){stepDone(sd.dataset.sdone,sd.dataset.sid);return}
     const fa=e.target.closest('[data-fall]');if(fa){closeFixes(fa.dataset.fall);return}
-    const po=e.target.closest('[data-pdfok]');if(po){const r=rows.find(x=>x.id===po.dataset.pdfok);if(r)setStatus(r,'wait');return}
+    const po=e.target.closest('[data-pdfok]');if(po){pdfDone(po.dataset.pdfok);return}
     const se=e.target.closest('[data-sent]');if(se){markSent(se.dataset.sent);return}
     const wd=e.target.closest('[data-wdone]');if(wd){const r=rows.find(x=>x.id===wd.dataset.wdone);if(r)setStatus(r,'done');return}
     const pb=e.target.closest('[data-pay]');if(pb){openPay(rows.find(r=>r.id===pb.dataset.pay));return}
