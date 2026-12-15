@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Консультации студентов уголовного профиля</title>
+<meta name="claude:search" content="Интерактивный макет главной страницы сайта консультаций для студентов-юристов уголовного профиля. Тёмно-синий фон с золотом и Фемидой, которая следит за курсором; можно пройти этапы сопровождения, прикинуть стоимость и открыть ответы на частые вопросы. Похоже на лендинг юридической консультации.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f1eadb;--mut:#a3abc2;--gold:#d8b267;--gold2:#f2d898;--line:rgba(216,178,103,.3);--line2:rgba(170,190,240,.13);--card:linear-gradient(180deg,rgba(22,38,92,.55),rgba(10,18,46,.6));--serif:"Playfair Display",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(ellipse 60% 38% at 50% -6%,rgba(255,140,55,.36),rgba(255,140,55,.07) 55%,transparent 78%),radial-gradient(ellipse 45% 35% at 95% 8%,rgba(44,74,176,.28),transparent 70%),linear-gradient(180deg,#070d24,#050919 50%,#03060f);background-attachment:fixed;min-height:100vh}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1180px;margin:0 auto;padding:0 24px}
+canvas#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main,nav,footer{position:relative;z-index:1}
+nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:rgba(5,9,25,.55);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.sc{border-color:var(--line2)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.lg{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--serif);font-size:18px;line-height:1.15}
+.lg img{width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 2px rgba(216,178,103,.5)}
+.lg small{display:block;font:500 12px Manrope,sans-serif;color:var(--gold2)}
+.mn{display:flex;gap:6px}
+.mn a{text-decoration:none;color:var(--mut);font-size:15px;padding:8px 12px;border-radius:10px;transition:color .2s,background .2s}
+.mn a:hover,.mn a.on{color:var(--ink);background:rgba(255,255,255,.05)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-weight:600;text-decoration:none;transition:transform .15s,box-shadow .2s,background .2s}
+.b:hover{transform:translateY(-2px);background:rgba(255,255,255,.07)}
+.b.g{background:linear-gradient(180deg,#f2d898,#d2a957);color:#1a1405;border:0;box-shadow:0 10px 30px rgba(216,178,103,.28)}
+.b.g:hover{box-shadow:0 14px 40px rgba(216,178,103,.42)}
+.b:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+/* hero */
+.hero{position:relative;overflow:hidden;text-align:center;padding:56px 0 40px;min-height:calc(100vh - 70px);display:flex;flex-direction:column;justify-content:center}
+.fem{position:absolute;left:50%;top:48%;width:min(820px,110vw);aspect-ratio:1;translate:-50% -50%;pointer-events:none;opacity:.075;transition:transform .2s ease-out;will-change:transform}
+.fem img{width:100%;height:100%;animation:spin 140s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.coin{width:112px;height:112px;margin:0 auto 22px;perspective:600px;cursor:grab}
+.coin div{width:100%;height:100%;border-radius:50%;background:url(emblem.jpg) center/cover;box-shadow:0 0 0 2px rgba(216,178,103,.65),0 0 70px rgba(255,150,60,.3);transition:transform .25s ease-out}
+.pills{display:inline-flex;flex-wrap:wrap;justify-content:center;border:1px solid var(--line);border-radius:999px;margin-bottom:22px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.pills span{padding:7px 15px}.pills span+span{border-left:1px solid var(--line)}
+h1{font:800 clamp(34px,5.2vw,62px)/1.06 Manrope,sans-serif;text-transform:uppercase;margin:0 0 14px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+h1 em{font-style:normal;background:linear-gradient(180deg,#f7e2a6,#d2a24f 60%,#b8873a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h1s{font:600 clamp(19px,2vw,24px)/1.35 var(--serif);color:var(--gold2);margin:0 0 14px}
+.lead{color:var(--mut);font-size:17px;max-width:680px;margin:0 auto 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.rate{display:inline-flex;align-items:center;gap:8px;margin-top:20px;color:var(--mut);font-size:14px;text-decoration:none}
+.rate .st{color:#f5b83d;letter-spacing:2px;font-size:16px}.rate b{color:var(--ink)}
+.down{margin:34px auto 0;width:34px;height:52px;border:1px solid var(--line);border-radius:20px;display:block;position:relative}
+.down:after{content:"";position:absolute;left:50%;top:10px;width:4px;height:10px;margin-left:-2px;border-radius:4px;background:var(--gold);animation:dn 1.8s infinite}
+@keyframes dn{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(16px)}}
+/* pillars */
+.k4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:22px;background:var(--card);margin:10px 0 90px;overflow:hidden}
+.k4 div{padding:24px 18px;text-align:center;transition:background .25s}
+.k4 div:hover{background:rgba(216,178,103,.07)}
+.k4 div+div{border-left:1px solid var(--line)}
+.k4 svg{width:40px;height:40px;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px;transition:transform .3s}
+.k4 div:hover svg{transform:translateY(-3px) scale(1.08)}
+.k4 b{display:block;text-transform:uppercase;letter-spacing:.06em;font-size:14px;overflow-wrap:anywhere;margin-bottom:4px}.k4 span{color:var(--mut);font-size:13.5px}
+section{margin-bottom:100px}
+h2{font:700 clamp(30px,3.4vw,42px)/1.1 var(--serif);margin:0 0 8px}
+.sh{color:var(--mut);margin:0 0 28px;max-width:680px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+/* process */
+.proc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.track{position:relative;display:grid;gap:8px}
+.track:before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:2px;background:var(--line2)}
+.track .fill{position:absolute;left:27px;top:28px;width:2px;background:linear-gradient(var(--gold2),var(--gold));transition:height .5s}
+.stg{position:relative;display:flex;align-items:center;gap:16px;text-align:left;width:100%;padding:10px 14px 10px 8px;border:1px solid transparent;border-radius:16px;background:none;min-height:56px;transition:background .2s,border-color .2s}
+.stg i{flex:none;width:40px;height:40px;margin-left:8px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;border:1px solid var(--line);background:#0a1230;color:var(--mut);transition:all .3s;z-index:1}
+.stg b{display:block;font-size:16px}.stg span{font-size:13.5px;color:var(--mut)}
+.stg:hover{background:rgba(255,255,255,.03)}
+.stg.done i{background:rgba(216,178,103,.18);color:var(--gold2);border-color:var(--gold)}
+.stg.on{background:rgba(216,178,103,.08);border-color:var(--line)}
+.stg.on i{background:linear-gradient(180deg,#f2d898,#d2a957);color:#1a1405;border-color:transparent;box-shadow:0 0 0 6px rgba(216,178,103,.15)}
+.panel{position:sticky;top:96px;border:1px solid var(--line);border-radius:24px;padding:28px;background:var(--card);box-shadow:0 30px 80px rgba(0,0,0,.4);overflow:hidden}
+.panel:after{content:"";position:absolute;right:-70px;bottom:-70px;width:260px;height:260px;background:url(femida.png) center/contain no-repeat;opacity:.06}
+.panel .n{font:700 14px Manrope;color:var(--gold);margin-bottom:6px}
+.panel h3{font:700 28px/1.15 var(--serif);margin:0 0 10px}
+.panel p{color:var(--mut);margin:0 0 18px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.cols div{border:1px solid var(--line2);border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.025)}
+.cols h4{margin:0 0 8px;font-size:13px;color:var(--gold2);font-weight:700}
+.cols ul{margin:0;padding-left:18px;color:#d6d0c3;font-size:14.5px}
+.cols li+li{margin-top:4px}
+.pnav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pnav .bar{flex:1;height:6px;border-radius:6px;background:var(--line2);overflow:hidden}
+.pnav .bar i{display:block;height:100%;background:linear-gradient(90deg,#d2a957,#f2d898);transition:width .5s}
+.sq{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:18px}
+.sq:disabled{opacity:.35;cursor:default}
+.fade{animation:fd .45s}
+@keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* calc */
+.calc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;border:1px solid var(--line);border-radius:26px;padding:28px;background:var(--card)}
+.q{margin-bottom:22px}.q>b{display:block;margin-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.03);transition:all .2s}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,#f2d898,#d2a957);color:#1a1405;border-color:transparent;font-weight:700}
+input[type=range]{width:100%;accent-color:#d8b267;height:30px}
+.rl{display:flex;justify-content:space-between;color:var(--mut);font-size:13px}
+.ck{display:flex;flex-wrap:wrap;gap:8px}
+.ck label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line2);border-radius:12px;cursor:pointer;background:rgba(255,255,255,.03);font-size:14.5px}
+.ck input{width:18px;height:18px;accent-color:#d8b267}
+.res{border-radius:20px;padding:24px;background:linear-gradient(160deg,rgba(216,178,103,.16),rgba(10,18,46,.7));border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.res .big{font:700 46px/1 var(--serif);color:var(--gold2)}
+.res .row{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;border-top:1px solid var(--line2);padding-top:10px}
+.res .row b{color:var(--ink)}
+.note{font-size:13px;color:var(--mut)}
+.ok{color:#9be0b0;font-size:13px;min-height:18px}
+/* topics */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.03);transition:all .2s}
+.chip:hover{border-color:var(--line);transform:translateY(-2px)}
+.chip[aria-pressed=true]{border-color:var(--gold);background:rgba(216,178,103,.12);color:var(--gold2)}
+.tinfo{margin-top:18px;border:1px solid var(--line2);border-radius:18px;padding:18px 20px;background:rgba(255,255,255,.025);color:#d6d0c3}
+.tinfo b{color:var(--gold2)}
+/* faq */
+.faq{display:grid;gap:10px}
+details{border:1px solid var(--line2);border-radius:18px;background:var(--card);transition:border-color .2s}
+details[open]{border-color:var(--line)}
+summary{list-style:none;cursor:pointer;padding:18px 22px;font-weight:600;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:400 26px/1 Manrope;color:var(--gold);transition:transform .3s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{margin:0;padding:0 22px 20px;color:var(--mut)}
+.cta{text-align:center;border:1px solid var(--line);border-radius:28px;padding:48px 24px;background:radial-gradient(ellipse 60% 80% at 50% 0,rgba(255,140,55,.16),transparent 70%),var(--card)}
+.cta .sh{margin:0 auto 24px}
+.disc{color:var(--mut);font-size:13px;max-width:860px;margin:0 0 24px}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:13px;padding:24px;border-top:1px solid var(--line2)}
+footer button{border:1px solid var(--line2);border-radius:8px;padding:2px 12px;background:none;color:var(--mut);font-size:13px;min-height:28px}
+.ex{position:fixed;left:12px;bottom:12px;z-index:9;background:rgba(5,9,25,.85);border:1px solid var(--line);color:var(--gold2);font-size:12px;padding:6px 12px;border-radius:10px}
+@media(max-width:860px){.mn{display:none}.proc,.calc{grid-template-columns:minmax(0,1fr)}.panel{position:relative;top:0}.k4{grid-template-columns:1fr 1fr}.k4 div:nth-child(3){border-left:0}.k4 div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:560px){.cols{grid-template-columns:1fr}.pills{border:0;gap:6px;font-size:10.5px}.pills span{border:1px solid var(--line);border-radius:999px;padding:6px 10px}.pills span+span{border-left:1px solid var(--line)}.btns .b{flex:1 1 30%}.hero{min-height:0;padding-top:28px}.res .big{font-size:38px}nav .b{display:none}}
+@media(max-width:400px){.k4 b{font-size:12px;letter-spacing:.02em}.k4 div{padding:20px 10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style></head><body>
+<canvas id="dust" aria-hidden="true"></canvas>
+<nav id="nav"><div class="w">
+<a class="lg" href="#top"><img src="emblem.jpg" alt=""><span>Консультации студентов<small>уголовного профиля</small></span></a>
+<div class="mn"><a href="#process">Как проходит</a><a href="#calc">Стоимость</a><a href="#topics">Темы</a><a href="#faq">Вопросы</a></div>
+<a class="b g" style="min-height:42px" href="https://vk.com/ug_consult">Написать</a>
+</div></nav>
+<main id="top">
+<div class="w">
+<header class="hero">
+<div class="fem" id="fem" aria-hidden="true"><img src="femida.png" alt=""></div>
+<div class="coin" id="coin" title="Покрутите"><div></div></div>
+<div><div class="pills"><span>Помощь в учёбе</span><span>Ответы на вопросы</span><span>Подготовка к защите</span></div></div>
+<h1>Консультации студентов<br><em>уголовного профиля</em></h1>
+<p class="h1s">Сопровождение ВКР, магистерских и курсовых — до самой защиты</p>
+<p class="lead">Помогаю выстроить план, подобрать источники и судебную практику, разобраться с замечаниями руководителя и уверенно выступить на защите.</p>
+<div class="btns"><a class="b g" href="https://vk.com/ug_consult">Написать в ВК</a><a class="b" href="#process">Как проходит сопровождение</a></div>
+<div><a class="rate" href="https://vk.com/ug_consult"><span class="st">★★★★★</span><b>5,0</b><span>· 25 отзывов в группе ВК</span></a></div>
+<a class="down" href="#pillars" aria-label="Листать вниз"></a>
+</header>
+
+<div class="k4 reveal" id="pillars">
+<div><svg viewBox="0 0 24 24"><path d="M12 3v18M6 21h12M4 8h16M12 3 4 8M12 3l8 5M4 8l-2.5 6h5zM20 8l-2.5 6h5z"/></svg><b>Профессионально</b><span>юрист уголовного профиля, актуальная практика</span></div>
+<div><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><b>Надёжно</b><span>договорённости и сроки фиксируются заранее</span></div>
+<div><svg viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg><b>Для студентов</b><span>ВКР, магистерские, курсовые</span></div>
+<div><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><b>Поддержка</b><span>на связи от плана до защиты</span></div>
+</div>
+
+<section id="process" class="reveal">
+<h2>Как проходит сопровождение</h2>
+<p class="sh">Нажмите на этап или листайте стрелками — посмотрите, что происходит на каждом шаге и что нужно от вас.</p>
+<div class="proc">
+<div class="track" id="track"><span class="fill" id="fill"></span></div>
+<div class="panel" id="panel" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="calc" class="reveal">
+<h2>Прикиньте стоимость</h2>
+<p class="sh">Выберите тип работы и сколько осталось до защиты. Точную сумму назову после знакомства с темой и методичкой.</p>
+<div class="calc">
+<div>
+<div class="q"><b>Тип работы</b><div class="seg" id="kind"></div></div>
+<div class="q"><b>До защиты осталось: <span id="mval"></span></b><input type="range" id="months" min="1" max="8" value="4" aria-label="Месяцев до защиты"><div class="rl"><span>1 мес.</span><span>8 мес.</span></div></div>
+<div class="q"><b>Что ещё нужно</b><div class="ck" id="extra"></div></div>
+</div>
+<div class="res">
+<span class="note">Ориентировочно</span>
+<div class="big" id="sum"></div>
+<div class="row"><span>Бронь места</span><b>2 000 ₽</b></div>
+<div class="row"><span>Формат</span><b id="fmt"></b></div>
+<div class="row"><span>Консультаций</span><b id="cnt"></b></div>
+<button class="b g" id="send">Скопировать расчёт и написать в ВК</button>
+<div class="ok" id="okm" aria-live="polite"></div>
+<span class="note">Цены в макете — пример, их поменяем на ваши.</span>
+</div>
+</div>
+</section>
+
+<section id="topics" class="reveal">
+<h2>Темы, с которыми работаю</h2>
+<p class="sh">Нажмите на тему — покажу, на что обычно обращают внимание руководитель и комиссия.</p>
+<div class="chips" id="chips"></div>
+<div class="tinfo fade" id="tinfo"></div>
+</section>
+
+<section id="faq" class="reveal">
+<h2>Частые вопросы</h2>
+<p class="sh">Если вашего вопроса нет — просто напишите.</p>
+<div class="faq" id="faqs"></div>
+</section>
+
+<section class="cta reveal">
+<h2>Обсудим вашу работу?</h2>
+<p class="sh">Напишите тему, вуз и срок защиты — отвечу и предложу план консультаций.</p>
+<div class="btns"><a class="b g" href="https://vk.com/ug_consult">Написать в ВК</a><a class="b" href="https://vk.com/ug_consult">Отзывы в группе</a></div>
+</section>
+
+<p class="disc">Услуги носят консультационный и методический характер. Работы за студентов не выполняются: студент готовит работу самостоятельно, а консультант помогает разобраться в требованиях, источниках и замечаниях руководителя.</p>
+</div>
+</main>
+<footer><div class="w"><span>© 2026 · Консультации студентов уголовного профиля · vk.com/ug_consult</span><a href="../" style="color:inherit">Вход</a></div></footer>
+<div class="ex">Макет главной · тексты и цены — пример</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* этапы */
+const ST=[
+ {t:'Знакомство',s:'тема, вуз, сроки',d:'Обсуждаем тему, требования вуза и сроки. Смотрим, на каком вы этапе и что уже готово.',you:['прислать тему и методичку','назвать срок сдачи и защиты'],me:['оценить объём консультаций','предложить план работы и стоимость']},
+ {t:'Бронь',s:'закрепляем место',d:'Бронь закрепляет за вами место в графике сезона и согласованные сроки.',you:['внести бронь 2 000 ₽'],me:['закрепить сроки','составить график консультаций']},
+ {t:'План и источники',s:'основа работы',d:'Разбираемся со структурой и литературой: какие главы нужны и на что опираться.',you:['обсудить план с руководителем','задать вопросы по источникам'],me:['помочь выстроить логику плана','подсказать актуальные НПА и практику']},
+ {t:'Консультации',s:'разбор замечаний',d:'Основная часть: вы пишете, я объясняю, что и как доработать, и помогаю разобраться с замечаниями руководителя.',you:['готовить разделы самостоятельно','присылать замечания руководителя'],me:['разбирать замечания по пунктам','объяснять, как исправить и почему']},
+ {t:'Проверка и оформление',s:'финальный этап',d:'Проверяем оформление по методичке и ГОСТ, сноски, список литературы.',you:['прислать итоговый вариант'],me:['указать, что поправить в оформлении','проверить список источников']},
+ {t:'Подготовка к защите',s:'речь и вопросы',d:'Готовимся к выступлению: доклад, презентация, возможные вопросы комиссии.',you:['подготовить доклад','потренироваться отвечать'],me:['разобрать вероятные вопросы','подсказать, как держаться на защите']}
+];
+let cur=0;
+$('track').insertAdjacentHTML('beforeend',ST.map((x,i)=>`<button class="stg" data-i="${i}"><i>${i+1}</i><span><b>${x.t}</b><span>${x.s}</span></span></button>`).join(''));
+const stg=[...document.querySelectorAll('.stg')];
+function show(i){cur=Math.max(0,Math.min(ST.length-1,i));const x=ST[cur];
+ stg.forEach((b,k)=>{b.classList.toggle('on',k===cur);b.classList.toggle('done',k<cur);b.setAttribute('aria-current',k===cur?'step':'false')});
+ const a=stg[0],b=stg[cur];$('fill').style.height=(b.offsetTop-a.offsetTop)+'px';
+ $('panel').innerHTML=`<div class="fade"><div class="n">Этап ${cur+1} из ${ST.length}</div><h3>${x.t}</h3><p>${x.d}</p><div class="cols"><div><h4>Что делаете вы</h4><ul>${x.you.map(v=>`<li>${v}</li>`).join('')}</ul></div><div><h4>Что делаю я</h4><ul>${x.me.map(v=>`<li>${v}</li>`).join('')}</ul></div></div><div class="pnav"><button class="sq" id="pv" aria-label="Предыдущий этап"${cur?'':' disabled'}>←</button><span class="bar"><i style="width:${(cur+1)/ST.length*100}%"></i></span><button class="sq" id="nx" aria-label="Следующий этап"${cur<ST.length-1?'':' disabled'}>→</button></div></div>`;
+ $('pv').onclick=()=>show(cur-1);$('nx').onclick=()=>show(cur+1);}
+$('track').addEventListener('click',e=>{const b=e.target.closest('.stg');if(b)show(+b.dataset.i)});
+document.addEventListener('keydown',e=>{const r=$('process').getBoundingClientRect();if(r.top<innerHeight*.6&&r.bottom>innerHeight*.3&&!e.target.closest('input,textarea')){if(e.key==='ArrowRight'||e.key==='ArrowDown'&&e.target.closest('.stg')){show(cur+1)}if(e.key==='ArrowLeft'){show(cur-1)}}});
+show(0);addEventListener('resize',()=>show(cur));
+
+/* калькулятор (цены — пример) */
+const K=[{id:'vkr',n:'ВКР',p:25000},{id:'mag',n:'Магистерская',p:40000},{id:'kurs',n:'Курсовая',p:8000}];
+const X=[{id:'fix',n:'Разбор замечаний руководителя',p:.1},{id:'def',n:'Подготовка к защите',p:.08},{id:'gost',n:'Проверка оформления',p:.05}];
+let kind='vkr';
+$('kind').innerHTML=K.map(k=>`<button data-k="${k.id}" aria-pressed="${k.id===kind}">${k.n}</button>`).join('');
+$('extra').innerHTML=X.map(x=>`<label><input type="checkbox" data-x="${x.id}" checked>${x.n}</label>`).join('');
+const rub=n=>n.toLocaleString('ru-RU')+' ₽';
+const mword=m=>m===1?'месяц':m<5?'месяца':'месяцев';
+function calc(){const k=K.find(x=>x.id===kind),m=+$('months').value;
+ let f=1;for(const c of document.querySelectorAll('[data-x]'))if(c.checked)f+=X.find(x=>x.id===c.dataset.x).p;
+ if(m<=1)f+=.25;else if(m<=2)f+=.12;
+ const s=Math.round(k.p*f/500)*500;
+ $('mval').textContent=m+' '+mword(m);$('sum').textContent='от '+rub(s);
+ $('fmt').textContent=m<=2?'интенсив':'спокойный темп';$('cnt').textContent=kind==='kurs'?'3–5':m<=2?'8–12, плотно':'10–15';
+ return {k,m,s}}
+$('kind').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;kind=b.dataset.k;for(const x of $('kind').children)x.setAttribute('aria-pressed',x===b);calc()});
+$('months').addEventListener('input',calc);$('extra').addEventListener('change',calc);
+$('send').addEventListener('click',async()=>{const r=calc();const ex=[...document.querySelectorAll('[data-x]:checked')].map(c=>X.find(x=>x.id===c.dataset.x).n.toLowerCase()).join(', ');
+ const t=`Здравствуйте! Хочу сопровождение: ${r.k.n}, до защиты ${r.m} ${mword(r.m)}${ex?', нужно: '+ex:''}. Ориентир по калькулятору — от ${rub(r.s)}.`;
+ try{await navigator.clipboard.writeText(t);$('okm').textContent='Текст скопирован — вставьте его в сообщение в ВК'}catch{$('okm').textContent=t}});
+calc();
+
+/* темы */
+const T=[['Мошенничество','разграничение со смежными составами, квалификация по ч. 2–4 ст. 159 УК РФ, свежая практика Верховного Суда'],['Необходимая оборона','пределы обороны, превышение, позиция Пленума ВС РФ — комиссия любит практические примеры'],['Кражи и грабёж','отграничение кражи от грабежа, квалифицирующие признаки, статистика'],['Соучастие','виды соучастников, эксцесс исполнителя, групповые преступления'],['Несовершеннолетние','особенности ответственности и наказания, принудительные меры воспитательного воздействия'],['Коррупция','взятка и коммерческий подкуп, посредничество, антикоррупционное законодательство'],['IT-преступления','неправомерный доступ к информации, мошенничество с использованием IT, сложности доказывания'],['Уголовный процесс','стадии процесса, доказательства, права участников']];
+$('chips').innerHTML=T.map((x,i)=>`<button class="chip" data-t="${i}" aria-pressed="${i===0}">${x[0]}</button>`).join('');
+function topic(i){$('tinfo').innerHTML=`<b>${T[i][0]}:</b> ${T[i][1]}.`;$('tinfo').classList.remove('fade');void $('tinfo').offsetWidth;$('tinfo').classList.add('fade');for(const c of $('chips').children)c.setAttribute('aria-pressed',c.dataset.t==i)}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)topic(+b.dataset.t)});topic(0);
+
+/* вопросы */
+const F=[['Вы пишете работу за меня?','Нет. Я консультирую: объясняю требования, помогаю с планом, источниками и замечаниями руководителя, готовлю к защите. Работу вы пишете сами.'],['Как проходит оплата?','Сначала бронь 2 000 ₽ — она закрепляет место и сроки. Остальное — по договорённости, частями по ходу сопровождения.'],['Руководитель вернул с замечаниями — что делать?','Пришлите замечания: разберём каждое по пунктам, объясню, что именно поправить и почему.'],['Можно начать за месяц до защиты?','Можно, но график будет плотнее. Чем раньше начнём, тем спокойнее пройдёт подготовка.'],['Работаете с разными вузами?','Да, ориентируемся на методичку именно вашего вуза и требования вашей кафедры.']];
+$('faqs').innerHTML=F.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('');
+$('faqs').addEventListener('toggle',e=>{if(e.target.open)for(const d of $('faqs').children)if(d!==e.target)d.open=false},true);
+
+/* появление при прокрутке */
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+addEventListener('scroll',()=>$('nav').classList.toggle('sc',scrollY>10),{passive:true});
+
+/* Фемида следит за курсором, монету можно покрутить */
+const fem=$('fem'),coin=$('coin').firstElementChild;
+let drag=null,rot={x:0,y:0};
+addEventListener('pointermove',e=>{if(reduce)return;const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;fem.style.transform=`translate(${dx*-30}px,${dy*-30}px)`;
+ if(drag){rot.y=drag.ry+(e.clientX-drag.x)*.8;rot.x=drag.rx-(e.clientY-drag.y)*.8;coin.style.transition='none'}
+ else{const r=$('coin').getBoundingClientRect(),cx=(e.clientX-r.left-r.width/2)/innerWidth,cy=(e.clientY-r.top-r.height/2)/innerHeight;rot={x:-cy*40,y:cx*40}}
+ coin.style.transform=`rotateX(${rot.x}deg) rotateY(${rot.y}deg)`},{passive:true});
+$('coin').addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,rx:rot.x,ry:rot.y};$('coin').setPointerCapture(e.pointerId)});
+addEventListener('pointerup',()=>{if(!drag)return;drag=null;coin.style.transition='transform 1.2s cubic-bezier(.2,.8,.2,1)';rot.y=Math.round(rot.y/360)*360;rot.x=0;coin.style.transform=`rotateX(0) rotateY(${rot.y}deg)`});
+
+/* золотая пыль */
+const cv=$('dust'),cx=cv.getContext('2d');let P=[],mx=-999,my=-999;
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);P=Array.from({length:Math.min(70,Math.round(innerWidth/18))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.6+.4,vy:-(Math.random()*.25+.05),vx:(Math.random()-.5)*.15,a:Math.random()*.6+.2}))}
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+function tick(){cx.clearRect(0,0,innerWidth,innerHeight);for(const p of P){const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<110){p.x+=dx/d*1.6;p.y+=dy/d*1.6}p.x+=p.vx;p.y+=p.vy;if(p.y<-5){p.y=innerHeight+5;p.x=Math.random()*innerWidth}if(p.x<-5)p.x=innerWidth+5;if(p.x>innerWidth+5)p.x=-5;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle=`rgba(242,216,152,${p.a})`;cx.shadowColor='rgba(255,180,90,.8)';cx.shadowBlur=6;cx.fill()}requestAnimationFrame(tick)}
+size();addEventListener('resize',size);if(!reduce)tick();
+}
+</script>
+</body></html>
