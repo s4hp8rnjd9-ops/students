@@ -47,14 +47,6 @@ h1 em{font-style:normal;background:linear-gradient(180deg,#f7e2a6,#d2a24f 60%,#b
 .down{margin:34px auto 0;width:34px;height:52px;border:1px solid var(--line);border-radius:20px;display:block;position:relative}
 .down:after{content:"";position:absolute;left:50%;top:10px;width:4px;height:10px;margin-left:-2px;border-radius:4px;background:var(--gold);animation:dn 1.8s infinite}
 @keyframes dn{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(16px)}}
-/* pillars */
-.k4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:22px;background:var(--card);margin:10px 0 90px;overflow:hidden}
-.k4 div{padding:24px 18px;text-align:center;transition:background .25s}
-.k4 div:hover{background:rgba(216,178,103,.07)}
-.k4 div+div{border-left:1px solid var(--line)}
-.k4 svg{width:40px;height:40px;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px;transition:transform .3s}
-.k4 div:hover svg{transform:translateY(-3px) scale(1.08)}
-.k4 b{display:block;text-transform:uppercase;letter-spacing:.06em;font-size:14px;overflow-wrap:anywhere;margin-bottom:4px}.k4 span{color:var(--mut);font-size:13.5px}
 section{margin-bottom:100px}
 h2{font:700 clamp(30px,3.4vw,42px)/1.1 var(--serif);margin:0 0 8px}
 .sh{color:var(--mut);margin:0 0 28px;max-width:680px}
@@ -220,11 +212,29 @@ html.intro .hero>.fem{opacity:0}
 html.go nav,html.go .hero>*{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 html.go .hero>.fem{transition:opacity 2s ease}
 html.go .hero>:nth-child(3){transition-delay:.1s}html.go .hero>:nth-child(4){transition-delay:.18s}html.go .hero>:nth-child(5){transition-delay:.26s}html.go .hero>:nth-child(6){transition-delay:.34s}html.go .hero>:nth-child(7){transition-delay:.42s}html.go .hero>:nth-child(8){transition-delay:.5s}html.go .hero>:nth-child(n+9){transition-delay:.58s}
-@media(max-width:860px){.mn{display:none}.proc,.calc{grid-template-columns:minmax(0,1fr)}.panel{position:relative;top:0}.k4{grid-template-columns:1fr 1fr}.k4 div:nth-child(3){border-left:0}.k4 div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:860px){.mn{display:none}.proc,.calc{grid-template-columns:minmax(0,1fr)}.panel{position:relative;top:0}}
 @media(max-width:560px){.cols{grid-template-columns:1fr}.pills{border:0;gap:6px;font-size:10.5px}.pills span{border:1px solid var(--line);border-radius:999px;padding:6px 10px}.pills span+span{border-left:1px solid var(--line)}.btns .b{flex:1 1 30%}.hero{min-height:0;padding-top:28px}.res .big{font-size:38px}nav .b{display:none}}
 @media(max-width:560px){.soc{gap:6px}.soc a{width:34px;height:34px;border-radius:10px}.soc svg{width:17px;height:17px}.lg span{font-size:15px}}
-@media(max-width:400px){.k4 b{font-size:12px;letter-spacing:.02em}.k4 div{padding:20px 10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+/* опыт */
+.xpb{margin:10px 0 90px}.xpb h2{font:700 clamp(28px,3.4vw,40px)/1.15 var(--serif);margin:0 0 8px}.ex-lead{color:var(--mut);margin:0 0 28px;max-width:760px}
+.ex-g{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:end}
+.ex-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end;height:300px}
+.ex-steps>div{border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;padding:16px 12px;font:700 15px/1.25 var(--serif);color:var(--gold2);background:linear-gradient(180deg,rgba(216,178,103,.2),rgba(24,23,21,.5));transform-origin:bottom;transition:background .3s}
+.ex-steps>div:hover{background:linear-gradient(180deg,rgba(216,178,103,.32),rgba(24,23,21,.5))}
+.ex-steps>div:nth-child(1){height:40%}.ex-steps>div:nth-child(2){height:60%}.ex-steps>div:nth-child(3){height:78%}.ex-steps>div:nth-child(4){height:100%}
+.xpb.in .ex-steps>div{animation:exUp .9s cubic-bezier(.2,.7,.2,1) both}.xpb.in .ex-steps>div:nth-child(2){animation-delay:.12s}.xpb.in .ex-steps>div:nth-child(3){animation-delay:.24s}.xpb.in .ex-steps>div:nth-child(4){animation-delay:.36s}
+@keyframes exUp{from{transform:scaleY(0);opacity:0}to{transform:none;opacity:1}}
+.ex-base{height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.ex-c{border:1px solid var(--line2);border-radius:22px;background:var(--card);padding:24px}.ex-tx .ex-c+.ex-c{margin-top:14px}
+.ex-row{display:flex;gap:26px}.ex-row>div{flex:1}.ex-row b{display:block;font:700 54px/1 var(--serif);color:var(--gold2)}.ex-row b.sm{font-size:30px;line-height:1.1}.ex-row span{display:block;color:var(--mut);font-size:14.5px;margin-top:6px}
+.ex-k{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.ex-ch{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:#e6dfd2;margin:0 8px 8px 0;background:rgba(216,178,103,.05)}
+.ex-site{display:flex;gap:16px;align-items:center;margin-top:18px;padding:18px 24px}.ex-site svg{width:46px;height:46px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.ex-site span{display:block;color:var(--mut);font-size:14.5px;margin-top:2px}
+@media(max-width:860px){.ex-g{grid-template-columns:1fr}.ex-steps{height:220px}}
+@media(max-width:560px){.ex-steps{gap:6px;height:190px}.ex-steps>div{padding:10px 8px;font-size:13px;border-radius:12px 12px 0 0}.ex-row{gap:12px}.ex-row b{font-size:36px}.ex-row b.sm{font-size:22px}.ex-row span{font-size:12.5px}.ex-ch{font-size:13px;padding:5px 11px;margin:0 6px 6px 0}.ex-site{padding:16px 18px}.ex-site svg{width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){.xpb.in .ex-steps>div{animation:none}}
+html{overflow-x:clip}
 </style>
 <script>(function(){var H=document.documentElement,m=location.search.match(/intro=([1-6])/);H.dataset.iv=m?m[1]:'6';if(m)H.dataset.demo='1';if(!matchMedia('(prefers-reduced-motion:reduce)').matches)H.classList.add('intro')})()</script>
 <script src="../config.js"></script>
@@ -250,11 +260,13 @@ html.go .hero>:nth-child(3){transition-delay:.1s}html.go .hero>:nth-child(4){tra
 <a class="down" href="#pillars" aria-label="Листать вниз"></a>
 </header>
 
-<div class="k4 reveal" id="pillars">
-<div><svg viewBox="0 0 24 24"><path d="M12 3v18M6 21h12M4 8h16M12 3 4 8M12 3l8 5M4 8l-2.5 6h5zM20 8l-2.5 6h5z"/></svg><b>Профессионально</b><span>юрист уголовного профиля, актуальная практика</span></div>
-<div><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><b>Надёжно</b><span>договорённости и сроки фиксируются заранее</span></div>
-<div><svg viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg><b>Для студентов</b><span>ВКР, магистерские, курсовые</span></div>
-<div><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><b>Поддержка</b><span>на связи от плана до защиты</span></div>
+<section class="xpb reveal" id="pillars">
+<h2>От колледжа до магистратуры</h2><p class="ex-lead">Работаю со студентами юрфака — и не только — на любом уровне.</p>
+<div class="ex-g"><div class="ex-st"><div class="ex-steps"><div>СПО</div><div>Бакалавр&shy;иат</div><div>Специа&shy;литет</div><div>Магистра&shy;тура</div></div><div class="ex-base"></div></div>
+<div class="ex-tx"><div class="ex-c ex-row"><div><b>2020</b><span>в юриспруденции</span></div><div><b>2023</b><span>консультирую с конца года</span></div><div><b class="sm">2-е</b><span>юридическое образование — получаю сейчас</span></div></div>
+<div class="ex-c"><span class="ex-k">С чем помогаю</span><span class="ex-ch">Дипломные (ВКР)</span><span class="ex-ch">Магистерские</span><span class="ex-ch">НИР</span><span class="ex-ch">Курсовые</span><span class="ex-ch">Отчёты по практике</span><span class="ex-ch">Доклады</span><span class="ex-ch">Рефераты</span><span class="ex-ch">Презентации</span></div></div></div>
+<div class="ex-c ex-site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/><path d="m9 9-2 2 2 2M15 9l2 2-2 2"/></svg><div><b>Этот сайт — тоже моя работа</b><span>Сделала его сама, от первой строчки до последней кнопки.</span></div></div>
+</section>
 </div>
 
 <section id="process" class="reveal">
