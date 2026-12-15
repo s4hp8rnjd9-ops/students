@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261215220046">
+<meta name="build" content="20261215221420">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -204,6 +204,23 @@ tbody tr:last-child td{border-bottom:0}
 #pg-pay .bar select{flex:1 1 150px}
 .nov3 .v3{display:none!important}
 @media(max-width:700px){.psum{grid-template-columns:repeat(2,minmax(0,1fr))}.psum .ps:first-child{grid-column:1/-1}.pr{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.pr .pd{grid-column:1/-1;order:-1}.ui{gap:12px;padding:12px 14px}.udate{width:48px;height:48px}.adds{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.adds input:first-child{grid-column:1/-1}.code{flex-direction:column}}
+.accb{display:flex;gap:14px;align-items:center;border:1px solid var(--line2);border-radius:16px;padding:12px 16px;margin:0 0 14px;background:rgba(143,208,165,.06)}
+.accb .ai{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;border:1.5px solid #8fd0a5;color:#8fd0a5;font-weight:700}
+.accb b{display:block}.accb span:not(.ai){color:var(--mut);font-size:14px}
+.accb.w{border-color:rgba(240,179,106,.55);background:rgba(240,179,106,.08)}.accb.w .ai{border-color:#f0b36a;color:#f0b36a}
+.accb.x{border-color:rgba(239,138,128,.55);background:rgba(239,138,128,.08)}.accb.x .ai{border-color:#ef8a80;color:#ef8a80}
+html.light .accb .ai{color:#2f7a4b;border-color:#2f7a4b}html.light .accb.w .ai{color:#a3541c;border-color:#a3541c}html.light .accb.x .ai{color:#b3392f;border-color:#b3392f}
+body.ro #add{display:none!important}
+.tm{border:1px solid var(--line2);border-radius:14px;padding:12px 14px;margin-bottom:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center}
+.tm.w{border-color:rgba(240,179,106,.55)}.tm.x{border-color:rgba(239,138,128,.5)}
+.tm .em{font-weight:700;overflow-wrap:anywhere}.tm .st{font-size:13.5px;color:var(--mut)}
+.tm .st b{font-weight:700}.tm.ok .st b{color:#8fd0a5}.tm.w .st b{color:#f0b36a}.tm.x .st b{color:#ef8a80}
+html.light .tm.ok .st b{color:#2f7a4b}html.light .tm.w .st b{color:#a3541c}html.light .tm.x .st b{color:#b3392f}
+.tm .ta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tm .tmore{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px dashed var(--line2);padding-top:10px}
+.tm .tmore select,.tm .tmore input{min-height:38px;width:auto}
+.thelp{margin:10px 0 4px}.thelp summary{cursor:pointer;color:var(--gold2,#f0d595);font-weight:700;font-size:14px}
+@media(max-width:560px){.tm{grid-template-columns:1fr}.tm .ta{justify-content:flex-start}}
 .warnbox{background:rgba(242,196,107,.1);border:1px solid var(--warn);border-radius:12px;padding:12px 16px;margin-bottom:14px}
 
 /* вход */
@@ -602,6 +619,7 @@ html.light .waves{display:none!important}
           <div class="mwho"><svg aria-hidden="true"><use href="#i-mail"/></svg><span><small>Вы вошли как</small><span id="who"></span></span></div>
           <button id="x-set"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>Настройки</button>
           <button id="x-news"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>Новости на сайте</button>
+          <button id="x-team" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.8.2 5 2.5 5 5.8"/></svg>Коллеги и доступ</button>
           <button id="x-csv"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Скачать для Excel</button>
           <button id="x-json"><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg>Резервная копия</button>
           <button id="x-imp"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Загрузить из копии</button>
@@ -616,7 +634,7 @@ html.light .waves{display:none!important}
     <button class="kpi hot pay" data-page="pay" aria-pressed="false"><b id="k3">0 ₽</b><span>Оплаты: ещё должно поступить</span><small>все оплаты ›</small><svg aria-hidden="true"><use href="#i-coins"/></svg></button>
   </nav>
 </div></header>
-<main class="band" style="padding-top:8px"><div class="wrap">
+<main class="band" style="padding-top:8px"><div class="wrap"><div id="accb" class="accb" hidden><span class="ai" id="accI"></span><div><b id="accT"></b><span id="accS"></span></div></div>
   <div id="mig" class="warnbox" hidden></div>
   <div id="mig2" class="warnbox" hidden></div>
   <div id="hello" class="hello" hidden></div>
@@ -747,6 +765,16 @@ html.light .waves{display:none!important}
   <h3 class="nh">Опубликованные</h3><div id="nlist"></div>
 </form></dialog>
 
+<!-- коллеги и доступ -->
+<dialog id="tdlg"><form method="dialog">
+  <h2>Коллеги и доступ</h2>
+  <p class="sm" style="margin:-8px 0 14px">Коллеги работают в своих кабинетах — их студентов вы не видите. Здесь только срок доступа. Когда срок закончится, у коллеги включится режим просмотра: данные сохранятся, но менять их будет нельзя.</p>
+  <div id="terr" class="warnbox" hidden></div>
+  <div id="tlist"><p class="sm">Загружаю…</p></div>
+  <details class="thelp"><summary>Как пригласить коллегу</summary><p class="sm">Supabase → Authentication → Users → Add user → Send invitation → почта коллеги. Коллега получит письмо, задаст пароль и появится в этом списке. Затем нажмите «+1 мес», чтобы открыть доступ.</p></details>
+  <div class="acts"><span></span><div><button type="submit">Закрыть</button></div></div>
+</form></dialog>
+
 <!-- папка -->
 <dialog id="fdlg" class="small"><form id="ffrm" method="dialog">
   <h2 id="ft">Новая папка</h2>
@@ -861,6 +889,7 @@ const errText=e=>{const m=(e&&e.message)||String(e);
   if(/Email not confirmed/i.test(m))return 'Подтвердите e-mail по ссылке из письма';
   if(/already registered/i.test(m))return 'Такой e-mail уже зарегистрирован — войдите';
   if(/Signups not allowed/i.test(m))return 'Регистрация закрыта';
+  if(/READONLY|row-level security/i.test(m))return 'Доступ закончился — сейчас только просмотр. Чтобы продлить, напишите владельцу кабинета';
   if(/permission denied|JWT expired|invalid JWT/i.test(m))return 'Вход устарел. Обновите страницу, а если не поможет — выйдите и войдите снова';
   if(/only request this after|rate limit/i.test(m))return 'Слишком часто. Подождите минуту и попробуйте снова';
   if(/should be different/i.test(m))return 'Новый пароль должен отличаться от старого';
@@ -911,6 +940,7 @@ async function loadSettings(){
   CFG=mergeCfg(d);applySettings();
 }
 async function saveSettings(d){
+  if(RO)throw new Error('READONLY');
   CFG=mergeCfg(d);applySettings();try{localStorage.setItem('stSettings',JSON.stringify(CFG))}catch{}
   if(hasSet){const {error}=await sb.from('settings').upsert({user_id:user.id,data:CFG});if(error)throw error}
   render();if($('vdlg').open)renderView();
@@ -981,21 +1011,25 @@ async function load1(){
 }
 const strip=r=>{const o={...r};if(!hasV3){delete o.kind;delete o.steps}if(!hasSup)delete o.sup;if(!hasUpd)delete o.upd;return o};
 async function put(r){
+  if(RO)throw new Error('READONLY');
   const row=clean({...r,upd:Date.now()});
   const {error}=await sb.from('students').upsert(strip(row));
   if(error)throw error;
   const i=rows.findIndex(x=>x.id===row.id);if(i<0)rows.push(row);else rows[i]=row;render();if(viewId===row.id&&$('vdlg').open)renderView();
 }
 async function drop(id){
+  if(RO)throw new Error('READONLY');
   const {error}=await sb.from('students').delete().eq('id',id);
   if(error)throw error;
   rows=rows.filter(r=>r.id!==id);render();if(viewId===id&&$('vdlg').open)$('vdlg').close();
 }
 async function putFolder(f){
+  if(RO)throw new Error('READONLY');
   const {error}=await sb.from('folders').upsert(f);if(error)throw error;
   const i=folders.findIndex(x=>x.id===f.id);if(i<0)folders.push(f);else folders[i]=f;render();
 }
 async function dropFolder(id){
+  if(RO)throw new Error('READONLY');
   const u=await sb.from('students').update({folder_id:null}).eq('folder_id',id);if(u.error)throw u.error;
   const {error}=await sb.from('folders').delete().eq('id',id);if(error)throw error;
   folders=folders.filter(x=>x.id!==id);rows.forEach(r=>{if(r.folder_id===id)r.folder_id=null});
@@ -1552,6 +1586,7 @@ $('x-imp').addEventListener('click',()=>$('imp').click());
 $('imp').addEventListener('change',async()=>{
   const f=$('imp').files[0];$('imp').value='';if(!f)return;
   try{
+    if(RO)throw new Error('READONLY');
     const data=JSON.parse(await f.text());
     const list=Array.isArray(data)?data:data.students;
     if(!Array.isArray(list))throw new Error('Это не файл резервной копии');
@@ -1597,6 +1632,35 @@ $('f-pass').addEventListener('submit',async e=>{
   try{const {error}=await sb.auth.updateUser({password:a});if(error)throw error;needPass='';try{sessionStorage.removeItem('needPass')}catch{};history.replaceState(null,'',location.pathname);const s=user;user=null;enter({user:s});toast('Пароль сохранён')}catch(x){$('np-err').textContent=errText(x)}
   $('np-btn').disabled=false;
 });
+/* доступ коллег */
+let RO=false,ISOWN=true;
+const dLeft=d=>{const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(d+'T00:00:00')-t)/864e5)};
+const dRu=d=>new Date(d+'T00:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:new Date(d).getFullYear()!==new Date().getFullYear()?'numeric':undefined});
+const dPl=(n,a,b,c)=>n%10==1&&n%100!=11?a:[2,3,4].includes(n%10)&&(n%100<10||n%100>20)?b:c;
+function setAcc(cls,ic,t,sub){const b=$('accb');b.className='accb'+(cls?' '+cls:'');$('accI').textContent=ic;$('accT').textContent=t;$('accS').textContent=sub;b.hidden=false}
+async function loadAccess(){RO=false;document.body.classList.remove('ro');$('accb').hidden=true;if(ISOWN||!user)return;
+ let until=null;try{const r=await sb.from('access').select('until').eq('user_id',user.id).maybeSingle();if(r.error)return;until=r.data&&r.data.until}catch(e){return}
+ if(!until||dLeft(until)<0){RO=true;document.body.classList.add('ro');
+  setAcc('x','🔒',until?`Доступ закончился ${dRu(until)} — включён режим просмотра`:'Доступ ещё не открыт — включён режим просмотра','Ваши данные сохранены: их можно смотреть, но не менять. Чтобы продлить, напишите владельцу кабинета.');return}
+ const n=dLeft(until);
+ if(n<=3)setAcc('w','!',n==0?`Доступ заканчивается сегодня — ${dRu(until)}`:`Доступ заканчивается через ${n} ${dPl(n,'день','дня','дней')} — ${dRu(until)}`,'Чтобы не потерять возможность вносить изменения, продлите доступ у владельца кабинета.');
+ else setAcc('','✓',`Доступ открыт до ${dRu(until)}`,`Осталось ${n} ${dPl(n,'день','дня','дней')}.`)}
+let TM=[];
+function tRender(){const L=$('tlist');if(!TM.length){L.innerHTML='<p class="sm">Пока никого нет. Пригласите коллегу — инструкция ниже.</p>';return}
+ L.innerHTML=TM.map((c,i)=>{const n=c.until?dLeft(c.until):null,cl=n==null||n<0?'x':n<=3?'w':'ok';
+  const st=c.until==null?'<b>доступ не открыт</b>':n<0?`<b>закончился ${dRu(c.until)}</b> · только просмотр`:`<b>до ${dRu(c.until)}</b> · осталось ${n} ${dPl(n,'день','дня','дней')}`;
+  return `<div class="tm ${cl}"><div><div class="em">${esc(c.email||'—')}</div><div class="st">${st}</div></div><div class="ta"><button type="button" class="sm${cl!='ok'?' pri':''}" data-ext="${i}" data-m="1">+1 мес</button><button type="button" class="sm" data-ext="${i}" data-m="3">+3 мес</button><button type="button" class="sm" data-more="${i}" aria-label="Другие варианты" title="Другие варианты">⋯</button></div>
+  <div class="tmore" id="tm${i}" hidden><select id="tmn${i}" aria-label="Сколько месяцев">${[1,2,3,4,5,6,9,12].map(m=>`<option value="${m}">${m} мес</option>`).join('')}</select><button type="button" class="sm" data-ext="${i}" data-sel="1">Продлить</button><span class="sm">или до даты</span><input type="date" id="tmd${i}" aria-label="Дата окончания" value="${c.until||''}"><button type="button" class="sm" data-set="${i}">Поставить</button><button type="button" class="sm ghost" data-close="${i}">Закрыть доступ</button></div></div>`}).join('')}
+async function tLoad(){$('terr').hidden=true;$('tlist').innerHTML='<p class="sm">Загружаю…</p>';
+ const {data,error}=await sb.rpc('colleagues');if(error){$('terr').hidden=false;$('terr').textContent=/function|schema cache|does not exist/i.test(error.message||'')?'Нужно один раз обновить базу: выполните update4.sql в Supabase (SQL Editor → Run).':errText(error);$('tlist').innerHTML='';return}
+ TM=data||[];tRender()}
+async function tDo(p,i){try{const r=await p;if(r.error)throw r.error;TM[i].until=r.data;tRender();toast(r.data?`${TM[i].email}: доступ до ${dRu(r.data)}`:`${TM[i].email}: доступ закрыт`)}catch(e){toast(errText(e))}}
+$('x-team').addEventListener('click',()=>{$('tdlg').showModal();tLoad()});
+$('tlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.more){const m=$('tm'+b.dataset.more);m.hidden=!m.hidden;return}
+ if(b.dataset.ext){const i=+b.dataset.ext,m=b.dataset.sel?+$('tmn'+i).value:+b.dataset.m;tDo(sb.rpc('extend_access',{uid:TM[i].id,months:m}),i)}
+ if(b.dataset.set){const i=+b.dataset.set,d=$('tmd'+i).value;if(!d){toast('Выберите дату');return}tDo(sb.rpc('set_access',{uid:TM[i].id,d}),i)}
+ if(b.dataset.close){const i=+b.dataset.close;if(!confirm(`Закрыть доступ для ${TM[i].email}? Данные коллеги сохранятся, но менять их будет нельзя.`))return;tDo(sb.rpc('set_access',{uid:TM[i].id,d:null}),i)}});
 function enter(session){
   const u=session?.user||null;
   if(u&&needPass){user=u;$('np-title').textContent=needPass==='invite'?'Добро пожаловать!':'Новый пароль';show('pass');return}
@@ -1604,10 +1668,10 @@ function enter(session){
   user=u;
   if(!u){rows=[];folders=[];loaded=false;show('login');return}
   $('who').textContent=u.email;
-  const own=((window.STUDENTS_CONFIG||{}).owner||'').toLowerCase();$('x-news').hidden=!!own&&(u.email||'').toLowerCase()!==own;
+  const own=((window.STUDENTS_CONFIG||{}).owner||'').toLowerCase();ISOWN=!own||(u.email||'').toLowerCase()===own;$('x-news').hidden=!ISOWN;$('x-team').hidden=!own||!ISOWN;loadAccess();
   show('app');render();load();
 }
-document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&user&&!document.querySelector('dialog[open]')){try{await sb.auth.getSession()}catch{}load()}});
+document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&user&&!document.querySelector('dialog[open]')){try{await sb.auth.getSession()}catch{}load();loadAccess()}});
 
 function start(){
   if(AUTH_ERR){setMode(false);$('l-err').textContent=/expired|invalid/i.test(AUTH_ERR)?'Ссылка из письма устарела или уже использована. Нажмите «Забыли пароль?», чтобы получить новую.':'Не получилось войти по ссылке: '+AUTH_ERR;history.replaceState(null,'',location.pathname)}
