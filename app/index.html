@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261215225857">
+<meta name="build" content="20261215231612">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -1664,7 +1664,20 @@ function tourSteps(){const ro=RO,L=[
  {s:'#q',t:'Поиск',d:'Ищите студента по фамилии или по ссылке на страницу.'},
  {s:'#tabs',t:'В работе и архив',d:'Сданные работы сами уходят в архив. Ниже — фильтры по статусам: в работе, правки, ждём ответ.'}];
  const row=()=>TDEMO&&[...document.querySelectorAll('#box tbody tr')].find(tr=>tr.textContent.includes('Тренировочный'));
- if(!ro){L.push({s:'#add',t:'Добавим первого студента',d:'Кнопка «Добавить студента» открывает анкету: ФИО, контакт, тип работы, руководитель, срок и сумма. Сейчас я создам тренировочного студента, чтобы показать всё на примере.',go:'Создать тренировочного',fn:tDemo});
+ if(!ro){L.push({s:'#add',t:'Добавить студента',d:'С этой кнопки начинается работа. Откроем анкету и пройдём по всем полям.',go:'Открыть анкету'});
+  const F=(s,t,d,x)=>L.push({v:'form',s,t,d,...(x||{})});
+  F(()=>{const x=document.querySelector('#f-name');return x&&(x.closest('label')||x.parentElement)},'ФИО','Имя студента. Можно писать в любом порядке — фамилия сама встанет первой (это меняется в настройках). Если такой студент уже есть, кабинет предупредит.');
+  F('#dlg .fpick','Папка','Выберите папку или создайте новую прямо здесь. Можно оставить «Без папки».');
+  F(()=>{const x=document.querySelector('#f-kind');return x&&(x.closest('label')||x.parentElement)},'Тип работы','Диплом, курсовая, магистерская… Цена подставится сама. Список типов и цены — в настройках.');
+  F(()=>{const x=document.querySelector('#f-sup');return x&&(x.closest('label')||x.parentElement)},'Научный руководитель','Фамилия руководителя — по ней удобно искать и группировать студентов.');
+  F(()=>{const x=document.querySelector('#f-cts');return x&&(x.closest('label')||x.parentElement)},'Контакты','Телефон, Telegram, ВК, MAX или почта. «+ Добавить контакт» — если их несколько. По контактам в списке появятся кнопки «Позвонить», «MAX» и другие.');
+  F(()=>{const x=document.querySelector('#f-status');return x&&(x.closest('label')||x.parentElement)},'Статус','В работе, правки, ждём ответ… Свои статусы и цвета — в настройках.');
+  F(()=>{const x=document.querySelector('#f-deadline');return x&&(x.closest('label')||x.parentElement)},'Срок сдачи работы','Дата сдачи. Маленькая кнопка «→ 28 февр.» ставит быстрый срок одним нажатием (дату можно поменять в настройках). За несколько дней до срока студент появится в «Срочных».');
+  F(()=>{const x=document.querySelector('#f-note');return x&&(x.closest('label')||x.parentElement)},'Заметки','Всё остальное: договорённости, пожелания, особенности кафедры.');
+  F(()=>{const x=document.querySelector('#f-price');return x&&(x.closest('label')||x.parentElement)},'Сумма работы','Полная стоимость. Долг кабинет посчитает сам.');
+  F('#dlg .addr','Оплаты','«+ Оплата» — записать полученные деньги. «+ Бронь» — бронь одной кнопкой. «Назначить срок оплаты» — до какого числа ждать остаток: напоминание появится в «Срочных».');
+  F('#x-open','Правки и замечания','Замечания руководителя: текст и срок. Их можно добавить и позже, в карточке студента.');
+  F('#save','Сохранить','Теперь заполню анкету примером и сохраню — получится тренировочный студент.',{go:'Заполнить и сохранить',fn:async()=>{const v={'f-name':'Тренировочный Студент','f-sup':'Смирнов','f-note':'Пример заметки','f-price':20000};for(const k in v){const e=$(k);if(e){e.value=v[k];await new Promise(r=>setTimeout(r,180))}}await new Promise(r=>setTimeout(r,350));await tDemo()}});
   L.push({s:row,t:'Так выглядит студент',d:'В строке — тип работы, статус, срок и оплата, а под именем — кнопки, чтобы сразу написать студенту. Нажмите на строку — откроется карточка. Откроем её.',go:'Открыть карточку'});
   L.push({v:'card',s:'#vdlg .vhead',t:'Карточка студента',d:'Здесь всё о студенте: тип работы, руководитель, папка. Ниже — кнопки связи и готовые сообщения: нажмёте — текст скопируется.'});
   L.push({v:'card',s:'#v-st',t:'Статус',d:'Меняйте статус прямо здесь: в работе, правки, ждём ответ… «Сдано» отправит студента в архив — но только когда нет долга и открытых правок.'});
@@ -1687,12 +1700,13 @@ function tourSteps(){const ro=RO,L=[
  return L}
 async function tDemoPut(f){const r=rows.find(x=>x.id===TDEMO);if(!r)return;try{await put({...r,...f(r)})}catch(e){toast(errText(e))}}
 function tState(st){const v=st.v||'';
+ if(v==='form'){if(!$('dlg').open){fromView=null;open(null)}}else if($('dlg').open)$('dlg').close();
  if(v==='card'&&TDEMO&&rows.some(x=>x.id===TDEMO)){if(!$('vdlg').open||viewId!==TDEMO)openView(TDEMO)}else if($('vdlg').open)$('vdlg').close();
  if(v==='cf'){if(!$('cfdlg').open)openCf();if(cfTab!==st.tab){cfTab=st.tab;renderCf()}}else if($('cfdlg').open)$('cfdlg').close();
  if(v==='urg'){if(page!=='urgent'){page='urgent';render()}}else if(page==='urgent'){page='list';mode='cur';filter='all';render()}}
 function tLift(){const T=$('tour'),host=document.querySelector('dialog[open]')||document.body;try{T.hidePopover()}catch{}if(T.parentNode!==host)host.appendChild(T);T.hidden=false;try{T.showPopover()}catch{}}
 async function tDemo(){if(TDEMO)return;const d=new Date();d.setDate(d.getDate()+30);TDEMO=uid();
- try{await put({id:TDEMO,name:'Тренировочный Студент',contact:'+7 900 000-00-00',topic:'Пример темы работы',status:(CFG.statuses&&CFG.statuses[0]&&CFG.statuses[0].id)||'work',kind:(CFG.kinds&&CFG.kinds[0]&&CFG.kinds[0].id)||'',deadline:d.toLocaleDateString('sv-SE'),price:20000,paid:5000,payments:[],fixes:[],created:Date.now()})}catch(e){TDEMO=null;toast(errText(e))}}
+ try{await put({id:TDEMO,name:'Тренировочный Студент',sup:'Смирнов',note:'Пример заметки',contact:'+7 900 000-00-00',topic:'Пример темы работы',status:(CFG.statuses&&CFG.statuses[0]&&CFG.statuses[0].id)||'work',kind:(CFG.kinds&&CFG.kinds[0]&&CFG.kinds[0].id)||'',deadline:d.toLocaleDateString('sv-SE'),price:20000,paid:5000,payments:[],fixes:[],created:Date.now()})}catch(e){TDEMO=null;toast(errText(e))}}
 async function tUndemo(){if(!TDEMO)return;const id=TDEMO;TDEMO=null;try{await drop(id)}catch(e){}}
 function tShow(){const st=TS[TI],T=$('tour'),sp=$('tspot'),c=$('tcard');tState(st);tLift();$('tN').textContent=`Шаг ${TI+1} из ${TS.length}`;$('tT').textContent=st.t;$('tD').textContent=st.d;
  $('tPrev').hidden=TI===0;$('tNext').textContent=st.go||(TI===TS.length-1?'Готово':'Далее');$('tSkip').hidden=TI===TS.length-1;
