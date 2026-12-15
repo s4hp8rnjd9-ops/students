@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261215215114">
+<meta name="build" content="20261215220046">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -1604,6 +1604,7 @@ function enter(session){
   user=u;
   if(!u){rows=[];folders=[];loaded=false;show('login');return}
   $('who').textContent=u.email;
+  const own=((window.STUDENTS_CONFIG||{}).owner||'').toLowerCase();$('x-news').hidden=!!own&&(u.email||'').toLowerCase()!==own;
   show('app');render();load();
 }
 document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&user&&!document.querySelector('dialog[open]')){try{await sb.auth.getSession()}catch{}load()}});
