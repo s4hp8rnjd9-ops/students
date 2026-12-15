@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261215160558">
+<meta name="build" content="20261215162602">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -512,6 +512,7 @@ html.light dialog::backdrop{background:rgba(20,20,18,.35)!important}
 html.light dialog{box-shadow:0 30px 80px rgba(0,0,0,.18)!important}
 html.light .waves{display:none!important}
 .toast{background:#f1eadb!important}
+.usr{margin:0 0 18px;display:block}
 </style>
 </head>
 <body>
@@ -637,6 +638,7 @@ html.light .waves{display:none!important}
   </div>
   <section id="pg-urgent" hidden>
     <div class="ph"><h2>Срочные</h2><span class="sm" id="ush">всё, что нужно сдать или отправить в ближайшие 7 дней, и просроченное</span></div>
+    <div class="srch usr"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="uq" placeholder="Поиск по ФИО или ссылке среди срочных" aria-label="Поиск среди срочных"></div>
     <div id="ubox"></div>
   </section>
   <section id="pg-pay" hidden>
@@ -1072,12 +1074,14 @@ function udesc(e){const r=e.r;let h=r.topic?`<div class="sm">${esc(r.topic)}</di
   const n=(r.note||'').trim().split('\n')[0];if(n&&!e.pay)h+=`<div class="sm unote">${esc(n.length>140?n.slice(0,139)+'…':n)}</div>`;
   return h}
 function renderUrgent(scope){
+  const uq=$('uq').value.trim().toLowerCase();
+  if(uq){const ev0=urgent(scope.filter(r=>[r.name,r.contact].join(' ').toLowerCase().includes(uq)));if(!ev0.length){$('ubox').innerHTML=`<div class="tbl"><div class="empty"><h2>Ничего не нашлось</h2><p>Среди срочных нет «${esc($('uq').value.trim())}». Попробуйте часть фамилии.</p></div></div>`;return}scope=scope.filter(r=>[r.name,r.contact].join(' ').toLowerCase().includes(uq))}
   const ev=urgent(scope);
   if(!ev.length){
     const nx=scope.flatMap(events).sort((a,b)=>a.d.localeCompare(b.d))[0];
     $('ubox').innerHTML=`<div class="tbl"><div class="empty">${ART}<h2>На неделю срочного нет</h2><p>${nx?`Ближайший срок: <b>${esc(nx.r.name)}</b>: ${esc(nx.text.toLowerCase())}, ${esc(fmt(nx.d))}`:'Укажите студентам срок сдачи и правки, и они появятся здесь.'}</p></div></div>`;return}
   const dn=e=>e.d?days(e.d):null,srt=l=>l.sort((a,b)=>(a.d||'9999').localeCompare(b.d||'9999'));
-  const g=[['p',esc((ev.find(e=>e.pdf)||{}).text||'ПДФ'),ev.filter(e=>e.pdf)],['l','Просрочено',ev.filter(e=>e.d&&dn(e)<0)],['t','Сегодня и завтра',ev.filter(e=>e.d&&dn(e)>=0&&dn(e)<=1)],['w',UD()===7?'На этой неделе':`В ближайшие ${UD()} дн.`,ev.filter(e=>e.d&&dn(e)>1&&dn(e)<=UD())],['f','Правки позже',ev.filter(e=>e.d&&dn(e)>UD())],['f','Правки без срока',ev.filter(e=>!e.d&&!e.pdf)]];
+  const g=[['l','Просрочено',ev.filter(e=>e.d&&dn(e)<0)],['t','Сегодня и завтра',ev.filter(e=>e.d&&dn(e)>=0&&dn(e)<=1)],['p',esc((ev.find(e=>e.pdf)||{}).text||'ПДФ'),ev.filter(e=>e.pdf)],['w',UD()===7?'На этой неделе':`В ближайшие ${UD()} дн.`,ev.filter(e=>e.d&&dn(e)>1&&dn(e)<=UD())],['f','Правки позже',ev.filter(e=>e.d&&dn(e)>UD())],['f','Правки без срока',ev.filter(e=>!e.d&&!e.pdf)]];
   const mo=d=>pd(d).toLocaleDateString('ru-RU',{month:'short'}).replace('.','');
   $('ubox').innerHTML=g.filter(x=>x[2].length).map(([c,t,l])=>`<div class="ug"><h3 class="ugh ${c}">${t}<span>${l.length}</span></h3><div class="tbl ul">${srt(l).map(e=>`<div class="ui" data-id="${esc(e.r.id)}" tabindex="0"><span class="udate">${e.d?`<b>${pd(e.d).getDate()}</b><small>${esc(mo(e.d))}</small>`:'<b>—</b>'}</span><div><div class="nm">${esc(e.r.name)}${ktag(e.r)}</div>${links(e.r.contact)?`<div class="qa uqa">${links(e.r.contact)}</div>`:''}<div class="what${e.fixall||e.pdf?' fx':''}">${esc(e.text)}</div></div><div class="udesc">${e.fixall?(e.sub?`<div class="sm">${esc(e.sub)}</div>`:''):udesc(e)}</div><div class="ur">${e.d?dlab(e.d):''}${e.pdf?`<button data-pdfok="${esc(e.r.id)}" title="ПДФ собран — статус станет «Готовится к защите», студент останется в работе">✓ ПДФ собран</button>`:e.fixall?`<button data-fall="${esc(e.r.id)}">✓ Закрыть все правки</button>`:e.step?(e.pay&&days(e.d)<=0?`<button data-pmove="${esc(e.r.id)}" title="Перенести срок оплаты на неделю">+7 дней</button>`:'')+`<button data-sdone="${esc(e.r.id)}" data-sid="${esc(e.id)}">✓ Готово</button>`:e.work?`<span class="ubt"><button data-sent="${esc(e.r.id)}" title="Работа отправлена студенту — статус «Ждём ответ», строка уйдёт из срочных">✓ Отправлено</button><button data-wdone="${esc(e.r.id)}" title="Работа полностью сдана — студент уйдёт в архив">✓ Сдано</button></span>`:''}</div></div>`).join('')}</div></div>`).join('');
 }
@@ -1401,7 +1405,7 @@ $('box').addEventListener('click',e=>{
 });
 $('box').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr[data-id]'))openView(e.target.dataset.id)});
 $('add').addEventListener('click',()=>open());
-$('q').addEventListener('input',render);
+$('q').addEventListener('input',render);$('uq').addEventListener('input',render);
 $('sort').addEventListener('change',render);
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;render()}});
 
