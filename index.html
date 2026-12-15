@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261215134807">
+<meta name="build" content="20261215154536">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -488,6 +488,7 @@ html.light .pc i{background:linear-gradient(180deg,rgba(59,64,73,.35),rgba(59,64
 html.light .pc.now i{background:var(--pri)}
 html.light .pc .pv{color:#3a3f47}
 html.light .warnbox{background:rgba(242,196,107,.15)}
+#nlist .nrow{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}#nlist .nrow b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nlist .nrow.on{background:rgba(216,178,103,.08)}.nh{margin:26px 0 6px;font-size:18px}.nck{display:flex!important;flex-direction:row!important;align-items:center;gap:10px}.nck input{width:18px;height:18px;flex:none}
 </style>
 </head>
 <body>
@@ -575,6 +576,7 @@ html.light .warnbox{background:rgba(242,196,107,.15)}
         <div class="mpan" id="mpan" hidden>
           <div class="mwho"><svg aria-hidden="true"><use href="#i-mail"/></svg><span><small>Вы вошли как</small><span id="who"></span></span></div>
           <button id="x-set"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>Настройки</button>
+          <button id="x-news"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>Новости на сайте</button>
           <button id="x-csv"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Скачать для Excel</button>
           <button id="x-json"><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg>Резервная копия</button>
           <button id="x-imp"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Загрузить из копии</button>
@@ -700,6 +702,22 @@ html.light .warnbox{background:rgba(242,196,107,.15)}
     <label class="w">Комментарий<input id="pq-note" autocomplete="off" placeholder="необязательно: перевод, наличные…"></label>
   </div>
   <div class="acts"><span></span><div><button type="button" id="pq-cancel">Отмена</button><button type="submit" class="pri">Добавить</button></div></div>
+</form></dialog>
+
+<!-- новости на сайте -->
+<dialog id="ndlg"><form id="nfrm" method="dialog">
+  <h2 id="nt">Новости на сайте</h2>
+  <p class="sm" style="margin:-8px 0 14px">Новости видны всем на главной странице сайта. Последние 4 — на главной, остальные — на странице «Все новости».</p>
+  <div id="nerr" class="warnbox" hidden></div>
+  <div class="g">
+    <label class="w">Заголовок<input id="n-title" required maxlength="200" autocomplete="off" placeholder="Например: Открыта запись на сезон 2027"></label>
+    <label class="w">Текст<textarea id="n-body" rows="5" maxlength="5000" placeholder="Можно в несколько абзацев"></textarea></label>
+    <label>Метка<select id="n-tag"><option>Запись</option><option>Важно</option><option>Совет</option><option selected>Новости</option><option>Сроки</option></select></label>
+    <label>Дата<input id="n-d" type="date" required></label>
+    <label class="w nck"><input type="checkbox" id="n-pin"> Закрепить — показывать первой, крупно</label>
+  </div>
+  <div class="acts"><button type="button" class="ghost del" id="n-del" hidden>Удалить новость</button><div><button type="button" id="n-new" hidden>+ Новая</button><button type="button" id="n-cancel">Закрыть</button><button type="submit" class="pri" id="n-save">Опубликовать</button></div></div>
+  <h3 class="nh">Опубликованные</h3><div id="nlist"></div>
 </form></dialog>
 
 <!-- папка -->
@@ -1420,6 +1438,23 @@ function openCf(){SD=cloneJ(CFG);cfTab='kinds';mOpen(false);
   $('cfmig').hidden=hasSet&&hasSup&&hasUpd;if(!hasSet||!hasSup||!hasUpd)$('cfmig').innerHTML=`<b>${hasSet?'Чтобы заработали все функции (руководитель, метка «нет движения»),':'Сейчас настройки сохраняются только в этом браузере.'}</b> ${hasSet?'':'Чтобы они были одинаковыми на телефоне и компьютере, и чтобы заработало поле «Научный руководитель»,'} один раз выполните этот текст в Supabase → «SQL Editor» → «Run», потом обновите страницу.<div class="code"><pre>${esc(V4SQL)}</pre><button type="button" class="sm" id="cpsql4">Скопировать</button></div>`;
   renderCf();$('cfdlg').showModal();}
 $('x-set').addEventListener('click',openCf);
+/* новости на сайте */
+let nEdit=null,NEWS=[];
+async function nLoad(){$('nlist').innerHTML='<p class="sm">Загружаю…</p>';const {data,error}=await sb.from('news').select('*').order('pinned',{ascending:false}).order('d',{ascending:false}).order('id',{ascending:false});
+ if(error){NEWS=[];$('nerr').hidden=false;$('nerr').textContent=/relation|does not exist|schema cache|not find/i.test(error.message||'')?'Таблица новостей ещё не создана в базе. Выполните SQL из инструкции (Supabase → SQL Editor), затем откройте это окно снова.':errText(error)}else{$('nerr').hidden=true;NEWS=data||[]}
+ nList()}
+function nList(){$('nlist').innerHTML=NEWS.length?NEWS.map(n=>`<div class="nrow${n.id===nEdit?' on':''}"><span class="sm">${esc(String(n.d).split('-').reverse().join('.'))}</span><b title="${esc(n.title)}">${n.pinned?'📌 ':''}${esc(n.title)} <span class="sm">· ${esc(n.tag)}</span></b><button type="button" data-ne="${n.id}">Изменить</button></div>`).join(''):(($('nerr').hidden)?'<p class="sm">Пока нет новостей — напишите первую выше.</p>':'')}
+function nForm(n){nEdit=n?n.id:null;$('n-title').value=n?.title||'';$('n-body').value=n?.body||'';$('n-tag').value=n?.tag||'Новости';$('n-d').value=n?.d||ymd(new Date());$('n-pin').checked=!!n?.pinned;$('n-del').hidden=!n;$('n-new').hidden=!n;$('n-save').textContent=n?'Сохранить':'Опубликовать';$('nt').textContent=n?'Изменить новость':'Новости на сайте';nList()}
+$('x-news').addEventListener('click',()=>{nForm(null);$('ndlg').showModal();nLoad()});
+$('nlist').addEventListener('click',e=>{const b=e.target.closest('[data-ne]');if(!b)return;nForm(NEWS.find(n=>String(n.id)===b.dataset.ne));$('ndlg').querySelector('form').scrollTop=0;$('n-title').focus()});
+$('n-new').addEventListener('click',()=>nForm(null));$('n-cancel').addEventListener('click',()=>$('ndlg').close());
+$('nfrm').addEventListener('submit',async e=>{e.preventDefault();const v={title:$('n-title').value.trim(),body:$('n-body').value.trim(),tag:$('n-tag').value,d:$('n-d').value,pinned:$('n-pin').checked};if(!v.title)return;
+ $('n-save').disabled=true;
+ try{if(v.pinned){const u=await sb.from('news').update({pinned:false}).eq('pinned',true).neq('id',nEdit??-1);if(u.error)throw u.error}
+  const r=nEdit?await sb.from('news').update(v).eq('id',nEdit):await sb.from('news').insert(v);if(r.error)throw r.error;
+  toast(nEdit?'Новость сохранена — на сайте обновится сразу':'Новость опубликована на сайте');nForm(null);await nLoad()}catch(x){oops(x)}finally{$('n-save').disabled=false}});
+$('n-del').addEventListener('click',async()=>{if(!nEdit||!confirm('Удалить эту новость с сайта?'))return;const {error}=await sb.from('news').delete().eq('id',nEdit);if(error)return oops(error);toast('Новость удалена');nForm(null);nLoad()});
+
 $('cf-cancel').addEventListener('click',()=>$('cfdlg').close());
 $('cfdlg').addEventListener('click',async e=>{
   if(e.target.id==='cpsql4'){try{await navigator.clipboard.writeText(V4SQL);toast('Скопировано')}catch{}return}
