@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261215162602">
+<meta name="build" content="20261215215114">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -423,7 +423,7 @@ button.kpi b,button.kpi svg{transform:translateZ(30px)}
 button.kpi svg{transition:filter .4s!important}
 button.kpi:hover svg{filter:drop-shadow(0 0 10px rgba(255,232,175,1)) drop-shadow(0 0 32px rgba(225,185,110,.8))!important}
 /* кнопки: магнит + блик */
-#add,#mbtn{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s!important;will-change:transform}
+#add,#mbtn,#site{transition:box-shadow .3s,background .3s,border-color .3s!important;transform:none!important}
 #add{position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(217,180,106,.3)!important}
 #add:hover{box-shadow:0 14px 44px rgba(240,200,120,.55)!important}
 #add::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:glint 5s ease-in-out 2s infinite}
@@ -1679,8 +1679,6 @@ addEventListener('pointermove',e=>{M.tx=e.clientX;M.ty=e.clientY;M.last=performa
  if(k&&FINE){const r=k.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
   k.style.transform=`rotateX(${(.5-py)*12}deg) rotateY(${(px-.5)*14}deg) translateZ(10px)`;k.style.setProperty('--gx',px*100+'%');k.style.setProperty('--gy',py*100+'%')}
  const tr=e.target.closest&&e.target.closest('tbody tr');if(tr){tr.style.setProperty('--rx',(e.clientX-tr.getBoundingClientRect().left)+'px')}
- for(const b of [document.getElementById('add'),document.getElementById('mbtn')]){if(!b||!FINE)continue;const r=b.getBoundingClientRect(),mx=r.left+r.width/2,my=r.top+r.height/2,dx=e.clientX-mx,dy=e.clientY-my,d=Math.hypot(dx,dy);
-  b.style.transform=d<130?`translate(${dx*.18}px,${dy*.25}px)`:''}
 },{passive:true});
 document.addEventListener('pointerout',e=>{if(e.target.closest&&e.target.closest('tbody tr'))e.target.closest('tbody tr').style.setProperty('--rx','-500px')});
 // счётчики
