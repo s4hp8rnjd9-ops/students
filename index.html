@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261215115740">
+<meta name="build" content="20261215120136">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -175,6 +175,7 @@ tbody tr:last-child td{border-bottom:0}
 .ui .what{font-weight:600}
 .ur{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right;font-size:14px;white-space:nowrap}
 .ur button{min-height:34px;padding:0 12px;font-size:13px}
+.ufx{color:var(--gold)!important}.unote{font-style:italic}
 .ubt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 @media(max-width:700px){.ui .ur .ubt{width:100%;justify-content:flex-start}}
 .ktag{display:inline-block;font-size:12px;padding:0 8px;border-radius:6px;background:rgba(143,180,255,.12);color:#b9cdfa;margin-left:6px;vertical-align:1px;white-space:nowrap}
@@ -1004,6 +1005,14 @@ function fixItem(r){const o=r.fixes.filter(x=>!x.done);if(!o.length||isArc(r))re
   const dd=o.map(x=>x.due).filter(Boolean).sort();const t=o.map(x=>x.text).filter(Boolean);
   return{r,fixall:true,n:o.length,d:dd[0]||null,text:`Правки: ${o.length}`,sub:t.slice(0,2).join(' · ')+(t.length>2?` и ещё ${t.length-2}`:'')}}
 function urgent(scope){return[...scope.flatMap(events).filter(e=>!e.fix&&days(e.d)<=UD()),...scope.map(fixItem).filter(Boolean)]}
+// что сделать: тема, открытые правки, заметка
+function udesc(e){const r=e.r;let h=r.topic?`<div class="sm">${esc(r.topic)}</div>`:'';
+  if(e.work){const o=r.fixes.filter(x=>!x.done).map(x=>x.text).filter(Boolean);
+    if(o.length)h+=`<div class="sm ufx">Правки (${o.length}): ${esc(o.slice(0,2).join(' · '))}${o.length>2?` и ещё ${o.length-2}`:''}</div>`;
+    const nx=r.steps.filter(x=>!x.done&&!x.pay&&!x.def&&x.text).sort((a,b)=>(a.d||'9').localeCompare(b.d||'9'))[0];
+    if(nx)h+=`<div class="sm">Следующий этап: ${esc(nx.text)}${nx.d?', '+esc(fmt(nx.d,false)):''}</div>`}
+  const n=(r.note||'').trim().split('\n')[0];if(n&&!e.pay)h+=`<div class="sm unote">${esc(n.length>140?n.slice(0,139)+'…':n)}</div>`;
+  return h}
 function renderUrgent(scope){
   const ev=urgent(scope);
   if(!ev.length){
@@ -1012,7 +1021,7 @@ function renderUrgent(scope){
   const dn=e=>e.d?days(e.d):null,srt=l=>l.sort((a,b)=>(a.d||'9999').localeCompare(b.d||'9999'));
   const g=[['l','Просрочено',ev.filter(e=>e.d&&dn(e)<0)],['t','Сегодня и завтра',ev.filter(e=>e.d&&dn(e)>=0&&dn(e)<=1)],['w',UD()===7?'На этой неделе':`В ближайшие ${UD()} дн.`,ev.filter(e=>e.d&&dn(e)>1&&dn(e)<=UD())],['f','Правки позже',ev.filter(e=>e.d&&dn(e)>UD())],['f','Правки без срока',ev.filter(e=>!e.d)]];
   const mo=d=>pd(d).toLocaleDateString('ru-RU',{month:'short'}).replace('.','');
-  $('ubox').innerHTML=g.filter(x=>x[2].length).map(([c,t,l])=>`<div class="ug"><h3 class="ugh ${c}">${t}<span>${l.length}</span></h3><div class="tbl ul">${srt(l).map(e=>`<div class="ui" data-id="${esc(e.r.id)}" tabindex="0"><span class="udate">${e.d?`<b>${pd(e.d).getDate()}</b><small>${esc(mo(e.d))}</small>`:'<b>—</b>'}</span><div><div class="nm">${esc(e.r.name)}${ktag(e.r)}</div>${links(e.r.contact)?`<div class="qa uqa">${links(e.r.contact)}</div>`:''}<div class="what${e.fixall?' fx':''}">${esc(e.text)}</div>${e.fixall?(e.sub?`<div class="sm">${esc(e.sub)}</div>`:''):e.r.topic?`<div class="sm">${esc(e.r.topic)}</div>`:''}</div><div class="ur">${e.d?dlab(e.d):''}${e.fixall?`<button data-fall="${esc(e.r.id)}">✓ Закрыть все правки</button>`:e.step?(e.pay&&days(e.d)<=0?`<button data-pmove="${esc(e.r.id)}" title="Перенести срок оплаты на неделю">+7 дней</button>`:'')+`<button data-sdone="${esc(e.r.id)}" data-sid="${esc(e.id)}">✓ Готово</button>`:e.work?`<span class="ubt"><button data-sent="${esc(e.r.id)}" title="Работа отправлена студенту — статус «Ждём ответ», строка уйдёт из срочных">✓ Отправлено</button><button data-wdone="${esc(e.r.id)}" title="Работа полностью сдана — студент уйдёт в архив">✓ Сдано</button></span>`:''}</div></div>`).join('')}</div></div>`).join('');
+  $('ubox').innerHTML=g.filter(x=>x[2].length).map(([c,t,l])=>`<div class="ug"><h3 class="ugh ${c}">${t}<span>${l.length}</span></h3><div class="tbl ul">${srt(l).map(e=>`<div class="ui" data-id="${esc(e.r.id)}" tabindex="0"><span class="udate">${e.d?`<b>${pd(e.d).getDate()}</b><small>${esc(mo(e.d))}</small>`:'<b>—</b>'}</span><div><div class="nm">${esc(e.r.name)}${ktag(e.r)}</div>${links(e.r.contact)?`<div class="qa uqa">${links(e.r.contact)}</div>`:''}<div class="what${e.fixall?' fx':''}">${esc(e.text)}</div>${e.fixall?(e.sub?`<div class="sm">${esc(e.sub)}</div>`:''):udesc(e)}</div><div class="ur">${e.d?dlab(e.d):''}${e.fixall?`<button data-fall="${esc(e.r.id)}">✓ Закрыть все правки</button>`:e.step?(e.pay&&days(e.d)<=0?`<button data-pmove="${esc(e.r.id)}" title="Перенести срок оплаты на неделю">+7 дней</button>`:'')+`<button data-sdone="${esc(e.r.id)}" data-sid="${esc(e.id)}">✓ Готово</button>`:e.work?`<span class="ubt"><button data-sent="${esc(e.r.id)}" title="Работа отправлена студенту — статус «Ждём ответ», строка уйдёт из срочных">✓ Отправлено</button><button data-wdone="${esc(e.r.id)}" title="Работа полностью сдана — студент уйдёт в архив">✓ Сдано</button></span>`:''}</div></div>`).join('')}</div></div>`).join('');
 }
 async function markSent(id){const r=rows.find(x=>x.id===id);if(!r||!r.deadline)return;const prev={...r,steps:r.steps.map(x=>({...x}))};
   try{await put({...r,status:'wait',steps:[...r.steps.filter(x=>!x.sent),{id:uid(),text:'Работа отправлена',d:r.deadline,done:true,sent:true}]});toast(`«${r.name}»: работа отправлена, ждём ответ`,()=>put(prev))}catch(x){oops(x)}}
