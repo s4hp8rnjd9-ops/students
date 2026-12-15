@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261215120136">
+<meta name="build" content="20261215120514">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -166,7 +166,7 @@ tbody tr:last-child td{border-bottom:0}
 .ugh span{font-family:Manrope,system-ui,sans-serif;font-size:13px;color:var(--mut);font-weight:500}
 .ugh.l{color:var(--acc2)}.ugh.t{color:var(--warn)}.ugh.f{color:var(--gold2)}
 .tbl.ul{margin-top:0}
-.ui{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line2);cursor:pointer}
+.ui{display:grid;grid-template-columns:auto minmax(0,.9fr) minmax(0,1.3fr) 236px;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line2);cursor:pointer}
 .ui:last-child{border-bottom:0}
 .ui:hover{background:rgba(217,180,106,.05)}
 .udate{display:grid;place-items:center;width:54px;height:54px;border-radius:12px;border:1px solid var(--line);background:rgba(6,13,30,.45);line-height:1.05}
@@ -175,7 +175,7 @@ tbody tr:last-child td{border-bottom:0}
 .ui .what{font-weight:600}
 .ur{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right;font-size:14px;white-space:nowrap}
 .ur button{min-height:34px;padding:0 12px;font-size:13px}
-.ufx{color:var(--gold)!important}.unote{font-style:italic}
+.udesc{font-size:14px;line-height:1.45}.udesc .sm{margin:1px 0}.ufx{color:var(--gold)!important}.unote{font-style:italic}
 .ubt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 @media(max-width:700px){.ui .ur .ubt{width:100%;justify-content:flex-start}}
 .ktag{display:inline-block;font-size:12px;padding:0 8px;border-radius:6px;background:rgba(143,180,255,.12);color:#b9cdfa;margin-left:6px;vertical-align:1px;white-space:nowrap}
@@ -361,7 +361,7 @@ button.stb{all:unset;cursor:pointer;color:var(--c)!important;font-weight:700;bac
 @media(max-width:560px){#x-list .li:not(.none){grid-template-columns:auto minmax(0,1fr) auto}#x-list .li input.fxd{grid-column:2;grid-row:2;justify-self:start}#x-list .li .x{grid-row:1/3;grid-column:3}}
 #x-list .li:not(.none){grid-template-columns:auto minmax(0,1fr) auto auto}
 #pbox .pr{grid-template-columns:170px minmax(0,1fr) auto}#pbox .pr .pd{line-height:1.35}
-@media(max-width:700px){#pbox .pr{grid-template-columns:minmax(0,1fr) auto}.ui{grid-template-columns:auto minmax(0,1fr)}.ui .ur{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px 12px}}
+@media(max-width:700px){#pbox .pr{grid-template-columns:minmax(0,1fr) auto}.ui{grid-template-columns:auto minmax(0,1fr)}.ui .udesc{grid-column:2}.ui .udesc:empty{display:none}.ui .ur{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px 12px}}
 .li input.fxd{width:152px;min-height:36px!important;padding:4px 10px;font-size:13px;border-radius:10px}
 @media(max-width:560px){.li input.fxd{width:128px}}
 .tab{border-radius:12px 12px 0 0!important}
@@ -450,7 +450,8 @@ tbody tr:hover .av{box-shadow:0 0 0 2px rgba(240,213,149,.7),0 0 22px rgba(240,2
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 #vdlg .acts{justify-content:flex-end}#vdlg .vgap{flex:1}
-@media(max-width:560px){#vdlg .acts #v-edit,#vdlg .acts #v-save{flex:1}#vdlg .vgap{display:none}#vdlg .acts #v-del{order:3;width:100%}}
+@media(max-width:560px){#vdlg .acts #v-edit,#vdlg .acts #v-save{flex:1}#vdlg .vgap{display:none}#vdlg .acts #v-del{order:3;width:100%}#vdlg .acts #v-new{order:2;width:100%}}
+.fdup{border:1px solid rgba(242,196,107,.45);background:rgba(242,196,107,.08);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45}.fdup b{color:var(--gold)}.fdup .dl{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:4px}.fdup button{min-height:30px;padding:0 10px;font-size:13px}
 html.light #add .ic,html.light .pri .ic{filter:brightness(0) invert(1)}
 .hello{border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin-bottom:16px;background:var(--card);box-shadow:var(--shadow)}
 .hello h3{margin:0 0 10px;font-family:var(--serif);font-size:22px;color:var(--gold2)}.hello ol{margin:0 0 10px;padding-left:20px;display:grid;gap:6px}.hello .pri{margin-top:6px}
@@ -627,6 +628,7 @@ html.light .warnbox{background:rgba(242,196,107,.15)}
   <h2 id="dt">Новый студент</h2>
   <div class="g">
     <label class="w">ФИО<input id="f-name" required autocomplete="off"></label>
+    <div class="w fdup" id="f-dup" hidden></div>
     <div class="w fpick"><span class="flb">Папка</span><div class="pre" id="f-fchips"></div><input type="hidden" id="f-folder"></div>
     <label class="v3">Тип работы<select id="f-kind"></select></label>
     <label class="w">Научный руководитель<input id="f-sup" autocomplete="off" placeholder="Фамилия, если нужно (например: Смирнов)"><span class="sm" id="f-suph" hidden>Поле включится после шага в «Меню → Настройки» (один SQL-запрос).</span></label>
@@ -679,7 +681,7 @@ html.light .warnbox{background:rgba(242,196,107,.15)}
 <!-- окно студента -->
 <dialog id="vdlg" class="view">
   <div class="vw"><div id="vbody"></div>
-  <div class="acts"><button type="button" class="ghost del" id="v-del">Удалить студента</button><span class="vgap"></span><button type="button" id="v-edit">Изменить</button><button type="button" class="pri" id="v-save">Сохранить</button></div></div>
+  <div class="acts"><button type="button" class="ghost del" id="v-del">Удалить студента</button><span class="vgap"></span><button type="button" id="v-new" title="Новая работа для этого же студента: ФИО, контакт и руководитель уже будут заполнены">+ Новая работа</button><button type="button" id="v-edit">Изменить</button><button type="button" class="pri" id="v-save">Сохранить</button></div></div>
 </dialog>
 
 <!-- быстрая оплата -->
@@ -1021,7 +1023,7 @@ function renderUrgent(scope){
   const dn=e=>e.d?days(e.d):null,srt=l=>l.sort((a,b)=>(a.d||'9999').localeCompare(b.d||'9999'));
   const g=[['l','Просрочено',ev.filter(e=>e.d&&dn(e)<0)],['t','Сегодня и завтра',ev.filter(e=>e.d&&dn(e)>=0&&dn(e)<=1)],['w',UD()===7?'На этой неделе':`В ближайшие ${UD()} дн.`,ev.filter(e=>e.d&&dn(e)>1&&dn(e)<=UD())],['f','Правки позже',ev.filter(e=>e.d&&dn(e)>UD())],['f','Правки без срока',ev.filter(e=>!e.d)]];
   const mo=d=>pd(d).toLocaleDateString('ru-RU',{month:'short'}).replace('.','');
-  $('ubox').innerHTML=g.filter(x=>x[2].length).map(([c,t,l])=>`<div class="ug"><h3 class="ugh ${c}">${t}<span>${l.length}</span></h3><div class="tbl ul">${srt(l).map(e=>`<div class="ui" data-id="${esc(e.r.id)}" tabindex="0"><span class="udate">${e.d?`<b>${pd(e.d).getDate()}</b><small>${esc(mo(e.d))}</small>`:'<b>—</b>'}</span><div><div class="nm">${esc(e.r.name)}${ktag(e.r)}</div>${links(e.r.contact)?`<div class="qa uqa">${links(e.r.contact)}</div>`:''}<div class="what${e.fixall?' fx':''}">${esc(e.text)}</div>${e.fixall?(e.sub?`<div class="sm">${esc(e.sub)}</div>`:''):udesc(e)}</div><div class="ur">${e.d?dlab(e.d):''}${e.fixall?`<button data-fall="${esc(e.r.id)}">✓ Закрыть все правки</button>`:e.step?(e.pay&&days(e.d)<=0?`<button data-pmove="${esc(e.r.id)}" title="Перенести срок оплаты на неделю">+7 дней</button>`:'')+`<button data-sdone="${esc(e.r.id)}" data-sid="${esc(e.id)}">✓ Готово</button>`:e.work?`<span class="ubt"><button data-sent="${esc(e.r.id)}" title="Работа отправлена студенту — статус «Ждём ответ», строка уйдёт из срочных">✓ Отправлено</button><button data-wdone="${esc(e.r.id)}" title="Работа полностью сдана — студент уйдёт в архив">✓ Сдано</button></span>`:''}</div></div>`).join('')}</div></div>`).join('');
+  $('ubox').innerHTML=g.filter(x=>x[2].length).map(([c,t,l])=>`<div class="ug"><h3 class="ugh ${c}">${t}<span>${l.length}</span></h3><div class="tbl ul">${srt(l).map(e=>`<div class="ui" data-id="${esc(e.r.id)}" tabindex="0"><span class="udate">${e.d?`<b>${pd(e.d).getDate()}</b><small>${esc(mo(e.d))}</small>`:'<b>—</b>'}</span><div><div class="nm">${esc(e.r.name)}${ktag(e.r)}</div>${links(e.r.contact)?`<div class="qa uqa">${links(e.r.contact)}</div>`:''}<div class="what${e.fixall?' fx':''}">${esc(e.text)}</div></div><div class="udesc">${e.fixall?(e.sub?`<div class="sm">${esc(e.sub)}</div>`:''):udesc(e)}</div><div class="ur">${e.d?dlab(e.d):''}${e.fixall?`<button data-fall="${esc(e.r.id)}">✓ Закрыть все правки</button>`:e.step?(e.pay&&days(e.d)<=0?`<button data-pmove="${esc(e.r.id)}" title="Перенести срок оплаты на неделю">+7 дней</button>`:'')+`<button data-sdone="${esc(e.r.id)}" data-sid="${esc(e.id)}">✓ Готово</button>`:e.work?`<span class="ubt"><button data-sent="${esc(e.r.id)}" title="Работа отправлена студенту — статус «Ждём ответ», строка уйдёт из срочных">✓ Отправлено</button><button data-wdone="${esc(e.r.id)}" title="Работа полностью сдана — студент уйдёт в архив">✓ Сдано</button></span>`:''}</div></div>`).join('')}</div></div>`).join('');
 }
 async function markSent(id){const r=rows.find(x=>x.id===id);if(!r||!r.deadline)return;const prev={...r,steps:r.steps.map(x=>({...x}))};
   try{await put({...r,status:'wait',steps:[...r.steps.filter(x=>!x.sent),{id:uid(),text:'Работа отправлена',d:r.deadline,done:true,sent:true}]});toast(`«${r.name}»: работа отправлена, ждём ответ`,()=>put(prev))}catch(x){oops(x)}}
@@ -1110,16 +1112,27 @@ function renderDraft(){
 function open(r){
   editing=r||null;
   draft={payments:(r?.payments||[]).map(x=>({...x})),fixes:(r?.fixes||[]).map(x=>({...x})),steps:(r?.steps||[]).map(x=>({...x}))};
-  $('dt').textContent=r?'Изменить данные':'Новый студент';
+  $('dt').textContent=r?'Изменить данные':'Новый студент';newFor=null;
   $('rm').hidden=!r;
   for(const k of F)$('f-'+k).value=r?(r[k]??''):(k==='status'?'work':'');
   $('f-folder').value=r?(r.folder_id&&folders.some(f=>f.id===r.folder_id)?r.folder_id:''):(folder!=='all'&&folder!=='none'?folder:'');
   renderFChips();
   $('f-def').value=(draft.steps.find(x=>x.def&&!x.done)||{}).d||'';
   $('s-text').value='';$('s-date').value='';$('p-amt').value='';$('p-due').value='';$('p-duerow').hidden=true;$('x-text').value='';$('x-due').value='';
-  renderDraft();
+  renderDraft();checkDup();
   $('dlg').showModal();if(!r)$('f-name').focus();
 }
+// повтор студента: та же фамилия и имя (отчество не важно)
+let newFor=null;
+const nkey=s=>normName(String(s||'')).toLowerCase().replace(/ё/g,'е').split(/\s+/).filter(Boolean).slice(0,2).join(' ');
+function checkDup(){const box=$('f-dup');if(editing){box.hidden=true;return}
+  const k=nkey($('f-name').value);const same=k&&k.includes(' ')?rows.filter(r=>nkey(r.name)===k):[];
+  if(!same.length){box.hidden=true;return}
+  box.innerHTML=(newFor?'<b>Новая работа для этого студента.</b> Уже есть:':'<b>Такой студент уже есть.</b> Если это та же работа — откройте её, а не создавайте заново:')+
+    same.map(r=>`<div class="dl"><span>${esc(r.name)} · ${esc(r.kind?kname(r.kind):'без типа')} · ${isArc(r)?'в архиве':esc(SN[r.status]?.[1]||'в работе')}</span><button type="button" data-dupo="${esc(r.id)}">Открыть</button></div>`).join('');
+  box.hidden=false}
+$('f-name').addEventListener('input',checkDup);
+$('f-dup').addEventListener('click',e=>{const b=e.target.closest('[data-dupo]');if(!b)return;$('dlg').close();openView(b.dataset.dupo)});
 $('f-price').addEventListener('input',()=>draft&&renderDraft());
 $('f-kind').addEventListener('change',()=>{const k=KB[$('f-kind').value];if(k&&+k.price>0&&!(+$('f-price').value))$('f-price').value=k.price;draft&&renderDraft()});
 $('f-status').addEventListener('change',()=>$('f-status').setCustomValidity(''));$('f-price').addEventListener('input',()=>$('f-status').setCustomValidity(''));$('p-add').addEventListener('click',()=>$('f-status').setCustomValidity(''));$('x-list').addEventListener('change',()=>$('f-status').setCustomValidity(''));$('save').addEventListener('click',()=>$('f-status').setCustomValidity(''));
@@ -1231,6 +1244,9 @@ $('v-save').addEventListener('click',async()=>{if($('v-fx')&&$('v-fx').value.tri
 $('v-del').addEventListener('click',async()=>{const r=vr();if(!r)return;
   if(!confirm(`Удалить «${r.name}» полностью?\n\nУдалятся все данные: контакт, оплаты (${rub(r.paid)}), правки, сроки и заметки.`))return;
   $('vdlg').close();try{await drop(r.id);toast(`«${r.name}» удалён`,()=>put(r))}catch(x){oops(x)}});
+$('v-new').addEventListener('click',()=>{const r=vr();if(!r)return;$('vdlg').close();open(null);newFor=r.id;
+  $('dt').textContent='Новая работа';$('f-name').value=r.name;$('f-contact').value=r.contact||'';$('f-sup').value=r.sup||'';
+  $('f-folder').value=r.folder_id&&folders.some(f=>f.id===r.folder_id)?r.folder_id:'';renderFChips();checkDup();$('f-kind').focus()});
 $('v-edit').addEventListener('click',()=>{const r=vr();if(!r)return;fromView=r.id;$('vdlg').close();open(r)});
 $('vbody').addEventListener('click',async e=>{if(e.target.closest('#v-pay')){const r=vr();if(r)openPay(r)}
   const ft=e.target.closest('[data-ftpl]');if(ft){const r=vr();if(!r)return;const due=$('v-fxd').value;try{await put({...r,fixes:[...r.fixes,{id:uid(),text:ft.dataset.ftpl,d:ymd(new Date()),done:false,...(due?{due}:{})}]});toast('Правка добавлена')}catch(x){oops(x)}}
