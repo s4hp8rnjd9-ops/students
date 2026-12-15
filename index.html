@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261214225904">
+<meta name="build" content="20261215115740">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -175,6 +175,8 @@ tbody tr:last-child td{border-bottom:0}
 .ui .what{font-weight:600}
 .ur{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right;font-size:14px;white-space:nowrap}
 .ur button{min-height:34px;padding:0 12px;font-size:13px}
+.ubt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:700px){.ui .ur .ubt{width:100%;justify-content:flex-start}}
 .ktag{display:inline-block;font-size:12px;padding:0 8px;border-radius:6px;background:rgba(143,180,255,.12);color:#b9cdfa;margin-left:6px;vertical-align:1px;white-space:nowrap}
 .nx{font-size:13px;color:var(--mut);margin-top:4px}
 .psum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
@@ -857,7 +859,7 @@ async function saveSettings(d){
 const sumPay=p=>p.reduce((s,x)=>s+(+x.sum||0),0);
 function clean(r){
   const o={id:String(r.id),name:normName(r.name),sup:String(r.sup||'').trim(),upd:+r.upd||0,grp:r.grp||r.group||'',contact:r.contact||'',topic:r.topic||'',status:SN[r.status]?r.status:OLDST[r.status]||'work',deadline:r.deadline||null,price:+r.price||0,note:r.note||'',created:+r.created||Date.now(),folder_id:r.folder_id||null,kind:r.kind?String(r.kind):'',
-    steps:Array.isArray(r.steps)?r.steps.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.pay?{pay:true}:{}),...(x.def?{def:true}:{})})):[],
+    steps:Array.isArray(r.steps)?r.steps.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.pay?{pay:true}:{}),...(x.def?{def:true}:{}),...(x.sent?{sent:true}:{})})):[],
     payments:Array.isArray(r.payments)?r.payments.map(p=>({id:String(p.id||uid()),d:p.d||'',sum:+p.sum||0,note:p.note||''})):[],
     fixes:Array.isArray(r.fixes)?r.fixes.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.due?{due:x.due}:{})})):[]};
   if(!o.payments.length&&+r.paid>0)o.payments=[{id:uid(),d:'',sum:+r.paid,note:'внесено ранее'}];
@@ -871,7 +873,7 @@ function events(r){
   const due=debtOf(r)>0||!r.price;
   const e=r.steps.filter(x=>!x.done&&x.d&&(!x.pay||due)).map(x=>({r,id:x.id,text:x.pay?'Оплата'+(debtOf(r)?' '+rub(debtOf(r)):''):x.text||'Этап',d:x.d,step:true,pay:!!x.pay}));
   for(const x of r.fixes)if(!x.done&&x.due)e.push({r,id:x.id,text:x.text||'Правка',d:x.due,step:true,fix:true});
-  if(r.deadline)e.push({r,text:'Сдать работу',d:r.deadline,step:false});
+  if(r.deadline&&!r.steps.some(x=>x.sent&&x.d===r.deadline))e.push({r,text:'Сдать работу',d:r.deadline,step:false,work:true});
   return e.sort((a,b)=>a.d.localeCompare(b.d));
 }
 const nextEv=r=>events(r)[0]||null;
@@ -1010,8 +1012,10 @@ function renderUrgent(scope){
   const dn=e=>e.d?days(e.d):null,srt=l=>l.sort((a,b)=>(a.d||'9999').localeCompare(b.d||'9999'));
   const g=[['l','Просрочено',ev.filter(e=>e.d&&dn(e)<0)],['t','Сегодня и завтра',ev.filter(e=>e.d&&dn(e)>=0&&dn(e)<=1)],['w',UD()===7?'На этой неделе':`В ближайшие ${UD()} дн.`,ev.filter(e=>e.d&&dn(e)>1&&dn(e)<=UD())],['f','Правки позже',ev.filter(e=>e.d&&dn(e)>UD())],['f','Правки без срока',ev.filter(e=>!e.d)]];
   const mo=d=>pd(d).toLocaleDateString('ru-RU',{month:'short'}).replace('.','');
-  $('ubox').innerHTML=g.filter(x=>x[2].length).map(([c,t,l])=>`<div class="ug"><h3 class="ugh ${c}">${t}<span>${l.length}</span></h3><div class="tbl ul">${srt(l).map(e=>`<div class="ui" data-id="${esc(e.r.id)}" tabindex="0"><span class="udate">${e.d?`<b>${pd(e.d).getDate()}</b><small>${esc(mo(e.d))}</small>`:'<b>—</b>'}</span><div><div class="nm">${esc(e.r.name)}${ktag(e.r)}</div>${links(e.r.contact)?`<div class="qa uqa">${links(e.r.contact)}</div>`:''}<div class="what${e.fixall?' fx':''}">${esc(e.text)}</div>${e.fixall?(e.sub?`<div class="sm">${esc(e.sub)}</div>`:''):e.r.topic?`<div class="sm">${esc(e.r.topic)}</div>`:''}</div><div class="ur">${e.d?dlab(e.d):''}${e.fixall?`<button data-fall="${esc(e.r.id)}">✓ Закрыть все правки</button>`:e.step?(e.pay&&days(e.d)<=0?`<button data-pmove="${esc(e.r.id)}" title="Перенести срок оплаты на неделю">+7 дней</button>`:'')+`<button data-sdone="${esc(e.r.id)}" data-sid="${esc(e.id)}">✓ Готово</button>`:''}</div></div>`).join('')}</div></div>`).join('');
+  $('ubox').innerHTML=g.filter(x=>x[2].length).map(([c,t,l])=>`<div class="ug"><h3 class="ugh ${c}">${t}<span>${l.length}</span></h3><div class="tbl ul">${srt(l).map(e=>`<div class="ui" data-id="${esc(e.r.id)}" tabindex="0"><span class="udate">${e.d?`<b>${pd(e.d).getDate()}</b><small>${esc(mo(e.d))}</small>`:'<b>—</b>'}</span><div><div class="nm">${esc(e.r.name)}${ktag(e.r)}</div>${links(e.r.contact)?`<div class="qa uqa">${links(e.r.contact)}</div>`:''}<div class="what${e.fixall?' fx':''}">${esc(e.text)}</div>${e.fixall?(e.sub?`<div class="sm">${esc(e.sub)}</div>`:''):e.r.topic?`<div class="sm">${esc(e.r.topic)}</div>`:''}</div><div class="ur">${e.d?dlab(e.d):''}${e.fixall?`<button data-fall="${esc(e.r.id)}">✓ Закрыть все правки</button>`:e.step?(e.pay&&days(e.d)<=0?`<button data-pmove="${esc(e.r.id)}" title="Перенести срок оплаты на неделю">+7 дней</button>`:'')+`<button data-sdone="${esc(e.r.id)}" data-sid="${esc(e.id)}">✓ Готово</button>`:e.work?`<span class="ubt"><button data-sent="${esc(e.r.id)}" title="Работа отправлена студенту — статус «Ждём ответ», строка уйдёт из срочных">✓ Отправлено</button><button data-wdone="${esc(e.r.id)}" title="Работа полностью сдана — студент уйдёт в архив">✓ Сдано</button></span>`:''}</div></div>`).join('')}</div></div>`).join('');
 }
+async function markSent(id){const r=rows.find(x=>x.id===id);if(!r||!r.deadline)return;const prev={...r,steps:r.steps.map(x=>({...x}))};
+  try{await put({...r,status:'wait',steps:[...r.steps.filter(x=>!x.sent),{id:uid(),text:'Работа отправлена',d:r.deadline,done:true,sent:true}]});toast(`«${r.name}»: работа отправлена, ждём ответ`,()=>put(prev))}catch(x){oops(x)}}
 async function closeFixes(id){const r=rows.find(x=>x.id===id);if(!r)return;const prev={...r,fixes:r.fixes.map(x=>({...x}))};const n=openFixes(r);
   try{await put({...r,fixes:r.fixes.map(x=>({...x,done:true}))});toast(`«${r.name}»: закрыто правок ${n}`,()=>put(prev))}catch(x){oops(x)}}
 function perRange(){
@@ -1064,6 +1068,8 @@ for(const bx of ['ubox','pbox']){
     const mp=e.target.closest('[data-pmove]');if(mp){movePay(mp.dataset.pmove);return}
     const sd=e.target.closest('[data-sdone]');if(sd){stepDone(sd.dataset.sdone,sd.dataset.sid);return}
     const fa=e.target.closest('[data-fall]');if(fa){closeFixes(fa.dataset.fall);return}
+    const se=e.target.closest('[data-sent]');if(se){markSent(se.dataset.sent);return}
+    const wd=e.target.closest('[data-wdone]');if(wd){const r=rows.find(x=>x.id===wd.dataset.wdone);if(r)setStatus(r,'done');return}
     const pb=e.target.closest('[data-pay]');if(pb){openPay(rows.find(r=>r.id===pb.dataset.pay));return}
     if(e.target.closest('a,select,button'))return;
     const it=e.target.closest('[data-id]');if(it)openView(it.dataset.id);
