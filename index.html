@@ -123,6 +123,8 @@ h2{font:700 clamp(30px,3.4vw,42px)/1.1 var(--serif);margin:0 0 8px}
 .dg .dg-n{font-size:13px;color:var(--mut);margin:16px 0 0;padding:0}
 @media(max-width:700px){.dg{padding:0 16px 18px}.dg-g{grid-template-columns:1fr;gap:18px}.dg-book{width:140px;height:180px}.dg-t{font-size:32px}.dg-seg{display:flex}.dg-seg button{flex:1;padding:10px 4px;font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){.dg-lq,.dg-lq:before{transition:none;animation:none}}
+.lgd{width:min(480px,calc(100vw - 24px));text-align:center}.lgd .lgi{width:56px;height:56px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--gold);color:var(--gold2);font:700 26px var(--serif)}
+.lgd h3{margin:6px 0 10px}.lgd .txt{white-space:normal}.lgb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.lgb .b{flex:1 1 180px}
 /* faq */
 .faq{display:grid;gap:10px}
 details{border:1px solid var(--line2);border-radius:18px;background:var(--card);transition:border-color .2s}
@@ -304,6 +306,7 @@ html{overflow-x:clip}
 <div class="nhd"><div><h2>Новости и объявления</h2><p class="sh">Важное о записи, сроках и подготовке — коротко.</p></div><a class="b" href="news.html">Все новости →</a></div>
 <div class="ng" id="ng"></div>
 </section>
+<dialog id="lgd" class="nmod lgd"><div class="lgi">!</div><h3>Вход только для консультантов</h3><p class="txt">Этот вход — для меня и моих коллег, чтобы вести учёт работы. Студентам регистрироваться и входить никуда не нужно: всё общение — в ВК, а записаться можно, просто написав мне.</p><div class="lgb"><button class="b g" id="lgBack" type="button">Вернуться на сайт</button><a class="b" href="app/">Всё равно войти</a></div></dialog>
 <dialog id="nmod" class="nmod"><div class="nmb" id="nmb"></div><form method="dialog"><button class="b" aria-label="Закрыть">Закрыть</button></form></dialog>
 <section id="faq" class="reveal">
 <h2>Частые вопросы</h2>
@@ -320,7 +323,7 @@ html{overflow-x:clip}
 <p class="disc">Услуги носят консультационный и методический характер.</p>
 </div>
 </main>
-<footer><div class="w"><span>© 2026 · Консультации студентов уголовного профиля</span><div class="soc"><a href="https://vk.ru/ug_consult" target="_blank" rel="noopener" title="Группа ВКонтакте" aria-label="Группа ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><text x="12" y="15.6" text-anchor="middle">VK</text></svg></a><a href="mailto:petrova.y104@yandex.ru" title="Написать на почту petrova.y104@yandex.ru" aria-label="Написать на почту"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></a></div><a href="app/" style="color:inherit">Вход</a></div></footer>
+<footer><div class="w"><span>© 2026 · Консультации студентов уголовного профиля</span><div class="soc"><a href="https://vk.ru/ug_consult" target="_blank" rel="noopener" title="Группа ВКонтакте" aria-label="Группа ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><text x="12" y="15.6" text-anchor="middle">VK</text></svg></a><a href="mailto:petrova.y104@yandex.ru" title="Написать на почту petrova.y104@yandex.ru" aria-label="Написать на почту"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></a></div><a href="app/" id="lgn" style="color:inherit">Вход</a></div></footer>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -392,6 +395,11 @@ bx.innerHTML=`<div class="dg-g"><div class="dg-book"><div class="dg-lq" style="h
 seg.onclick=e=>{const b=e.target.closest('button');if(b){k=b.dataset.k;draw()}};
 bx.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;if(i>S[k]){b.classList.remove('sh');void b.offsetWidth;b.classList.add('sh');const nx=bx.querySelector('.nx');if(nx){nx.classList.remove('sh');void nx.offsetWidth;nx.classList.add('sh')}return}S[k]=i<S[k]?i:i+1;draw()};draw()}
 $('faqs').addEventListener('toggle',e=>{if(e.target.open)for(const d of $('faqs').children)if(d!==e.target)d.open=false},true);
+
+/* вход: предупреждение */
+$('lgn').addEventListener('click',e=>{e.preventDefault();$('lgd').showModal()});
+$('lgBack').onclick=()=>$('lgd').close();
+$('lgd').addEventListener('click',e=>{if(e.target===$('lgd'))$('lgd').close()});
 
 /* появление при прокрутке */
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.12});
