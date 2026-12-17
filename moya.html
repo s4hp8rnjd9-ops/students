@@ -366,7 +366,7 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}body>
 .lgs .cap svg{width:24px;height:24px;fill:none;stroke:var(--gold2);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 .safe{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mut);border:1px solid rgba(216,178,103,.25);border-radius:999px;padding:7px 14px}
 .safe svg{width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:1.8}
-.pdn{margin-top:8px;font-size:12.5px;color:var(--mut);opacity:.85}.pdn a,.fl a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(216,178,103,.45)}
+.pdn{font-size:13px;color:var(--mut);text-align:center;flex:1;padding:0 12px}.pdn a,.fl a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(216,178,103,.45)}
 .fl{display:flex;gap:18px;flex-wrap:wrap}.fl a:hover,.pdn a:hover{color:var(--gold2)}
 .pdd{max-width:620px}.pdd h3{margin-top:0}.pdd .txt{text-align:left;font-size:14.5px;line-height:1.5;margin:0 0 10px}
 @media(max-width:560px){.safe{display:none}footer .w{flex-direction:column;gap:10px;text-align:center}.fl{justify-content:center}}
@@ -383,13 +383,12 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}body>
 <p class="lead">Введите код, который вам выдал консультант, — и увидите, на каком этапе ваша работа и что нужно от вас.</p>
 <form class="sbox" id="sf" autocomplete="off"><div class="sinp"><input id="sc" placeholder="XXXX-XXXX" maxlength="12" aria-label="Код доступа" autocapitalize="characters" spellcheck="false"><button class="b g" id="sgo">Открыть</button></div>
 <div class="serr" id="se" hidden></div>
-<div class="shint">Потеряли код? Обратитесь к консультанту — вышлем новый.</div>
-<div class="pdn">Нажимая «Открыть», вы даёте <a href="#" id="pdl">согласие на обработку персональных данных</a>.</div></form>
+<div class="shint">Потеряли код? Обратитесь к консультанту — вышлем новый.</div></form>
 </section>
 <div class="sload" id="s-ld" hidden>Загружаю…</div>
 <section class="sc2" id="s-card" hidden></section>
 </div></main>
-<footer><div class="w"><span>© 2026 · Кабинет студента</span><span class="fl"><a href="#" id="pdl2">Согласие на обработку данных</a><a href="app/" id="lgn">Вход для консультантов</a></span></div></footer>
+<footer><div class="w"><span>© 2026 · Кабинет студента</span><span class="pdn">Нажимая «Открыть», вы даёте <a href="#" id="pdl">согласие на обработку персональных данных</a>.</span><span class="fl"><a href="app/" id="lgn">Вход для консультантов</a></span></div></footer>
 <dialog id="lgd" class="nmod lgd"><div class="lgi">!</div><h3>Вход для консультантов</h3><p class="txt">Этот вход — для консультантов: в кабинете они ведут учёт работ и выдают студентам коды.</p><p class="txt">Студентам регистрация и вход не нужны — чтобы увидеть свою работу, достаточно кода.</p><div class="lgb"><button class="b g" id="lgBack" type="button">Назад</button><a class="b" href="app/">Войти</a></div></dialog>
 <dialog id="pdd" class="nmod pdd"><h3>Согласие на обработку персональных данных</h3>
 <p class="txt">Нажимая «Открыть», я свободно, своей волей и в своём интересе даю согласие консультанту, который выдал мне код доступа (далее — оператор), на обработку моих персональных данных в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
@@ -406,7 +405,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* вход: предупреждение */
 $('lgn').addEventListener('click',e=>{e.preventDefault();$('lgd').showModal()});
 $('lgBack').onclick=()=>$('lgd').close();
-for(const id of ['pdl','pdl2'])$(id).addEventListener('click',e=>{e.preventDefault();$('pdd').showModal()});$('pdOk').onclick=()=>$('pdd').close();$('pdd').addEventListener('click',e=>{if(e.target===$('pdd'))$('pdd').close()});
+for(const id of ['pdl'])$(id).addEventListener('click',e=>{e.preventDefault();$('pdd').showModal()});$('pdOk').onclick=()=>$('pdd').close();$('pdd').addEventListener('click',e=>{if(e.target===$('pdd'))$('pdd').close()});
 $('lgd').addEventListener('click',e=>{if(e.target===$('lgd'))$('lgd').close()});
 
 /* появление при прокрутке */
