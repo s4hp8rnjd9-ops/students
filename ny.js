@@ -2,7 +2,7 @@
    Картинки — в папке ny/. Включается: на всём сайте — владельцем (таблица site_flags, k='ny');
    в своём кабинете — тумблером «Новогодняя тема». */
 (function(){
-const H=document.documentElement,me=document.currentScript,CAB=me&&me.hasAttribute('data-cab'),CAPS=(me&&me.dataset.caps)||'';
+const H=document.documentElement,me=document.currentScript,CAB=me&&me.hasAttribute('data-cab'),CAPS=(me&&me.dataset.caps)||'';const FRONT=(me&&me.dataset.front)||'';
 const BASE=new URL('ny/',me&&me.src?me.src:location.href).href,IMG=n=>BASE+n+'.webp';
 const C=window.STUDENTS_CONFIG||{};const light=()=>H.classList.contains('light');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -21,21 +21,21 @@ const CSS=`
 .ny-bl{left:-8px;bottom:20px;width:calc(var(--nys) * 1.15)}.ny-br{right:-8px;bottom:20px;width:calc(var(--nys) * 1.15)}
 #ny-layer .ny-drift{position:absolute;left:-10px;right:-10px;bottom:-6px;height:56px;box-sizing:border-box;border-style:solid;border-width:0 30px;border-image:url(${IMG('drift')}) 0 30 fill / 0 30px round}
 #ny-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:29}
-.ny-gar{position:absolute;left:0;top:0;width:100%;height:70px}
-.ny-gar svg{position:absolute;left:0;top:0;width:100%;height:70px;overflow:visible}
+.ny-gar{position:absolute;left:0;top:0;width:100%;height:90px}
+.ny-gar svg{position:absolute;left:0;top:0;width:100%;height:90px;overflow:visible}
 .ny-gar ny-b{display:block;position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;padding:0;border:0;
-  background:radial-gradient(circle at 45% 40%,#fffef6 0,#fff1c4 35%,#ffc25a 75%,#c98a24 100%);box-shadow:0 0 6px 2px rgba(255,200,95,.9),0 0 18px 6px rgba(255,180,70,.35);animation:nyB 2.4s ease-in-out infinite}
-.ny-gar ny-b.nyb{animation-delay:-1.2s}
-.ny-gar.chase ny-b{animation:nyB 1.8s ease-in-out infinite;animation-delay:calc(var(--k) * -.16s)}
-@keyframes nyB{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.28;transform:scale(.8)}}
+  background:radial-gradient(circle at 45% 40%,#fffef6 0,#fff1c4 35%,#ffc25a 75%,#c98a24 100%);box-shadow:0 0 6px 2px rgba(255,200,95,.9),0 0 18px 6px rgba(255,180,70,.35);animation:nyB 5s ease-in-out infinite}
+.ny-gar ny-b.nyb{animation-delay:-2.5s}
+.ny-gar.chase ny-b{animation:nyB 4.5s ease-in-out infinite;animation-delay:calc(var(--k) * -.35s)}
+@keyframes nyB{0%,30%,100%{opacity:1;transform:scale(1)}55%,70%{opacity:.3;transform:scale(.82)}}
 html.light .ny-gar path{stroke:#8a6a2e}
-ny-cap.ny-cap{position:absolute!important;display:block!important;margin:0!important;padding:0!important;bottom:auto!important;pointer-events:none;z-index:3;box-sizing:border-box;border-style:solid;color:transparent}
+ny-cap.ny-cap{box-shadow:none!important;background:none!important;outline:0!important;transform:none;position:absolute!important;display:block!important;margin:0!important;padding:0!important;bottom:auto!important;pointer-events:none;z-index:3;box-sizing:border-box;border-style:solid;color:transparent}
 ny-cap.ny-cap.card{z-index:auto;left:-8px;right:-8px;top:-19px;height:86px;border-width:0 68px 0 38px;border-image:url(${IMG('card')}) 0 122 0 70 fill / 0 68px 0 38px round}
 ny-cap.ny-cap.card.flip{transform:scaleX(-1)}
 ny-cap.ny-cap.btn{left:-6px;right:-6px;top:-17px;height:34px;border-width:0 18px;border-image:url(${IMG('btn')}) 0 40 fill / 0 18px round}
 .ny-capped{overflow:visible!important}
 #add ny-cap.ny-cap{filter:none!important}#add.ny-capped::after{display:none!important}
-html.light ny-cap.ny-cap{filter:drop-shadow(0 1px 2px rgba(60,80,110,.35))}
+html.light ny-cap.ny-cap{filter:none}
 @media (max-width:700px){ny-cap.ny-cap.card{height:70px;top:-16px;border-width:0 55px 0 31px;border-image-width:0 55px 0 31px}}
 @media (prefers-reduced-motion:reduce){.ny-gar ny-b{animation:none!important}}
 `;
@@ -46,12 +46,17 @@ function caps(){if(!CAPS)return;let n=0;document.querySelectorAll(CAPS).forEach(
   const btn=el.matches('button,#add,.ny-btn')&&!el.matches('.kpi');c.className='ny-cap '+(btn?'btn':'card'+(n++%2?' flip':''));c.setAttribute('aria-hidden','true');el.prepend(c)})}
 
 /* гирлянда: тёплые огоньки на золотом проводе, мигают через одну, иногда — бегущей волной */
-function garland(){const g=document.createElement('div');g.className='ny-gar';const W=innerWidth,seg=Math.max(3,Math.round(W/300)),per=Math.max(6,Math.round(W/seg/34));let d='',bulbs='',k=0;
-  for(let s=0;s<seg;s++){const x0=s*W/seg,x1=(s+1)*W/seg,sag=22+((s*37)%8);d+=`M${x0} 2 Q${(x0+x1)/2} ${sag*2} ${x1} 2 `;
-    for(let j=1;j<per;j++){const t=j/per,xx=(1-t)*(1-t)*x0+2*(1-t)*t*((x0+x1)/2)+t*t*x1,yy=(1-t)*(1-t)*2+2*(1-t)*t*sag*2+t*t*2;
+function garland(){const g=document.createElement('div');g.className='ny-gar';const W=innerWidth;let sd=7;const r=()=>(sd=(sd*9301+49297)%233280)/233280;
+  // точки крепления на разной высоте и на разном расстоянии, провисание разное и чуть несимметричное
+  const pts=[[-20,2]];let x=-20;while(x<W+20){x+=Math.min(W*.4,170+r()*190);pts.push([x,r()*12])}
+  let d='',bulbs='',k=0;
+  for(let i=0;i<pts.length-1;i++){const [x0,y0]=pts[i],[x1,y1]=pts[i+1],len=x1-x0,sag=Math.max(y0,y1)+len*(.13+r()*.12),cx=x0+len*(.38+r()*.24);
+    d+=`M${x0.toFixed(1)} ${y0.toFixed(1)} Q${cx.toFixed(1)} ${(sag*2-(y0+y1)/2).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)} `;
+    const cy=sag*2-(y0+y1)/2,n=Math.max(3,Math.round(len/36));
+    for(let j=1;j<n;j++){const t=(j+(r()-.5)*.35)/n,xx=(1-t)*(1-t)*x0+2*(1-t)*t*cx+t*t*x1,yy=(1-t)*(1-t)*y0+2*(1-t)*t*cy+t*t*y1;if(xx<0||xx>W)continue;
       bulbs+=`<ny-b class="${k%2?'nyb':'nya'}" style="left:${(xx/W*100).toFixed(3)}%;top:${(yy+3).toFixed(1)}px;--k:${k}"></ny-b>`;k++}}
-  g.innerHTML=`<svg viewBox="0 0 ${W} 70" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#a07a35" stroke-width="1.3" stroke-opacity=".85"/></svg>`+bulbs;
-  if(!RM){let m=0;g._t=setInterval(()=>{m^=1;g.classList.toggle('chase',!!m)},9000)}return g}
+  g.innerHTML=`<svg viewBox="0 0 ${W} 90" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#a07a35" stroke-width="1.3" stroke-opacity=".85"/></svg>`+bulbs;
+  if(!RM){let m=0;g._t=setInterval(()=>{m^=1;g.classList.toggle('chase',!!m)},24000)}return g}
 
 /* снежинки разного размера + золотые искорки */
 function snow(){const c=document.createElement('canvas');c.id='ny-snow';document.body.appendChild(c);const x=c.getContext('2d');const d=Math.min(2,devicePixelRatio||1);let W,Hh,F=[],raf=0;
@@ -75,7 +80,7 @@ function snow(){const c=document.createElement('canvas');c.id='ny-snow';document
 
 function size(){if(!L)return;const h=Math.max(document.body.offsetHeight,innerHeight);if(Math.abs(L.offsetHeight-h)>2)L.style.height=h+'px'}
 function relayout(){if(!L)return;L.style.setProperty('--nys',Math.round(Math.max(130,Math.min(270,innerWidth*.16)))+'px');const og=L.querySelector('.ny-gar');if(og){clearInterval(og._t);og.replaceWith(garland())}}
-function build(){NY.on=true;H.classList.add('ny');if(!document.getElementById('ny-css')){const s=document.createElement('style');s.id='ny-css';s.textContent=CSS;document.head.appendChild(s)}
+function build(){NY.on=true;H.classList.add('ny');if(!document.getElementById('ny-css')){const s=document.createElement('style');s.id='ny-css';s.textContent=CSS+(FRONT?`html.ny :is(${FRONT}){position:relative;z-index:31}`:'');document.head.appendChild(s)}
   const go=()=>{if(!NY.on||L)return;L=document.createElement('div');L.id='ny-layer';L.setAttribute('aria-hidden','true');
     L.innerHTML=['tl','tr','bl','br'].map(n=>`<img class="ny-${n}" src="${IMG(n)}" alt="" decoding="async">`).join('')+'<div class="ny-drift"></div>';
     L.appendChild(garland());document.body.appendChild(L);relayout();size();snowStop=snow();caps();
