@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261216013114">
+<meta name="build" content="20261217201424">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -384,6 +384,13 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 .cfchk input{width:18px!important;height:18px;min-height:0!important;padding:0!important;margin:0;flex:none;accent-color:#e3c27a;box-shadow:none!important}
 .cff .cfchk{white-space:nowrap}
 .cfo{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.scab{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:16px}
+.scab h3{margin:0 0 10px}.sccode{letter-spacing:.08em;color:var(--ink)}.scsee{border-radius:12px;padding:12px 14px;background:rgba(127,127,127,.08);margin-bottom:12px}
+.scsee b{display:block;font-size:16px}.scbtn{display:flex;flex-wrap:wrap;gap:8px}.scpay{margin-top:14px}
+.sst{border:1px solid var(--line2);border-radius:14px;padding:12px;margin-bottom:10px}.sst .hd{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:6px}.sst .hd i{width:10px;height:10px;border-radius:50%;flex:none}
+.sst label{display:block;font-size:13px;color:var(--mut);margin:6px 0 2px}.sst input,.sst textarea{width:100%}
+.stp{display:flex;gap:6px;align-items:center;margin-bottom:6px}.stp>span{flex:none;width:20px;text-align:center;opacity:.6}.stp input{flex:1}
+.sdur{display:flex;flex-wrap:wrap;gap:8px 16px}.sdur label{display:flex;gap:6px;align-items:center;font-size:14px}.sdur input{width:72px}
 .cfhelp{font-size:13px;color:var(--mut);margin:0 0 10px}
 button.stb{all:unset;cursor:pointer;color:var(--c)!important;font-weight:700;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important}
 .mob button.debtb{font-weight:600}
@@ -821,6 +828,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script src="../config.js?v=2"></script>
+<script src="../stud.js?v=1"></script>
 <script>
 {
 const CFG_KEY='students.cfg';
@@ -896,7 +904,7 @@ const ICON={
 
 const AUTH_H=new URLSearchParams(location.hash.slice(1)),AUTH_TYPE=AUTH_H.get('type')||new URLSearchParams(location.search).get('type')||'',AUTH_ERR=AUTH_H.get('error_description')||AUTH_H.get('error')||'';if(AUTH_TYPE==='invite'||AUTH_TYPE==='recovery'){try{sessionStorage.setItem('needPass',AUTH_TYPE)}catch{}}
 let needPass=(()=>{try{return sessionStorage.getItem('needPass')||''}catch{return ''}})();
-let mode='cur',viewId=null,fromView=null,page='list',pmode='in',hasV3=true,hasSup=true,hasUpd=true;
+let mode='cur',viewId=null,fromView=null,page='list',pmode='in',hasV3=true,hasSup=true,hasUpd=true,hasSc=true;
 let sb=null,user=null,rows=[],folders=[],filter='all',folder='all',editing=null,draft=null,last=null,tt=null,loaded=false,signup=false,payFor=null,fEdit=null;
 
 function show(v){for(const k of ['setup','login','pass','app'])$('v-'+k).hidden=k!==v}
@@ -976,7 +984,7 @@ async function saveSettings(d){
 // ---------- данные ----------
 const sumPay=p=>p.reduce((s,x)=>s+(+x.sum||0),0);
 function clean(r){
-  const o={id:String(r.id),name:normName(r.name),sup:String(r.sup||'').trim(),upd:+r.upd||0,grp:r.grp||r.group||'',contact:r.contact||'',topic:r.topic||'',status:SN[r.status]?r.status:OLDST[r.status]||'work',deadline:r.deadline||null,price:+r.price||0,note:r.note||'',created:+r.created||Date.now(),folder_id:r.folder_id||null,kind:r.kind?String(r.kind):'',
+  const o={id:String(r.id),name:normName(r.name),sup:String(r.sup||'').trim(),upd:+r.upd||0,grp:r.grp||r.group||'',contact:r.contact||'',topic:r.topic||'',status:SN[r.status]?r.status:OLDST[r.status]||'work',deadline:r.deadline||null,price:+r.price||0,note:r.note||'',created:+r.created||Date.now(),folder_id:r.folder_id||null,kind:r.kind?String(r.kind):'',scode:r.scode||null,scode_pay:r.scode_pay!==false,st_since:r.st_since||null,
     steps:Array.isArray(r.steps)?r.steps.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.pay?{pay:true}:{}),...(x.def?{def:true}:{}),...(x.sent?{sent:true}:{})})):[],
     payments:Array.isArray(r.payments)?r.payments.map(p=>({id:String(p.id||uid()),d:p.d||'',sum:+p.sum||0,note:p.note||''})):[],
     fixes:Array.isArray(r.fixes)?r.fixes.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.due?{due:x.due}:{})})):[]};
@@ -1022,7 +1030,7 @@ async function load1(){
   rows=s.data.map(clean);
   const pr=await sb.from('students').select('id,kind,steps').limit(1);hasV3=!pr.error;
   const ps=await sb.from('students').select('id,sup').limit(1);hasSup=!ps.error;
-  const pu=await sb.from('students').select('id,upd').limit(1);hasUpd=!pu.error;$('f-sup').disabled=!hasSup;$('f-suph').hidden=hasSup;
+  const pu=await sb.from('students').select('id,upd').limit(1);hasUpd=!pu.error;const pc=await sb.from('students').select('id,scode,scode_pay,st_since').limit(1);hasSc=!pc.error;$('f-sup').disabled=!hasSup;$('f-suph').hidden=hasSup;
   document.body.classList.toggle('nov3',!hasV3);
   const needMig=!!f.error||(s.data.length&&!('payments' in s.data[0]));
   $('mig').hidden=!needMig;
@@ -1036,10 +1044,10 @@ async function load1(){
   try{const lb=+localStorage.getItem('lastBackup')||0;if(rows.length&&+CFG.backupDays>0&&Date.now()-lb>CFG.backupDays*864e5&&!sessionStorage.getItem('bkAsked')){sessionStorage.setItem('bkAsked','1');
     setTimeout(()=>toast(lb?'Резервной копии больше месяца. Сохранить новую?':'Резервной копии ещё нет. Сохранить на компьютер?',()=>$('x-json').click(),'Сохранить'),1500)}}catch{}
 }
-const strip=r=>{const o={...r};if(!hasV3){delete o.kind;delete o.steps}if(!hasSup)delete o.sup;if(!hasUpd)delete o.upd;return o};
+const strip=r=>{const o={...r};delete o.st_since;if(!hasSc){delete o.scode;delete o.scode_pay}if(!hasV3){delete o.kind;delete o.steps}if(!hasSup)delete o.sup;if(!hasUpd)delete o.upd;return o};
 async function put(r){
   if(RO)throw new Error('READONLY');
-  const row=clean({...r,upd:Date.now()});
+  const old=rows.find(x=>x.id===r.id);const row=clean({...r,upd:Date.now(),...(!old||old.status!==r.status?{st_since:new Date().toISOString()}:{})});
   const {error}=await sb.from('students').upsert(strip(row));
   if(error)throw error;
   const i=rows.findIndex(x=>x.id===row.id);if(i<0)rows.push(row);else rows[i]=row;render();if(viewId===row.id&&$('vdlg').open)renderView();
@@ -1368,6 +1376,7 @@ function renderView(){
   </div>
   ${steps.length?`<div class="v3"><h3>Сроки <span>осталось ${steps.filter(x=>!x.done).length} из ${steps.length}</span></h3>
   <div class="list">${steps.length?steps.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-vs="${esc(x.id)}"${x.done?' checked':''} aria-label="Сделано"><span><span class="t">${esc(x.text)}</span><div class="d">${x.d?esc(fmt(x.d))+(x.done?'':' · '+dlab(x.d)):'без даты'}</div></span><span></span></div>`).join(''):''}</div></div>`:''}
+  ${scBlock(r)}
   <h3>Оплаты <span>${r.price?`${esc(rub(r.paid))} из ${esc(rub(r.price))}`:esc(rub(r.paid))}</span></h3>
   <div class="payrow"><div>${r.price?`<div class="pbar"><i style="width:${pct}%"></i></div><div class="sm">${debt?`<span class="debt">долг ${esc(rub(debt))}</span>`:'<span class="paid">оплачено полностью</span>'}</div>`:''}</div><div class="pbtns">${DEP()&&!r.payments.some(x=>/бронь/i.test(x.note||''))&&(!r.price||debt>=DEP())?`<button type="button" id="v-bron" title="Внести бронь">+ Бронь ${esc(rub(DEP()))}</button>`:''}<button type="button" class="pri" id="v-pay">+ Оплата</button></div></div>
   ${pays.length||(du&&(debt||!r.price))?`<div class="list">${pays.map(x=>`<div class="li"><span class="pd">${x.d?esc(fmt(x.d)):'без даты'}</span><span><b>${esc(rub(x.sum))}</b>${x.note?` <span class="sm">· ${esc(x.note)}</span>`:''}</span><span></span></div>`).join('')}${du&&(debt||!r.price)?`<div class="li due"><span class="pd">до ${esc(fmt(du.d))}</span><span><b>Срок оплаты</b> <span class="sm">· ${dlab(du.d)}</span></span><span></span></div>`:''}</div>`:''}
@@ -1375,6 +1384,31 @@ function renderView(){
   ${fx.length?`<div class="list">${fx.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-vx="${esc(x.id)}"${x.done?' checked':''} aria-label="Исправлено"><span><span class="t">${esc(x.text)}</span>${x.due?`<div class="d">до ${esc(fmt(x.due))}${x.done?'':' · '+dlab(x.due)}</div>`:x.d?`<div class="d">добавлена ${esc(fmt(x.d,false))}</div>`:''}</span>${x.done?'<span></span>':`<input type="date" class="fxd" data-vfd="${esc(x.id)}" value="${esc(x.due||'')}" title="Срок правки" aria-label="Срок правки">`}</div>`).join('')}</div>`:''}
   <button type="button" class="addbtn" id="v-fxopen"${vFxOpen?' hidden':''}>+ Добавить правку</button><div class="fxbox" id="v-fxbox"${vFxOpen?'':' hidden'}><div class="adds"><input id="v-fx" placeholder="Новая правка (например: отправить план)" aria-label="Новая правка" autocomplete="off"><input id="v-fxd" type="date" aria-label="Срок правки" title="Срок правки — обязательно"><button type="button" id="v-fxadd" class="pri okb" aria-label="Добавить правку" title="Добавить">✓</button></div>${CFG.fixTpl.length?`<div class="pre">${CFG.fixTpl.map(t=>`<button type="button" class="chip" data-ftpl="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:''}</div>`;
 }
+
+/* ---------- кабинет студента ---------- */
+const scLink=c=>new URL('../moya.html?c='+c,location.href).href;
+function scNow(r){const v=STUD.studView(STUD.studCfg(CFG.stud,CFG.statuses),CFG.statuses,{status:r.status,since:Date.parse(r.st_since)||Date.now(),kind:r.kind});
+  return {big:v.steps.length?v.cur_t:v.see,sub:v.steps.length?`шаг ${v.step+1} из ${v.steps.length} · до ${STUD.dmy(v.steps[v.step].end)} · дальше сменится сам`:'текст из настроек «Для студентов»'}}
+function scBlock(r){
+  if(!hasSc)return `<div class="scab"><h3>Кабинет студента</h3><p class="sm" style="margin:0">Чтобы студенты видели свой этап на сайте, нужен один шаг в базе: в Supabase откройте «SQL Editor», вставьте текст из файла <b>update5.sql</b> (он в репозитории на GitHub) и нажмите «Run». Потом обновите страницу.</p></div>`;
+  if(!r.scode)return `<div class="scab"><h3>Кабинет студента</h3><p class="sm" style="margin:0 0 12px">Студент сможет сам смотреть на сайте, на каком этапе работа и сколько осталось оплатить — по коду. Вы отправляете ему ссылку один раз.</p><button type="button" class="pri" data-sc="make">Создать код для студента</button></div>`;
+  const n=scNow(r);
+  return `<div class="scab"><h3><b style="font:inherit">Кабинет студента</b> <span>код <b class="sccode">${esc(STUD.fmtCode(r.scode))}</b></span></h3>
+  <div class="scsee"><div class="sm">Сейчас студент видит:</div><b>${esc(n.big)}</b><div class="sm">${esc(n.sub)}</div></div>
+  <div class="scbtn"><button type="button" class="pri" data-sc="link">⧉ Скопировать ссылку</button><button type="button" data-sc="code">⧉ Код</button><button type="button" data-sc="see">👁 Как видит студент</button><button type="button" class="ghost" data-sc="new">↻ Новый код</button></div>
+  <label class="cfchk scpay"><input type="checkbox" data-sc="pay"${r.scode_pay?' checked':''}>Показывать студенту оплату и остаток</label></div>`;
+}
+async function scCopy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch{prompt('Скопируйте вручную:',t)}}
+async function scMake(r){for(let i=0;i<5;i++){try{await put({...r,scode:STUD.newCode()});return true}catch(x){if(!/duplicate|unique/i.test(x.message||'')){oops(x);return false}}}toast('Не получилось создать код — попробуйте ещё раз');return false}
+$('vbody').addEventListener('click',async e=>{const b=e.target.closest('[data-sc]');if(!b||b.dataset.sc==='pay')return;const r=vr();if(!r)return;
+  const k=b.dataset.sc;
+  if(k==='make'){if(await scMake(r))toast('Код создан. Нажмите «Скопировать ссылку» и отправьте студенту')}
+  if(k==='link')scCopy(`Ваш кабинет: здесь видно, на каком этапе работа. ${scLink(r.scode)}`,'Ссылка скопирована — отправьте её студенту');
+  if(k==='see'){const w=window.open(scLink(r.scode),'_blank','noopener');if(!w)location.href=scLink(r.scode)}
+  if(k==='code')scCopy(STUD.fmtCode(r.scode),'Код скопирован');
+  if(k==='new'){if(!confirm('Сделать новый код? Старая ссылка и старый код перестанут работать — студенту нужно будет отправить новую ссылку.'))return;if(await scMake(r))toast('Новый код создан, старый больше не работает')}
+});
+$('vbody').addEventListener('change',async e=>{const b=e.target.closest('[data-sc=pay]');if(!b)return;const r=vr();if(!r)return;try{await put({...r,scode_pay:b.checked});toast(b.checked?'Студент видит оплату':'Оплата студенту скрыта')}catch(x){oops(x);renderView()}});
 let vFxOpen=false;
 const vr=()=>rows.find(x=>x.id===viewId);
 $('vbody').addEventListener('change',async e=>{
@@ -1501,7 +1535,7 @@ $('ff-rm').addEventListener('click',async()=>{
 $('ff-cancel').addEventListener('click',()=>$('fdlg').close());
 // ---------- окно настроек ----------
 let SD=null,cfTab='kinds';
-const CFT=[['kinds','Типы работ'],['statuses','Статусы'],['fixes','Шаблоны правок'],['msgs','Сообщения'],['folders','Папки'],['other','Прочее']];
+const CFT=[['kinds','Типы работ'],['statuses','Статусы'],['fixes','Шаблоны правок'],['msgs','Сообщения'],['folders','Папки'],['stud','Для студентов'],['other','Прочее']];
 const cfList=()=>cfTab==='kinds'?SD.kinds:cfTab==='statuses'?SD.statuses:cfTab==='fixes'?SD.fixTpl:cfTab==='msgs'?SD.msgTpl:null;
 const cfBtns=(i,del=true)=>`<div class="cfb"><button type="button" data-cup="${i}" aria-label="Выше" title="Выше">↑</button><button type="button" data-cdn="${i}" aria-label="Ниже" title="Ниже">↓</button>${del?`<button type="button" data-cdel="${i}" aria-label="Удалить" title="Удалить">×</button>`:'<span style="width:40px"></span>'}</div>`;
 function renderCf(){
@@ -1512,6 +1546,14 @@ function renderCf(){
   if(cfTab==='fixes')h=`<p class="cfhelp">Частые правки. В окне студента и в форме они появятся кнопками — правка добавляется в одно нажатие.</p>`+SD.fixTpl.map((t,i)=>`<div class="cfrow"><div class="cff"><input data-i="${i}" value="${esc(t)}" placeholder="Текст правки" aria-label="Текст правки"></div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить шаблон</button>`;
   if(cfTab==='msgs')h=`<p class="cfhelp">В окне студента нажмите на шаблон — сообщение скопируется с подставленными данными. Можно использовать: {имя} (второе слово ФИО), {ФИО}, {долг}, {сумма}, {оплачено}, {дата оплаты}, {срок}, {тип}. Часть в [квадратных скобках] пропадёт, если для неё нет данных — например, [ до {дата оплаты}] без назначенного срока оплаты.</p>`+SD.msgTpl.map((m,i)=>`<div class="cfrow"><div class="cff" style="flex-direction:column;align-items:stretch"><input data-i="${i}" data-f="name" value="${esc(m.name)}" placeholder="Название кнопки" aria-label="Название"><textarea data-i="${i}" data-f="text" rows="3" placeholder="Текст сообщения" aria-label="Текст">${esc(m.text)}</textarea></div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить шаблон сообщения</button>`;
   if(cfTab==='folders')h=`<p class="cfhelp">Изменения в папках сохраняются сразу. Если удалить папку, студенты из неё перейдут в «Без папки».</p>`+(folders.length?folders.map((f,i)=>`<div class="cfrow"><div class="cff"><input data-fren="${esc(f.id)}" value="${esc(f.name)}" aria-label="Название папки"><span class="sm">студентов: ${rows.filter(r=>r.folder_id===f.id).length}</span></div><div class="cfb"><button type="button" data-fup="${i}" aria-label="Выше">↑</button><button type="button" data-fdn="${i}" aria-label="Ниже">↓</button><button type="button" data-fdel="${esc(f.id)}" aria-label="Удалить">×</button></div></div>`).join(''):'<div class="li none">Папок пока нет</div>')+($('mig').hidden?`<button type="button" data-fnew>+ Новая папка</button>`:'');
+  if(cfTab==='stud'){SD.stud=STUD.studCfg(SD.stud,SD.statuses);const S=SD.stud.s;
+    h=`<p class="cfhelp">Что видит студент на странице «Моя работа» (по коду). Для каждого вашего статуса — свой текст, сам статус студенту не показывается. «На шкале» — короткое название этапа; пусто — этап на шкале не показывается.</p>`+SD.statuses.map(st=>{const x=S[st.id];return `<div class="sst"><div class="hd"><i style="background:${esc(st.color)}"></i>${esc(st.name||'Без названия')}</div>
+      <label>На шкале</label><input data-ss="${esc(st.id)}|lb" value="${esc(x.lb)}" maxlength="24" placeholder="не показывать на шкале">
+      <label>Студент видит</label><input data-ss="${esc(st.id)}|see" value="${esc(x.see)}" maxlength="80">
+      <label>Что нужно от студента</label><textarea data-ss="${esc(st.id)}|todo" rows="2" maxlength="300">${esc(x.todo)}</textarea>
+      ${x.steps.length?`<label>Шаги — сменяются сами, по порядку</label>${x.steps.map((t,i)=>`<div class="stp"><span>${i+1}</span><input data-sst="${esc(st.id)}|${i}" value="${esc(t)}" maxlength="60" aria-label="Шаг ${i+1}"><button type="button" class="ghost" data-ssdel="${esc(st.id)}|${i}" aria-label="Убрать шаг">×</button></div>`).join('')}`:''}
+      <button type="button" class="sm" data-ssadd="${esc(st.id)}">+ ${x.steps.length?'Шаг':'Шаги, которые сменяются сами'}</button></div>`}).join('')+
+      `<div class="sst"><div class="hd">Сколько длятся шаги</div><p class="cfhelp" style="margin:0 0 8px">Срок делится между шагами поровну. Отсчёт — со дня, когда вы поставили статус. Если срок прошёл, студент остаётся на последнем шаге.</p><div class="sdur">${SD.kinds.map(k=>`<label>${esc(k.name||'Без названия')} <input type="number" min="1" max="365" inputmode="numeric" data-sdur="${esc(k.id)}" value="${+SD.stud.dur[k.id]||30}"> дн.</label>`).join('')}</div></div>`}
   if(cfTab==='other')h=`<div class="cfo">
     <label>Сколько дней считать срочным<select data-o="urgentDays">${[3,5,7,10,14].map(n=>`<option value="${n}"${+SD.urgentDays===n?' selected':''}>${n} дней</option>`).join('')}</select></label>
     <label>Быстрый срок сдачи (кнопка у поля «Срок сдачи работы»)<input type="date" data-os="quickDue" value="${esc(SD.quickDue||'')}"></label>
@@ -1561,6 +1603,8 @@ $('cf-cancel').addEventListener('click',()=>$('cfdlg').close());
 $('cfdlg').addEventListener('click',async e=>{
   if(e.target.id==='cpsql4'){try{await navigator.clipboard.writeText(V4SQL);toast('Скопировано')}catch{}return}
   const t=e.target.closest('[data-cft]');if(t){cfTab=t.dataset.cft;renderCf();return}
+  const sa=e.target.closest('[data-ssadd]');if(sa){const x=SD.stud.s[sa.dataset.ssadd];x.steps.push('');renderCf();const ins=$('cfbody').querySelectorAll(`[data-sst^="${CSS.escape(sa.dataset.ssadd)}|"]`);ins[ins.length-1]&&ins[ins.length-1].focus();return}
+  const sdl=e.target.closest('[data-ssdel]');if(sdl){const [id,i]=sdl.dataset.ssdel.split('|');SD.stud.s[id].steps.splice(+i,1);renderCf();return}
   const L=cfList();
   if(e.target.closest('[data-cadd]')&&L){const nid=p=>p+Date.now().toString(36);
     if(cfTab==='kinds')L.push({id:nid('k'),name:'',big:false,price:0});else if(cfTab==='statuses')L.splice(L.length-1,0,{id:nid('s'),name:'',color:'#9ec5ff'});else if(cfTab==='fixes')L.push('');else L.push({name:'',text:''});
@@ -1580,6 +1624,9 @@ $('cfdlg').addEventListener('change',async e=>{if(e.target.id!=='cf-photo')retur
   try{const img=await createImageBitmap(f),z=Math.min(img.width,img.height),N=320,c=document.createElement('canvas');c.width=c.height=N;c.getContext('2d').drawImage(img,(img.width-z)/2,(img.height-z)/2,z,z,0,0,N,N);SD.photo=c.toDataURL('image/jpeg',.85);renderCf();toast('Фото выбрано — нажмите «Сохранить»')}catch(x){toast('Не удалось открыть картинку — нужен JPG или PNG')}});
 $('cfdlg').addEventListener('click',e=>{if(e.target.id==='cf-photo-rm'){SD.photo='';renderCf()}});
 $('cfdlg').addEventListener('input',e=>{const el=e.target,L=cfList();
+  if(el.dataset.ss){const [id,f]=el.dataset.ss.split('|');SD.stud.s[id][f]=el.value;return}
+  if(el.dataset.sst){const [id,i]=el.dataset.sst.split('|');SD.stud.s[id].steps[+i]=el.value;return}
+  if(el.dataset.sdur){SD.stud.dur[el.dataset.sdur]=Math.max(1,Math.min(365,+el.value||30));return}
   if(el.dataset.o){SD[el.dataset.o]=+el.value;return}
   if(el.dataset.os){SD[el.dataset.os]=el.value;return}
   if(el.dataset.b){SD[el.dataset.b]=el.checked;return}
@@ -1591,6 +1638,7 @@ $('cffrm').addEventListener('submit',async e=>{e.preventDefault();
   SD.kinds=SD.kinds.filter(k=>k.name.trim()).map(k=>({...k,name:k.name.trim()}));
   SD.statuses=SD.statuses.filter(s=>s.name.trim()||s.id==='work'||s.id==='done').map(s=>({...s,name:s.name.trim()||(s.id==='work'?'В работе':'Сдано')}));
   const di=SD.statuses.findIndex(s=>s.id==='done');if(di>-1&&di!==SD.statuses.length-1)SD.statuses.push(SD.statuses.splice(di,1)[0]);
+  if(SD.stud&&SD.stud.s)for(const k in SD.stud.s){const x=SD.stud.s[k];x.steps=x.steps.map(t=>String(t).trim()).filter(Boolean);x.lb=x.lb.trim();x.see=x.see.trim();x.todo=x.todo.trim();if(!SD.statuses.some(s=>s.id===k))delete SD.stud.s[k]}
   SD.fixTpl=SD.fixTpl.map(t=>t.trim()).filter(Boolean);SD.title=(SD.title||'').trim()||'Учёт студентов';SD.sub=(SD.sub||'').trim();SD.msgTpl=SD.msgTpl.filter(m=>m.name.trim()&&m.text.trim());
   $('cf-save').disabled=true;
   try{await saveSettings(SD);rows=rows.map(clean);render();$('cfdlg').close();toast(hasSet?'Настройки сохранены':'Настройки сохранены в этом браузере')}catch(x){oops(x)}
