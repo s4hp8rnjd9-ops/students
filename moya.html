@@ -100,7 +100,7 @@ h2{font:700 clamp(30px,3.4vw,42px)/1.1 var(--serif);margin:0 0 8px}
 .nbig .tx{padding:24px}.nbig h3{font-size:27px}.nbig p{-webkit-line-clamp:4}
 .nsm .nc{display:grid;grid-template-columns:66px minmax(0,1fr);gap:16px;align-items:start}.ndd{text-align:center;border:1px solid var(--line);border-radius:14px;padding:8px 0}.ndd b{display:block;font:700 26px/1 var(--serif);color:var(--gold2)}.ndd span{font-size:12px;color:var(--mut)}
 .nmod{border:1px solid var(--line);border-radius:22px;padding:28px;max-height:calc(100vh - 40px);overflow:auto;width:min(640px,calc(100vw - 24px));background:linear-gradient(180deg,#22201d,#141312);color:var(--ink);box-shadow:0 30px 90px rgba(0,0,0,.7)}
-.nmod::backdrop{background:rgba(5,5,4,.7);backdrop-filter:blur(4px)}.nmod h3{font:700 28px/1.2 var(--serif);margin:10px 0 12px}.nmod .txt{color:#d8d2c6;white-space:pre-line;margin-bottom:20px}.nmod form{text-align:right}
+.nmod::backdrop{background:rgba(5,5,4,.7);backdrop-filter:blur(4px)}.nmod h3{font:700 28px/1.2 var(--serif);margin:10px 0 12px}.nmod .txt{color:#d8d2c6;white-space:normal;margin-bottom:20px}.nmod form{text-align:right}
 @media(max-width:860px){.ng{grid-template-columns:minmax(0,1fr)}}
 /* долго ли */
 .dg{padding:0 22px 22px}.dg .dg-in{color:var(--mut);margin:0 0 16px;padding:0}
@@ -362,13 +362,20 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}body>
 .done-h p{color:var(--mut);margin:0}
 @media(max-width:760px){.stats.n2,.stats.n3{grid-template-columns:1fr}.tl.n2,.tl.n3,.tl.n5,.tl.n6{grid-template-columns:1fr}.todo2 .b{width:100%}}
 @media(prefers-reduced-motion:reduce){.tab .dot,.tl .on:after,.shim i,.road2 .on i{animation:none}}
+.lgs .cap{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,rgba(242,216,152,.25),rgba(216,178,103,.06));box-shadow:0 0 0 1.5px rgba(216,178,103,.55),0 0 18px rgba(216,178,103,.18)}
+.lgs .cap svg{width:24px;height:24px;fill:none;stroke:var(--gold2);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.safe{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mut);border:1px solid rgba(216,178,103,.25);border-radius:999px;padding:7px 14px}
+.safe svg{width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:1.8}
+.pdn{margin-top:8px;font-size:12.5px;color:var(--mut);opacity:.85}.pdn a,.fl a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(216,178,103,.45)}
+.fl{display:flex;gap:18px;flex-wrap:wrap}.fl a:hover,.pdn a:hover{color:var(--gold2)}
+.pdd{max-width:620px}.pdd h3{margin-top:0}.pdd .txt{text-align:left;font-size:14.5px;line-height:1.5;margin:0 0 10px}
+@media(max-width:560px){.safe{display:none}footer .w{flex-direction:column;gap:10px;text-align:center}.fl{justify-content:center}}
 </style>
 </head><body>
 <canvas id="dust" aria-hidden="true"></canvas>
 <nav id="nav"><div class="w">
-<a class="lg" href="index.html"><img src="emblem.jpg" alt=""><span>Консультации студентов<small>уголовного профиля</small></span></a>
-<div class="mn"><a href="index.html#process">Как проходит</a><a href="index.html#faq">Вопросы</a><a class="lg2" href="pravo.html">Юр. консультации</a><a href="moya.html" aria-current="page">Моя работа</a></div>
-<div class="soc"><a href="https://vk.ru/ug_consult" target="_blank" rel="noopener" title="Группа ВКонтакте" aria-label="Группа ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><text x="12" y="15.6" text-anchor="middle">VK</text></svg></a><a href="mailto:petrova.y104@yandex.ru" title="Написать на почту petrova.y104@yandex.ru" aria-label="Написать на почту"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></a></div><a class="b g" style="min-height:42px" href="https://vk.ru/write423265216" target="_blank" rel="noopener">Написать</a>
+<div class="lg lgs"><span class="cap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6V16c1.6 1.6 3.4 2.3 5.5 2.3s3.9-.7 5.5-2.3v-4.4"/><path d="M21.5 9.5V15"/></svg></span><span>Кабинет студента<small>ход вашей работы — по коду</small></span></div>
+<span class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Вход только по личному коду</span>
 </div></nav>
 <main id="top"><div class="w">
 <section class="sk" id="s-in">
@@ -376,13 +383,22 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}body>
 <p class="lead">Введите код, который вам выдал консультант, — и увидите, на каком этапе ваша работа и что нужно от вас.</p>
 <form class="sbox" id="sf" autocomplete="off"><div class="sinp"><input id="sc" placeholder="XXXX-XXXX" maxlength="12" aria-label="Код доступа" autocapitalize="characters" spellcheck="false"><button class="b g" id="sgo">Открыть</button></div>
 <div class="serr" id="se" hidden></div>
-<div class="shint">Потеряли код? Обратитесь к консультанту — вышлем новый.</div></form>
+<div class="shint">Потеряли код? Обратитесь к консультанту — вышлем новый.</div>
+<div class="pdn">Нажимая «Открыть», вы даёте <a href="#" id="pdl">согласие на обработку персональных данных</a>.</div></form>
 </section>
 <div class="sload" id="s-ld" hidden>Загружаю…</div>
 <section class="sc2" id="s-card" hidden></section>
 </div></main>
-<footer><div class="w"><span>© 2026 · Консультации студентов уголовного профиля</span><div class="soc"><a href="https://vk.ru/ug_consult" target="_blank" rel="noopener" title="Группа ВКонтакте" aria-label="Группа ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><text x="12" y="15.6" text-anchor="middle">VK</text></svg></a><a href="mailto:petrova.y104@yandex.ru" title="Написать на почту petrova.y104@yandex.ru" aria-label="Написать на почту"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></a></div><a href="app/" id="lgn" style="color:inherit">Вход</a></div></footer>
-<dialog id="lgd" class="nmod lgd"><div class="lgi">!</div><h3>Служебный вход</h3><p class="txt">Раздел предназначен для консультантов и используется для внутреннего учёта работы. Студентам регистрация и вход не требуются.</p><p class="txt">Чтобы записаться на консультацию, свяжитесь со мной любым удобным способом, указанным на сайте.</p><div class="lgb"><button class="b g" id="lgBack" type="button">Вернуться на сайт</button><a class="b" href="app/">Всё равно войти</a></div></dialog>
+<footer><div class="w"><span>© 2026 · Кабинет студента</span><span class="fl"><a href="#" id="pdl2">Согласие на обработку данных</a><a href="app/" id="lgn">Вход для консультантов</a></span></div></footer>
+<dialog id="lgd" class="nmod lgd"><div class="lgi">!</div><h3>Вход для консультантов</h3><p class="txt">Этот вход — для консультантов: в кабинете они ведут учёт работ и выдают студентам коды.</p><p class="txt">Студентам регистрация и вход не нужны — чтобы увидеть свою работу, достаточно кода.</p><div class="lgb"><button class="b g" id="lgBack" type="button">Назад</button><a class="b" href="app/">Войти</a></div></dialog>
+<dialog id="pdd" class="nmod pdd"><h3>Согласие на обработку персональных данных</h3>
+<p class="txt">Нажимая «Открыть», я свободно, своей волей и в своём интересе даю согласие консультанту, который выдал мне код доступа (далее — оператор), на обработку моих персональных данных в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
+<p class="txt"><b>Какие данные:</b> фамилия и имя; вид работы и этап её подготовки; сведения о том, что требуется от меня; сроки и сведения об оплате консультаций — если оператор их показывает.</p>
+<p class="txt"><b>Цель:</b> информирование меня о ходе консультационного сопровождения.</p>
+<p class="txt"><b>Действия с данными:</b> сбор, запись, систематизация, хранение, уточнение, использование, удаление и уничтожение, в том числе с использованием средств автоматизации. Данные не публикуются: страница открывается только по личному коду.</p>
+<p class="txt"><b>Срок:</b> до окончания сопровождения или до отзыва согласия.</p>
+<p class="txt"><b>Отзыв согласия:</b> достаточно сообщить об этом консультанту, который выдал код, — код будет удалён, и страница перестанет открываться.</p>
+<div class="lgb"><button class="b g" id="pdOk" type="button">Понятно</button></div></dialog>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -390,6 +406,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* вход: предупреждение */
 $('lgn').addEventListener('click',e=>{e.preventDefault();$('lgd').showModal()});
 $('lgBack').onclick=()=>$('lgd').close();
+for(const id of ['pdl','pdl2'])$(id).addEventListener('click',e=>{e.preventDefault();$('pdd').showModal()});$('pdOk').onclick=()=>$('pdd').close();$('pdd').addEventListener('click',e=>{if(e.target===$('pdd'))$('pdd').close()});
 $('lgd').addEventListener('click',e=>{if(e.target===$('lgd'))$('lgd').close()});
 
 /* появление при прокрутке */
