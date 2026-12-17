@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261217214158">
+<meta name="build" content="20261217215018">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -377,10 +377,19 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 .msgs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
 #cfdlg{width:min(760px,calc(100vw - 24px))}
 .cftabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+#cfdlg{width:min(940px,calc(100vw - 24px));height:min(760px,calc(100dvh - 24px));overflow:hidden}
+#cffrm{height:100%;display:flex;flex-direction:column;box-sizing:border-box}#cffrm>h2,#cffrm>.acts,#cfmig{flex:none}
+.cfgrid{flex:1;min-height:0;display:grid;grid-template-columns:190px minmax(0,1fr);gap:22px;align-items:stretch}
+#cfbody{overflow-y:auto;min-height:0;padding-right:6px;overscroll-behavior:contain}
+.cfgrid .cftabs{flex-direction:column;flex-wrap:nowrap;margin:0;padding-right:18px;border-right:1px solid var(--line2);overflow-y:auto}
+.cfgrid .cftabs .chip{justify-content:flex-start;text-align:left;width:100%;border-radius:12px;padding:10px 14px}
+@media(max-width:700px){.cfgrid{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:12px}.cfgrid .cftabs{flex-direction:row;overflow-x:auto;padding:0 0 8px;border-right:0;position:static;scrollbar-width:none}.cfgrid .cftabs .chip{width:auto;flex:none;white-space:nowrap}}
 .cfrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px;border-radius:12px;background:rgba(2,5,16,.45);margin-bottom:8px}
 .cfrow .cff{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
 .cfrow .cff>input:not([type=checkbox]):not([type=color]),.cfrow .cff>textarea{flex:1 1 200px;min-width:0}
 .cfrow input.cfp{flex:0 0 130px!important}
+.cfrow .cff.cfk{display:grid;grid-template-columns:minmax(0,1fr) 130px 150px;gap:8px}.cfk .cfchk{white-space:nowrap}
+@media(max-width:560px){.cfrow:has(.cfk){grid-template-columns:1fr}.cfrow .cff.cfk{grid-template-columns:minmax(0,1fr) auto}.cfk>input:first-child{grid-column:1/-1}.cfk input.cfp{width:120px}.cfrow:has(.cfk) .cfb{justify-content:flex-end}}
 .cfrow input[type=color]{width:44px;height:40px;padding:2px;border-radius:10px;flex:none}
 .cfrow .cfb{display:flex;gap:4px}
 .cfrow .cfb button{min-width:40px;min-height:40px;padding:0 10px}
@@ -409,9 +418,18 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 .sdet>summary{list-style:none;cursor:pointer;margin:0;user-select:none}.sdet>summary::-webkit-details-marker{display:none}
 .sdet>summary small{font-weight:400;color:var(--mut);font-size:13px;margin-left:4px}.sdet>summary .chev{margin-left:auto;font-size:22px;line-height:1;transition:transform .2s;opacity:.7}
 .sdet[open]>summary{margin-bottom:6px}.sdet[open]>summary .chev{transform:rotate(90deg)}.sdet:hover{border-color:var(--gold)}
+.sctop{margin-left:auto;align-self:flex-start;flex:none;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;font-size:14px;position:relative;white-space:nowrap}.sctop svg{width:18px;height:18px}
+.sctop.on{border-color:var(--gold);background:rgba(216,178,103,.12)}.sctop i{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#f0b35a}
+@media(max-width:560px){.sctop span{display:none}.sctop{padding:10px}}
+.scauto{font-size:11px;padding:1px 6px;border-radius:6px;background:rgba(216,178,103,.18);color:var(--gold);margin-left:6px}
+.sauto{display:flex!important;align-items:center;gap:5px;margin:0!important;font-size:12.5px!important;white-space:nowrap;cursor:pointer}.sauto input{width:auto!important;accent-color:#d8b267}
+.lnk{background:none!important;border:0!important;padding:0!important;color:var(--gold);text-decoration:underline;cursor:pointer;font:inherit;min-height:0!important;box-shadow:none!important}
 .scneed{margin:12px 0 4px;padding:12px 14px;border-radius:12px;background:rgba(127,127,127,.06)}.scneed .cfchk{display:flex;margin:8px 0 0}.scnone{margin:10px 0 0;font-style:italic}
 .stp{display:flex;gap:6px;align-items:center;margin-bottom:6px}.stp>span{flex:none;width:20px;text-align:center;opacity:.6}.stp input{flex:1}
 .cfhelp{font-size:13px;color:var(--mut);margin:0 0 10px}
+.cfrow .cff.cfm{flex-direction:column;align-items:stretch;flex-wrap:nowrap}.cfrow .cff.cfm>input{flex:none!important;max-width:340px}.cfrow .cff.cfm>textarea{flex:none!important;min-height:84px;height:auto}
+#cfbody>.cfhelp:first-child{position:relative;font-size:14px;line-height:1.5;color:var(--ink);padding:12px 14px 12px 46px;margin:0 0 14px;border:1px solid rgba(216,178,103,.45);border-left:4px solid #d8b267;border-radius:12px;background:rgba(216,178,103,.08)}
+#cfbody>.cfhelp:first-child:before{content:"i";position:absolute;left:13px;top:12px;width:22px;height:22px;border-radius:50%;background:#d8b267;color:#1a1405;font:700 14px/22px Georgia,serif;text-align:center}
 button.stb{all:unset;cursor:pointer;color:var(--c)!important;font-weight:700;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important}
 .mob button.debtb{font-weight:600}
 #stpop{position:fixed;z-index:50;display:flex;flex-direction:column;min-width:180px;padding:6px;border-radius:14px;background:linear-gradient(180deg,#13265a,#081232);border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.6)}
@@ -765,8 +783,8 @@ html.light .waves{display:none!important}
 <dialog id="cfdlg"><form id="cffrm" method="dialog">
   <h2>Настройки</h2>
   <div id="cfmig" class="warnbox" hidden></div>
-  <div class="cftabs" id="cftabs"></div>
-  <div id="cfbody"></div>
+  <div class="cfgrid"><div class="cftabs" id="cftabs"></div>
+  <div id="cfbody"></div></div>
   <div class="acts"><span></span><div><button type="button" id="cf-cancel">Отмена</button><button type="submit" class="pri" id="cf-save">Сохранить</button></div></div>
 </form></dialog>
 
@@ -915,6 +933,7 @@ const fmt=(s,y=true)=>{const d=pd(s);return d?d.toLocaleDateString('ru-RU',y?{da
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const uid=()=>crypto.randomUUID?crypto.randomUUID():'i'+Date.now().toString(36)+Math.random().toString(36).slice(2);
 const ICON={
+  cap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/></svg>',
   max:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.3 14.1L2.8 21l4.6-1A9.5 9.5 0 1 0 12 2.5Z"/><path d="M7.8 15.5V8.7l4.2 4.6 4.2-4.6v6.8"/></svg>',
   tg:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.5ZM8.3 13.5l9.6-6.1c.5-.3.9-.1.5.2l-8 7.3-.3 3.4-1.8-4.8Z"/></svg>',
   call:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>',
@@ -1006,7 +1025,7 @@ async function saveSettings(d){
 // ---------- данные ----------
 const sumPay=p=>p.reduce((s,x)=>s+(+x.sum||0),0);
 function clean(r){
-  const o={id:String(r.id),name:normName(r.name),sup:String(r.sup||'').trim(),upd:+r.upd||0,grp:r.grp||r.group||'',contact:r.contact||'',topic:r.topic||'',status:SN[r.status]?r.status:OLDST[r.status]||'work',deadline:r.deadline||null,price:+r.price||0,note:r.note||'',created:+r.created||Date.now(),folder_id:r.folder_id||null,kind:r.kind?String(r.kind):'',scode:r.scode||null,scode_pay:r.scode_pay!==false,sneed:Array.isArray(r.sneed)?r.sneed.map(String):[],st_since:r.st_since||null,
+  const o={id:String(r.id),name:normName(r.name),sup:String(r.sup||'').trim(),upd:+r.upd||0,grp:r.grp||r.group||'',contact:r.contact||'',topic:r.topic||'',status:SN[r.status]?r.status:OLDST[r.status]||'work',deadline:r.deadline||null,price:+r.price||0,note:r.note||'',created:+r.created||Date.now(),folder_id:r.folder_id||null,kind:r.kind?String(r.kind):'',scode:r.scode||null,scode_pay:r.scode_pay!==false,sneed:r.sneed&&typeof r.sneed==='object'&&!Array.isArray(r.sneed)?r.sneed:{},st_since:r.st_since||null,
     steps:Array.isArray(r.steps)?r.steps.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.pay?{pay:true}:{}),...(x.def?{def:true}:{}),...(x.sent?{sent:true}:{})})):[],
     payments:Array.isArray(r.payments)?r.payments.map(p=>({id:String(p.id||uid()),d:p.d||'',sum:+p.sum||0,note:p.note||''})):[],
     fixes:Array.isArray(r.fixes)?r.fixes.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.due?{due:x.due}:{})})):[]};
@@ -1387,7 +1406,7 @@ function renderView(){
   const fx=[...r.fixes].sort((a,b)=>a.done-b.done);
   const big=BIG(r.kind)||r.steps.some(x=>!x.pay),du=r.steps.find(x=>x.pay&&!x.done);
   const defd=r.steps.find(x=>x.def);const steps=[].sort((a,b)=>a.done-b.done||(a.d||'9999').localeCompare(b.d||'9999'));
-  $('vbody').innerHTML=`<div class="vhead"><span class="av big" aria-hidden="true">${esc(ini(r.name))}</span><div><h2>${esc(r.name)}</h2><div class="sm">${esc([kname(r.kind),r.sup?'рук. '+r.sup:'',fname(r.folder_id)].filter(Boolean).join(' · '))||'&nbsp;'}</div></div></div>
+  $('vbody').innerHTML=`<div class="vhead"><span class="av big" aria-hidden="true">${esc(ini(r.name))}</span><div><h2>${esc(r.name)}</h2><div class="sm">${esc([kname(r.kind),r.sup?'рук. '+r.sup:'',fname(r.folder_id)].filter(Boolean).join(' · '))||'&nbsp;'}</div></div><button type="button" class="sctop${SCOPEN?' on':''}" data-sc="tog" aria-expanded="${SCOPEN}" title="Кабинет студента: код, ссылка и что видит студент">${ICON.cap}<span>Кабинет студента</span>${hasSc&&r.scode?'':'<i></i>'}</button></div>
   ${ln?`<div class="qa" style="margin-top:14px">${ln}</div>`:''}${CFG.msgTpl.length?`<div class="msgs"><span class="sm">Сообщение:</span>${CFG.msgTpl.map((m,i)=>`<button type="button" class="chip" data-msg="${i}">⧉ ${esc(m.name)}</button>`).join('')}</div>`:''}
   <div class="vgrid">
     <div class="vbox"><div class="lb">Статус</div><select id="v-st" style="color:${st[2]}" aria-label="Статус">${ST.map(s=>`<option value="${s[0]}"${s[0]===r.status?' selected':''}>${s[1]}</option>`).join('')}</select></div>
@@ -1398,7 +1417,7 @@ function renderView(){
   </div>
   ${steps.length?`<div class="v3"><h3>Сроки <span>осталось ${steps.filter(x=>!x.done).length} из ${steps.length}</span></h3>
   <div class="list">${steps.length?steps.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-vs="${esc(x.id)}"${x.done?' checked':''} aria-label="Сделано"><span><span class="t">${esc(x.text)}</span><div class="d">${x.d?esc(fmt(x.d))+(x.done?'':' · '+dlab(x.d)):'без даты'}</div></span><span></span></div>`).join(''):''}</div></div>`:''}
-  ${scBlock(r)}
+  ${SCOPEN?scBlock(r):''}
   <h3>Оплаты <span>${r.price?`${esc(rub(r.paid))} из ${esc(rub(r.price))}`:esc(rub(r.paid))}</span></h3>
   <div class="payrow"><div>${r.price?`<div class="pbar"><i style="width:${pct}%"></i></div><div class="sm">${debt?`<span class="debt">долг ${esc(rub(debt))}</span>`:'<span class="paid">оплачено полностью</span>'}</div>`:''}</div><div class="pbtns">${DEP()&&!r.payments.some(x=>/бронь/i.test(x.note||''))&&(!r.price||debt>=DEP())?`<button type="button" id="v-bron" title="Внести бронь">+ Бронь ${esc(rub(DEP()))}</button>`:''}<button type="button" class="pri" id="v-pay">+ Оплата</button></div></div>
   ${pays.length||(du&&(debt||!r.price))?`<div class="list">${pays.map(x=>`<div class="li"><span class="pd">${x.d?esc(fmt(x.d)):'без даты'}</span><span><b>${esc(rub(x.sum))}</b>${x.note?` <span class="sm">· ${esc(x.note)}</span>`:''}</span><span></span></div>`).join('')}${du&&(debt||!r.price)?`<div class="li due"><span class="pd">до ${esc(fmt(du.d))}</span><span><b>Срок оплаты</b> <span class="sm">· ${dlab(du.d)}</span></span><span></span></div>`:''}</div>`:''}
@@ -1408,7 +1427,7 @@ function renderView(){
 }
 
 /* ---------- кабинет студента ---------- */
-const SOPEN=new Set();
+const SOPEN=new Set();let SCOPEN=false;
 const scLink=c=>new URL('../moya.html?c='+c,location.href).href;
 function scNow(r){const v=STUD.studView(STUD.studCfg(CFG.stud,CFG.statuses),CFG.statuses,{status:r.status,since:Date.parse(r.st_since)||Date.now(),kind:r.kind});
   return {big:v.see,sub:v.steps.length?'Этап: '+v.steps.join(', '):'текст из настроек «Для студентов»'}}
@@ -1423,9 +1442,9 @@ function scBlock(r){
   ${scNeed(r)}
   <label class="cfchk scpay"><input type="checkbox" data-sc="pay"${r.scode_pay?' checked':''}>Показывать студенту оплату и остаток</label></div>`;
 }
-function scNeed(r){const C=STUD.studCfg(CFG.stud,CFG.statuses),x=C.s[r.status]||{need:[]},on=(r.sneed||[]).filter(t=>x.need.includes(t));
-  return `<div class="scneed"><div class="sm"><b>Что нужно от студента</b> — отметьте, и он увидит это пунктами</div>${x.need.length?x.need.map(t=>`<label class="cfchk"><input type="checkbox" data-scn="${esc(t)}"${on.includes(t)?' checked':''}>${esc(t)}</label>`).join(''):`<p class="sm" style="margin:6px 0 0">Для этого статуса пунктов нет — добавить можно в «Настройки → Для студентов».</p>`}
-  ${on.length?'':`<p class="sm scnone">Ничего не отмечено — студент видит: «${esc(C.none)}»</p>`}</div>`}
+function scNeed(r){const C=STUD.studCfg(CFG.stud,CFG.statuses),x=C.s[r.status]||{need:[]},on=STUD.needOn(C.s,r.status,r.sneed),man=!!(r.sneed&&r.sneed.st===r.status);
+  return `<div class="scneed"><div class="sm"><b>Что нужно от студента</b> — отмеченное студент видит пунктами</div>${x.need.filter(n=>n.t).length?x.need.filter(n=>n.t).map(n=>`<label class="cfchk"><input type="checkbox" data-scn="${esc(n.t)}"${on.includes(n.t)?' checked':''}>${esc(n.t)}${n.auto?' <span class="scauto">авто</span>':''}</label>`).join(''):`<p class="sm" style="margin:6px 0 0">Для этого статуса пунктов нет — добавить можно в «Настройки → Для студентов».</p>`}
+  <p class="sm scnone">${man?`Изменено вручную · <button type="button" class="lnk" data-sc="nreset">вернуть как в настройках</button>`:'Отмечено автоматически по статусу — можно поменять галочками.'}${on.length?'':`<br>Ничего не отмечено — студент видит: «${esc(C.none)}»`}</p></div>`}
 async function scCopy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch{prompt('Скопируйте вручную:',t)}}
 const scKey=n=>String(n||'').trim().toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ');
 const scGroup=r=>rows.filter(x=>x.id===r.id||scKey(x.name)===scKey(r.name));
@@ -1435,14 +1454,16 @@ async function scMake(r){const c=STUD.newCode(),g=scGroup(r);
   return g.length}
 $('vbody').addEventListener('click',async e=>{const b=e.target.closest('[data-sc]');if(!b||b.dataset.sc==='pay')return;const r=vr();if(!r)return;
   const k=b.dataset.sc;
+  if(k==='tog'){SCOPEN=!SCOPEN;renderView();if(SCOPEN){const x=document.querySelector('#vdlg .scab');x&&x.scrollIntoView({block:'nearest',behavior:'smooth'})}return}
+  if(k==='nreset'){try{await put({...r,sneed:{}});renderView();toast('Как в настройках')}catch(x){oops(x)}return}
   if(k==='make'){const n=await scMake(r);if(n)toast(n>1?`Код создан — один на все работы студента (${n}). Скопируйте ссылку и отправьте студенту`:'Код создан. Нажмите «Скопировать ссылку» и отправьте студенту')}
   if(k==='link')scCopy(`Ваш кабинет: здесь видно, на каком этапе работа. ${scLink(r.scode)}`,'Ссылка скопирована — отправьте её студенту');
   if(k==='see'){const w=window.open(scLink(r.scode),'_blank','noopener');if(!w)location.href=scLink(r.scode)}
   if(k==='code')scCopy(STUD.fmtCode(r.scode),'Код скопирован');
   if(k==='new'){if(!confirm('Сделать новый код? Старая ссылка и старый код перестанут работать — студенту нужно будет отправить новую ссылку.'))return;const old=r.scode;try{const c=STUD.newCode();for(const x of rows.filter(x=>x.scode===old||x.id===r.id))await put({...x,scode:c});toast('Новый код создан, старый больше не работает')}catch(x){oops(x)}}
 });
-$('vbody').addEventListener('change',async e=>{const c=e.target.closest('[data-scn]');if(c){const r=vr();if(!r)return;const t=c.dataset.scn,cur=(r.sneed||[]).filter(x=>x!==t);
-  try{await put({...r,sneed:c.checked?[...cur,t]:cur});renderView();toast(c.checked?'Студент видит: '+t:'Пункт снят')}catch(x){oops(x);renderView()}return}
+$('vbody').addEventListener('change',async e=>{const c=e.target.closest('[data-scn]');if(c){const r=vr();if(!r)return;const t=c.dataset.scn,cur=STUD.needOn(STUD.studCfg(CFG.stud,CFG.statuses).s,r.status,r.sneed).filter(x=>x!==t);
+  try{await put({...r,sneed:{st:r.status,on:c.checked?[...cur,t]:cur}});renderView();toast(c.checked?'Студент видит: '+t:'Пункт снят')}catch(x){oops(x);renderView()}return}
   const b=e.target.closest('[data-sc=pay]');if(!b)return;const r=vr();if(!r)return;try{await put({...r,scode_pay:b.checked});toast(b.checked?'Студент видит оплату':'Оплата студенту скрыта')}catch(x){oops(x);renderView()}});
 let vFxOpen=false;
 const vr=()=>rows.find(x=>x.id===viewId);
@@ -1575,12 +1596,12 @@ const cfList=()=>cfTab==='kinds'?SD.kinds:cfTab==='statuses'?SD.statuses:cfTab==
 const cfBtns=(i,del=true)=>`<div class="cfb"><button type="button" data-cup="${i}" aria-label="Выше" title="Выше">↑</button><button type="button" data-cdn="${i}" aria-label="Ниже" title="Ниже">↓</button>${del?`<button type="button" data-cdel="${i}" aria-label="Удалить" title="Удалить">×</button>`:'<span style="width:40px"></span>'}</div>`;
 function renderCf(){
   $('cftabs').innerHTML=CFT.map(([k,t])=>`<button type="button" class="chip" data-cft="${k}" aria-pressed="${cfTab===k}">${t}</button>`).join('');
-  const used=k=>rows.filter(r=>r.kind===k).length,useds=k=>rows.filter(r=>r.status===k).length;let h='';
-  if(cfTab==='kinds')h=`<p class="cfhelp">Срок сдачи любой работы попадает в «Срочные» за число дней из вкладки «Прочее» (по умолчанию за 3 дня). Цена подставится сама при выборе типа (её можно изменить).</p><p class="cfhelp cfnote">☑ <b>Длинная работа</b> — после «✓ Отправлено» в «Срочных» студент остаётся в работе со статусом «Ждём ответ».<br>☐ Без галочки — студент сразу уходит в архив (если нет долга и открытых правок).</p>`+SD.kinds.map((k,i)=>`<div class="cfrow"><div class="cff"><input data-i="${i}" data-f="name" value="${esc(k.name)}" placeholder="Название" aria-label="Название типа"><input class="cfp" type="number" min="0" inputmode="numeric" data-i="${i}" data-f="price" value="${+k.price||''}" placeholder="Цена, ₽" aria-label="Цена по умолчанию"><label class="cfchk" title="После «✓ Отправлено» остаётся в работе («Ждём ответ»), а не уходит в архив"><input type="checkbox" data-i="${i}" data-f="big"${k.big?' checked':''}>Длинная работа</label>${used(k.id)?`<span class="sm">студентов: ${used(k.id)}</span>`:''}</div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить тип работы</button>`;
-  if(cfTab==='statuses')h=`<p class="cfhelp">«В работе» и «Сдано» удалить нельзя: «Сдано» переносит студента в архив. Цвет — кружок слева.</p>`+SD.statuses.map((s,i)=>`<div class="cfrow"><div class="cff"><input type="color" data-i="${i}" data-f="color" value="${esc(s.color)}" aria-label="Цвет"><input data-i="${i}" data-f="name" value="${esc(s.name)}" placeholder="Название" aria-label="Название статуса">${useds(s.id)?`<span class="sm">студентов: ${useds(s.id)}</span>`:''}</div>${cfBtns(i,s.id!=='work'&&s.id!=='done')}</div>`).join('')+`<button type="button" data-cadd>+ Добавить статус</button>`;
+  let h='';
+  if(cfTab==='kinds')h=`<div class="cfhelp cfnote">Цена подставится сама при выборе типа — её можно изменить у студента. Срок сдачи любой работы попадает в «Срочные» заранее (сколько дней — во вкладке «Прочее»).<br>☑ <b>Длинная работа</b> — после «✓ Отправлено» студент остаётся в работе со статусом «Ждём ответ».<br>☐ Без галочки — студент сразу уходит в архив (если нет долга и открытых правок).</div>`+SD.kinds.map((k,i)=>`<div class="cfrow"><div class="cff cfk"><input data-i="${i}" data-f="name" value="${esc(k.name)}" placeholder="Название" aria-label="Название типа"><input class="cfp" type="number" min="0" inputmode="numeric" data-i="${i}" data-f="price" value="${+k.price||''}" placeholder="Цена, ₽" aria-label="Цена по умолчанию"><label class="cfchk" title="После «✓ Отправлено» остаётся в работе («Ждём ответ»), а не уходит в архив"><input type="checkbox" data-i="${i}" data-f="big"${k.big?' checked':''}>Длинная работа</label></div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить тип работы</button>`;
+  if(cfTab==='statuses')h=`<p class="cfhelp">«В работе» и «Сдано» удалить нельзя: «Сдано» переносит студента в архив. Цвет — кружок слева.</p>`+SD.statuses.map((s,i)=>`<div class="cfrow"><div class="cff"><input type="color" data-i="${i}" data-f="color" value="${esc(s.color)}" aria-label="Цвет"><input data-i="${i}" data-f="name" value="${esc(s.name)}" placeholder="Название" aria-label="Название статуса"></div>${cfBtns(i,s.id!=='work'&&s.id!=='done')}</div>`).join('')+`<button type="button" data-cadd>+ Добавить статус</button>`;
   if(cfTab==='fixes')h=`<p class="cfhelp">Частые правки. В окне студента и в форме они появятся кнопками — правка добавляется в одно нажатие.</p>`+SD.fixTpl.map((t,i)=>`<div class="cfrow"><div class="cff"><input data-i="${i}" value="${esc(t)}" placeholder="Текст правки" aria-label="Текст правки"></div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить шаблон</button>`;
-  if(cfTab==='msgs')h=`<p class="cfhelp">В окне студента нажмите на шаблон — сообщение скопируется с подставленными данными. Можно использовать: {имя} (второе слово ФИО), {ФИО}, {долг}, {сумма}, {оплачено}, {дата оплаты}, {срок}, {тип}. Часть в [квадратных скобках] пропадёт, если для неё нет данных — например, [ до {дата оплаты}] без назначенного срока оплаты.</p>`+SD.msgTpl.map((m,i)=>`<div class="cfrow"><div class="cff" style="flex-direction:column;align-items:stretch"><input data-i="${i}" data-f="name" value="${esc(m.name)}" placeholder="Название кнопки" aria-label="Название"><textarea data-i="${i}" data-f="text" rows="3" placeholder="Текст сообщения" aria-label="Текст">${esc(m.text)}</textarea></div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить шаблон сообщения</button>`;
-  if(cfTab==='folders')h=`<p class="cfhelp">Изменения в папках сохраняются сразу. Если удалить папку, студенты из неё перейдут в «Без папки».</p>`+(folders.length?folders.map((f,i)=>`<div class="cfrow"><div class="cff"><input data-fren="${esc(f.id)}" value="${esc(f.name)}" aria-label="Название папки"><span class="sm">студентов: ${rows.filter(r=>r.folder_id===f.id).length}</span></div><div class="cfb"><button type="button" data-fup="${i}" aria-label="Выше">↑</button><button type="button" data-fdn="${i}" aria-label="Ниже">↓</button><button type="button" data-fdel="${esc(f.id)}" aria-label="Удалить">×</button></div></div>`).join(''):'<div class="li none">Папок пока нет</div>')+($('mig').hidden?`<button type="button" data-fnew>+ Новая папка</button>`:'');
+  if(cfTab==='msgs')h=`<p class="cfhelp">В окне студента нажмите на шаблон — сообщение скопируется с подставленными данными. Можно использовать: {имя} (второе слово ФИО), {ФИО}, {долг}, {сумма}, {оплачено}, {дата оплаты}, {срок}, {тип}. Часть в [квадратных скобках] пропадёт, если для неё нет данных — например, [ до {дата оплаты}] без назначенного срока оплаты.</p>`+SD.msgTpl.map((m,i)=>`<div class="cfrow"><div class="cff cfm"><input data-i="${i}" data-f="name" value="${esc(m.name)}" placeholder="Название кнопки" aria-label="Название"><textarea data-i="${i}" data-f="text" rows="3" placeholder="Текст сообщения" aria-label="Текст">${esc(m.text)}</textarea></div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить шаблон сообщения</button>`;
+  if(cfTab==='folders')h=`<p class="cfhelp">Изменения в папках сохраняются сразу. Если удалить папку, студенты из неё перейдут в «Без папки».</p>`+(folders.length?folders.map((f,i)=>`<div class="cfrow"><div class="cff"><input data-fren="${esc(f.id)}" value="${esc(f.name)}" aria-label="Название папки"></div><div class="cfb"><button type="button" data-fup="${i}" aria-label="Выше">↑</button><button type="button" data-fdn="${i}" aria-label="Ниже">↓</button><button type="button" data-fdel="${esc(f.id)}" aria-label="Удалить">×</button></div></div>`).join(''):'<div class="li none">Папок пока нет</div>')+($('mig').hidden?`<button type="button" data-fnew>+ Новая папка</button>`:'');
   if(cfTab==='stud'){SD.stud=STUD.studCfg(SD.stud,SD.statuses);const S=SD.stud.s;
     if(!('contact' in SD.stud)||SD.stud.contact===''&&ISOWN&&!(CFG.stud&&'contact' in CFG.stud))SD.stud.contact=ISOWN?'https://vk.ru/write423265216':'';
     h=`<div class="sst"><div class="hd">Связь со студентом</div>
@@ -1595,7 +1616,7 @@ function renderCf(){
       <label>Название этапа работы</label><input data-ss="${esc(st.id)}|lb" value="${esc(x.lb)}" maxlength="24" placeholder="пусто — этап не показывается">
       <label>Студент видит</label><input data-ss="${esc(st.id)}|see" value="${esc(x.see)}" maxlength="80">
       <label>Из чего состоит этап — студент видит списком</label>${L(st.id,'steps','Например: Поиск источников')}
-      <label>Что нужно от студента — вы отмечаете в карточке студента</label>${L(st.id,'need','Например: Прислать методичку')}</details>`}).join('')+
+      <label>Что нужно от студента — «авто»: отмечается само, когда у студента этот статус</label>${x.need.map((n,i)=>`<div class="stp"><span>•</span><input data-sst="${esc(st.id)}|need|${i}" value="${esc(n.t)}" maxlength="80" placeholder="Например: Прислать замечания руководителя" aria-label="Пункт ${i+1}"><label class="sauto" title="Отмечать автоматически при этом статусе"><input type="checkbox" data-sauto="${esc(st.id)}|${i}"${n.auto?' checked':''}>авто</label><button type="button" class="ghost" data-ssdel="${esc(st.id)}|need|${i}" aria-label="Убрать пункт">×</button></div>`).join('')}<button type="button" class="sm" data-ssadd="${esc(st.id)}|need">+ Пункт</button></details>`}).join('')+
       `<div class="sst snone"><div class="hd">Если ничего не отмечено</div><label>Студент видит в «Что нужно от вас»</label><input data-sx="none" value="${esc(SD.stud.none)}" maxlength="120" placeholder="${esc(STUD.NONE)}"></div>`}
   if(cfTab==='other')h=`<div class="cfo">
     <label>Сколько дней считать срочным<select data-o="urgentDays">${[3,5,7,10,14].map(n=>`<option value="${n}"${+SD.urgentDays===n?' selected':''}>${n} дней</option>`).join('')}</select></label>
@@ -1645,8 +1666,8 @@ $('n-del').addEventListener('click',async()=>{if(!nEdit||!confirm('Удалит�
 $('cf-cancel').addEventListener('click',()=>$('cfdlg').close());
 $('cfdlg').addEventListener('click',async e=>{
   if(e.target.id==='cpsql4'){try{await navigator.clipboard.writeText(V4SQL);toast('Скопировано')}catch{}return}
-  const t=e.target.closest('[data-cft]');if(t){cfTab=t.dataset.cft;renderCf();return}
-  const sa=e.target.closest('[data-ssadd]');if(sa){const [id,f]=sa.dataset.ssadd.split('|');SD.stud.s[id][f].push('');SOPEN.add(id);renderCf();const ins=$('cfbody').querySelectorAll(`[data-sst^="${CSS.escape(sa.dataset.ssadd)}|"]`);ins[ins.length-1]&&ins[ins.length-1].focus();return}
+  const t=e.target.closest('[data-cft]');if(t){cfTab=t.dataset.cft;renderCf();$('cfbody').scrollTop=0;return}
+  const sa=e.target.closest('[data-ssadd]');if(sa){const [id,f]=sa.dataset.ssadd.split('|');SD.stud.s[id][f].push(f==='need'?{t:'',auto:true}:'');SOPEN.add(id);renderCf();const ins=$('cfbody').querySelectorAll(`[data-sst^="${CSS.escape(sa.dataset.ssadd)}|"]`);ins[ins.length-1]&&ins[ins.length-1].focus();return}
   const sdl=e.target.closest('[data-ssdel]');if(sdl){const [id,f,i]=sdl.dataset.ssdel.split('|');SD.stud.s[id][f].splice(+i,1);renderCf();return}
   const L=cfList();
   if(e.target.closest('[data-cadd]')&&L){const nid=p=>p+Date.now().toString(36);
@@ -1670,7 +1691,8 @@ $('cfbody').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.datas
 $('cfdlg').addEventListener('input',e=>{const el=e.target,L=cfList();
   if(el.dataset.sx){const f=el.dataset.sx;SD.stud[f]=f==='dates'?el.checked:el.value;if(f==='dates'){const h=$('sx-d');if(h)h.textContent=el.checked?'Включено — студент видит сроки. Если вы не успеваете, он это заметит.':'Выключено — студент видит только этапы, без чисел. Опоздание не видно.'}if(f==='contact'){const l=STUD.contactLink(el.value),h=$('sx-c');if(h)h.textContent=l?`У студента будет кнопка «${l.label}»`:(el.value.trim()?'Не похоже на ссылку или номер — проверьте':'Пусто — кнопки связи у студента не будет')}return}
   if(el.dataset.ss){const [id,f]=el.dataset.ss.split('|');SD.stud.s[id][f]=el.value;return}
-  if(el.dataset.sst){const [id,f,i]=el.dataset.sst.split('|');SD.stud.s[id][f][+i]=el.value;return}
+  if(el.dataset.sauto){const [id,i]=el.dataset.sauto.split('|');SD.stud.s[id].need[+i].auto=el.checked;return}
+  if(el.dataset.sst){const [id,f,i]=el.dataset.sst.split('|');if(f==='need')SD.stud.s[id].need[+i].t=el.value;else SD.stud.s[id][f][+i]=el.value;return}
   if(el.dataset.o){SD[el.dataset.o]=+el.value;return}
   if(el.dataset.os){SD[el.dataset.os]=el.value;return}
   if(el.dataset.b){SD[el.dataset.b]=el.checked;return}
@@ -1683,7 +1705,7 @@ $('cffrm').addEventListener('submit',async e=>{e.preventDefault();
   SD.statuses=SD.statuses.filter(s=>s.name.trim()||s.id==='work'||s.id==='done').map(s=>({...s,name:s.name.trim()||(s.id==='work'?'В работе':'Сдано')}));
   const di=SD.statuses.findIndex(s=>s.id==='done');if(di>-1&&di!==SD.statuses.length-1)SD.statuses.push(SD.statuses.splice(di,1)[0]);
   if(SD.stud){SD.stud.who=String(SD.stud.who||'').trim();SD.stud.contact=String(SD.stud.contact||'').trim()}
-  if(SD.stud&&SD.stud.s)for(const k in SD.stud.s){const x=SD.stud.s[k];x.steps=x.steps.map(t=>String(t).trim()).filter(Boolean);x.need=[...new Set(x.need.map(t=>String(t).trim()).filter(Boolean))];x.lb=x.lb.trim();x.see=x.see.trim();delete x.todo;if(!SD.statuses.some(s=>s.id===k))delete SD.stud.s[k]}
+  if(SD.stud&&SD.stud.s)for(const k in SD.stud.s){const x=SD.stud.s[k];x.steps=x.steps.map(t=>String(t).trim()).filter(Boolean);{const seen=new Set();x.need=x.need.map(n=>({t:String(n.t||'').trim(),auto:!!n.auto})).filter(n=>n.t&&!seen.has(n.t)&&seen.add(n.t))}x.lb=x.lb.trim();x.see=x.see.trim();delete x.todo;if(!SD.statuses.some(s=>s.id===k))delete SD.stud.s[k]}
   SD.fixTpl=SD.fixTpl.map(t=>t.trim()).filter(Boolean);SD.title=(SD.title||'').trim()||'Учёт студентов';SD.sub=(SD.sub||'').trim();SD.msgTpl=SD.msgTpl.filter(m=>m.name.trim()&&m.text.trim());
   $('cf-save').disabled=true;
   try{await saveSettings(SD);rows=rows.map(clean);render();$('cfdlg').close();toast(hasSet?'Настройки сохранены':'Настройки сохранены в этом браузере')}catch(x){oops(x)}
@@ -1814,9 +1836,10 @@ function tourSteps(){const ro=RO,L=[
  return L}
 function scSteps(L,opt){const ro=RO;
  if(!ro&&TDEMO!==undefined){
+  L.push({v:'card',s:'#vdlg .sctop',t:'Кнопка «Кабинет студента»',d:'Всё для студента спрятано сюда, чтобы не мешало в карточке. Оранжевая точка — кода у студента ещё нет. Нажмите, чтобы открыть.'});
   L.push({v:'card',s:'#vdlg .scab',t:'Кабинет студента',d:'Студент может сам смотреть на сайте, на каком этапе его работа, — по коду. Код создаётся здесь, один раз. Создам код тренировочному студенту.',go:'Создать код',fn:()=>hasSc?tDemoPut(()=>({scode:STUD.newCode()})):null});
   L.push({v:'card',s:'#vdlg .scab .scsee',t:'Что видит студент',d:'Здесь видно, какой этап сейчас показан студенту. Вы просто меняете статус как обычно — у студента всё обновится само.'});
-  L.push({v:'card',s:'#vdlg .scab .scneed',t:'Что нужно от студента',d:'Отметьте галочкой, что сейчас нужно от студента, — он увидит это пунктами. Ничего не отмечено — увидит «На данном этапе ничего не требуется». Пункты для каждого статуса задаются в настройках.'});
+  L.push({v:'card',s:'#vdlg .scab .scneed',t:'Что нужно от студента',d:'Пункты с пометкой «авто» отмечаются сами, когда вы ставите студенту этот статус. Галочки можно поменять вручную. Ничего не отмечено — студент увидит «На данном этапе ничего не требуется». Пункты и «авто» настраиваются в настройках.'});
   L.push({v:'card',s:'#vdlg .scab .scbtn',t:'Ссылка и код',d:'«Скопировать ссылку» — отправьте её студенту один раз (в VK, Telegram). «Как видит студент» — открыть его страницу. «Новый код» — если ссылка ушла не тому: старая перестанет работать. Если у студента несколько работ — код один на все, у студента они будут вкладками.'});
   L.push({v:'card',s:'#vdlg .scab .scpay',t:'Оплата у студента',d:'Галочка — показывать ли этому студенту, сколько оплачено и сколько осталось. Можно выключить для отдельных студентов.'+(opt&&opt.last?'':''),...(opt&&opt.go?{go:opt.go,fn:opt.fn}:{})});
  }
@@ -1824,7 +1847,7 @@ function scSteps(L,opt){const ro=RO;
 function scCfSteps(L){
  L.push({v:'cf',tab:'stud',s:()=>document.querySelector('#cfbody .sst'),t:'Для студентов: связь',d:'Вкладка «Для студентов» — всё, что видит студент. «Как вас подписать» и «Ссылка для связи» — кнопка «Написать» у студента (VK, Telegram, WhatsApp или телефон). У каждого коллеги — своя ссылка.'});
  L.push({v:'cf',tab:'stud',s:'#cfbody .sdt',t:'Даты у студента',d:'Главный переключатель. Выключен — студент видит только этапы, без чисел, и не заметит, если что-то задерживается. Включён — видит сроки, «до сдачи N дней» и даты платежей.'});
- L.push({v:'cf',tab:'stud',s:()=>document.querySelectorAll('#cfbody .sst')[2],t:'Тексты по статусам',d:'Для каждого вашего статуса — свой пункт. Сам статус студенту не показывается. Каждый статус свёрнут — нажмите, чтобы развернуть: название этапа, из чего он состоит и что может понадобиться от студента.'});
+ L.push({v:'cf',tab:'stud',s:()=>document.querySelectorAll('#cfbody .sst')[2],t:'Тексты по статусам',d:'Для каждого вашего статуса — свой пункт. Сам статус студенту не показывается. Каждый статус свёрнут — нажмите, чтобы развернуть: название этапа, из чего он состоит и что может понадобиться от студента. Пункты с галочкой «авто» отмечаются у студента сами, когда у него этот статус.'});
  L.push({v:'cf',tab:'stud',s:'#cfbody .snone',t:'Если ничего не нужно',d:'Эту фразу студент видит, когда в его карточке ничего не отмечено. Можно написать по-своему.'});
  return L}
 function newSteps(){const L=[{t:'Что нового: кабинет студента',d:'Теперь студент может сам открыть на сайте страницу «Моя работа», ввести код и увидеть, на каком этапе его работа, что от него нужно и сколько оплачено. Меньше вопросов «ну как там?». Покажу всё по шагам.'}];
@@ -1838,6 +1861,7 @@ async function tDemoPut(f){const r=rows.find(x=>x.id===TDEMO);if(!r)return;try{a
 function tState(st){const v=st.v||'';
  if(v==='menu')mOpen(true);else if(!$('mpan').hidden)mOpen(false);
  if(v==='form'){if(!$('dlg').open){fromView=null;open(null)}}else if($('dlg').open)$('dlg').close();
+ if(v==='card'){const w=typeof st.s==='string'&&st.s.includes('.scab');if(w!==SCOPEN){SCOPEN=w;if($('vdlg').open)renderView()}}
  if(v==='card'&&TDEMO&&rows.some(x=>x.id===TDEMO)){if(!$('vdlg').open||viewId!==TDEMO)openView(TDEMO)}else if($('vdlg').open)$('vdlg').close();
  if(v==='cf'){if(!$('cfdlg').open)openCf();if(cfTab!==st.tab){cfTab=st.tab;renderCf()}}else if($('cfdlg').open)$('cfdlg').close();
  if(v==='urg'){if(page!=='urgent'){page='urgent';render()}}else if(page==='urgent'){page='list';mode='cur';filter='all';render()}}

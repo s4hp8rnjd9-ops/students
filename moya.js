@@ -39,7 +39,7 @@ function contactBtn(cfg){const l=S.contactLink(cfg.contact);
   const who=cfg.who?`<div class="who">Ваш консультант: <b>${esc(cfg.who)}</b></div>`:'';
   return who+(l?`<a class="b" href="${esc(l.href)}"${l.ext?' target="_blank" rel="noopener"':''}>${IC.msg}${esc(l.label)}</a>`:'')}
 function work(w,cfg,statuses){
-  const v=S.studView(cfg,statuses,{status:w.status,need:w.need,kind:w.kind});
+  const v=S.studView(cfg,statuses,{status:w.status,sneed:w.need,kind:w.kind});
   const dt=cfg.dates,name=w.kind_name||'Работа';
   const pay=w.pay?(()=>{const pr=+w.pay.price||0,pdd=+w.pay.paid||0,left=Math.max(0,pr-pdd),pc=pr?Math.min(100,Math.round(pdd/pr*100)):0;return{pr,pdd,left,pc}})():null;
   const todoCard=t=>`<div class="cd"><div class="lbl">${t}</div><div class="todo2${v.need.length?' has':''}"><span class="ic">${v.need.length?'!':IC.ok}</span><div>${v.need.length?`<ul class="need">${v.need.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:`<p>${esc(cfg.none)}</p>`}${contactBtn(cfg)}</div></div></div>`;
