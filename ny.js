@@ -18,7 +18,7 @@ const CSS=`
 #ny-layer{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:30;overflow:hidden}
 #ny-layer img{position:absolute;display:block;height:auto;max-width:none;user-select:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
 .ny-tl{left:-10px;top:-8px;width:var(--nys)}.ny-tr{right:-10px;top:-8px;width:var(--nys)}
-.ny-bl{left:-8px;bottom:calc(100vw * 260 / 3840 * .45);width:calc(var(--nys) * 1.15)}.ny-br{right:-8px;bottom:calc(100vw * 260 / 3840 * .45);width:calc(var(--nys) * 1.15)}
+.ny-bl{left:-8px;bottom:calc(100vw * 260 / 3840 * .1);width:calc(var(--nys) * 1.15)}.ny-br{right:-8px;bottom:calc(100vw * 260 / 3840 * .1);width:calc(var(--nys) * 1.15)}
 #ny-layer .ny-drift{position:absolute;left:0;right:0;bottom:0;aspect-ratio:3840/260;background:url(${IMG('drift')}) 0 100%/100% 100% no-repeat}) 0 30 fill / 0 30px round}
 #ny-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:29}
 .ny-gar{position:absolute;left:0;top:0;width:100%;height:90px}
