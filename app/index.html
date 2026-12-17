@@ -389,6 +389,13 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 .scsee b{display:block;font-size:16px}.scbtn{display:flex;flex-wrap:wrap;gap:8px}.scpay{margin-top:14px}
 .sst{border:1px solid var(--line2);border-radius:14px;padding:12px;margin-bottom:10px}.sst .hd{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:6px}.sst .hd i{width:10px;height:10px;border-radius:50%;flex:none}
 .sst label{display:block;font-size:13px;color:var(--mut);margin:6px 0 2px}.sst input,.sst textarea{width:100%}
+.sdt{border-color:var(--line);background:rgba(216,178,103,.06)}
+.swr{display:flex!important;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;margin:4px 0 0!important;color:var(--ink)!important;font-size:inherit!important}
+.swt b{display:block;font-size:16px}.swt small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.sst input.sw{appearance:none;-webkit-appearance:none;flex:none;width:56px!important;height:32px;border-radius:999px;background:rgba(127,127,127,.35);border:1px solid var(--line2);position:relative;cursor:pointer;transition:background .2s;margin:0;padding:0}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .2s}
+.sst input.sw:checked{background:linear-gradient(180deg,#f2d898,#d2a957)!important;border-color:transparent}.sst input.sw{background:rgba(127,127,127,.35)!important;height:32px!important;min-height:0!important}.sw:checked:after{transform:translateX(24px)}
+.sw:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 .stp{display:flex;gap:6px;align-items:center;margin-bottom:6px}.stp>span{flex:none;width:20px;text-align:center;opacity:.6}.stp input{flex:1}
 .sdur{display:flex;flex-wrap:wrap;gap:8px 16px}.sdur label{display:flex;gap:6px;align-items:center;font-size:14px}.sdur input{width:72px}
 .cfhelp{font-size:13px;color:var(--mut);margin:0 0 10px}
@@ -1554,12 +1561,14 @@ function renderCf(){
   if(cfTab==='folders')h=`<p class="cfhelp">Изменения в папках сохраняются сразу. Если удалить папку, студенты из неё перейдут в «Без папки».</p>`+(folders.length?folders.map((f,i)=>`<div class="cfrow"><div class="cff"><input data-fren="${esc(f.id)}" value="${esc(f.name)}" aria-label="Название папки"><span class="sm">студентов: ${rows.filter(r=>r.folder_id===f.id).length}</span></div><div class="cfb"><button type="button" data-fup="${i}" aria-label="Выше">↑</button><button type="button" data-fdn="${i}" aria-label="Ниже">↓</button><button type="button" data-fdel="${esc(f.id)}" aria-label="Удалить">×</button></div></div>`).join(''):'<div class="li none">Папок пока нет</div>')+($('mig').hidden?`<button type="button" data-fnew>+ Новая папка</button>`:'');
   if(cfTab==='stud'){SD.stud=STUD.studCfg(SD.stud,SD.statuses);const S=SD.stud.s;
     if(!('contact' in SD.stud)||SD.stud.contact===''&&ISOWN&&!(CFG.stud&&'contact' in CFG.stud))SD.stud.contact=ISOWN?'https://vk.ru/write423265216':'';
-    h=`<div class="sst"><div class="hd">Связь и даты</div>
+    h=`<div class="sst"><div class="hd">Связь со студентом</div>
       <label>Как вас подписать для студента</label><input data-sx="who" value="${esc(SD.stud.who)}" maxlength="40" placeholder="Например: Юлия Петрова — можно оставить пустым">
       <label>Ссылка для связи — кнопка «Написать» у студента</label><input data-sx="contact" value="${esc(SD.stud.contact)}" maxlength="200" placeholder="vk.ru/…, t.me/…, wa.me/… или номер телефона">
       <p class="cfhelp" style="margin:4px 0 8px" id="sx-c">${(()=>{const l=STUD.contactLink(SD.stud.contact);return l?'У студента будет кнопка «'+esc(l.label)+'»':'Пусто — кнопки связи у студента не будет'})()}</p>
-      <label class="cfchk"><input type="checkbox" data-sx="dates"${SD.stud.dates?' checked':''}>Показывать студенту даты (сроки шагов, «до сдачи N дней», даты платежей)</label>
-      <p class="cfhelp" style="margin:6px 0 0">Без галочки студент видит только порядок шагов — без чисел. Шаги всё равно сменяются сами.</p></div>
+</div>
+    <div class="sst sdt"><div class="hd">Даты у студента</div>
+      <label class="swr"><span class="swt"><b>Показывать студенту даты</b><small>Сроки шагов, «до сдачи N дней», даты платежей, блок «Ближайшее»</small></span><input type="checkbox" class="sw" data-sx="dates"${SD.stud.dates?' checked':''}></label>
+      <p class="cfhelp" id="sx-d" style="margin:10px 0 0">${SD.stud.dates?'Включено — студент видит сроки. Если вы не успеваете, он это заметит.':'Выключено — студент видит только порядок шагов, без чисел. Шаги всё равно сменяются сами, опоздание не видно.'}</p></div>
     <p class="cfhelp">Что видит студент на странице «Моя работа» (по коду). Для каждого вашего статуса — свой текст, сам статус студенту не показывается. «На шкале» — короткое название этапа; пусто — этап на шкале не показывается.</p>`+SD.statuses.map(st=>{const x=S[st.id];return `<div class="sst"><div class="hd"><i style="background:${esc(st.color)}"></i>${esc(st.name||'Без названия')}</div>
       <label>На шкале</label><input data-ss="${esc(st.id)}|lb" value="${esc(x.lb)}" maxlength="24" placeholder="не показывать на шкале">
       <label>Студент видит</label><input data-ss="${esc(st.id)}|see" value="${esc(x.see)}" maxlength="80">
@@ -1637,7 +1646,7 @@ $('cfdlg').addEventListener('change',async e=>{if(e.target.id!=='cf-photo')retur
   try{const img=await createImageBitmap(f),z=Math.min(img.width,img.height),N=320,c=document.createElement('canvas');c.width=c.height=N;c.getContext('2d').drawImage(img,(img.width-z)/2,(img.height-z)/2,z,z,0,0,N,N);SD.photo=c.toDataURL('image/jpeg',.85);renderCf();toast('Фото выбрано — нажмите «Сохранить»')}catch(x){toast('Не удалось открыть картинку — нужен JPG или PNG')}});
 $('cfdlg').addEventListener('click',e=>{if(e.target.id==='cf-photo-rm'){SD.photo='';renderCf()}});
 $('cfdlg').addEventListener('input',e=>{const el=e.target,L=cfList();
-  if(el.dataset.sx){const f=el.dataset.sx;SD.stud[f]=f==='dates'?el.checked:el.value;if(f==='contact'){const l=STUD.contactLink(el.value),h=$('sx-c');if(h)h.textContent=l?`У студента будет кнопка «${l.label}»`:(el.value.trim()?'Не похоже на ссылку или номер — проверьте':'Пусто — кнопки связи у студента не будет')}return}
+  if(el.dataset.sx){const f=el.dataset.sx;SD.stud[f]=f==='dates'?el.checked:el.value;if(f==='dates'){const h=$('sx-d');if(h)h.textContent=el.checked?'Включено — студент видит сроки. Если вы не успеваете, он это заметит.':'Выключено — студент видит только порядок шагов, без чисел. Шаги всё равно сменяются сами, опоздание не видно.'}if(f==='contact'){const l=STUD.contactLink(el.value),h=$('sx-c');if(h)h.textContent=l?`У студента будет кнопка «${l.label}»`:(el.value.trim()?'Не похоже на ссылку или номер — проверьте':'Пусто — кнопки связи у студента не будет')}return}
   if(el.dataset.ss){const [id,f]=el.dataset.ss.split('|');SD.stud.s[id][f]=el.value;return}
   if(el.dataset.sst){const [id,i]=el.dataset.sst.split('|');SD.stud.s[id].steps[+i]=el.value;return}
   if(el.dataset.sdur){SD.stud.dur[el.dataset.sdur]=Math.max(1,Math.min(365,+el.value||30));return}
