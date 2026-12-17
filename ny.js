@@ -2,7 +2,7 @@
    Картинки — в папке ny/. Включается: на всём сайте — владельцем (таблица site_flags, k='ny');
    в своём кабинете — тумблером «Новогодняя тема». */
 (function(){
-const H=document.documentElement,me=document.currentScript,CAB=me&&me.hasAttribute('data-cab'),CAPS=(me&&me.dataset.caps)||'';const FRONT=(me&&me.dataset.front)||'';
+const H=document.documentElement,me=document.currentScript,CAB=me&&me.hasAttribute('data-cab'),CAPS=(me&&me.dataset.caps)||'';const FRONT=(me&&me.dataset.front)||'';const SNOWIN=(me&&me.dataset.snowin)||'';
 const BASE=new URL('ny/',me&&me.src?me.src:location.href).href,IMG=n=>BASE+n+'.webp';
 const C=window.STUDENTS_CONFIG||{};const light=()=>H.classList.contains('light');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -59,7 +59,7 @@ function garland(){const g=document.createElement('div');g.className='ny-gar';co
   if(!RM){let m=0;g._t=setInterval(()=>{m^=1;g.classList.toggle('chase',!!m)},24000)}return g}
 
 /* снежинки разного размера + золотые искорки */
-function snow(){const c=document.createElement('canvas');c.id='ny-snow';document.body.appendChild(c);const x=c.getContext('2d');const d=Math.min(2,devicePixelRatio||1);let W,Hh,F=[],raf=0;
+function snow(){const c=document.createElement('canvas');c.id='ny-snow';(SNOWIN&&document.querySelector(SNOWIN)||document.body).appendChild(c);const x=c.getContext('2d');const d=Math.min(2,devicePixelRatio||1);let W,Hh,F=[],raf=0;
   const im={};for(const n of ['f1','f2','star']){const i=new Image();i.src=IMG(n);im[n]=i}
   const spr={};function drawn(R,col){const k=R+col;if(spr[k])return spr[k];const s=document.createElement('canvas'),z=Math.ceil(R*2+4);s.width=s.height=z;const q=s.getContext('2d');q.translate(z/2,z/2);q.strokeStyle=col;q.lineCap='round';q.lineWidth=Math.max(.9,R*.13);
     q.beginPath();for(let i=0;i<6;i++){q.moveTo(0,0);q.lineTo(0,-R);q.moveTo(0,-R*.55);q.lineTo(R*.28,-R*.8);q.moveTo(0,-R*.55);q.lineTo(-R*.28,-R*.8);q.rotate(Math.PI/3)}q.stroke();return spr[k]=s}
