@@ -49,25 +49,23 @@ function work(w,cfg,statuses){
     return `<div class="hero2 one"><div class="done-h"><div class="big">${IC.ok}</div><h2>${esc(name)} — работа завершена</h2><p>${dt&&w.since?'Завершена '+esc(S.dmy(Date.parse(w.since))):''}${dt&&w.since&&pay?' · ':''}${pay?(pay.left?'осталось оплатить '+esc(rub(pay.left)):'оплачено полностью'):''}</p></div>${tl?`<div class="tl n${v.road.length}">${tl}</div>`:''}</div>
     <div class="g2${pay?'':' one'}">${todoCard('Что дальше')}${payCard()}</div>`;
   }
-  const hasSt=v.steps.length>0;
-  const big=hasSt?v.cur_t:v.see;
+  const big=v.see;
   const stage=v.cur>=0?v.road[v.cur].lb:'';
-  const sub=[stage,hasSt?`шаг ${v.step+1} из ${v.steps.length}`:'',hasSt&&dt?'до '+S.dmy(v.steps[v.step].end):''].filter(Boolean).join(' · ');
-  const shim=hasSt&&dt?`<div class="shim"><i style="width:${Math.max(6,Math.round(v.stepFrac*100))}%"></i></div><div class="shl"><span>Шаг идёт ${v.stepDay}-й день</span><span>${v.stepOver?'скоро следующий шаг':'ещё ~'+v.stepLeft+' '+plural(v.stepLeft,'день','дня','дней')}</span></div>`:'';
-  const items=hasSt?v.steps.map((s,i)=>({t:s.t,c:i<v.step?'d':i===v.step?'on':'',sub:i<v.step?'готово':i===v.step?(dt?'до '+S.dmy(s.end):'сейчас'):(dt?'до '+S.dmy(s.end):i===v.step+1?'дальше':'')}))
-    :v.road.filter(x=>x.id!=='done').map((x,i)=>({t:x.lb,c:i<v.cur?'d':i===v.cur?'on':'',sub:i<v.cur?'готово':i===v.cur?'сейчас':''}));
+  const sub=stage&&stage!==big?stage:'';
+  const items=v.road.filter(x=>x.id!=='done').map((x,i)=>({t:x.lb,c:i<v.cur?'d':i===v.cur?'on':'',sub:i<v.cur?'готово':i===v.cur?'сейчас':''}));
   const tl=items.length>1?`<div class="tl n${items.length}">${items.map(x=>`<div class="${x.c}"><b>${esc(x.t)}</b>${esc(x.sub)}</div>`).join('')}</div>`:'';
+  const inc=v.steps.length?`<div class="inc"><div class="lbl">Что входит в этот этап</div><ul>${v.steps.map(t=>`<li><i></i>${esc(t)}</li>`).join('')}</ul></div>`:'';
   const rd=v.road.filter(x=>x.id!=='done');
   const stats=[];
   const dl=pd(w.deadline);
   if(dt&&dl){const n=Math.round((dl-today())/DAY);stats.push(`<div class="st"><small>До сдачи работы</small><b>${n>0?`<em>${n}</em> ${plural(n,'день','дня','дней')}`:n===0?'<em>сегодня</em>':'<em>скоро</em>'}</b><span>срок — ${esc(S.dmy(dl))}</span></div>`)}
-  if(rd.length>1&&v.stage>=0)stats.push(`<div class="st"><small>Путь работы</small><b>этап <em>${v.stage+1}</em> из ${rd.length}</b><div class="road2">${rd.map((x,i)=>`<div class="${i<v.stage?'d':i===v.stage?'on':''}"><i></i>${esc(x.lb)}</div>`).join('')}</div></div>`);
+  // путь работы уже показан шкалой в верхнем блоке
   if(pay)stats.push(`<div class="st"><small>Оплачено</small><b><em>${esc(rub(pay.pdd))}</em></b><span>${pay.left?'из '+esc(rub(pay.pr))+(dt&&w.pay.next?' · платёж до '+esc(S.dmy(pd(w.pay.next))):''):'оплачено полностью'}</span><div class="mini"><i style="width:${pay.pc}%"></i></div></div>`);
   const near=[];
-  if(dt){if(hasSt)near.push([v.steps[v.step].end,`${v.cur_t} — готово`]);if(pay&&pay.left&&w.pay.next)near.push([pd(w.pay.next),`Платёж ${rub(pay.left)}`]);if(dl)near.push([dl,'Сдача работы'])}
+  if(dt){if(pay&&pay.left&&w.pay.next)near.push([pd(w.pay.next),`Платёж ${rub(pay.left)}`]);if(dl)near.push([dl,'Сдача работы'])}
   const nr=near.filter(x=>x[0]&&x[0]>=today()).sort((a,b)=>a[0]-b[0]).slice(0,3);
   const nearCard=nr.length?`<div class="cd"><div class="lbl">Ближайшее</div>${nr.map((x,i)=>`<div class="row2${i?'':' f'}"><span>${esc(S.dmy(x[0]))}</span><b>${esc(x[1])}</b></div>`).join('')}</div>`:'';
-  return `<div class="hero2${v.pct==null?' one':''}">${v.pct!=null?ring(v.pct):''}<div class="now2"><div class="lbl">Сейчас</div><h2>${esc(big)}</h2>${sub?`<p>${esc(sub)}</p>`:''}${shim}${tl}</div></div>
+  return `<div class="hero2${v.pct==null?' one':''}">${v.pct!=null?ring(v.pct):''}<div class="now2"><div class="lbl">Сейчас</div><h2>${esc(big)}</h2>${sub?`<p>${esc(sub)}</p>`:''}${inc}${tl}</div></div>
   ${stats.length?`<div class="stats n${stats.length}">${stats.join('')}</div>`:''}
   <div class="g2${nearCard?'':' one'}">${todoCard('Что нужно от вас')}${nearCard}</div>`;
 }

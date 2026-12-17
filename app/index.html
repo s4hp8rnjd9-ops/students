@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261217212119">
+<meta name="build" content="20261217212840">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -407,7 +407,6 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 .sst input.sw:checked{background:linear-gradient(180deg,#f2d898,#d2a957)!important;border-color:transparent}.sst input.sw{background:rgba(127,127,127,.35)!important;height:32px!important;min-height:0!important}.sw:checked:after{transform:translateX(24px)}
 .sw:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 .stp{display:flex;gap:6px;align-items:center;margin-bottom:6px}.stp>span{flex:none;width:20px;text-align:center;opacity:.6}.stp input{flex:1}
-.sdur{display:flex;flex-wrap:wrap;gap:8px 16px}.sdur label{display:flex;gap:6px;align-items:center;font-size:14px}.sdur input{width:72px}
 .cfhelp{font-size:13px;color:var(--mut);margin:0 0 10px}
 button.stb{all:unset;cursor:pointer;color:var(--c)!important;font-weight:700;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important}
 .mob button.debtb{font-weight:600}
@@ -1407,7 +1406,7 @@ function renderView(){
 /* ---------- кабинет студента ---------- */
 const scLink=c=>new URL('../moya.html?c='+c,location.href).href;
 function scNow(r){const v=STUD.studView(STUD.studCfg(CFG.stud,CFG.statuses),CFG.statuses,{status:r.status,since:Date.parse(r.st_since)||Date.now(),kind:r.kind});
-  return {big:v.steps.length?v.cur_t:v.see,sub:v.steps.length?`шаг ${v.step+1} из ${v.steps.length} · до ${STUD.dmy(v.steps[v.step].end)} · дальше сменится сам`:'текст из настроек «Для студентов»'}}
+  return {big:v.see,sub:v.steps.length?'Этап: '+v.steps.join(', '):'текст из настроек «Для студентов»'}}
 function scBlock(r){
   if(!hasSc)return `<div class="scab"><h3>Кабинет студента</h3><p class="sm" style="margin:0">Чтобы студенты видели свой этап на сайте, нужен один шаг в базе: в Supabase откройте «SQL Editor», вставьте текст из файла <b>update5.sql</b> (он в репозитории на GitHub) и нажмите «Run». Потом обновите страницу.</p></div>`;
   if(!r.scode)return `<div class="scab"><h3>Кабинет студента</h3><p class="sm" style="margin:0 0 12px">Студент сможет сам смотреть на сайте, на каком этапе работа и сколько осталось оплатить — по коду. Вы отправляете ему ссылку один раз.</p><button type="button" class="pri" data-sc="make">Создать код для студента</button></div>`;
@@ -1579,15 +1578,14 @@ function renderCf(){
       <p class="cfhelp" style="margin:4px 0 8px" id="sx-c">${(()=>{const l=STUD.contactLink(SD.stud.contact);return l?'У студента будет кнопка «'+esc(l.label)+'»':'Пусто — кнопки связи у студента не будет'})()}</p>
 </div>
     <div class="sst sdt"><div class="hd">Даты у студента</div>
-      <label class="swr"><span class="swt"><b>Показывать студенту даты</b><small>Сроки шагов, «до сдачи N дней», даты платежей, блок «Ближайшее»</small></span><input type="checkbox" class="sw" data-sx="dates"${SD.stud.dates?' checked':''}></label>
-      <p class="cfhelp" id="sx-d" style="margin:10px 0 0">${SD.stud.dates?'Включено — студент видит сроки. Если вы не успеваете, он это заметит.':'Выключено — студент видит только порядок шагов, без чисел. Шаги всё равно сменяются сами, опоздание не видно.'}</p></div>
+      <label class="swr"><span class="swt"><b>Показывать студенту даты</b><small>«До сдачи N дней», даты платежей, блок «Ближайшее»</small></span><input type="checkbox" class="sw" data-sx="dates"${SD.stud.dates?' checked':''}></label>
+      <p class="cfhelp" id="sx-d" style="margin:10px 0 0">${SD.stud.dates?'Включено — студент видит сроки. Если вы не успеваете, он это заметит.':'Выключено — студент видит только этапы, без чисел. Опоздание не видно.'}</p></div>
     <p class="cfhelp">Что видит студент на странице «Моя работа» (по коду). Для каждого вашего статуса — свой текст, сам статус студенту не показывается. «На шкале» — короткое название этапа; пусто — этап на шкале не показывается.</p>`+SD.statuses.map(st=>{const x=S[st.id];return `<div class="sst"><div class="hd"><i style="background:${esc(st.color)}"></i>${esc(st.name||'Без названия')}</div>
       <label>На шкале</label><input data-ss="${esc(st.id)}|lb" value="${esc(x.lb)}" maxlength="24" placeholder="не показывать на шкале">
       <label>Студент видит</label><input data-ss="${esc(st.id)}|see" value="${esc(x.see)}" maxlength="80">
       <label>Что нужно от студента</label><textarea data-ss="${esc(st.id)}|todo" rows="2" maxlength="300">${esc(x.todo)}</textarea>
-      ${x.steps.length?`<label>Шаги — сменяются сами, по порядку</label>${x.steps.map((t,i)=>`<div class="stp"><span>${i+1}</span><input data-sst="${esc(st.id)}|${i}" value="${esc(t)}" maxlength="60" aria-label="Шаг ${i+1}"><button type="button" class="ghost" data-ssdel="${esc(st.id)}|${i}" aria-label="Убрать шаг">×</button></div>`).join('')}`:''}
-      <button type="button" class="sm" data-ssadd="${esc(st.id)}">+ ${x.steps.length?'Шаг':'Шаги, которые сменяются сами'}</button></div>`}).join('')+
-      `<div class="sst"><div class="hd">Сколько длятся шаги</div><p class="cfhelp" style="margin:0 0 8px">Срок делится между шагами поровну. Отсчёт — со дня, когда вы поставили статус. Если срок прошёл, студент остаётся на последнем шаге.</p><div class="sdur">${SD.kinds.map(k=>`<label>${esc(k.name||'Без названия')} <input type="number" min="1" max="365" inputmode="numeric" data-sdur="${esc(k.id)}" value="${+SD.stud.dur[k.id]||30}"> дн.</label>`).join('')}</div></div>`}
+      ${x.steps.length?`<label>Из чего состоит этап — студент видит списком</label>${x.steps.map((t,i)=>`<div class="stp"><span>•</span><input data-sst="${esc(st.id)}|${i}" value="${esc(t)}" maxlength="60" aria-label="Пункт ${i+1}"><button type="button" class="ghost" data-ssdel="${esc(st.id)}|${i}" aria-label="Убрать пункт">×</button></div>`).join('')}`:''}
+      <button type="button" class="sm" data-ssadd="${esc(st.id)}">+ ${x.steps.length?'Пункт':'Из чего состоит этап'}</button></div>`}).join('')}
   if(cfTab==='other')h=`<div class="cfo">
     <label>Сколько дней считать срочным<select data-o="urgentDays">${[3,5,7,10,14].map(n=>`<option value="${n}"${+SD.urgentDays===n?' selected':''}>${n} дней</option>`).join('')}</select></label>
     <label>Быстрый срок сдачи (кнопка у поля «Срок сдачи работы»)<input type="date" data-os="quickDue" value="${esc(SD.quickDue||'')}"></label>
@@ -1658,10 +1656,9 @@ $('cfdlg').addEventListener('change',async e=>{if(e.target.id!=='cf-photo')retur
   try{const img=await createImageBitmap(f),z=Math.min(img.width,img.height),N=320,c=document.createElement('canvas');c.width=c.height=N;c.getContext('2d').drawImage(img,(img.width-z)/2,(img.height-z)/2,z,z,0,0,N,N);SD.photo=c.toDataURL('image/jpeg',.85);renderCf();toast('Фото выбрано — нажмите «Сохранить»')}catch(x){toast('Не удалось открыть картинку — нужен JPG или PNG')}});
 $('cfdlg').addEventListener('click',e=>{if(e.target.id==='cf-photo-rm'){SD.photo='';renderCf()}});
 $('cfdlg').addEventListener('input',e=>{const el=e.target,L=cfList();
-  if(el.dataset.sx){const f=el.dataset.sx;SD.stud[f]=f==='dates'?el.checked:el.value;if(f==='dates'){const h=$('sx-d');if(h)h.textContent=el.checked?'Включено — студент видит сроки. Если вы не успеваете, он это заметит.':'Выключено — студент видит только порядок шагов, без чисел. Шаги всё равно сменяются сами, опоздание не видно.'}if(f==='contact'){const l=STUD.contactLink(el.value),h=$('sx-c');if(h)h.textContent=l?`У студента будет кнопка «${l.label}»`:(el.value.trim()?'Не похоже на ссылку или номер — проверьте':'Пусто — кнопки связи у студента не будет')}return}
+  if(el.dataset.sx){const f=el.dataset.sx;SD.stud[f]=f==='dates'?el.checked:el.value;if(f==='dates'){const h=$('sx-d');if(h)h.textContent=el.checked?'Включено — студент видит сроки. Если вы не успеваете, он это заметит.':'Выключено — студент видит только этапы, без чисел. Опоздание не видно.'}if(f==='contact'){const l=STUD.contactLink(el.value),h=$('sx-c');if(h)h.textContent=l?`У студента будет кнопка «${l.label}»`:(el.value.trim()?'Не похоже на ссылку или номер — проверьте':'Пусто — кнопки связи у студента не будет')}return}
   if(el.dataset.ss){const [id,f]=el.dataset.ss.split('|');SD.stud.s[id][f]=el.value;return}
   if(el.dataset.sst){const [id,i]=el.dataset.sst.split('|');SD.stud.s[id].steps[+i]=el.value;return}
-  if(el.dataset.sdur){SD.stud.dur[el.dataset.sdur]=Math.max(1,Math.min(365,+el.value||30));return}
   if(el.dataset.o){SD[el.dataset.o]=+el.value;return}
   if(el.dataset.os){SD[el.dataset.os]=el.value;return}
   if(el.dataset.b){SD[el.dataset.b]=el.checked;return}
@@ -1806,16 +1803,15 @@ function tourSteps(){const ro=RO,L=[
 function scSteps(L,opt){const ro=RO;
  if(!ro&&TDEMO!==undefined){
   L.push({v:'card',s:'#vdlg .scab',t:'Кабинет студента',d:'Студент может сам смотреть на сайте, на каком этапе его работа, — по коду. Код создаётся здесь, один раз. Создам код тренировочному студенту.',go:'Создать код',fn:()=>hasSc?tDemoPut(()=>({scode:STUD.newCode()})):null});
-  L.push({v:'card',s:'#vdlg .scab .scsee',t:'Что видит студент',d:'Здесь видно, какой этап сейчас показан студенту. Вы просто меняете статус как обычно — у студента всё обновится само, шаги внутри этапа сменяются по дням.'});
+  L.push({v:'card',s:'#vdlg .scab .scsee',t:'Что видит студент',d:'Здесь видно, какой этап сейчас показан студенту. Вы просто меняете статус как обычно — у студента всё обновится само.'});
   L.push({v:'card',s:'#vdlg .scab .scbtn',t:'Ссылка и код',d:'«Скопировать ссылку» — отправьте её студенту один раз (в VK, Telegram). «Как видит студент» — открыть его страницу. «Новый код» — если ссылка ушла не тому: старая перестанет работать. Если у студента несколько работ — код один на все, у студента они будут вкладками.'});
   L.push({v:'card',s:'#vdlg .scab .scpay',t:'Оплата у студента',d:'Галочка — показывать ли этому студенту, сколько оплачено и сколько осталось. Можно выключить для отдельных студентов.'+(opt&&opt.last?'':''),...(opt&&opt.go?{go:opt.go,fn:opt.fn}:{})});
  }
  return L}
 function scCfSteps(L){
  L.push({v:'cf',tab:'stud',s:()=>document.querySelector('#cfbody .sst'),t:'Для студентов: связь',d:'Вкладка «Для студентов» — всё, что видит студент. «Как вас подписать» и «Ссылка для связи» — кнопка «Написать» у студента (VK, Telegram, WhatsApp или телефон). У каждого коллеги — своя ссылка.'});
- L.push({v:'cf',tab:'stud',s:'#cfbody .sdt',t:'Даты у студента',d:'Главный переключатель. Выключен — студент видит только порядок шагов, без чисел, и не заметит, если что-то задерживается. Включён — видит сроки, «до сдачи N дней» и даты платежей.'});
- L.push({v:'cf',tab:'stud',s:()=>document.querySelectorAll('#cfbody .sst')[2],t:'Тексты по статусам',d:'Для каждого вашего статуса: название на шкале, что видит студент и что от него нужно. Сам статус студенту не показывается. «+ Шаг» — шаги внутри этапа, они сменяются сами по порядку.'});
- L.push({v:'cf',tab:'stud',s:()=>{const a=document.querySelectorAll('#cfbody .sst');return a[a.length-1]},t:'Сколько длятся шаги',d:'Срок этапа для каждого типа работы — он делится между шагами поровну. Если срок прошёл, студент просто остаётся на последнем шаге.'});
+ L.push({v:'cf',tab:'stud',s:'#cfbody .sdt',t:'Даты у студента',d:'Главный переключатель. Выключен — студент видит только этапы, без чисел, и не заметит, если что-то задерживается. Включён — видит сроки, «до сдачи N дней» и даты платежей.'});
+ L.push({v:'cf',tab:'stud',s:()=>document.querySelectorAll('#cfbody .sst')[2],t:'Тексты по статусам',d:'Для каждого вашего статуса: название на шкале, что видит студент и что от него нужно. Сам статус студенту не показывается. «+ Пункт» — из чего состоит этап: студент увидит это списком.'});
  return L}
 function newSteps(){const L=[{t:'Что нового: кабинет студента',d:'Теперь студент может сам открыть на сайте страницу «Моя работа», ввести код и увидеть, на каком этапе его работа, что от него нужно и сколько оплачено. Меньше вопросов «ну как там?». Покажу всё по шагам.'}];
  if(!RO){L.push({t:'Тренировочный студент',d:'Чтобы ничего не трогать у настоящих студентов, создам тренировочного и открою его карточку. В конце он удалится сам.',go:'Создать и открыть',fn:async()=>{await tDemo()}});
