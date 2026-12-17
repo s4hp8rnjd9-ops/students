@@ -58,3 +58,14 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke all on function public.student_card(text) from public;
 grant execute on function public.student_card(text) to anon, authenticated;
+
+-- Новогодний стиль на всём сайте: переключатель в кнопке владельца (корона).
+-- Читать может любой посетитель (это просто «вкл/выкл»), менять — только владелец.
+create table if not exists public.site_flags (k text primary key, v jsonb, updated_at timestamptz not null default now());
+alter table public.site_flags enable row level security;
+grant select on public.site_flags to anon, authenticated;
+grant insert, update, delete on public.site_flags to authenticated;
+drop policy if exists site_flags_read on public.site_flags;
+create policy site_flags_read on public.site_flags for select using (true);
+drop policy if exists site_flags_owner on public.site_flags;
+create policy site_flags_owner on public.site_flags for all to authenticated using (public.is_owner()) with check (public.is_owner());
