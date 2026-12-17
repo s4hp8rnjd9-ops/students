@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261217221107">
+<meta name="build" content="20261217221544">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -445,6 +445,8 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 .scneed{margin:12px 0 4px;padding:12px 14px;border-radius:12px;background:rgba(127,127,127,.06)}.scneed .cfchk{display:flex;margin:8px 0 0}.scnone{margin:10px 0 0;font-style:italic}
 .stp{display:flex;gap:6px;align-items:center;margin-bottom:6px}.stp>span{flex:none;width:20px;text-align:center;opacity:.6}.stp input{flex:1}
 .cfhelp{font-size:13px;color:var(--mut);margin:0 0 10px}
+.cfo.cfl{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start;gap:18px 22px}.cfo.cfl>.cfph{grid-row:span 2;padding:14px;border:1px solid var(--line2);border-radius:14px}
+@media(max-width:700px){.cfo.cfl{grid-template-columns:1fr!important}.cfo.cfl>.cfph{grid-row:auto}}
 .cfrow .cff.cfm{flex-direction:column;align-items:stretch;flex-wrap:nowrap}.cfrow .cff.cfm>input{flex:none!important;max-width:340px}.cfrow .cff.cfm>textarea{flex:none!important;min-height:84px;height:auto}
 #cfbody>.cfh+.cfhelp{position:relative;font-size:14px;line-height:1.5;color:var(--ink);padding:12px 14px 12px 46px;margin:0 0 14px;border:1px solid rgba(216,178,103,.45);border-left:4px solid #d8b267;border-radius:12px;background:rgba(216,178,103,.08)}
 #cfbody>.cfh+.cfhelp:before{content:"i";position:absolute;left:13px;top:12px;width:22px;height:22px;border-radius:50%;background:#d8b267;color:#1a1405;font:700 14px/22px Georgia,serif;text-align:center}
@@ -1610,7 +1612,7 @@ $('ff-cancel').addEventListener('click',()=>$('fdlg').close());
 // ---------- окно настроек ----------
 let SD=null,cfTab='kinds';
 let CFANIM=false;
-const CFT=[['kinds','Типы работ'],['statuses','Статусы'],['fixes','Шаблоны правок'],['msgs','Сообщения'],['folders','Папки'],['stud','Для студентов'],['other','Прочее']];
+const CFT=[['kinds','Типы работ'],['statuses','Статусы'],['fixes','Шаблоны правок'],['msgs','Сообщения'],['folders','Папки'],['stud','Для студентов'],['look','Оформление'],['other','Прочее']];
 const cfList=()=>cfTab==='kinds'?SD.kinds:cfTab==='statuses'?SD.statuses:cfTab==='fixes'?SD.fixTpl:cfTab==='msgs'?SD.msgTpl:null;
 const cfBtns=(i,del=true)=>`<div class="cfb"><button type="button" data-cup="${i}" aria-label="Выше" title="Выше">↑</button><button type="button" data-cdn="${i}" aria-label="Ниже" title="Ниже">↓</button>${del?`<button type="button" data-cdel="${i}" aria-label="Удалить" title="Удалить">×</button>`:'<span style="width:40px"></span>'}</div>`;
 function renderCf(){
@@ -1641,15 +1643,16 @@ function renderCf(){
     <label>Сколько дней считать срочным<select data-o="urgentDays">${[3,5,7,10,14].map(n=>`<option value="${n}"${+SD.urgentDays===n?' selected':''}>${n} дней</option>`).join('')}</select></label>
     <label>Быстрый срок сдачи (кнопка у поля «Срок сдачи работы»)<input type="date" data-os="quickDue" value="${esc(SD.quickDue||'')}"></label>
     <label>Сумма брони (кнопка «+ Бронь»), ₽<input type="number" min="0" step="500" inputmode="numeric" data-o="deposit" value="${+SD.deposit||0}" placeholder="0 — кнопку не показывать"></label>
-    <label>Заголовок сайта<input data-os="title" value="${esc(SD.title||'')}" placeholder="Учёт студентов" maxlength="40"></label>
-    <div class="cfph"><div style="font-size:13px;font-weight:600;margin-bottom:8px">Фото вместо эмблемы</div><div class="cfphr"><img class="cfphi" src="${esc(SD.photo||'emblem.jpg')}" alt=""><div><label class="b sm cfphb">Загрузить фото<input type="file" accept="image/*" id="cf-photo" hidden></label>${SD.photo?'<button type="button" class="sm ghost" id="cf-photo-rm">Вернуть эмблему</button>':''}<p class="sm" style="margin:6px 0 0">Фото обрежется в круг. Лучше квадратное, лицо по центру.</p></div></div></div>
-    <label>Подпись под заголовком<input data-os="sub" value="${esc(SD.sub||'')}" placeholder="Например: Консультации по дипломам" maxlength="80"></label>
-    <label>Тема оформления<select data-os="theme"><option value="dark"${SD.theme!=='light'?' selected':''}>Тёмная</option><option value="light"${SD.theme==='light'?' selected':''}>Светлая</option></select></label>
     <label>Порядок студентов в списке<select data-os="sort">${SORTS.map(([k,t])=>`<option value="${k}"${(SD.sort||'new')===k?' selected':''}>${t}</option>`).join('')}</select></label>
     <div><div style="font-size:13px;font-weight:600;margin-bottom:8px">ФИО</div><label class="cfchk"><input type="checkbox" data-b="fioAuto"${SD.fioAuto?' checked':''}>Фамилию ставить первой автоматически («Анна Иванова» → «Иванова Анна»)</label></div>
     <label>Срок сдачи работы попадает в срочные за<select data-o="bigDays">${[1,2,3,5,7,10,14].map(n=>`<option value="${n}"${+(SD.bigDays||3)===n?' selected':''}>${n} ${n===1?'день':n<5?'дня':'дней'}</option>`).join('')}</select></label>
     <label>Метка «нет движения» через<select data-o="staleDays">${[[7,'7 дней'],[14,'14 дней'],[21,'21 день'],[30,'30 дней'],[0,'не показывать']].map(([n,t])=>`<option value="${n}"${+SD.staleDays===n?' selected':''}>${t}</option>`).join('')}</select></label>
-    <label>Напоминать о резервной копии<select data-o="backupDays">${[[7,'раз в неделю'],[14,'раз в 2 недели'],[30,'раз в месяц'],[0,'никогда']].map(([n,t])=>`<option value="${n}"${+SD.backupDays===n?' selected':''}>${t}</option>`).join('')}</select></label>
+    <label>Напоминать о резервной копии<select data-o="backupDays">${[[7,'раз в неделю'],[14,'раз в 2 недели'],[30,'раз в месяц'],[0,'никогда']].map(([n,t])=>`<option value="${n}"${+SD.backupDays===n?' selected':''}>${t}</option>`).join('')}</select></label></div>`;
+  if(cfTab==='look')h=`<div class="cfo cfl">
+    <label>Заголовок сайта<input data-os="title" value="${esc(SD.title||'')}" placeholder="Учёт студентов" maxlength="40"></label>
+    <div class="cfph"><div style="font-size:13px;font-weight:600;margin-bottom:8px">Фото вместо эмблемы</div><div class="cfphr"><img class="cfphi" src="${esc(SD.photo||'emblem.jpg')}" alt=""><div><label class="b sm cfphb">Загрузить фото<input type="file" accept="image/*" id="cf-photo" hidden></label>${SD.photo?'<button type="button" class="sm ghost" id="cf-photo-rm">Вернуть эмблему</button>':''}<p class="sm" style="margin:6px 0 0">Фото обрежется в круг. Лучше квадратное, лицо по центру.</p></div></div></div>
+    <label>Подпись под заголовком<input data-os="sub" value="${esc(SD.sub||'')}" placeholder="Например: Консультации по дипломам" maxlength="80"></label>
+    <label>Тема оформления<select data-os="theme"><option value="dark"${SD.theme!=='light'?' selected':''}>Тёмная</option><option value="light"${SD.theme==='light'?' selected':''}>Светлая</option></select></label>
     <div><div style="font-size:13px;font-weight:600;margin-bottom:8px">Живой фон и искры</div><label class="cfchk"><input type="checkbox" data-a="pc"${SD.anim.pc?' checked':''}>на компьютере</label><label class="cfchk" style="margin-top:8px"><input type="checkbox" data-a="phone"${SD.anim.phone?' checked':''}>на телефоне (экономит батарею, если выключить)</label></div></div>`;
   {const tt=(CFT.find(x=>x[0]===cfTab)||[])[1]||'';h=`<h3 class="cfh">${esc(tt)}</h3>`+h}
   $('cfbody').innerHTML=h;if(CFANIM){CFANIM=false;const b=$('cfbody');b.classList.remove('cfanim');void b.offsetWidth;b.classList.add('cfanim')}
@@ -1847,9 +1850,10 @@ function tourSteps(){const ro=RO,L=[
  else L.push({s:'#accb',t:'Режим просмотра',d:'Сейчас доступ не открыт, поэтому добавлять студентов нельзя. Как только владелец кабинета откроет доступ, появится кнопка «Добавить студента».'});
  L.push({s:'#mbtn',t:'Меню',d:'Здесь настройки, «Данные» (выгрузка в Excel, резервная копия и загрузка из копии) и внизу — смена пароля и выход. Откроем настройки.',go:'Открыть настройки'});
  L.push({v:'cf',tab:'kinds',s:'#cftabs',t:'Настройки',d:'«Типы работ» — диплом, курсовая и цены по умолчанию. «Статусы» — свои названия и цвета. «Шаблоны правок» и «Сообщения» — готовые тексты. «Папки» — переименовать или удалить.'});
- L.push({v:'cf',tab:'other',s:()=>{const x=document.querySelector('#cfbody [data-os="title"]');return x&&x.closest('label')},t:'Свой заголовок',d:'Вместо «Учёт студентов» напишите своё — например, своё имя. Справа — «Подпись под заголовком»: строчка под ним.'});
- L.push({v:'cf',tab:'other',s:'#cfbody .cfph',t:'Своё фото',d:'Загрузите фото — оно встанет вместо эмблемы. Обрежется в круг, лучше квадратное. «Вернуть эмблему» — отменить.'});
- L.push({v:'cf',tab:'other',s:()=>{const x=document.querySelector('#cfbody [data-os="theme"]');return x&&x.closest('label')},t:'Тема и остальное',d:'Тёмная или светлая тема, сумма брони, за сколько дней показывать сроки в «Срочных». Не забудьте нажать «Сохранить».'});
+ L.push({v:'cf',tab:'look',s:()=>{const x=document.querySelector('#cfbody [data-os="title"]');return x&&x.closest('label')},t:'Свой заголовок',d:'Вместо «Учёт студентов» напишите своё — например, своё имя. Справа — «Подпись под заголовком»: строчка под ним.'});
+ L.push({v:'cf',tab:'look',s:'#cfbody .cfph',t:'Своё фото',d:'Загрузите фото — оно встанет вместо эмблемы. Обрежется в круг, лучше квадратное. «Вернуть эмблему» — отменить.'});
+ L.push({v:'cf',tab:'look',s:()=>{const x=document.querySelector('#cfbody [data-os="theme"]');return x&&x.closest('label')},t:'Оформление',d:'Вкладка «Оформление» — всё про внешний вид: заголовок, фото, тёмная или светлая тема, живой фон.'});
+ L.push({v:'cf',tab:'other',s:()=>{const x=document.querySelector('#cfbody [data-o="deposit"]');return x&&x.closest('label')},t:'Прочее',d:'Сумма брони, за сколько дней показывать сроки в «Срочных», порядок студентов и напоминание о копии. Не забудьте нажать «Сохранить».'});
  scCfSteps(L);
  if(ISOWN)L.push({s:'#obtn',t:'Для владельца',d:'Корона — только в вашем кабинете: «Новости на сайте» и «Коллеги и доступ». Коллеги этой кнопки не видят.'});
  L.push({s:'#site',t:'Главная сайта',d:'Эта кнопка открывает сайт в новой вкладке.'});L.push({s:'#help',t:'Обучение',d:'Кнопка с вопросом — обучение в любой момент: по всему кабинету или только «Что нового».'});
