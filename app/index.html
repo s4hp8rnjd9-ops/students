@@ -1047,7 +1047,7 @@ async function load1(){
 const strip=r=>{const o={...r};delete o.st_since;if(!hasSc){delete o.scode;delete o.scode_pay}if(!hasV3){delete o.kind;delete o.steps}if(!hasSup)delete o.sup;if(!hasUpd)delete o.upd;return o};
 async function put(r){
   if(RO)throw new Error('READONLY');
-  const old=rows.find(x=>x.id===r.id);const row=clean({...r,upd:Date.now(),...(!old||old.status!==r.status?{st_since:new Date().toISOString()}:{})});
+  const old=rows.find(x=>x.id===r.id);if(!old&&!r.scode&&hasSc){const sib=rows.find(x=>x.scode&&scKey(x.name)===scKey(r.name));if(sib)r={...r,scode:sib.scode}}const row=clean({...r,upd:Date.now(),...(!old||old.status!==r.status?{st_since:new Date().toISOString()}:{})});
   const {error}=await sb.from('students').upsert(strip(row));
   if(error)throw error;
   const i=rows.findIndex(x=>x.id===row.id);if(i<0)rows.push(row);else rows[i]=row;render();if(viewId===row.id&&$('vdlg').open)renderView();
@@ -1393,20 +1393,26 @@ function scBlock(r){
   if(!hasSc)return `<div class="scab"><h3>Кабинет студента</h3><p class="sm" style="margin:0">Чтобы студенты видели свой этап на сайте, нужен один шаг в базе: в Supabase откройте «SQL Editor», вставьте текст из файла <b>update5.sql</b> (он в репозитории на GitHub) и нажмите «Run». Потом обновите страницу.</p></div>`;
   if(!r.scode)return `<div class="scab"><h3>Кабинет студента</h3><p class="sm" style="margin:0 0 12px">Студент сможет сам смотреть на сайте, на каком этапе работа и сколько осталось оплатить — по коду. Вы отправляете ему ссылку один раз.</p><button type="button" class="pri" data-sc="make">Создать код для студента</button></div>`;
   const n=scNow(r);
-  return `<div class="scab"><h3><b style="font:inherit">Кабинет студента</b> <span>код <b class="sccode">${esc(STUD.fmtCode(r.scode))}</b></span></h3>
+  const gn=rows.filter(x=>x.scode===r.scode).length;
+  return `<div class="scab"><h3><b style="font:inherit">Кабинет студента</b> <span>код <b class="sccode">${esc(STUD.fmtCode(r.scode))}</b></span></h3>${gn>1?`<p class="sm" style="margin:-4px 0 10px">Один код на все работы студента (${gn}) — у студента они будут вкладками.</p>`:''}
   <div class="scsee"><div class="sm">Сейчас студент видит:</div><b>${esc(n.big)}</b><div class="sm">${esc(n.sub)}</div></div>
   <div class="scbtn"><button type="button" class="pri" data-sc="link">⧉ Скопировать ссылку</button><button type="button" data-sc="code">⧉ Код</button><button type="button" data-sc="see">👁 Как видит студент</button><button type="button" class="ghost" data-sc="new">↻ Новый код</button></div>
   <label class="cfchk scpay"><input type="checkbox" data-sc="pay"${r.scode_pay?' checked':''}>Показывать студенту оплату и остаток</label></div>`;
 }
 async function scCopy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch{prompt('Скопируйте вручную:',t)}}
-async function scMake(r){for(let i=0;i<5;i++){try{await put({...r,scode:STUD.newCode()});return true}catch(x){if(!/duplicate|unique/i.test(x.message||'')){oops(x);return false}}}toast('Не получилось создать код — попробуйте ещё раз');return false}
+const scKey=n=>String(n||'').trim().toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ');
+const scGroup=r=>rows.filter(x=>x.id===r.id||scKey(x.name)===scKey(r.name));
+async function scMake(r){const c=STUD.newCode(),g=scGroup(r);
+  try{for(const x of g)await put({...x,scode:c})}catch(x){oops(x);return false}
+  if(!(CFG.stud&&'contact' in CFG.stud)){if(ISOWN){try{await saveSettings({...CFG,stud:{...STUD.studCfg(CFG.stud,CFG.statuses),contact:'https://vk.ru/write423265216'}})}catch{}}else setTimeout(()=>toast('Укажите, куда студенту писать: Меню → Настройки → «Для студентов» → «Ссылка для связи»'),2600)}
+  return g.length}
 $('vbody').addEventListener('click',async e=>{const b=e.target.closest('[data-sc]');if(!b||b.dataset.sc==='pay')return;const r=vr();if(!r)return;
   const k=b.dataset.sc;
-  if(k==='make'){if(await scMake(r))toast('Код создан. Нажмите «Скопировать ссылку» и отправьте студенту')}
+  if(k==='make'){const n=await scMake(r);if(n)toast(n>1?`Код создан — один на все работы студента (${n}). Скопируйте ссылку и отправьте студенту`:'Код создан. Нажмите «Скопировать ссылку» и отправьте студенту')}
   if(k==='link')scCopy(`Ваш кабинет: здесь видно, на каком этапе работа. ${scLink(r.scode)}`,'Ссылка скопирована — отправьте её студенту');
   if(k==='see'){const w=window.open(scLink(r.scode),'_blank','noopener');if(!w)location.href=scLink(r.scode)}
   if(k==='code')scCopy(STUD.fmtCode(r.scode),'Код скопирован');
-  if(k==='new'){if(!confirm('Сделать новый код? Старая ссылка и старый код перестанут работать — студенту нужно будет отправить новую ссылку.'))return;if(await scMake(r))toast('Новый код создан, старый больше не работает')}
+  if(k==='new'){if(!confirm('Сделать новый код? Старая ссылка и старый код перестанут работать — студенту нужно будет отправить новую ссылку.'))return;const old=r.scode;try{const c=STUD.newCode();for(const x of rows.filter(x=>x.scode===old||x.id===r.id))await put({...x,scode:c});toast('Новый код создан, старый больше не работает')}catch(x){oops(x)}}
 });
 $('vbody').addEventListener('change',async e=>{const b=e.target.closest('[data-sc=pay]');if(!b)return;const r=vr();if(!r)return;try{await put({...r,scode_pay:b.checked});toast(b.checked?'Студент видит оплату':'Оплата студенту скрыта')}catch(x){oops(x);renderView()}});
 let vFxOpen=false;
@@ -1547,7 +1553,14 @@ function renderCf(){
   if(cfTab==='msgs')h=`<p class="cfhelp">В окне студента нажмите на шаблон — сообщение скопируется с подставленными данными. Можно использовать: {имя} (второе слово ФИО), {ФИО}, {долг}, {сумма}, {оплачено}, {дата оплаты}, {срок}, {тип}. Часть в [квадратных скобках] пропадёт, если для неё нет данных — например, [ до {дата оплаты}] без назначенного срока оплаты.</p>`+SD.msgTpl.map((m,i)=>`<div class="cfrow"><div class="cff" style="flex-direction:column;align-items:stretch"><input data-i="${i}" data-f="name" value="${esc(m.name)}" placeholder="Название кнопки" aria-label="Название"><textarea data-i="${i}" data-f="text" rows="3" placeholder="Текст сообщения" aria-label="Текст">${esc(m.text)}</textarea></div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить шаблон сообщения</button>`;
   if(cfTab==='folders')h=`<p class="cfhelp">Изменения в папках сохраняются сразу. Если удалить папку, студенты из неё перейдут в «Без папки».</p>`+(folders.length?folders.map((f,i)=>`<div class="cfrow"><div class="cff"><input data-fren="${esc(f.id)}" value="${esc(f.name)}" aria-label="Название папки"><span class="sm">студентов: ${rows.filter(r=>r.folder_id===f.id).length}</span></div><div class="cfb"><button type="button" data-fup="${i}" aria-label="Выше">↑</button><button type="button" data-fdn="${i}" aria-label="Ниже">↓</button><button type="button" data-fdel="${esc(f.id)}" aria-label="Удалить">×</button></div></div>`).join(''):'<div class="li none">Папок пока нет</div>')+($('mig').hidden?`<button type="button" data-fnew>+ Новая папка</button>`:'');
   if(cfTab==='stud'){SD.stud=STUD.studCfg(SD.stud,SD.statuses);const S=SD.stud.s;
-    h=`<p class="cfhelp">Что видит студент на странице «Моя работа» (по коду). Для каждого вашего статуса — свой текст, сам статус студенту не показывается. «На шкале» — короткое название этапа; пусто — этап на шкале не показывается.</p>`+SD.statuses.map(st=>{const x=S[st.id];return `<div class="sst"><div class="hd"><i style="background:${esc(st.color)}"></i>${esc(st.name||'Без названия')}</div>
+    if(!('contact' in SD.stud)||SD.stud.contact===''&&ISOWN&&!(CFG.stud&&'contact' in CFG.stud))SD.stud.contact=ISOWN?'https://vk.ru/write423265216':'';
+    h=`<div class="sst"><div class="hd">Связь и даты</div>
+      <label>Как вас подписать для студента</label><input data-sx="who" value="${esc(SD.stud.who)}" maxlength="40" placeholder="Например: Юлия Петрова — можно оставить пустым">
+      <label>Ссылка для связи — кнопка «Написать» у студента</label><input data-sx="contact" value="${esc(SD.stud.contact)}" maxlength="200" placeholder="vk.ru/…, t.me/…, wa.me/… или номер телефона">
+      <p class="cfhelp" style="margin:4px 0 8px" id="sx-c">${(()=>{const l=STUD.contactLink(SD.stud.contact);return l?'У студента будет кнопка «'+esc(l.label)+'»':'Пусто — кнопки связи у студента не будет'})()}</p>
+      <label class="cfchk"><input type="checkbox" data-sx="dates"${SD.stud.dates?' checked':''}>Показывать студенту даты (сроки шагов, «до сдачи N дней», даты платежей)</label>
+      <p class="cfhelp" style="margin:6px 0 0">Без галочки студент видит только порядок шагов — без чисел. Шаги всё равно сменяются сами.</p></div>
+    <p class="cfhelp">Что видит студент на странице «Моя работа» (по коду). Для каждого вашего статуса — свой текст, сам статус студенту не показывается. «На шкале» — короткое название этапа; пусто — этап на шкале не показывается.</p>`+SD.statuses.map(st=>{const x=S[st.id];return `<div class="sst"><div class="hd"><i style="background:${esc(st.color)}"></i>${esc(st.name||'Без названия')}</div>
       <label>На шкале</label><input data-ss="${esc(st.id)}|lb" value="${esc(x.lb)}" maxlength="24" placeholder="не показывать на шкале">
       <label>Студент видит</label><input data-ss="${esc(st.id)}|see" value="${esc(x.see)}" maxlength="80">
       <label>Что нужно от студента</label><textarea data-ss="${esc(st.id)}|todo" rows="2" maxlength="300">${esc(x.todo)}</textarea>
@@ -1624,6 +1637,7 @@ $('cfdlg').addEventListener('change',async e=>{if(e.target.id!=='cf-photo')retur
   try{const img=await createImageBitmap(f),z=Math.min(img.width,img.height),N=320,c=document.createElement('canvas');c.width=c.height=N;c.getContext('2d').drawImage(img,(img.width-z)/2,(img.height-z)/2,z,z,0,0,N,N);SD.photo=c.toDataURL('image/jpeg',.85);renderCf();toast('Фото выбрано — нажмите «Сохранить»')}catch(x){toast('Не удалось открыть картинку — нужен JPG или PNG')}});
 $('cfdlg').addEventListener('click',e=>{if(e.target.id==='cf-photo-rm'){SD.photo='';renderCf()}});
 $('cfdlg').addEventListener('input',e=>{const el=e.target,L=cfList();
+  if(el.dataset.sx){const f=el.dataset.sx;SD.stud[f]=f==='dates'?el.checked:el.value;if(f==='contact'){const l=STUD.contactLink(el.value),h=$('sx-c');if(h)h.textContent=l?`У студента будет кнопка «${l.label}»`:(el.value.trim()?'Не похоже на ссылку или номер — проверьте':'Пусто — кнопки связи у студента не будет')}return}
   if(el.dataset.ss){const [id,f]=el.dataset.ss.split('|');SD.stud.s[id][f]=el.value;return}
   if(el.dataset.sst){const [id,i]=el.dataset.sst.split('|');SD.stud.s[id].steps[+i]=el.value;return}
   if(el.dataset.sdur){SD.stud.dur[el.dataset.sdur]=Math.max(1,Math.min(365,+el.value||30));return}
@@ -1638,6 +1652,7 @@ $('cffrm').addEventListener('submit',async e=>{e.preventDefault();
   SD.kinds=SD.kinds.filter(k=>k.name.trim()).map(k=>({...k,name:k.name.trim()}));
   SD.statuses=SD.statuses.filter(s=>s.name.trim()||s.id==='work'||s.id==='done').map(s=>({...s,name:s.name.trim()||(s.id==='work'?'В работе':'Сдано')}));
   const di=SD.statuses.findIndex(s=>s.id==='done');if(di>-1&&di!==SD.statuses.length-1)SD.statuses.push(SD.statuses.splice(di,1)[0]);
+  if(SD.stud){SD.stud.who=String(SD.stud.who||'').trim();SD.stud.contact=String(SD.stud.contact||'').trim()}
   if(SD.stud&&SD.stud.s)for(const k in SD.stud.s){const x=SD.stud.s[k];x.steps=x.steps.map(t=>String(t).trim()).filter(Boolean);x.lb=x.lb.trim();x.see=x.see.trim();x.todo=x.todo.trim();if(!SD.statuses.some(s=>s.id===k))delete SD.stud.s[k]}
   SD.fixTpl=SD.fixTpl.map(t=>t.trim()).filter(Boolean);SD.title=(SD.title||'').trim()||'Учёт студентов';SD.sub=(SD.sub||'').trim();SD.msgTpl=SD.msgTpl.filter(m=>m.name.trim()&&m.text.trim());
   $('cf-save').disabled=true;

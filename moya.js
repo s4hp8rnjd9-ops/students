@@ -1,4 +1,4 @@
-// Страница «Моя работа»: студент вводит код и видит свой этап.
+// Страница «Моя работа»: студент вводит код и видит свои работы и этапы.
 (function(){
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -6,47 +6,84 @@ const C=window.STUDENTS_CONFIG||{},S=window.STUD;
 const KEY='myCode';
 const clean=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const rub=n=>(Math.round(+n||0)).toLocaleString('ru-RU')+' ₽';
-let fails=0,lockUntil=0;
+const DAY=864e5,today=()=>{const d=new Date();d.setHours(0,0,0,0);return +d};
+const pd=s=>{if(!s)return null;const m=String(s).match(/^(\d{4})-(\d\d)-(\d\d)/);return m?+new Date(+m[1],m[2]-1,+m[3]):null};
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const IC={
+  vkr:'<svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg>',
+  book:'<svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>',
+  ok:'<svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>',
+  msg:'<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>'};
+let fails=0,lockUntil=0,D=null,code='',cur=0;
 
-async function fetchCard(code){
-  const r=await fetch(`${C.url}/rest/v1/rpc/student_card`,{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});
+async function fetchCard(c){
+  const r=await fetch(`${C.url}/rest/v1/rpc/student_card`,{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:c})});
   if(!r.ok)throw new Error('net');
   return await r.json();
 }
 function showIn(msg){$('s-card').hidden=true;$('s-ld').hidden=true;$('s-in').hidden=false;$('se').hidden=!msg;$('se').textContent=msg||''}
-async function open(code,fromForm){
-  code=clean(code);
-  if(code.length<8){showIn(fromForm?'В коде 8 знаков — проверьте, пожалуйста.':'');return}
+async function open(c,fromForm){
+  c=clean(c);
+  if(c.length<8){showIn(fromForm?'В коде 8 знаков — проверьте, пожалуйста.':'');return}
   if(Date.now()<lockUntil){showIn('Слишком много попыток. Подождите минуту и попробуйте снова.');return}
   $('s-in').hidden=true;$('s-ld').hidden=false;
-  let d;try{d=await fetchCard(code)}catch(e){showIn('Не удалось связаться с сервером. Проверьте интернет и попробуйте ещё раз.');return}
-  if(!d){fails++;if(fails>=5){lockUntil=Date.now()+60e3;fails=0}try{localStorage.removeItem(KEY)}catch{}showIn(fromForm?'Код не найден. Проверьте его или напишите мне в VK.':'');return}
-  fails=0;try{localStorage.setItem(KEY,code)}catch{}
-  render(d,code);
+  let d;try{d=await fetchCard(c)}catch(e){showIn('Не удалось связаться с сервером. Проверьте интернет и попробуйте ещё раз.');return}
+  if(!d||!Array.isArray(d.works)||!d.works.length){fails++;if(fails>=5){lockUntil=Date.now()+60e3;fails=0}try{localStorage.removeItem(KEY)}catch{}showIn(fromForm?'Код не найден. Проверьте его или напишите своему консультанту.':'');return}
+  fails=0;try{localStorage.setItem(KEY,c)}catch{}
+  D=d;code=c;cur=0;render();
 }
-function render(d,code){
-  const statuses=Array.isArray(d.statuses)&&d.statuses.length?d.statuses:S.DEF_ST;
-  const cfg=S.studCfg(d.stud,statuses);
-  const v=S.studView(cfg,statuses,{status:d.status,since:Date.parse(d.since)||Date.now(),kind:d.kind});
-  const road=v.road.map((x,i)=>`<div class="${v.done||i<v.cur?'d':i===v.cur?'on':''}"><i></i>${esc(x.lb)}</div>`).join('');
-  const big=v.steps.length?v.cur_t:v.see;
-  const sub=v.steps.length?`${esc(v.see)}${v.end?' — ориентировочно до '+esc(S.dmy(v.end)):''}`:'';
-  const steps=v.steps.length?`<div class="ssteps">${v.steps.map((s,i)=>{const c=i<v.step?'d':i===v.step?'on':i===v.steps.length-1?'f':'';
-    const t=i<v.step?'Завершено':i===v.step?'Сейчас · до '+S.dmy(s.end):i===v.step+1?'Следующий шаг':'Ориентировочно до '+S.dmy(s.end);
-    return `<div class="sst ${c}"><i>${i<v.step?'✓':i+1}</i><div><b>${esc(s.t)}</b><span>${esc(t)}</span></div></div>`}).join('')}</div>`:'';
-  let pay='';
-  if(d.pay){const pr=+d.pay.price||0,pd=+d.pay.paid||0,left=Math.max(0,pr-pd),pc=pr?Math.min(100,Math.round(pd/pr*100)):0;
-    const nx=d.pay.next&&left>0?`<div class="srow"><span>Следующий платёж</span><b>до ${esc(S.dmy(Date.parse(d.pay.next)))}</b></div>`:'';
-    pay=`<div class="scard"><div class="slbl">Оплата</div><div class="ssum">${esc(rub(pd))} <small>из ${esc(rub(pr))}</small></div><div class="sbar"><i style="width:${pc}%"></i></div>
-    <div class="srow"><span>${left?'Осталось':'Статус'}</span><b>${left?esc(rub(left)):'оплачено полностью'}</b></div>${nx}</div>`}
-  $('s-card').innerHTML=`<div class="shello"><div><div class="ey">Ваш кабинет</div><h1>${esc(d.name)}</h1>${d.kind_name?`<div class="mut" style="color:var(--mut)">${esc(d.kind_name)}</div>`:''}</div>
-  <div class="scode"><span>Код: <b>${esc(S.fmtCode(code))}</b></span><button type="button" id="sout">Ввести другой код</button></div></div>
-  <div class="sgrid"><div class="scard">${v.road.length?`<div class="road">${road}</div>`:''}<div class="slbl">Сейчас</div><div class="snow">${esc(big)}</div>${sub?`<div style="color:var(--mut)">${sub}</div>`:''}${steps}</div>
-  <div class="sside"><div class="scard stodo"><div class="slbl">Что нужно от вас</div><p>${esc(v.todo||'Пока ничего. Если что-то понадобится — я напишу.')}</p><a class="b" href="https://vk.ru/write423265216" target="_blank" rel="noopener">Написать в VK</a></div>${pay}</div></div>
-  <div class="sfoot">Этапы обновляются автоматически. Сроки ориентировочные.</div>`;
+function greet(){const h=new Date().getHours();return h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер'}
+function ring(p,txt){const C2=2*Math.PI*80;return `<div class="ring"><svg viewBox="0 0 190 190" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e2a6"/><stop offset="1" stop-color="#c99a45"/></linearGradient></defs><circle class="tr" cx="95" cy="95" r="80" fill="none" stroke-width="12"/><circle class="pr" cx="95" cy="95" r="80" fill="none" stroke-width="12" stroke-dasharray="${reduce?(C2*p/100).toFixed(1):0} ${C2.toFixed(1)}" data-to="${(C2*p/100).toFixed(1)}"/></svg><div class="c"><b>${p}%</b><span>путь пройден</span></div></div>`}
+function contactBtn(cfg){const l=S.contactLink(cfg.contact);
+  const who=cfg.who?`<div class="who">Ваш консультант: <b>${esc(cfg.who)}</b></div>`:'';
+  return who+(l?`<a class="b" href="${esc(l.href)}"${l.ext?' target="_blank" rel="noopener"':''}>${IC.msg}${esc(l.label)}</a>`:'')}
+function work(w,cfg,statuses){
+  const v=S.studView(cfg,statuses,{status:w.status,since:Date.parse(w.since)||Date.now(),kind:w.kind});
+  const dt=cfg.dates,name=w.kind_name||'Работа';
+  const pay=w.pay?(()=>{const pr=+w.pay.price||0,pdd=+w.pay.paid||0,left=Math.max(0,pr-pdd),pc=pr?Math.min(100,Math.round(pdd/pr*100)):0;return{pr,pdd,left,pc}})():null;
+  const todoCard=t=>`<div class="cd"><div class="lbl">${t}</div><div class="todo2"><span class="ic">${IC.ok}</span><div><p>${esc((v.todo)||'Пока ничего. Если что-то понадобится — с вами свяжутся.')}</p>${contactBtn(cfg)}</div></div></div>`;
+  const payCard=()=>pay?`<div class="cd pay2"><div class="lbl">Оплата</div><div class="sum">${esc(rub(pay.pdd))} <small>${pay.left?'из '+esc(rub(pay.pr)):'оплачено полностью'}</small></div><div class="mini"><i style="width:${pay.pc}%"></i></div>${pay.left?`<div class="row2"><span>Осталось</span><b>${esc(rub(pay.left))}</b></div>`:''}${dt&&pay.left&&w.pay.next?`<div class="row2"><span>Следующий платёж</span><b>до ${esc(S.dmy(pd(w.pay.next)))}</b></div>`:''}</div>`:'';
+  if(v.done){
+    const tl=v.road.map(x=>`<div class="d"><b>${esc(x.lb)}</b>готово</div>`).join('');
+    return `<div class="hero2 one"><div class="done-h"><div class="big">${IC.ok}</div><h2>${esc(name)} — работа завершена</h2><p>${dt&&w.since?'Завершена '+esc(S.dmy(Date.parse(w.since))):''}${dt&&w.since&&pay?' · ':''}${pay?(pay.left?'осталось оплатить '+esc(rub(pay.left)):'оплачено полностью'):''}</p></div>${tl?`<div class="tl n${v.road.length}">${tl}</div>`:''}</div>
+    <div class="g2${pay?'':' one'}">${todoCard('Что дальше')}${payCard()}</div>`;
+  }
+  const hasSt=v.steps.length>0;
+  const big=hasSt?v.cur_t:v.see;
+  const stage=v.cur>=0?v.road[v.cur].lb:'';
+  const sub=[stage,hasSt?`шаг ${v.step+1} из ${v.steps.length}`:'',hasSt&&dt?'до '+S.dmy(v.steps[v.step].end):''].filter(Boolean).join(' · ');
+  const shim=hasSt&&dt?`<div class="shim"><i style="width:${Math.max(6,Math.round(v.stepFrac*100))}%"></i></div><div class="shl"><span>Шаг идёт ${v.stepDay}-й день</span><span>${v.stepOver?'скоро следующий шаг':'ещё ~'+v.stepLeft+' '+plural(v.stepLeft,'день','дня','дней')}</span></div>`:'';
+  const items=hasSt?v.steps.map((s,i)=>({t:s.t,c:i<v.step?'d':i===v.step?'on':'',sub:i<v.step?'готово':i===v.step?(dt?'до '+S.dmy(s.end):'сейчас'):(dt?'до '+S.dmy(s.end):i===v.step+1?'дальше':'')}))
+    :v.road.filter(x=>x.id!=='done').map((x,i)=>({t:x.lb,c:i<v.cur?'d':i===v.cur?'on':'',sub:i<v.cur?'готово':i===v.cur?'сейчас':''}));
+  const tl=items.length>1?`<div class="tl n${items.length}">${items.map(x=>`<div class="${x.c}"><b>${esc(x.t)}</b>${esc(x.sub)}</div>`).join('')}</div>`:'';
+  const rd=v.road.filter(x=>x.id!=='done');
+  const stats=[];
+  const dl=pd(w.deadline);
+  if(dt&&dl){const n=Math.round((dl-today())/DAY);stats.push(`<div class="st"><small>До сдачи работы</small><b>${n>0?`<em>${n}</em> ${plural(n,'день','дня','дней')}`:n===0?'<em>сегодня</em>':'<em>скоро</em>'}</b><span>срок — ${esc(S.dmy(dl))}</span></div>`)}
+  if(rd.length>1&&v.stage>=0)stats.push(`<div class="st"><small>Путь работы</small><b>этап <em>${v.stage+1}</em> из ${rd.length}</b><div class="road2">${rd.map((x,i)=>`<div class="${i<v.stage?'d':i===v.stage?'on':''}"><i></i>${esc(x.lb)}</div>`).join('')}</div></div>`);
+  if(pay)stats.push(`<div class="st"><small>Оплачено</small><b><em>${esc(rub(pay.pdd))}</em></b><span>${pay.left?'из '+esc(rub(pay.pr))+(dt&&w.pay.next?' · платёж до '+esc(S.dmy(pd(w.pay.next))):''):'оплачено полностью'}</span><div class="mini"><i style="width:${pay.pc}%"></i></div></div>`);
+  const near=[];
+  if(dt){if(hasSt)near.push([v.steps[v.step].end,`${v.cur_t} — готово`]);if(pay&&pay.left&&w.pay.next)near.push([pd(w.pay.next),`Платёж ${rub(pay.left)}`]);if(dl)near.push([dl,'Сдача работы'])}
+  const nr=near.filter(x=>x[0]&&x[0]>=today()).sort((a,b)=>a[0]-b[0]).slice(0,3);
+  const nearCard=nr.length?`<div class="cd"><div class="lbl">Ближайшее</div>${nr.map((x,i)=>`<div class="row2${i?'':' f'}"><span>${esc(S.dmy(x[0]))}</span><b>${esc(x[1])}</b></div>`).join('')}</div>`:'';
+  return `<div class="hero2${v.pct==null?' one':''}">${v.pct!=null?ring(v.pct):''}<div class="now2"><div class="lbl">Сейчас</div><h2>${esc(big)}</h2>${sub?`<p>${esc(sub)}</p>`:''}${shim}${tl}</div></div>
+  ${stats.length?`<div class="stats n${stats.length}">${stats.join('')}</div>`:''}
+  <div class="g2${nearCard?'':' one'}">${todoCard('Что нужно от вас')}${nearCard}</div>`;
+}
+function render(){
+  const d=D,statuses=Array.isArray(d.statuses)&&d.statuses.length?d.statuses:S.DEF_ST,cfg=S.studCfg(d.stud,statuses);
+  const ws=d.works;if(cur>=ws.length)cur=0;
+  const tabs=ws.length>1?`<div class="tabs" role="tablist">${ws.map((w,i)=>`<button type="button" class="tab${i===cur?' on':''}" role="tab" aria-selected="${i===cur}" data-w="${i}"><span class="ti">${w.kind==='vkr'||w.kind==='mag'?IC.vkr:IC.book}</span><span><b>${esc(w.kind_name||'Работа '+(i+1))}</b><small${w.status==='done'?' class="ok"':''}>${w.status==='done'?'✓ завершена':'<span class="dot"></span>в работе'}</small></span></button>`).join('')}</div>`:'';
+  $('s-card').innerHTML=`<div class="hi"><div><div class="ey">Ваш кабинет</div><h1>${esc(greet())}, ${esc(d.first||d.name)}!</h1><p>${ws.length>1?'Вот как продвигаются ваши работы':'Вот как продвигается ваша работа'}${ws.length===1&&ws[0].kind_name?' · '+esc(ws[0].kind_name):''}</p></div>
+  <div class="scode"><span class="chip">Код: <b>${esc(S.fmtCode(code))}</b></span><button type="button" id="sout">Ввести другой код</button></div></div>
+  ${tabs}<div id="wb">${work(ws[cur],cfg,statuses)}</div>
+  <div class="foot2">Этапы обновляются автоматически</div>`;
   $('s-ld').hidden=true;$('s-in').hidden=true;$('s-card').hidden=false;
   $('sout').onclick=()=>{try{localStorage.removeItem(KEY)}catch{}$('sc').value='';showIn('');$('sc').focus()};
+  if(!reduce)requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.ring .pr').forEach(c=>{const t=c.getAttribute('stroke-dasharray').split(' ')[1];c.setAttribute('stroke-dasharray',c.dataset.to+' '+t)})));
 }
+$('s-card').addEventListener('click',e=>{const t=e.target.closest('[data-w]');if(!t)return;cur=+t.dataset.w;render()});
 $('sc').addEventListener('input',e=>{const c=clean(e.target.value).slice(0,8);e.target.value=c.length>4?c.slice(0,4)+'-'+c.slice(4):c});
 $('sf').addEventListener('submit',e=>{e.preventDefault();open($('sc').value,true)});
 // код из ссылки (?c=...) — запоминаем и убираем из адресной строки

@@ -4,7 +4,9 @@
 alter table public.students add column if not exists scode text;
 alter table public.students add column if not exists scode_pay boolean not null default true;
 alter table public.students add column if not exists st_since timestamptz not null default now();
-create unique index if not exists students_scode_key on public.students (scode) where scode is not null;
+-- один код может быть у нескольких работ одного студента
+drop index if exists public.students_scode_key;
+create index if not exists students_scode_idx on public.students (scode) where scode is not null;
 
 -- Дата смены статуса ставится сама, когда статус меняется
 create or replace function public.students_st_since() returns trigger
@@ -17,29 +19,39 @@ drop trigger if exists students_st_since on public.students;
 create trigger students_st_since before insert or update on public.students
   for each row execute function public.students_st_since();
 
--- Что видит студент по коду. Отдаёт только: фамилию и имя, тип работы, этап, даты и (если разрешено) оплату.
--- Контакты, заметки, тема, руководитель, правки и другие студенты не отдаются никогда.
-create or replace function public.student_card(p_code text) returns jsonb
+-- Что видит студент по коду. Отдаёт только: фамилию и имя, типы работ, этапы, оплату (если разрешено),
+-- даты — только если в настройках включено «Показывать студенту даты»,
+-- и подпись/ссылку для связи из настроек консультанта. Контакты студента, заметки, тема, руководитель,
+-- правки и другие студенты не отдаются никогда.
+drop function if exists public.student_card(text);
+create function public.student_card(p_code text) returns jsonb
 language sql stable security definer set search_path = public as $$
-  select jsonb_build_object(
-    'name', trim(split_part(s.name, ' ', 1) || ' ' || split_part(s.name, ' ', 2)),
-    'kind', s.kind,
-    'kind_name', (select x->>'name' from jsonb_array_elements(coalesce(st.data->'kinds', '[]'::jsonb)) x where x->>'id' = s.kind limit 1),
-    'status', s.status,
-    'since', s.st_since,
-    'statuses', (select jsonb_agg(jsonb_build_object('id', x->>'id', 'name', x->>'name')) from jsonb_array_elements(coalesce(st.data->'statuses', '[]'::jsonb)) x),
-    'stud', st.data->'stud',
-    'pay', case when s.scode_pay and s.price > 0 then jsonb_build_object(
-        'price', s.price,
-        'paid', (select coalesce(sum((p->>'sum')::numeric), 0) from jsonb_array_elements(s.payments) p),
-        'next', (select min(x->>'d') from jsonb_array_elements(coalesce(s.steps, '[]'::jsonb)) x where (x->>'pay')::boolean and not coalesce((x->>'done')::boolean, false) and coalesce(x->>'d', '') <> '')
-      ) end
-  )
-  from public.students s
-  left join public.settings st on st.user_id = s.user_id
-  where s.scode is not null
-    and s.scode = upper(regexp_replace(coalesce(p_code, ''), '[^A-Za-z0-9]', '', 'g'))
-  limit 1
+  with k as (select upper(regexp_replace(coalesce(p_code, ''), '[^A-Za-z0-9]', '', 'g')) as code),
+  w as (
+    select s.* from public.students s, k
+    where length(k.code) >= 8 and s.scode = k.code
+  ),
+  o as (select user_id, name from w order by created desc nulls last limit 1),
+  st as (select x.data from public.settings x, o where x.user_id = o.user_id)
+  select case when not exists (select 1 from o) then null else jsonb_build_object(
+    'name', (select trim(split_part(name, ' ', 1) || ' ' || split_part(name, ' ', 2)) from o),
+    'first', (select split_part(name, ' ', 2) from o),
+    'statuses', (select jsonb_agg(jsonb_build_object('id', x->>'id', 'name', x->>'name')) from st, jsonb_array_elements(coalesce(st.data->'statuses', '[]'::jsonb)) x),
+    'stud', (select data->'stud' from st),
+    'works', (select jsonb_agg(jsonb_build_object(
+        'kind', w.kind,
+        'kind_name', (select x->>'name' from st, jsonb_array_elements(coalesce(st.data->'kinds', '[]'::jsonb)) x where x->>'id' = w.kind limit 1),
+        'status', w.status,
+        'since', w.st_since,
+        'deadline', case when (select data->'stud'->>'dates' from st) = 'true' then w.deadline end,
+        'pay', case when w.scode_pay and w.price > 0 then jsonb_build_object(
+            'price', w.price,
+            'paid', (select coalesce(sum((p->>'sum')::numeric), 0) from jsonb_array_elements(coalesce(w.payments, '[]'::jsonb)) p),
+            'next', case when (select data->'stud'->>'dates' from st) = 'true' then (select min(x->>'d') from jsonb_array_elements(coalesce(w.steps, '[]'::jsonb)) x where coalesce((x->>'pay')::boolean, false) and not coalesce((x->>'done')::boolean, false) and coalesce(x->>'d', '') <> '') end
+          ) end
+      ) order by (w.status = 'done'), w.created desc nulls last)
+      from w where w.user_id = (select user_id from o))
+  ) end
 $$;
 revoke all on function public.student_card(text) from public;
 grant execute on function public.student_card(text) to anon, authenticated;
