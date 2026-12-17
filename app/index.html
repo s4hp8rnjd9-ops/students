@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261217212840">
+<meta name="build" content="20261217214158">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -406,6 +406,10 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 .sw:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .2s}
 .sst input.sw:checked{background:linear-gradient(180deg,#f2d898,#d2a957)!important;border-color:transparent}.sst input.sw{background:rgba(127,127,127,.35)!important;height:32px!important;min-height:0!important}.sw:checked:after{transform:translateX(24px)}
 .sw:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.sdet>summary{list-style:none;cursor:pointer;margin:0;user-select:none}.sdet>summary::-webkit-details-marker{display:none}
+.sdet>summary small{font-weight:400;color:var(--mut);font-size:13px;margin-left:4px}.sdet>summary .chev{margin-left:auto;font-size:22px;line-height:1;transition:transform .2s;opacity:.7}
+.sdet[open]>summary{margin-bottom:6px}.sdet[open]>summary .chev{transform:rotate(90deg)}.sdet:hover{border-color:var(--gold)}
+.scneed{margin:12px 0 4px;padding:12px 14px;border-radius:12px;background:rgba(127,127,127,.06)}.scneed .cfchk{display:flex;margin:8px 0 0}.scnone{margin:10px 0 0;font-style:italic}
 .stp{display:flex;gap:6px;align-items:center;margin-bottom:6px}.stp>span{flex:none;width:20px;text-align:center;opacity:.6}.stp input{flex:1}
 .cfhelp{font-size:13px;color:var(--mut);margin:0 0 10px}
 button.stb{all:unset;cursor:pointer;color:var(--c)!important;font-weight:700;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important}
@@ -1002,7 +1006,7 @@ async function saveSettings(d){
 // ---------- данные ----------
 const sumPay=p=>p.reduce((s,x)=>s+(+x.sum||0),0);
 function clean(r){
-  const o={id:String(r.id),name:normName(r.name),sup:String(r.sup||'').trim(),upd:+r.upd||0,grp:r.grp||r.group||'',contact:r.contact||'',topic:r.topic||'',status:SN[r.status]?r.status:OLDST[r.status]||'work',deadline:r.deadline||null,price:+r.price||0,note:r.note||'',created:+r.created||Date.now(),folder_id:r.folder_id||null,kind:r.kind?String(r.kind):'',scode:r.scode||null,scode_pay:r.scode_pay!==false,st_since:r.st_since||null,
+  const o={id:String(r.id),name:normName(r.name),sup:String(r.sup||'').trim(),upd:+r.upd||0,grp:r.grp||r.group||'',contact:r.contact||'',topic:r.topic||'',status:SN[r.status]?r.status:OLDST[r.status]||'work',deadline:r.deadline||null,price:+r.price||0,note:r.note||'',created:+r.created||Date.now(),folder_id:r.folder_id||null,kind:r.kind?String(r.kind):'',scode:r.scode||null,scode_pay:r.scode_pay!==false,sneed:Array.isArray(r.sneed)?r.sneed.map(String):[],st_since:r.st_since||null,
     steps:Array.isArray(r.steps)?r.steps.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.pay?{pay:true}:{}),...(x.def?{def:true}:{}),...(x.sent?{sent:true}:{})})):[],
     payments:Array.isArray(r.payments)?r.payments.map(p=>({id:String(p.id||uid()),d:p.d||'',sum:+p.sum||0,note:p.note||''})):[],
     fixes:Array.isArray(r.fixes)?r.fixes.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.due?{due:x.due}:{})})):[]};
@@ -1048,7 +1052,7 @@ async function load1(){
   rows=s.data.map(clean);
   const pr=await sb.from('students').select('id,kind,steps').limit(1);hasV3=!pr.error;
   const ps=await sb.from('students').select('id,sup').limit(1);hasSup=!ps.error;
-  const pu=await sb.from('students').select('id,upd').limit(1);hasUpd=!pu.error;const pc=await sb.from('students').select('id,scode,scode_pay,st_since').limit(1);hasSc=!pc.error;$('f-sup').disabled=!hasSup;$('f-suph').hidden=hasSup;
+  const pu=await sb.from('students').select('id,upd').limit(1);hasUpd=!pu.error;const pc=await sb.from('students').select('id,scode,scode_pay,st_since,sneed').limit(1);hasSc=!pc.error;$('f-sup').disabled=!hasSup;$('f-suph').hidden=hasSup;
   document.body.classList.toggle('nov3',!hasV3);
   const needMig=!!f.error||(s.data.length&&!('payments' in s.data[0]));
   $('mig').hidden=!needMig;
@@ -1062,7 +1066,7 @@ async function load1(){
   try{const lb=+localStorage.getItem('lastBackup')||0;if(rows.length&&+CFG.backupDays>0&&Date.now()-lb>CFG.backupDays*864e5&&!sessionStorage.getItem('bkAsked')){sessionStorage.setItem('bkAsked','1');
     setTimeout(()=>toast(lb?'Резервной копии больше месяца. Сохранить новую?':'Резервной копии ещё нет. Сохранить на компьютер?',()=>$('x-json').click(),'Сохранить'),1500)}}catch{}
 }
-const strip=r=>{const o={...r};delete o.st_since;if(!hasSc){delete o.scode;delete o.scode_pay}if(!hasV3){delete o.kind;delete o.steps}if(!hasSup)delete o.sup;if(!hasUpd)delete o.upd;return o};
+const strip=r=>{const o={...r};delete o.st_since;if(!hasSc){delete o.scode;delete o.scode_pay;delete o.sneed}if(!hasV3){delete o.kind;delete o.steps}if(!hasSup)delete o.sup;if(!hasUpd)delete o.upd;return o};
 async function put(r){
   if(RO)throw new Error('READONLY');
   const old=rows.find(x=>x.id===r.id);if(!old&&!r.scode&&hasSc){const sib=rows.find(x=>x.scode&&scKey(x.name)===scKey(r.name));if(sib)r={...r,scode:sib.scode}}const row=clean({...r,upd:Date.now(),...(!old||old.status!==r.status?{st_since:new Date().toISOString()}:{})});
@@ -1404,6 +1408,7 @@ function renderView(){
 }
 
 /* ---------- кабинет студента ---------- */
+const SOPEN=new Set();
 const scLink=c=>new URL('../moya.html?c='+c,location.href).href;
 function scNow(r){const v=STUD.studView(STUD.studCfg(CFG.stud,CFG.statuses),CFG.statuses,{status:r.status,since:Date.parse(r.st_since)||Date.now(),kind:r.kind});
   return {big:v.see,sub:v.steps.length?'Этап: '+v.steps.join(', '):'текст из настроек «Для студентов»'}}
@@ -1415,8 +1420,12 @@ function scBlock(r){
   return `<div class="scab"><h3><b style="font:inherit">Кабинет студента</b> <span>код <b class="sccode">${esc(STUD.fmtCode(r.scode))}</b></span></h3>${gn>1?`<p class="sm" style="margin:-4px 0 10px">Один код на все работы студента (${gn}) — у студента они будут вкладками.</p>`:''}
   <div class="scsee"><div class="sm">Сейчас студент видит:</div><b>${esc(n.big)}</b><div class="sm">${esc(n.sub)}</div></div>
   <div class="scbtn"><button type="button" class="pri" data-sc="link">⧉ Скопировать ссылку</button><button type="button" data-sc="code">⧉ Код</button><button type="button" data-sc="see">👁 Как видит студент</button><button type="button" class="ghost" data-sc="new">↻ Новый код</button></div>
+  ${scNeed(r)}
   <label class="cfchk scpay"><input type="checkbox" data-sc="pay"${r.scode_pay?' checked':''}>Показывать студенту оплату и остаток</label></div>`;
 }
+function scNeed(r){const C=STUD.studCfg(CFG.stud,CFG.statuses),x=C.s[r.status]||{need:[]},on=(r.sneed||[]).filter(t=>x.need.includes(t));
+  return `<div class="scneed"><div class="sm"><b>Что нужно от студента</b> — отметьте, и он увидит это пунктами</div>${x.need.length?x.need.map(t=>`<label class="cfchk"><input type="checkbox" data-scn="${esc(t)}"${on.includes(t)?' checked':''}>${esc(t)}</label>`).join(''):`<p class="sm" style="margin:6px 0 0">Для этого статуса пунктов нет — добавить можно в «Настройки → Для студентов».</p>`}
+  ${on.length?'':`<p class="sm scnone">Ничего не отмечено — студент видит: «${esc(C.none)}»</p>`}</div>`}
 async function scCopy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch{prompt('Скопируйте вручную:',t)}}
 const scKey=n=>String(n||'').trim().toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ');
 const scGroup=r=>rows.filter(x=>x.id===r.id||scKey(x.name)===scKey(r.name));
@@ -1432,7 +1441,9 @@ $('vbody').addEventListener('click',async e=>{const b=e.target.closest('[data-sc
   if(k==='code')scCopy(STUD.fmtCode(r.scode),'Код скопирован');
   if(k==='new'){if(!confirm('Сделать новый код? Старая ссылка и старый код перестанут работать — студенту нужно будет отправить новую ссылку.'))return;const old=r.scode;try{const c=STUD.newCode();for(const x of rows.filter(x=>x.scode===old||x.id===r.id))await put({...x,scode:c});toast('Новый код создан, старый больше не работает')}catch(x){oops(x)}}
 });
-$('vbody').addEventListener('change',async e=>{const b=e.target.closest('[data-sc=pay]');if(!b)return;const r=vr();if(!r)return;try{await put({...r,scode_pay:b.checked});toast(b.checked?'Студент видит оплату':'Оплата студенту скрыта')}catch(x){oops(x);renderView()}});
+$('vbody').addEventListener('change',async e=>{const c=e.target.closest('[data-scn]');if(c){const r=vr();if(!r)return;const t=c.dataset.scn,cur=(r.sneed||[]).filter(x=>x!==t);
+  try{await put({...r,sneed:c.checked?[...cur,t]:cur});renderView();toast(c.checked?'Студент видит: '+t:'Пункт снят')}catch(x){oops(x);renderView()}return}
+  const b=e.target.closest('[data-sc=pay]');if(!b)return;const r=vr();if(!r)return;try{await put({...r,scode_pay:b.checked});toast(b.checked?'Студент видит оплату':'Оплата студенту скрыта')}catch(x){oops(x);renderView()}});
 let vFxOpen=false;
 const vr=()=>rows.find(x=>x.id===viewId);
 $('vbody').addEventListener('change',async e=>{
@@ -1580,12 +1591,12 @@ function renderCf(){
     <div class="sst sdt"><div class="hd">Даты у студента</div>
       <label class="swr"><span class="swt"><b>Показывать студенту даты</b><small>«До сдачи N дней», даты платежей, блок «Ближайшее»</small></span><input type="checkbox" class="sw" data-sx="dates"${SD.stud.dates?' checked':''}></label>
       <p class="cfhelp" id="sx-d" style="margin:10px 0 0">${SD.stud.dates?'Включено — студент видит сроки. Если вы не успеваете, он это заметит.':'Выключено — студент видит только этапы, без чисел. Опоздание не видно.'}</p></div>
-    <p class="cfhelp">Что видит студент на странице «Моя работа» (по коду). Для каждого вашего статуса — свой текст, сам статус студенту не показывается. «На шкале» — короткое название этапа; пусто — этап на шкале не показывается.</p>`+SD.statuses.map(st=>{const x=S[st.id];return `<div class="sst"><div class="hd"><i style="background:${esc(st.color)}"></i>${esc(st.name||'Без названия')}</div>
-      <label>На шкале</label><input data-ss="${esc(st.id)}|lb" value="${esc(x.lb)}" maxlength="24" placeholder="не показывать на шкале">
+    <p class="cfhelp">Что видит студент на странице «Моя работа» (по коду). Нажмите на статус, чтобы развернуть. Сам статус студенту не показывается.</p>`+SD.statuses.map(st=>{const x=S[st.id],L=(id,f,ph)=>{const a=S[id][f];return `${a.map((t,i)=>`<div class="stp"><span>•</span><input data-sst="${esc(id)}|${f}|${i}" value="${esc(t)}" maxlength="80" placeholder="${ph}" aria-label="Пункт ${i+1}"><button type="button" class="ghost" data-ssdel="${esc(id)}|${f}|${i}" aria-label="Убрать пункт">×</button></div>`).join('')}<button type="button" class="sm" data-ssadd="${esc(id)}|${f}">+ Пункт</button>`};return `<details class="sst sdet" data-sopen="${esc(st.id)}"${SOPEN.has(st.id)?' open':''}><summary class="hd"><i style="background:${esc(st.color)}"></i>${esc(st.name||'Без названия')}<small>${esc(x.lb||'')}</small><span class="chev" aria-hidden="true">›</span></summary>
+      <label>Название этапа работы</label><input data-ss="${esc(st.id)}|lb" value="${esc(x.lb)}" maxlength="24" placeholder="пусто — этап не показывается">
       <label>Студент видит</label><input data-ss="${esc(st.id)}|see" value="${esc(x.see)}" maxlength="80">
-      <label>Что нужно от студента</label><textarea data-ss="${esc(st.id)}|todo" rows="2" maxlength="300">${esc(x.todo)}</textarea>
-      ${x.steps.length?`<label>Из чего состоит этап — студент видит списком</label>${x.steps.map((t,i)=>`<div class="stp"><span>•</span><input data-sst="${esc(st.id)}|${i}" value="${esc(t)}" maxlength="60" aria-label="Пункт ${i+1}"><button type="button" class="ghost" data-ssdel="${esc(st.id)}|${i}" aria-label="Убрать пункт">×</button></div>`).join('')}`:''}
-      <button type="button" class="sm" data-ssadd="${esc(st.id)}">+ ${x.steps.length?'Пункт':'Из чего состоит этап'}</button></div>`}).join('')}
+      <label>Из чего состоит этап — студент видит списком</label>${L(st.id,'steps','Например: Поиск источников')}
+      <label>Что нужно от студента — вы отмечаете в карточке студента</label>${L(st.id,'need','Например: Прислать методичку')}</details>`}).join('')+
+      `<div class="sst snone"><div class="hd">Если ничего не отмечено</div><label>Студент видит в «Что нужно от вас»</label><input data-sx="none" value="${esc(SD.stud.none)}" maxlength="120" placeholder="${esc(STUD.NONE)}"></div>`}
   if(cfTab==='other')h=`<div class="cfo">
     <label>Сколько дней считать срочным<select data-o="urgentDays">${[3,5,7,10,14].map(n=>`<option value="${n}"${+SD.urgentDays===n?' selected':''}>${n} дней</option>`).join('')}</select></label>
     <label>Быстрый срок сдачи (кнопка у поля «Срок сдачи работы»)<input type="date" data-os="quickDue" value="${esc(SD.quickDue||'')}"></label>
@@ -1635,8 +1646,8 @@ $('cf-cancel').addEventListener('click',()=>$('cfdlg').close());
 $('cfdlg').addEventListener('click',async e=>{
   if(e.target.id==='cpsql4'){try{await navigator.clipboard.writeText(V4SQL);toast('Скопировано')}catch{}return}
   const t=e.target.closest('[data-cft]');if(t){cfTab=t.dataset.cft;renderCf();return}
-  const sa=e.target.closest('[data-ssadd]');if(sa){const x=SD.stud.s[sa.dataset.ssadd];x.steps.push('');renderCf();const ins=$('cfbody').querySelectorAll(`[data-sst^="${CSS.escape(sa.dataset.ssadd)}|"]`);ins[ins.length-1]&&ins[ins.length-1].focus();return}
-  const sdl=e.target.closest('[data-ssdel]');if(sdl){const [id,i]=sdl.dataset.ssdel.split('|');SD.stud.s[id].steps.splice(+i,1);renderCf();return}
+  const sa=e.target.closest('[data-ssadd]');if(sa){const [id,f]=sa.dataset.ssadd.split('|');SD.stud.s[id][f].push('');SOPEN.add(id);renderCf();const ins=$('cfbody').querySelectorAll(`[data-sst^="${CSS.escape(sa.dataset.ssadd)}|"]`);ins[ins.length-1]&&ins[ins.length-1].focus();return}
+  const sdl=e.target.closest('[data-ssdel]');if(sdl){const [id,f,i]=sdl.dataset.ssdel.split('|');SD.stud.s[id][f].splice(+i,1);renderCf();return}
   const L=cfList();
   if(e.target.closest('[data-cadd]')&&L){const nid=p=>p+Date.now().toString(36);
     if(cfTab==='kinds')L.push({id:nid('k'),name:'',big:false,price:0});else if(cfTab==='statuses')L.splice(L.length-1,0,{id:nid('s'),name:'',color:'#9ec5ff'});else if(cfTab==='fixes')L.push('');else L.push({name:'',text:''});
@@ -1655,10 +1666,11 @@ $('cfdlg').addEventListener('click',async e=>{
 $('cfdlg').addEventListener('change',async e=>{if(e.target.id!=='cf-photo')return;const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const img=await createImageBitmap(f),z=Math.min(img.width,img.height),N=320,c=document.createElement('canvas');c.width=c.height=N;c.getContext('2d').drawImage(img,(img.width-z)/2,(img.height-z)/2,z,z,0,0,N,N);SD.photo=c.toDataURL('image/jpeg',.85);renderCf();toast('Фото выбрано — нажмите «Сохранить»')}catch(x){toast('Не удалось открыть картинку — нужен JPG или PNG')}});
 $('cfdlg').addEventListener('click',e=>{if(e.target.id==='cf-photo-rm'){SD.photo='';renderCf()}});
+$('cfbody').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.sopen!=null){if(d.open)SOPEN.add(d.dataset.sopen);else SOPEN.delete(d.dataset.sopen)}},true);
 $('cfdlg').addEventListener('input',e=>{const el=e.target,L=cfList();
   if(el.dataset.sx){const f=el.dataset.sx;SD.stud[f]=f==='dates'?el.checked:el.value;if(f==='dates'){const h=$('sx-d');if(h)h.textContent=el.checked?'Включено — студент видит сроки. Если вы не успеваете, он это заметит.':'Выключено — студент видит только этапы, без чисел. Опоздание не видно.'}if(f==='contact'){const l=STUD.contactLink(el.value),h=$('sx-c');if(h)h.textContent=l?`У студента будет кнопка «${l.label}»`:(el.value.trim()?'Не похоже на ссылку или номер — проверьте':'Пусто — кнопки связи у студента не будет')}return}
   if(el.dataset.ss){const [id,f]=el.dataset.ss.split('|');SD.stud.s[id][f]=el.value;return}
-  if(el.dataset.sst){const [id,i]=el.dataset.sst.split('|');SD.stud.s[id].steps[+i]=el.value;return}
+  if(el.dataset.sst){const [id,f,i]=el.dataset.sst.split('|');SD.stud.s[id][f][+i]=el.value;return}
   if(el.dataset.o){SD[el.dataset.o]=+el.value;return}
   if(el.dataset.os){SD[el.dataset.os]=el.value;return}
   if(el.dataset.b){SD[el.dataset.b]=el.checked;return}
@@ -1671,7 +1683,7 @@ $('cffrm').addEventListener('submit',async e=>{e.preventDefault();
   SD.statuses=SD.statuses.filter(s=>s.name.trim()||s.id==='work'||s.id==='done').map(s=>({...s,name:s.name.trim()||(s.id==='work'?'В работе':'Сдано')}));
   const di=SD.statuses.findIndex(s=>s.id==='done');if(di>-1&&di!==SD.statuses.length-1)SD.statuses.push(SD.statuses.splice(di,1)[0]);
   if(SD.stud){SD.stud.who=String(SD.stud.who||'').trim();SD.stud.contact=String(SD.stud.contact||'').trim()}
-  if(SD.stud&&SD.stud.s)for(const k in SD.stud.s){const x=SD.stud.s[k];x.steps=x.steps.map(t=>String(t).trim()).filter(Boolean);x.lb=x.lb.trim();x.see=x.see.trim();x.todo=x.todo.trim();if(!SD.statuses.some(s=>s.id===k))delete SD.stud.s[k]}
+  if(SD.stud&&SD.stud.s)for(const k in SD.stud.s){const x=SD.stud.s[k];x.steps=x.steps.map(t=>String(t).trim()).filter(Boolean);x.need=[...new Set(x.need.map(t=>String(t).trim()).filter(Boolean))];x.lb=x.lb.trim();x.see=x.see.trim();delete x.todo;if(!SD.statuses.some(s=>s.id===k))delete SD.stud.s[k]}
   SD.fixTpl=SD.fixTpl.map(t=>t.trim()).filter(Boolean);SD.title=(SD.title||'').trim()||'Учёт студентов';SD.sub=(SD.sub||'').trim();SD.msgTpl=SD.msgTpl.filter(m=>m.name.trim()&&m.text.trim());
   $('cf-save').disabled=true;
   try{await saveSettings(SD);rows=rows.map(clean);render();$('cfdlg').close();toast(hasSet?'Настройки сохранены':'Настройки сохранены в этом браузере')}catch(x){oops(x)}
@@ -1804,6 +1816,7 @@ function scSteps(L,opt){const ro=RO;
  if(!ro&&TDEMO!==undefined){
   L.push({v:'card',s:'#vdlg .scab',t:'Кабинет студента',d:'Студент может сам смотреть на сайте, на каком этапе его работа, — по коду. Код создаётся здесь, один раз. Создам код тренировочному студенту.',go:'Создать код',fn:()=>hasSc?tDemoPut(()=>({scode:STUD.newCode()})):null});
   L.push({v:'card',s:'#vdlg .scab .scsee',t:'Что видит студент',d:'Здесь видно, какой этап сейчас показан студенту. Вы просто меняете статус как обычно — у студента всё обновится само.'});
+  L.push({v:'card',s:'#vdlg .scab .scneed',t:'Что нужно от студента',d:'Отметьте галочкой, что сейчас нужно от студента, — он увидит это пунктами. Ничего не отмечено — увидит «На данном этапе ничего не требуется». Пункты для каждого статуса задаются в настройках.'});
   L.push({v:'card',s:'#vdlg .scab .scbtn',t:'Ссылка и код',d:'«Скопировать ссылку» — отправьте её студенту один раз (в VK, Telegram). «Как видит студент» — открыть его страницу. «Новый код» — если ссылка ушла не тому: старая перестанет работать. Если у студента несколько работ — код один на все, у студента они будут вкладками.'});
   L.push({v:'card',s:'#vdlg .scab .scpay',t:'Оплата у студента',d:'Галочка — показывать ли этому студенту, сколько оплачено и сколько осталось. Можно выключить для отдельных студентов.'+(opt&&opt.last?'':''),...(opt&&opt.go?{go:opt.go,fn:opt.fn}:{})});
  }
@@ -1811,7 +1824,8 @@ function scSteps(L,opt){const ro=RO;
 function scCfSteps(L){
  L.push({v:'cf',tab:'stud',s:()=>document.querySelector('#cfbody .sst'),t:'Для студентов: связь',d:'Вкладка «Для студентов» — всё, что видит студент. «Как вас подписать» и «Ссылка для связи» — кнопка «Написать» у студента (VK, Telegram, WhatsApp или телефон). У каждого коллеги — своя ссылка.'});
  L.push({v:'cf',tab:'stud',s:'#cfbody .sdt',t:'Даты у студента',d:'Главный переключатель. Выключен — студент видит только этапы, без чисел, и не заметит, если что-то задерживается. Включён — видит сроки, «до сдачи N дней» и даты платежей.'});
- L.push({v:'cf',tab:'stud',s:()=>document.querySelectorAll('#cfbody .sst')[2],t:'Тексты по статусам',d:'Для каждого вашего статуса: название на шкале, что видит студент и что от него нужно. Сам статус студенту не показывается. «+ Пункт» — из чего состоит этап: студент увидит это списком.'});
+ L.push({v:'cf',tab:'stud',s:()=>document.querySelectorAll('#cfbody .sst')[2],t:'Тексты по статусам',d:'Для каждого вашего статуса — свой пункт. Сам статус студенту не показывается. Каждый статус свёрнут — нажмите, чтобы развернуть: название этапа, из чего он состоит и что может понадобиться от студента.'});
+ L.push({v:'cf',tab:'stud',s:'#cfbody .snone',t:'Если ничего не нужно',d:'Эту фразу студент видит, когда в его карточке ничего не отмечено. Можно написать по-своему.'});
  return L}
 function newSteps(){const L=[{t:'Что нового: кабинет студента',d:'Теперь студент может сам открыть на сайте страницу «Моя работа», ввести код и увидеть, на каком этапе его работа, что от него нужно и сколько оплачено. Меньше вопросов «ну как там?». Покажу всё по шагам.'}];
  if(!RO){L.push({t:'Тренировочный студент',d:'Чтобы ничего не трогать у настоящих студентов, создам тренировочного и открою его карточку. В конце он удалится сам.',go:'Создать и открыть',fn:async()=>{await tDemo()}});

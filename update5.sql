@@ -4,6 +4,8 @@
 alter table public.students add column if not exists scode text;
 alter table public.students add column if not exists scode_pay boolean not null default true;
 alter table public.students add column if not exists st_since timestamptz not null default now();
+-- «Что нужно от студента»: пункты, которые вы отметили в карточке
+alter table public.students add column if not exists sneed jsonb not null default '[]'::jsonb;
 -- один код может быть у нескольких работ одного студента
 drop index if exists public.students_scode_key;
 create index if not exists students_scode_idx on public.students (scode) where scode is not null;
@@ -43,6 +45,7 @@ language sql stable security definer set search_path = public as $$
         'kind_name', (select x->>'name' from st, jsonb_array_elements(coalesce(st.data->'kinds', '[]'::jsonb)) x where x->>'id' = w.kind limit 1),
         'status', w.status,
         'since', w.st_since,
+        'need', coalesce(w.sneed, '[]'::jsonb),
         'deadline', case when (select data->'stud'->>'dates' from st) = 'true' then w.deadline end,
         'pay', case when w.scode_pay and w.price > 0 then jsonb_build_object(
             'price', w.price,

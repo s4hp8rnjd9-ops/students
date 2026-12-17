@@ -39,10 +39,10 @@ function contactBtn(cfg){const l=S.contactLink(cfg.contact);
   const who=cfg.who?`<div class="who">Ваш консультант: <b>${esc(cfg.who)}</b></div>`:'';
   return who+(l?`<a class="b" href="${esc(l.href)}"${l.ext?' target="_blank" rel="noopener"':''}>${IC.msg}${esc(l.label)}</a>`:'')}
 function work(w,cfg,statuses){
-  const v=S.studView(cfg,statuses,{status:w.status,since:Date.parse(w.since)||Date.now(),kind:w.kind});
+  const v=S.studView(cfg,statuses,{status:w.status,need:w.need,kind:w.kind});
   const dt=cfg.dates,name=w.kind_name||'Работа';
   const pay=w.pay?(()=>{const pr=+w.pay.price||0,pdd=+w.pay.paid||0,left=Math.max(0,pr-pdd),pc=pr?Math.min(100,Math.round(pdd/pr*100)):0;return{pr,pdd,left,pc}})():null;
-  const todoCard=t=>`<div class="cd"><div class="lbl">${t}</div><div class="todo2"><span class="ic">${IC.ok}</span><div><p>${esc((v.todo)||'Пока ничего. Если что-то понадобится — с вами свяжутся.')}</p>${contactBtn(cfg)}</div></div></div>`;
+  const todoCard=t=>`<div class="cd"><div class="lbl">${t}</div><div class="todo2${v.need.length?' has':''}"><span class="ic">${v.need.length?'!':IC.ok}</span><div>${v.need.length?`<ul class="need">${v.need.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:`<p>${esc(cfg.none)}</p>`}${contactBtn(cfg)}</div></div></div>`;
   const payCard=()=>pay?`<div class="cd pay2"><div class="lbl">Оплата</div><div class="sum">${esc(rub(pay.pdd))} <small>${pay.left?'из '+esc(rub(pay.pr)):'оплачено полностью'}</small></div><div class="mini"><i style="width:${pay.pc}%"></i></div>${pay.left?`<div class="row2"><span>Осталось</span><b>${esc(rub(pay.left))}</b></div>`:''}${dt&&pay.left&&w.pay.next?`<div class="row2"><span>Следующий платёж</span><b>до ${esc(S.dmy(pd(w.pay.next)))}</b></div>`:''}</div>`:'';
   if(v.done){
     const tl=v.road.map(x=>`<div class="d"><b>${esc(x.lb)}</b>готово</div>`).join('');

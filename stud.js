@@ -1,24 +1,25 @@
 // Кабинет студента: что видит студент по статусу. Общий код для кабинета (app/) и страницы moya.html.
 (function(){
 const DEF_S={
-  work:{lb:'Работа по теме',see:'Идёт работа по вашей теме',todo:'Пока ничего — работа идёт. Если появятся вопросы, я с вами свяжусь.',steps:['Подбор теоретической базы','Поиск источников','Анализ судебной практики','Завершающая проверка']},
-  wait:{lb:'У руководителя',see:'Работа у научного руководителя',todo:'Отправьте работу руководителю и перешлите мне его замечания.',steps:[]},
-  fix:{lb:'Правки',see:'Вносятся исправления по замечаниям',todo:'Пока ничего. Как будет готово — напишу.',steps:[]},
-  done:{lb:'Завершено',see:'Работа завершена',todo:'Удачи на защите!',steps:[]}
+  work:{lb:'Работа по теме',see:'Идёт работа по вашей теме',need:['Прислать методичку и требования кафедры','Согласовать тему с руководителем','Ответить на мои вопросы по теме'],steps:['Подбор теоретической базы','Поиск источников','Анализ судебной практики','Завершающая проверка']},
+  wait:{lb:'У руководителя',see:'Работа у научного руководителя',need:['Отправить работу руководителю','Переслать мне замечания руководителя'],steps:[]},
+  fix:{lb:'Правки',see:'Вносятся исправления по замечаниям',need:['Прислать замечания руководителя','Уточнить срок сдачи'],steps:[]},
+  done:{lb:'Завершено',see:'Работа завершена',need:['Подготовиться к защите'],steps:[]}
 };
+const NONE='На данном этапе ничего не требуется.';
 // настройки «Для студентов» с подстановкой значений по умолчанию
 function studCfg(stud,statuses){
   const s0=(stud&&stud.s)||{},out={};
-  for(const st of statuses){const id=st.id,d=DEF_S[id]||{lb:st.name||'',see:st.name||'',todo:'',steps:[]},x=s0[id]||{};
-    out[id]={lb:typeof x.lb==='string'?x.lb:d.lb,see:typeof x.see==='string'?x.see:d.see,todo:typeof x.todo==='string'?x.todo:d.todo,steps:Array.isArray(x.steps)?x.steps.map(String):d.steps.slice()}}
-  return {s:out,who:String((stud&&stud.who)||''),contact:String((stud&&stud.contact)||''),dates:!!(stud&&stud.dates)};
+  for(const st of statuses){const id=st.id,d=DEF_S[id]||{lb:st.name||'',see:st.name||'',need:[],steps:[]},x=s0[id]||{};
+    out[id]={lb:typeof x.lb==='string'?x.lb:d.lb,see:typeof x.see==='string'?x.see:d.see,need:Array.isArray(x.need)?x.need.map(String):d.need.slice(),steps:Array.isArray(x.steps)?x.steps.map(String):d.steps.slice()}}
+  return {s:out,none:String((stud&&stud.none)||'').trim()||NONE,who:String((stud&&stud.who)||''),contact:String((stud&&stud.contact)||''),dates:!!(stud&&stud.dates)};
 }
-// statuses: [{id,name}] в порядке настроек; st: {status}. steps — из чего состоит этап (просто список, без смены по дням)
+// statuses: [{id,name}] в порядке настроек; st: {status,need}; need — отмеченные пункты «Что нужно от студента», показываются только пункты текущего статуса. steps — из чего состоит этап (просто список, без смены по дням)
 function studView(cfg,statuses,st,now){
-  now=now||Date.now();const c=cfg.s[st.status]||{lb:'',see:'Работа в процессе',todo:'',steps:[]};
+  now=now||Date.now();const c=cfg.s[st.status]||{lb:'',see:'Работа в процессе',need:[],steps:[]};
   const road=statuses.filter(x=>(cfg.s[x.id]||{}).lb).map(x=>({id:x.id,lb:cfg.s[x.id].lb}));
   let cur=road.findIndex(x=>x.id===st.status);
-  const res={road,cur,see:c.see||'Работа в процессе',todo:c.todo||'',steps:[],done:st.status==='done'};
+  const res={road,cur,see:c.see||'Работа в процессе',need:(Array.isArray(st.need)?st.need:[]).filter(t=>c.need.includes(t)),steps:[],done:st.status==='done'};
   res.steps=c.steps.map(t=>String(t).trim()).filter(Boolean);
   // общий прогресс: этапы до текущего + половина текущего (без отсчёта по дням)
   const rd=road.filter(x=>x.id!=='done'),ci=rd.findIndex(x=>x.id===st.status);
@@ -41,5 +42,5 @@ function contactLink(v){v=String(v||'').trim();if(!v)return null;
   const label=/(^|\.)vk\.(com|ru)$/.test(h)?'Написать в VK':/^(t\.me|telegram\.me)$/.test(h)?'Написать в Telegram':/^(wa\.me|api\.whatsapp\.com)$/.test(h)?'Написать в WhatsApp':/max\.ru$/.test(h)?'Написать в MAX':'Написать';
   return{href:u.href,label,ext:true}}
 const DEF_ST=[{id:'work',name:'В работе'},{id:'fix',name:'Правки'},{id:'wait',name:'Ждём ответ'},{id:'done',name:'Сдано'}];
-window.STUD={contactLink,DEF_S,DEF_ST,studCfg,studView,dmy,newCode,fmtCode};
+window.STUD={NONE,contactLink,DEF_S,DEF_ST,studCfg,studView,dmy,newCode,fmtCode};
 })();
