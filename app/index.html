@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261217215018">
+<meta name="build" content="20261217220737">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -377,7 +377,12 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 .msgs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
 #cfdlg{width:min(760px,calc(100vw - 24px))}
 .cftabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-#cfdlg{width:min(940px,calc(100vw - 24px));height:min(760px,calc(100dvh - 24px));overflow:hidden}
+#cfdlg{width:min(1180px,calc(100vw - 24px));height:min(920px,calc(100dvh - 24px));max-height:calc(100dvh - 24px);overflow:hidden}
+.hsw{display:flex;align-items:center;gap:12px;cursor:pointer;margin:0;min-width:0}.hsw span{display:flex;flex-direction:column;line-height:1.25}.hsw b{font-size:15px}.hsw small{font-size:12.5px;color:var(--mut)}
+.hsw input.sw{appearance:none;-webkit-appearance:none;flex:none;width:56px!important;height:32px!important;min-height:0!important;border-radius:999px;background:rgba(127,127,127,.35)!important;border:1px solid var(--line2);position:relative;cursor:pointer;transition:background .2s;margin:0;padding:0}
+.hsw input.sw:checked{background:linear-gradient(180deg,#f2d898,#d2a957)!important;border-color:transparent}
+#cfdlg.nohints .cfhelp:not(#sx-c):not(#sx-d),#cfdlg.nohints .cfnote{display:none}
+@media(max-width:560px){.hsw small{display:none}}
 #cffrm{height:100%;display:flex;flex-direction:column;box-sizing:border-box}#cffrm>h2,#cffrm>.acts,#cfmig{flex:none}
 .cfgrid{flex:1;min-height:0;display:grid;grid-template-columns:190px minmax(0,1fr);gap:22px;align-items:stretch}
 #cfbody{overflow-y:auto;min-height:0;padding-right:6px;overscroll-behavior:contain}
@@ -785,7 +790,7 @@ html.light .waves{display:none!important}
   <div id="cfmig" class="warnbox" hidden></div>
   <div class="cfgrid"><div class="cftabs" id="cftabs"></div>
   <div id="cfbody"></div></div>
-  <div class="acts"><span></span><div><button type="button" id="cf-cancel">Отмена</button><button type="submit" class="pri" id="cf-save">Сохранить</button></div></div>
+  <div class="acts"><label class="hsw" title="Показать или скрыть подсказки в настройках"><input type="checkbox" class="sw" id="cfhint"><span><b>Подсказки</b><small>Подсказки мозолят глаза? Скрой их!</small></span></label><div><button type="button" id="cf-cancel">Отмена</button><button type="submit" class="pri" id="cf-save">Сохранить</button></div></div>
 </form></dialog>
 
 <!-- окно студента -->
@@ -1634,7 +1639,7 @@ function renderCf(){
     <div><div style="font-size:13px;font-weight:600;margin-bottom:8px">Живой фон и искры</div><label class="cfchk"><input type="checkbox" data-a="pc"${SD.anim.pc?' checked':''}>на компьютере</label><label class="cfchk" style="margin-top:8px"><input type="checkbox" data-a="phone"${SD.anim.phone?' checked':''}>на телефоне (экономит батарею, если выключить)</label></div></div>`;
   $('cfbody').innerHTML=h;
 }
-function openCf(){SD=cloneJ(CFG);cfTab='kinds';mOpen(false);
+function openCf(){SD=cloneJ(CFG);cfTab='kinds';mOpen(false);{const on=localStorage.getItem('cfHints')!=='0';$('cfhint').checked=on;$('cfdlg').classList.toggle('nohints',!on)}
   $('cfmig').hidden=hasSet&&hasSup&&hasUpd;if(!hasSet||!hasSup||!hasUpd)$('cfmig').innerHTML=`<b>${hasSet?'Чтобы заработали все функции (руководитель, метка «нет движения»),':'Сейчас настройки сохраняются только в этом браузере.'}</b> ${hasSet?'':'Чтобы они были одинаковыми на телефоне и компьютере, и чтобы заработало поле «Научный руководитель»,'} один раз выполните этот текст в Supabase → «SQL Editor» → «Run», потом обновите страницу.<div class="code"><pre>${esc(V4SQL)}</pre><button type="button" class="sm" id="cpsql4">Скопировать</button></div>`;
   renderCf();$('cfdlg').showModal();}
 $('x-set').addEventListener('click',openCf);
@@ -1688,6 +1693,7 @@ $('cfdlg').addEventListener('change',async e=>{if(e.target.id!=='cf-photo')retur
   try{const img=await createImageBitmap(f),z=Math.min(img.width,img.height),N=320,c=document.createElement('canvas');c.width=c.height=N;c.getContext('2d').drawImage(img,(img.width-z)/2,(img.height-z)/2,z,z,0,0,N,N);SD.photo=c.toDataURL('image/jpeg',.85);renderCf();toast('Фото выбрано — нажмите «Сохранить»')}catch(x){toast('Не удалось открыть картинку — нужен JPG или PNG')}});
 $('cfdlg').addEventListener('click',e=>{if(e.target.id==='cf-photo-rm'){SD.photo='';renderCf()}});
 $('cfbody').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.sopen!=null){if(d.open)SOPEN.add(d.dataset.sopen);else SOPEN.delete(d.dataset.sopen)}},true);
+$('cfhint').addEventListener('change',e=>{localStorage.setItem('cfHints',e.target.checked?'1':'0');$('cfdlg').classList.toggle('nohints',!e.target.checked)});
 $('cfdlg').addEventListener('input',e=>{const el=e.target,L=cfList();
   if(el.dataset.sx){const f=el.dataset.sx;SD.stud[f]=f==='dates'?el.checked:el.value;if(f==='dates'){const h=$('sx-d');if(h)h.textContent=el.checked?'Включено — студент видит сроки. Если вы не успеваете, он это заметит.':'Выключено — студент видит только этапы, без чисел. Опоздание не видно.'}if(f==='contact'){const l=STUD.contactLink(el.value),h=$('sx-c');if(h)h.textContent=l?`У студента будет кнопка «${l.label}»`:(el.value.trim()?'Не похоже на ссылку или номер — проверьте':'Пусто — кнопки связи у студента не будет')}return}
   if(el.dataset.ss){const [id,f]=el.dataset.ss.split('|');SD.stud.s[id][f]=el.value;return}
