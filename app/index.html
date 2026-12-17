@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261217220737">
+<meta name="build" content="20261217221107">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -387,7 +387,20 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 .cfgrid{flex:1;min-height:0;display:grid;grid-template-columns:190px minmax(0,1fr);gap:22px;align-items:stretch}
 #cfbody{overflow-y:auto;min-height:0;padding-right:6px;overscroll-behavior:contain}
 .cfgrid .cftabs{flex-direction:column;flex-wrap:nowrap;margin:0;padding-right:18px;border-right:1px solid var(--line2);overflow-y:auto}
-.cfgrid .cftabs .chip{justify-content:flex-start;text-align:left;width:100%;border-radius:12px;padding:10px 14px}
+.cfgrid .cftabs .chip{justify-content:flex-start;text-align:left;width:100%;border-radius:12px;padding:10px 14px;position:relative;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s,box-shadow .25s,color .25s}
+.cfgrid .cftabs .chip:hover{transform:translateX(4px);border-color:rgba(216,178,103,.6)}
+.cfgrid .cftabs .chip[aria-pressed=true]{transform:translateX(6px);box-shadow:0 6px 22px rgba(216,178,103,.28)}
+.cfgrid .cftabs .chip:active{transform:translateX(6px) scale(.97)}
+#cffrm>h2{text-align:center}
+.cfh{margin:0 0 14px;font:700 24px/1.2 var(--serif,Georgia,serif);color:var(--gold2,#f0d595);display:flex;align-items:center;gap:14px}
+.cfh:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(216,178,103,.6),transparent)}
+@keyframes cfin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes cfhin{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+#cfbody.cfanim>*{animation:cfin .4s cubic-bezier(.2,.8,.2,1) both}
+#cfbody.cfanim>.cfh{animation-name:cfhin}
+#cfbody.cfanim>:nth-child(2){animation-delay:.04s}#cfbody.cfanim>:nth-child(3){animation-delay:.08s}#cfbody.cfanim>:nth-child(4){animation-delay:.12s}#cfbody.cfanim>:nth-child(5){animation-delay:.16s}#cfbody.cfanim>:nth-child(6){animation-delay:.2s}#cfbody.cfanim>:nth-child(n+7){animation-delay:.24s}
+@media(prefers-reduced-motion:reduce){#cfbody.cfanim>*{animation:none}.cfgrid .cftabs .chip{transition:none}}
+@media(max-width:700px){.cfgrid .cftabs .chip:hover,.cfgrid .cftabs .chip[aria-pressed=true]{transform:none}}
 @media(max-width:700px){.cfgrid{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:12px}.cfgrid .cftabs{flex-direction:row;overflow-x:auto;padding:0 0 8px;border-right:0;position:static;scrollbar-width:none}.cfgrid .cftabs .chip{width:auto;flex:none;white-space:nowrap}}
 .cfrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px;border-radius:12px;background:rgba(2,5,16,.45);margin-bottom:8px}
 .cfrow .cff{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
@@ -433,8 +446,8 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 .stp{display:flex;gap:6px;align-items:center;margin-bottom:6px}.stp>span{flex:none;width:20px;text-align:center;opacity:.6}.stp input{flex:1}
 .cfhelp{font-size:13px;color:var(--mut);margin:0 0 10px}
 .cfrow .cff.cfm{flex-direction:column;align-items:stretch;flex-wrap:nowrap}.cfrow .cff.cfm>input{flex:none!important;max-width:340px}.cfrow .cff.cfm>textarea{flex:none!important;min-height:84px;height:auto}
-#cfbody>.cfhelp:first-child{position:relative;font-size:14px;line-height:1.5;color:var(--ink);padding:12px 14px 12px 46px;margin:0 0 14px;border:1px solid rgba(216,178,103,.45);border-left:4px solid #d8b267;border-radius:12px;background:rgba(216,178,103,.08)}
-#cfbody>.cfhelp:first-child:before{content:"i";position:absolute;left:13px;top:12px;width:22px;height:22px;border-radius:50%;background:#d8b267;color:#1a1405;font:700 14px/22px Georgia,serif;text-align:center}
+#cfbody>.cfh+.cfhelp{position:relative;font-size:14px;line-height:1.5;color:var(--ink);padding:12px 14px 12px 46px;margin:0 0 14px;border:1px solid rgba(216,178,103,.45);border-left:4px solid #d8b267;border-radius:12px;background:rgba(216,178,103,.08)}
+#cfbody>.cfh+.cfhelp:before{content:"i";position:absolute;left:13px;top:12px;width:22px;height:22px;border-radius:50%;background:#d8b267;color:#1a1405;font:700 14px/22px Georgia,serif;text-align:center}
 button.stb{all:unset;cursor:pointer;color:var(--c)!important;font-weight:700;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important}
 .mob button.debtb{font-weight:600}
 #stpop{position:fixed;z-index:50;display:flex;flex-direction:column;min-width:180px;padding:6px;border-radius:14px;background:linear-gradient(180deg,#13265a,#081232);border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.6)}
@@ -1596,6 +1609,7 @@ $('ff-rm').addEventListener('click',async()=>{
 $('ff-cancel').addEventListener('click',()=>$('fdlg').close());
 // ---------- окно настроек ----------
 let SD=null,cfTab='kinds';
+let CFANIM=false;
 const CFT=[['kinds','Типы работ'],['statuses','Статусы'],['fixes','Шаблоны правок'],['msgs','Сообщения'],['folders','Папки'],['stud','Для студентов'],['other','Прочее']];
 const cfList=()=>cfTab==='kinds'?SD.kinds:cfTab==='statuses'?SD.statuses:cfTab==='fixes'?SD.fixTpl:cfTab==='msgs'?SD.msgTpl:null;
 const cfBtns=(i,del=true)=>`<div class="cfb"><button type="button" data-cup="${i}" aria-label="Выше" title="Выше">↑</button><button type="button" data-cdn="${i}" aria-label="Ниже" title="Ниже">↓</button>${del?`<button type="button" data-cdel="${i}" aria-label="Удалить" title="Удалить">×</button>`:'<span style="width:40px"></span>'}</div>`;
@@ -1637,9 +1651,10 @@ function renderCf(){
     <label>Метка «нет движения» через<select data-o="staleDays">${[[7,'7 дней'],[14,'14 дней'],[21,'21 день'],[30,'30 дней'],[0,'не показывать']].map(([n,t])=>`<option value="${n}"${+SD.staleDays===n?' selected':''}>${t}</option>`).join('')}</select></label>
     <label>Напоминать о резервной копии<select data-o="backupDays">${[[7,'раз в неделю'],[14,'раз в 2 недели'],[30,'раз в месяц'],[0,'никогда']].map(([n,t])=>`<option value="${n}"${+SD.backupDays===n?' selected':''}>${t}</option>`).join('')}</select></label>
     <div><div style="font-size:13px;font-weight:600;margin-bottom:8px">Живой фон и искры</div><label class="cfchk"><input type="checkbox" data-a="pc"${SD.anim.pc?' checked':''}>на компьютере</label><label class="cfchk" style="margin-top:8px"><input type="checkbox" data-a="phone"${SD.anim.phone?' checked':''}>на телефоне (экономит батарею, если выключить)</label></div></div>`;
-  $('cfbody').innerHTML=h;
+  {const tt=(CFT.find(x=>x[0]===cfTab)||[])[1]||'';h=`<h3 class="cfh">${esc(tt)}</h3>`+h}
+  $('cfbody').innerHTML=h;if(CFANIM){CFANIM=false;const b=$('cfbody');b.classList.remove('cfanim');void b.offsetWidth;b.classList.add('cfanim')}
 }
-function openCf(){SD=cloneJ(CFG);cfTab='kinds';mOpen(false);{const on=localStorage.getItem('cfHints')!=='0';$('cfhint').checked=on;$('cfdlg').classList.toggle('nohints',!on)}
+function openCf(){SD=cloneJ(CFG);cfTab='kinds';CFANIM=true;mOpen(false);{const on=localStorage.getItem('cfHints')!=='0';$('cfhint').checked=on;$('cfdlg').classList.toggle('nohints',!on)}
   $('cfmig').hidden=hasSet&&hasSup&&hasUpd;if(!hasSet||!hasSup||!hasUpd)$('cfmig').innerHTML=`<b>${hasSet?'Чтобы заработали все функции (руководитель, метка «нет движения»),':'Сейчас настройки сохраняются только в этом браузере.'}</b> ${hasSet?'':'Чтобы они были одинаковыми на телефоне и компьютере, и чтобы заработало поле «Научный руководитель»,'} один раз выполните этот текст в Supabase → «SQL Editor» → «Run», потом обновите страницу.<div class="code"><pre>${esc(V4SQL)}</pre><button type="button" class="sm" id="cpsql4">Скопировать</button></div>`;
   renderCf();$('cfdlg').showModal();}
 $('x-set').addEventListener('click',openCf);
@@ -1671,7 +1686,7 @@ $('n-del').addEventListener('click',async()=>{if(!nEdit||!confirm('Удалит�
 $('cf-cancel').addEventListener('click',()=>$('cfdlg').close());
 $('cfdlg').addEventListener('click',async e=>{
   if(e.target.id==='cpsql4'){try{await navigator.clipboard.writeText(V4SQL);toast('Скопировано')}catch{}return}
-  const t=e.target.closest('[data-cft]');if(t){cfTab=t.dataset.cft;renderCf();$('cfbody').scrollTop=0;return}
+  const t=e.target.closest('[data-cft]');if(t){if(cfTab!==t.dataset.cft){cfTab=t.dataset.cft;CFANIM=true;renderCf();$('cfbody').scrollTop=0}return}
   const sa=e.target.closest('[data-ssadd]');if(sa){const [id,f]=sa.dataset.ssadd.split('|');SD.stud.s[id][f].push(f==='need'?{t:'',auto:true}:'');SOPEN.add(id);renderCf();const ins=$('cfbody').querySelectorAll(`[data-sst^="${CSS.escape(sa.dataset.ssadd)}|"]`);ins[ins.length-1]&&ins[ins.length-1].focus();return}
   const sdl=e.target.closest('[data-ssdel]');if(sdl){const [id,f,i]=sdl.dataset.ssdel.split('|');SD.stud.s[id][f].splice(+i,1);renderCf();return}
   const L=cfList();
