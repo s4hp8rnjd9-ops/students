@@ -18,8 +18,8 @@ const CSS=`
 #ny-layer{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:30;overflow:hidden}
 #ny-layer img{position:absolute;display:block;height:auto;max-width:none;user-select:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
 .ny-tl{left:-10px;top:-8px;width:var(--nys)}.ny-tr{right:-10px;top:-8px;width:var(--nys)}
-.ny-bl{left:-8px;bottom:20px;width:calc(var(--nys) * 1.15)}.ny-br{right:-8px;bottom:20px;width:calc(var(--nys) * 1.15)}
-#ny-layer .ny-drift{position:absolute;left:-10px;right:-10px;bottom:-6px;height:56px;box-sizing:border-box;border-style:solid;border-width:0 30px;border-image:url(${IMG('drift')}) 0 30 fill / 0 30px round}
+.ny-bl{left:-8px;bottom:calc(100vw * 260 / 3840 * .45);width:calc(var(--nys) * 1.15)}.ny-br{right:-8px;bottom:calc(100vw * 260 / 3840 * .45);width:calc(var(--nys) * 1.15)}
+#ny-layer .ny-drift{position:absolute;left:0;right:0;bottom:0;aspect-ratio:3840/260;background:url(${IMG('drift')}) 0 100%/100% 100% no-repeat}) 0 30 fill / 0 30px round}
 #ny-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:29}
 .ny-gar{position:absolute;left:0;top:0;width:100%;height:90px}
 .ny-gar svg{position:absolute;left:0;top:0;width:100%;height:90px;overflow:visible}
@@ -30,13 +30,13 @@ const CSS=`
 @keyframes nyB{0%,30%,100%{opacity:1;transform:scale(1)}55%,70%{opacity:.3;transform:scale(.82)}}
 html.light .ny-gar path{stroke:#8a6a2e}
 ny-cap.ny-cap{box-shadow:none!important;background:none!important;outline:0!important;transform:none;position:absolute!important;display:block!important;margin:0!important;padding:0!important;bottom:auto!important;pointer-events:none;z-index:3;box-sizing:border-box;border-style:solid;color:transparent}
-ny-cap.ny-cap.card{z-index:auto;left:-8px;right:-8px;top:-19px;height:86px;border-width:0 68px 0 38px;border-image:url(${IMG('card')}) 0 122 0 70 fill / 0 68px 0 38px round}
+ny-cap.ny-cap.card{--s:.29;z-index:auto;left:calc(-20px * var(--s));right:calc(-20px * var(--s));top:calc(-140px * var(--s) + 8px);height:calc(520px * var(--s));border:0;background:url(${IMG('card')}) right 0 top 0/auto 100% no-repeat,url(${IMG('card')}) left 0 top 0/auto 100% no-repeat!important}) 0 0/100% 100% no-repeat!important}) 0 122 0 70 fill / 0 68px 0 38px round}
 ny-cap.ny-cap.card.flip{transform:scaleX(-1)}
-ny-cap.ny-cap.btn{z-index:0;height:34px;border-width:0 18px;border-image:url(${IMG('btn')}) 0 40 fill / 0 18px round}
-.ny-capped{overflow:visible!important}
+ny-cap.ny-cap.btn{z-index:0;border:0;background:url(${IMG('btn')}) 0 0/100% 100% no-repeat!important}) 0 40 fill / 0 18px round}
+html.ny .ny-capped,html.ny button.kpi.ny-capped{overflow:visible!important}
 #add ny-cap.ny-cap{filter:none!important}#add.ny-capped::after{display:none!important}
 html.light ny-cap.ny-cap{filter:none}
-@media (max-width:700px){ny-cap.ny-cap.card{height:70px;top:-16px;border-width:0 55px 0 31px;border-image-width:0 55px 0 31px}}
+@media (max-width:700px){ny-cap.ny-cap.card{--s:.26}}
 @media (prefers-reduced-motion:reduce){.ny-gar ny-b{animation:none!important}}
 `;
 
@@ -47,9 +47,9 @@ function caps(){if(!CAPS)return;let n=0;document.querySelectorAll(CAPS).forEach(
     let c=el._nyCap;const par=el.parentElement;if(!c||!c.isConnected){if(getComputedStyle(par).position==='static')par.style.position='relative';
       if(getComputedStyle(el).position==='static')el.style.position='relative';el.style.zIndex='1';el.classList.add('ny-capped');
       c=document.createElement('ny-cap');c.className='ny-cap btn';c.setAttribute('aria-hidden','true');par.insertBefore(c,el);el._nyCap=c}
-    c.style.left=(el.offsetLeft-6)+'px';c.style.width=(el.offsetWidth+12)+'px';c.style.top=(el.offsetTop-17)+'px';c.style.right='auto';return}
+    const k=el.offsetWidth/1280;c.style.left=(el.offsetLeft-20*k)+'px';c.style.width=(1320*k)+'px';c.style.height=(300*k)+'px';c.style.top=(el.offsetTop-200*k+3)+'px';c.style.right='auto';return}
   if(el.querySelector(':scope>ny-cap.ny-cap'))return;
-  if(getComputedStyle(el).position==='static')el.style.position='relative';el.classList.add('ny-capped');const c=document.createElement('ny-cap');
+  if(getComputedStyle(el).position==='static')el.style.position='relative';el.classList.add('ny-capped');el.style.setProperty('overflow','visible','important');const c=document.createElement('ny-cap');
   c.className='ny-cap card'+(n++%2?' flip':'');c.setAttribute('aria-hidden','true');el.prepend(c)})}
 
 /* гирлянда: тёплые огоньки на золотом проводе, мигают через одну, иногда — бегущей волной */
@@ -95,6 +95,6 @@ function build(){NY.on=true;H.classList.add('ny');if(!document.getElementById('n
     mo=new MutationObserver(()=>{clearTimeout(capT);capT=setTimeout(()=>{caps();size()},150)});mo.observe(document.body,{childList:true,subtree:true})};
   if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}
 function destroy(){NY.on=false;H.classList.remove('ny');if(L){const g=L.querySelector('.ny-gar');g&&clearInterval(g._t);L.remove();L=null}snowStop&&snowStop();snowStop=null;ro&&ro.disconnect();mo&&mo.disconnect();NY._rs&&removeEventListener('resize',NY._rs);
-  document.querySelectorAll('ny-cap.ny-cap').forEach(c=>c.remove());document.querySelectorAll('.ny-capped').forEach(e=>{e.classList.remove('ny-capped');if(e._nyCap){e.style.zIndex='';e._nyCap=null}})}
+  document.querySelectorAll('ny-cap.ny-cap').forEach(c=>c.remove());document.querySelectorAll('.ny-capped').forEach(e=>{e.classList.remove('ny-capped');e.style.removeProperty('overflow');if(e._nyCap){e.style.zIndex='';e._nyCap=null}})}
 NY.update();
 })();
