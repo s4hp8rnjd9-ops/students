@@ -16,7 +16,7 @@ function studCfg(stud,statuses){
 }
 // что нужно от студента сейчас: если вы меняли галочки в этом статусе — ваши, иначе пункты «автоматически»
 function needOn(s,status,sneed){const c=s[status];if(!c)return [];const T=c.need.map(n=>n.t).filter(Boolean);
-  if(sneed&&sneed.st===status&&Array.isArray(sneed.on))return sneed.on.filter(t=>T.includes(t));
+  // пункты задаются только в настройках (тумблеры по статусам); ручные галочки из карточки больше не используются
   return c.need.filter(n=>n.auto&&n.t).map(n=>n.t)}
 // statuses: [{id,name}] в порядке настроек; st: {status,sneed}; sneed — {st,on}: ручные галочки «Что нужно от студента» для статуса st. steps — из чего состоит этап (просто список, без смены по дням)
 function studView(cfg,statuses,st,now){

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261218015542">
+<meta name="build" content="20261218020122">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -439,7 +439,9 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 .sw:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .2s}
 .sst input.sw:checked{background:linear-gradient(180deg,#f2d898,#d2a957)!important;border-color:transparent}.sst input.sw{background:rgba(127,127,127,.35)!important;height:32px!important;min-height:0!important}.sw:checked:after{transform:translateX(24px)}
 .sw:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
-.sdet>summary{list-style:none;cursor:pointer;margin:0;user-select:none}.sdet>summary::-webkit-details-marker{display:none}
+.sdet{padding:0}.sdet>summary{list-style:none;cursor:pointer;margin:0;user-select:none;padding:14px 14px}.sdet[open]{padding-bottom:14px}.sdet>:not(summary){margin-left:14px!important;margin-right:14px!important}.sdet>input{width:calc(100% - 28px)!important}
+.sneedh{margin:14px 0 6px;padding:10px 12px;border-radius:10px;background:rgba(216,178,103,.07);border:1px solid rgba(216,178,103,.25);font-size:13px;line-height:1.45;color:var(--mut)}.sneedh b{color:var(--ink);display:block;margin-bottom:3px;font-size:13.5px}
+.stp .sauto{display:flex;align-items:center;margin:0;flex:none}.stp .sauto input.sw{width:46px!important;height:26px!important}.stp .sauto input.sw:after{width:20px;height:20px}.stp .sauto input.sw:checked:after{transform:translateX(20px)}.sdet>summary::-webkit-details-marker{display:none}
 .sdet>summary small{font-weight:400;color:var(--mut);font-size:13px;margin-left:4px}.sdet>summary .chev{margin-left:auto;font-size:22px;line-height:1;transition:transform .2s;opacity:.7}
 .sdet[open]>summary{margin-bottom:6px}.sdet[open]>summary .chev{transform:rotate(90deg)}.sdet:hover{border-color:var(--gold)}
 .sctop{margin-left:auto;align-self:flex-start;flex:none;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;font-size:14px;position:relative;white-space:nowrap}.sctop svg{width:18px;height:18px}
@@ -937,7 +939,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script src="../config.js?v=2"></script>
-<script src="../stud.js?v=1"></script>
+<script src="../stud.js?v=2"></script>
 <script src="../ny.js?v=24" data-cab data-behind="header.hero" data-count="#h-sub" data-gnome=".srch" data-gnome-mob=".kpi.pay" data-front=".tbl,.srch,#folders,#tabs,#chips" data-snowin="main.band"></script>
 <script>
 {
@@ -1509,7 +1511,7 @@ function scBlock(r){
   return `<div class="scab"><h3><b style="font:inherit">Кабинет студента</b> <span>код <b class="sccode">${esc(STUD.fmtCode(r.scode))}</b></span></h3>${gn>1?`<p class="sm" style="margin:-4px 0 10px">Один код на все работы студента (${gn}) — у студента они будут вкладками.</p>`:''}
   <div class="scsee"><div class="sm">Сейчас студент видит:</div><b>${esc(n.big)}</b><div class="sm">${esc(n.sub)}</div></div>
   <div class="scbtn"><button type="button" class="pri" data-sc="link">⧉ Скопировать ссылку</button><button type="button" data-sc="code">⧉ Код</button><button type="button" data-sc="see">👁 Как видит студент</button><button type="button" class="ghost" data-sc="new">↻ Новый код</button></div>
-  ${scNeed(r)}
+
   <label class="cfchk scpay"><input type="checkbox" data-sc="pay"${r.scode_pay?' checked':''}>Показывать студенту оплату и остаток</label></div>`;
 }
 function scNeed(r){const C=STUD.studCfg(CFG.stud,CFG.statuses),x=C.s[r.status]||{need:[]},on=STUD.needOn(C.s,r.status,r.sneed),man=!!(r.sneed&&r.sneed.st===r.status);
@@ -1687,8 +1689,8 @@ function renderCf(){
       <label>Название этапа работы</label><input data-ss="${esc(st.id)}|lb" value="${esc(x.lb)}" maxlength="24" placeholder="пусто — этап не показывается">
       <label>Студент видит</label><input data-ss="${esc(st.id)}|see" value="${esc(x.see)}" maxlength="80">
       <label>Из чего состоит этап — студент видит списком</label>${L(st.id,'steps','Например: Поиск источников')}
-      <label>Что нужно от студента — «авто»: отмечается само, когда у студента этот статус</label>${x.need.map((n,i)=>`<div class="stp"><span>•</span><input data-sst="${esc(st.id)}|need|${i}" value="${esc(n.t)}" maxlength="80" placeholder="Например: Прислать замечания руководителя" aria-label="Пункт ${i+1}"><label class="sauto" title="Отмечать автоматически при этом статусе"><input type="checkbox" data-sauto="${esc(st.id)}|${i}"${n.auto?' checked':''}>авто</label><button type="button" class="ghost" data-ssdel="${esc(st.id)}|need|${i}" aria-label="Убрать пункт">×</button></div>`).join('')}<button type="button" class="sm" data-ssadd="${esc(st.id)}|need">+ Пункт</button></details>`}).join('')+
-      `<div class="sst snone"><div class="hd">Если ничего не отмечено</div><label>Студент видит в «Что нужно от вас»</label><input data-sx="none" value="${esc(SD.stud.none)}" maxlength="120" placeholder="${esc(STUD.NONE)}"></div>`}
+      <div class="sneedh"><b>Что нужно от студента</b>Включите тумблер у пункта — и каждый раз, когда студент на этом этапе, он автоматически увидит этот пункт в «Что нужно от вас». Ничего не включено — студент видит «На данном этапе ничего не требуется.» или вашу фразу (она в самом низу).</div>${x.need.map((n,i)=>`<div class="stp"><span>•</span><input data-sst="${esc(st.id)}|need|${i}" value="${esc(n.t)}" maxlength="80" placeholder="Например: Прислать замечания руководителя" aria-label="Пункт ${i+1}"><label class="sauto" title="Показывать студенту на этом этапе"><input type="checkbox" class="sw" data-sauto="${esc(st.id)}|${i}"${n.auto?' checked':''} aria-label="Показывать студенту на этом этапе"></label><button type="button" class="ghost" data-ssdel="${esc(st.id)}|need|${i}" aria-label="Убрать пункт">×</button></div>`).join('')}<button type="button" class="sm" data-ssadd="${esc(st.id)}|need">+ Пункт</button></details>`}).join('')+
+      `<div class="sst snone"><div class="hd">Если ничего не включено</div><label>Студент видит в «Что нужно от вас»</label><input data-sx="none" value="${esc(SD.stud.none)}" maxlength="120" placeholder="${esc(STUD.NONE)}"></div>`}
   if(cfTab==='other')h=`<div class="cfo">
     <label>Сколько дней считать срочным<select data-o="urgentDays">${[3,5,7,10,14].map(n=>`<option value="${n}"${+SD.urgentDays===n?' selected':''}>${n} дней</option>`).join('')}</select></label>
     <label>Быстрый срок сдачи (кнопка у поля «Срок сдачи работы»)<input type="date" data-os="quickDue" value="${esc(SD.quickDue||'')}"></label>
@@ -1924,7 +1926,6 @@ function scSteps(L,opt){const ro=RO;
   L.push({v:'card',s:'#vdlg .sctop',t:'Кнопка «Кабинет студента»',d:'Всё для студента спрятано сюда, чтобы не мешало в карточке. Оранжевая точка — кода у студента ещё нет. Нажмите, чтобы открыть.'});
   L.push({v:'card',s:'#vdlg .scab',t:'Кабинет студента',d:'Студент может сам смотреть на сайте, на каком этапе его работа, — по коду. Код создаётся здесь, один раз. Создам код тренировочному студенту.',go:'Создать код',fn:()=>hasSc?tDemoPut(()=>({scode:STUD.newCode()})):null});
   L.push({v:'card',s:'#vdlg .scab .scsee',t:'Что видит студент',d:'Здесь видно, какой этап сейчас показан студенту. Вы просто меняете статус как обычно — у студента всё обновится само.'});
-  L.push({v:'card',s:'#vdlg .scab .scneed',t:'Что нужно от студента',d:'Пункты с пометкой «авто» отмечаются сами, когда вы ставите студенту этот статус. Галочки можно поменять вручную. Ничего не отмечено — студент увидит «На данном этапе ничего не требуется». Пункты и «авто» настраиваются в настройках.'});
   L.push({v:'card',s:'#vdlg .scab .scbtn',t:'Ссылка и код',d:'«Скопировать ссылку» — отправьте её студенту один раз (в VK, Telegram). «Как видит студент» — открыть его страницу. «Новый код» — если ссылка ушла не тому: старая перестанет работать. Если у студента несколько работ — код один на все, у студента они будут вкладками.'});
   L.push({v:'card',s:'#vdlg .scab .scpay',t:'Оплата у студента',d:'Галочка — показывать ли этому студенту, сколько оплачено и сколько осталось. Можно выключить для отдельных студентов.'+(opt&&opt.last?'':''),...(opt&&opt.go?{go:opt.go,fn:opt.fn}:{})});
  }
@@ -1932,13 +1933,13 @@ function scSteps(L,opt){const ro=RO;
 function scCfSteps(L){
  L.push({v:'cf',tab:'stud',s:()=>document.querySelector('#cfbody .sst'),t:'Для студентов: связь',d:'Вкладка «Для студентов» — всё, что видит студент. «Как вас подписать» и «Ссылка для связи» — кнопка «Написать» у студента (VK, Telegram, WhatsApp или телефон). У каждого коллеги — своя ссылка.'});
  L.push({v:'cf',tab:'stud',s:'#cfbody .sdt',t:'Даты у студента',d:'Главный переключатель. Выключен — студент видит только этапы, без чисел, и не заметит, если что-то задерживается. Включён — видит сроки, «до сдачи N дней» и даты платежей.'});
- L.push({v:'cf',tab:'stud',s:()=>document.querySelectorAll('#cfbody .sst')[2],t:'Тексты по статусам',d:'Для каждого вашего статуса — свой пункт. Сам статус студенту не показывается. Каждый статус свёрнут — нажмите, чтобы развернуть: название этапа, из чего он состоит и что может понадобиться от студента. Пункты с галочкой «авто» отмечаются у студента сами, когда у него этот статус.'});
- L.push({v:'cf',tab:'stud',s:'#cfbody .snone',t:'Если ничего не нужно',d:'Эту фразу студент видит, когда в его карточке ничего не отмечено. Можно написать по-своему.'});
+ L.push({v:'cf',tab:'stud',s:()=>document.querySelectorAll('#cfbody .sst')[2],t:'Тексты по статусам',d:'Для каждого вашего статуса — свой пункт. Сам статус студенту не показывается. Каждый статус свёрнут — нажмите, чтобы развернуть: название этапа, из чего он состоит и что нужно от студента. Включите тумблер у пункта — и студент на этом этапе будет видеть его автоматически.'});
+ L.push({v:'cf',tab:'stud',s:'#cfbody .snone',t:'Если ничего не нужно',d:'Эту фразу студент видит, когда на его этапе ни один пункт не включён. Можно написать по-своему.'});
  return L}
 function nySteps(L){
  L.push({t:'Новогоднее оформление!',d:'Снег, живая гирлянда, ёлочные ветки, игрушки вместо кружочков и отсчёт до Нового года. Включить можно в «Меню → Настройки» → «Оформление» → «Новогодняя тема» — только для своего кабинета.'+(ISOWN?' А в короне «Кастомный стиль» включает оформление на всём сайте с 15 декабря по 15 января.':'')});
  return L}
-function newSteps(){const L=[];nySteps(L);L.push({img:'primer-moya.webp',t:'Что нового: кабинет студента',d:'Теперь студент может сам открыть на сайте страницу «Моя работа», ввести код и увидеть, на каком этапе его работа, что от него нужно и сколько оплачено. Меньше вопросов «ну как там?». Шкала этапов и все надписи в кабинете студента настраиваются один раз — у каждого коллеги отдельно, под себя. Покажу всё по шагам.'});
+function newSteps(){const L=[];nySteps(L);L.push({v:'cf',tab:'kinds',s:'#cfdlg form',t:'Новые настройки',d:'У настроек новое оформление: окно больше, вкладки слева, новые вкладки «Для студентов» и «Оформление» (заголовок, своё фото, тёмная или светлая тема). Внизу — тумблер «Подсказки»: если пояснения мешают, их можно скрыть.'});L.push({img:'primer-moya.webp',t:'Что нового: кабинет студента',d:'Теперь студент может сам открыть на сайте страницу «Моя работа», ввести код и увидеть, на каком этапе его работа, что от него нужно и сколько оплачено. Меньше вопросов «ну как там?». Шкала этапов и все надписи в кабинете студента настраиваются один раз — у каждого коллеги отдельно, под себя. Покажу всё по шагам.'});
  L.push({img:'primer-vhod.webp',t:'Отдельно от сайта',d:'Студент не увидит ни данных сайта, ни сведений про группу владельца. Кабинет студента — отдельное веб-приложение без опознавательных знаков и логотипов: только «Кабинет студента» и поле для кода. Каждый видит лишь свою работу — и только по личному коду.'});
  L.push({img:'primer-pd.webp',t:'Персональные данные',d:'Внизу страницы студента — согласие на обработку персональных данных по 152-ФЗ: нажимая «Открыть», студент его даёт. Студент видит только своё: имя, вид работы, этап, что от него нужно, а оплату — если вы её показываете. Данные нигде не публикуются. Захочет отозвать согласие — нажмите «Новый код», и старая ссылка перестанет открываться.'});
  if(!RO){L.push({t:'Тренировочный студент',d:'Чтобы ничего не трогать у настоящих студентов, создам тренировочного и открою его карточку. В конце он удалится сам.',go:'Создать и открыть',fn:async()=>{await tDemo()}});
