@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261218045707">
+<meta name="build" content="20261218050936">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -1143,7 +1143,7 @@ let REFS=null,hasMg=false;
 async function loadRefs(){try{const pm=await sb.from('students').select('id,ref_mg').limit(1);hasMg=!pm.error;const q=await sb.from('refs').select('from_code,to_code,status');REFS=q.error?null:q.data||[]}catch{REFS=null}}
 const refShort=sc=>{const r=rows.find(x=>x.scode===sc);if(!r)return 'друга';const w=r.name.split(/\s+/);return ((w[1]||'')+' '+((w[0]||'')[0]||'')+'.').trim()};
 function refDisc(r){const sc=r.scode;if(!REFS||!sc)return null;const it=[];if(r.ref_mg)it.push([5,'по рекомендации от Марии Галкиной']);
-  const n=REFS.filter(x=>x.from_code===sc&&x.status==='ok').length,w=REFS.filter(x=>x.from_code===sc&&x.status==='wait').length;if(n>=3)it.push([Math.floor(n/3)*5,'пригласил(а) '+n+' друзей']);
+  const live=x=>rows.some(y=>y.scode===x.to_code),n=REFS.filter(x=>x.from_code===sc&&x.status==='ok'&&live(x)).length,w=REFS.filter(x=>x.from_code===sc&&x.status==='wait'&&live(x)).length;if(n>=3)it.push([Math.floor(n/3)*5,'пригласил(а) '+n+' друзей']);
   return{p:it.reduce((a,x)=>a+x[0],0),it,n,w}}
 const ktag=r=>r.kind?`<span class="ktag">${esc(kname(r.kind))}</span>`:'';
 const debtOf=r=>Math.max(0,r.price-r.paid);
@@ -1193,7 +1193,7 @@ async function drop(id){
   if(RO)throw new Error('READONLY');
   const {error}=await sb.from('students').delete().eq('id',id);
   if(error)throw error;
-  rows=rows.filter(r=>r.id!==id);render();if(viewId===id&&$('vdlg').open)$('vdlg').close();
+  rows=rows.filter(r=>r.id!==id);render();if(viewId===id&&$('vdlg').open)$('vdlg').close();if(REFS)loadRefs();
 }
 async function putFolder(f){
   if(RO)throw new Error('READONLY');
@@ -1546,8 +1546,9 @@ function scNeed(r){const C=STUD.studCfg(CFG.stud,CFG.statuses),x=C.s[r.status]||
 async function scCopy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch{prompt('Скопируйте вручную:',t)}}
 const scKey=n=>String(n||'').trim().toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ');
 const scGroup=r=>rows.filter(x=>x.id===r.id||scKey(x.name)===scKey(r.name));
-async function scMake(r){const c=STUD.newCode(),g=scGroup(r);
-  try{for(const x of g)await put({...x,scode:c})}catch(x){oops(x);return false}
+async function scMake(r){const g=scGroup(r);
+  for(let k=0;;k++){const c=STUD.newCode();try{for(const x of g)await put({...x,scode:c});break}catch(x){if(k<4&&/REFDUP/.test(x&&x.message||''))continue;oops(x);return false}}
+  if(REFS)loadRefs().then(()=>{if($('vdlg').open)renderView()});
   if(!(CFG.stud&&'contact' in CFG.stud)){if(ISOWN){try{await saveSettings({...CFG,stud:{...STUD.studCfg(CFG.stud,CFG.statuses),contact:'https://vk.ru/write423265216'}})}catch{}}else setTimeout(()=>toast('Укажите, куда студенту писать: Меню → Настройки → «Для студентов» → «Ссылка для связи»'),2600)}
   return g.length}
 $('vbody').addEventListener('click',async e=>{const b=e.target.closest('[data-sc]');if(!b||b.dataset.sc==='pay')return;const r=vr();if(!r)return;

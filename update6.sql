@@ -67,28 +67,82 @@ end $$;
 revoke all on function public.student_ref(text) from public;
 grant execute on function public.student_ref(text) to anon, authenticated;
 
+-- Неудачные попытки ввести код друга: не больше 10 в час (защита от перебора)
+create table if not exists public.ref_tries (code text not null, at timestamptz not null default now());
+create index if not exists ref_tries_idx on public.ref_tries (code, at);
+alter table public.ref_tries enable row level security;   -- политик нет: читать и писать могут только функции ниже
+
 -- «Пригласить друга»: студент вводит код друга
 create or replace function public.ref_invite(p_code text, p_friend text) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare c text := upper(regexp_replace(coalesce(p_code, ''), '[^A-Za-z0-9]', '', 'g'));
-        f text := upper(regexp_replace(coalesce(p_friend, ''), '[^A-Za-z0-9]', '', 'g')); o uuid; t text;
+        f text := upper(regexp_replace(coalesce(p_friend, ''), '[^A-Za-z0-9]', '', 'g'));
+        o uuid; t text; mine bigint; his bigint; nowms bigint := (extract(epoch from now()) * 1000)::bigint;
 begin
   if length(c) < 8 then return jsonb_build_object('err', 'Войдите в кабинет заново'); end if;
   select user_id into o from public.students where scode = c order by created desc nulls last limit 1;
   if o is null then return jsonb_build_object('err', 'Войдите в кабинет заново'); end if;
+  delete from public.ref_tries where at < now() - interval '1 day';
+  if (select count(*) from public.ref_tries where code = c and at > now() - interval '1 hour') >= 10 then
+    return jsonb_build_object('err', 'Слишком много неверных попыток. Попробуйте через час'); end if;
   if length(f) <> 6 then return jsonb_build_object('err', 'В коде друга 6 знаков'); end if;
   select s.scode into t from public.students s where s.user_id = o and s.scode is not null and public.ref_code(o, s.scode) = f limit 1;
-  if t is null then return jsonb_build_object('err', 'Такой код не найден. Проверьте его у друга'); end if;
+  if t is null then
+    insert into public.ref_tries (code) values (c);
+    return jsonb_build_object('err', 'Такой код не найден. Проверьте его у друга'); end if;
   if t = c then return jsonb_build_object('err', 'Это ваш собственный код'); end if;
-  if exists (select 1 from public.refs where to_code = t and status in ('wait', 'ok')) then
+  -- приглашать можно только тех, кто пришёл позже вас и не раньше чем 30 дней назад
+  select min(created) into mine from public.students where user_id = o and scode = c;
+  select min(created) into his  from public.students where user_id = o and scode = t;
+  if his is null or mine is null or his <= mine or his < nowms - 30::bigint * 86400000 then
+    return jsonb_build_object('err', 'Пригласить можно только того, кто начал заниматься позже вас и не больше 30 дней назад'); end if;
+  if exists (select 1 from public.refs where owner = o and from_code = t and to_code = c and status in ('wait', 'ok')) then
+    return jsonb_build_object('err', 'Этот друг уже пригласил вас — пригласить его в ответ нельзя'); end if;
+  if exists (select 1 from public.refs where owner = o and from_code = c and to_code = t and status = 'no') then
+    return jsonb_build_object('err', 'Этот друг уже отклонил ваше приглашение'); end if;
+  if exists (select 1 from public.refs where owner = o and to_code = t and status in ('wait', 'ok')) then
     return jsonb_build_object('err', 'Этого друга уже пригласили'); end if;
-  if (select count(*) from public.refs where from_code = c and status = 'wait') >= 10 then
+  if (select count(*) from public.refs where owner = o and from_code = c and status = 'wait') >= 10 then
     return jsonb_build_object('err', 'Дождитесь, пока друзья подтвердят прошлые приглашения'); end if;
   insert into public.refs (owner, from_code, to_code) values (o, c, t);
   return jsonb_build_object('ok', true, 'name', public.ref_short(o, t));
 end $$;
 revoke all on function public.ref_invite(text, text) from public;
 grant execute on function public.ref_invite(text, text) to anon, authenticated;
+
+-- Следим за студентами: новый код, удаление, совпадение «кодов для друзей»
+create or replace function public.ref_students_trg() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if tg_op = 'DELETE' then
+    -- удалили последнюю работу студента → его приглашения больше не считаются
+    if old.scode is not null and not exists (select 1 from public.students where user_id = old.user_id and scode = old.scode) then
+      delete from public.refs where owner = old.user_id and (from_code = old.scode or to_code = old.scode);
+    end if;
+    return old;
+  end if;
+  if new.scode is not null and new.scode is distinct from old.scode then
+    -- у другого студента такой же «код для друзей» → просим сделать код заново
+    if exists (select 1 from public.students s where s.user_id = new.user_id and s.scode is not null and s.scode <> new.scode
+               and public.ref_code(new.user_id, s.scode) = public.ref_code(new.user_id, new.scode)) then
+      raise exception 'REFDUP: код для друзей совпал, сделайте код заново';
+    end if;
+  end if;
+  if tg_op = 'UPDATE' and old.scode is not null and new.scode is not null and old.scode <> new.scode then
+    -- «Сделать новый код»: приглашения переезжают на новый код
+    update public.refs set from_code = new.scode where owner = new.user_id and from_code = old.scode;
+    update public.refs set to_code = new.scode where owner = new.user_id and to_code = old.scode
+      and not exists (select 1 from public.refs r2 where r2.to_code = new.scode and r2.status in ('wait', 'ok'));
+  end if;
+  return new;
+end $$;
+revoke all on function public.ref_students_trg() from public;
+drop trigger if exists ref_students_upd on public.students;
+create trigger ref_students_upd before insert or update of scode on public.students
+  for each row execute function public.ref_students_trg();
+drop trigger if exists ref_students_del on public.students;
+create trigger ref_students_del after delete on public.students
+  for each row execute function public.ref_students_trg();
 
 -- Друг подтверждает или отклоняет приглашение у себя в кабинете
 create or replace function public.ref_answer(p_code text, p_id bigint, p_ok boolean) returns jsonb
