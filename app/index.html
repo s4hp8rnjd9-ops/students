@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261218024441">
+<meta name="build" content="20261218031800">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -446,7 +446,7 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 .skc{display:flex;flex-wrap:wrap;gap:6px}.skc button{padding:7px 14px;border-radius:999px;font-size:13.5px;background:transparent;border:1px solid var(--line2);color:var(--ink);min-height:0}#cfbody .skc button[aria-pressed=true]{background:linear-gradient(180deg,#f2d898,#d2a957)!important;color:#1b1408!important;border-color:transparent!important;font-weight:700}
 .skcp{display:flex!important;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px!important}.skcp select{width:auto;min-width:180px}
 .suse{display:flex;align-items:center;margin:0 0 0 auto!important;flex:none}.suse+.chev{margin-left:12px!important}.suse input.sw{width:46px!important;height:26px!important}.suse input.sw:after{width:20px;height:20px}.suse input.sw:checked:after{transform:translateX(20px)}
-.sdet{transition:opacity .2s}.soff{opacity:.6}.soff>summary{cursor:default}.soff>summary .chev{visibility:hidden}.soff:hover{opacity:.85}
+.sdet{transition:opacity .2s}.smv{display:flex;gap:4px;margin-left:10px;flex:none}.suse+.smv{margin-left:12px}.smv button{min-width:34px;min-height:32px;padding:0 8px;font-size:14px}.sdet>summary .smv+.chev{margin-left:10px}.sdet>summary:not(:has(.suse)) .smv{margin-left:auto}.smoved{animation:smv .5s ease}@keyframes smv{from{border-color:var(--gold);box-shadow:0 0 0 2px rgba(216,178,103,.25)}}.soff{opacity:.6}.soff>summary{cursor:default}.soff>summary .chev{visibility:hidden}.soff:hover{opacity:.85}
 .sdet[open]>summary{margin-bottom:6px}.sdet[open]>summary .chev{transform:rotate(90deg)}.sdet:hover{border-color:var(--gold)}
 .sctop{margin-left:auto;align-self:flex-start;flex:none;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;font-size:14px;position:relative;white-space:nowrap}.sctop svg{width:18px;height:18px}
 .sctop.on{border-color:var(--gold);background:rgba(216,178,103,.12)}.sctop i{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#f0b35a}
@@ -943,7 +943,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script src="../config.js?v=2"></script>
-<script src="../stud.js?v=4"></script>
+<script src="../stud.js?v=5"></script>
 <script src="../ny.js?v=24" data-cab data-behind="header.hero" data-count="#h-sub" data-gnome=".srch" data-gnome-mob=".kpi.pay" data-front=".tbl,.srch,#folders,#tabs,#chips" data-snowin="main.band"></script>
 <script>
 {
@@ -1135,7 +1135,7 @@ const lastAct=r=>Math.max(+r.upd||0,+r.created||0,...r.payments.map(x=>t2ms(x.d)
 const staleN=r=>{const sd=+CFG.staleDays||0;if(!sd||isArc(r))return 0;const n=Math.floor((Date.now()-lastAct(r))/864e5);return n>=sd?n:0};
 const staleTag=r=>{const n=staleN(r);return n?`<span class="stale" title="По студенту ничего не менялось ${n} дн.">нет движения ${n>=60?'больше 2 мес.':n+' дн.'}</span>`:''};
 const dlab=d=>{const n=days(d);return n===null?'':n<0?`<span class="late">просрочено ${-n} дн.</span>`:n===0?`<span class="late">сегодня</span>`:n===1?`<span class="soon">завтра</span>`:n<=7?`<span class="soon">через ${n} дн.</span>`:`<span class="sm">через ${n} дн.</span>`};
-const stL=r=>{const off=STUD.kindOff(CFG.stud,r.kind);return ST.filter(s=>!off.includes(s[0])||s[0]===r.status)};
+const stL=r=>{const off=STUD.kindOff(CFG.stud,r.kind);return STUD.sortKind(CFG.stud,r.kind,ST.filter(s=>!off.includes(s[0])||s[0]===r.status),s=>s[0])};
 const ktag=r=>r.kind?`<span class="ktag">${esc(kname(r.kind))}</span>`:'';
 const debtOf=r=>Math.max(0,r.price-r.paid);
 const inMode=r=>mode==='arc'?isArc(r):!isArc(r);
@@ -1702,7 +1702,7 @@ function renderCf(){
       <label class="swr"><span class="swt"><b>Показывать студенту даты</b><small>«До сдачи N дней», даты платежей, блок «Ближайшее»</small></span><input type="checkbox" class="sw" data-sx="dates"${SD.stud.dates?' checked':''}></label>
       <p class="cfhelp" id="sx-d" style="margin:10px 0 0">${SD.stud.dates?'Включено — студент видит сроки. Если вы не успеваете, он это заметит.':'Выключено — студент видит только этапы, без чисел. Опоздание не видно.'}</p></div>
     <div class="sst skw"><div class="hd">Тип работы</div><p class="cfhelp" style="margin:0 0 8px">У каждого типа работы — свои статусы и свои надписи для студента. Выберите тип и настройте его.</p><div class="skc">${SD.kinds.map(k=>`<button type="button" data-sk="${esc(k.id)}" aria-pressed="${k.id===SK}">${esc(k.name||'Без названия')}</button>`).join('')}</div>${SD.kinds.length>1?`<label class="skcp">Скопировать сюда настройки из<select data-skcopy><option value="">— выберите тип —</option>${SD.kinds.filter(k=>k.id!==SK).map(k=>`<option value="${esc(k.id)}">${esc(k.name)}</option>`).join('')}</select></label>`:''}</div>
-    <p class="cfhelp">Статусы для «${esc(kn)}». Выключите тумблер у статуса, которого у этого типа не бывает, — его не будет ни в шкале у студента, ни в списке статусов у таких студентов. Нажмите на статус, чтобы развернуть: что видит студент на странице «Моя работа». Сам статус студенту не показывается.</p>`+SD.statuses.map(st=>{const x=S[st.id],off=KC.off.includes(st.id),fix=st.id==='work'||st.id==='done'||!!st.start,L=(id,f,ph)=>{const a=S[id][f];return `${a.map((t,i)=>`<div class="stp"><span>•</span><input data-sst="${esc(id)}|${f}|${i}" value="${esc(t)}" maxlength="80" placeholder="${ph}" aria-label="Пункт ${i+1}"><button type="button" class="ghost" data-ssdel="${esc(id)}|${f}|${i}" aria-label="Убрать пункт">×</button></div>`).join('')}<button type="button" class="sm" data-ssadd="${esc(id)}|${f}">+ Пункт</button>`};      return `<details class="sst sdet${off?' soff':''}" data-sopen="${esc(st.id)}"${!off&&SOPEN.has(st.id)?' open':''}><summary class="hd"><i style="background:${esc(st.color)}"></i>${esc(st.name||'Без названия')}<small>${off?`не используется у «${esc(kn)}»`:esc(x.lb||'')}</small>${fix?'':`<label class="suse" title="Использовать этот статус у «${esc(kn)}»"><input type="checkbox" class="sw" data-suse="${esc(st.id)}"${off?'':' checked'} aria-label="Использовать статус «${esc(st.name)}» у «${esc(kn)}»"></label>`}<span class="chev" aria-hidden="true">›</span></summary>
+    <p class="cfhelp">Статусы для «${esc(kn)}». Выключите тумблер у статуса, которого у этого типа не бывает, — его не будет ни в шкале у студента, ни в списке статусов у таких студентов. Стрелки ↑ ↓ меняют порядок этапов только у этого типа. Нажмите на статус, чтобы развернуть: что видит студент на странице «Моя работа». Сам статус студенту не показывается.</p>`+(KC.order||SD.statuses.map(x=>x.id)).map(id=>SD.statuses.find(x=>x.id===id)).filter(Boolean).map(st=>{const x=S[st.id],off=KC.off.includes(st.id),fix=st.id==='work'||st.id==='done'||!!st.start,L=(id,f,ph)=>{const a=S[id][f];return `${a.map((t,i)=>`<div class="stp"><span>•</span><input data-sst="${esc(id)}|${f}|${i}" value="${esc(t)}" maxlength="80" placeholder="${ph}" aria-label="Пункт ${i+1}"><button type="button" class="ghost" data-ssdel="${esc(id)}|${f}|${i}" aria-label="Убрать пункт">×</button></div>`).join('')}<button type="button" class="sm" data-ssadd="${esc(id)}|${f}">+ Пункт</button>`};      return `<details class="sst sdet${off?' soff':''}" data-sopen="${esc(st.id)}"${!off&&SOPEN.has(st.id)?' open':''}><summary class="hd"><i style="background:${esc(st.color)}"></i>${esc(st.name||'Без названия')}<small>${off?`не используется у «${esc(kn)}»`:esc(x.lb||'')}</small>${fix?'':`<label class="suse" title="Использовать этот статус у «${esc(kn)}»"><input type="checkbox" class="sw" data-suse="${esc(st.id)}"${off?'':' checked'} aria-label="Использовать статус «${esc(st.name)}» у «${esc(kn)}»"></label>`}<span class="smv"><button type="button" data-smv="-1" title="Выше" aria-label="Выше">↑</button><button type="button" data-smv="1" title="Ниже" aria-label="Ниже">↓</button></span><span class="chev" aria-hidden="true">›</span></summary>
       <label>Название этапа работы</label><input data-ss="${esc(st.id)}|lb" value="${esc(x.lb)}" maxlength="24" placeholder="пусто — этап не показывается">
       <label>Студент видит</label><input data-ss="${esc(st.id)}|see" value="${esc(x.see)}" maxlength="80">
       <label>Из чего состоит этап — студент видит списком</label>${L(st.id,'steps','Например: Поиск источников')}
@@ -1768,6 +1768,9 @@ nwPaint();
 $('cfdlg').addEventListener('click',async e=>{
   if(e.target.id==='cpsql4'){try{await navigator.clipboard.writeText(V4SQL);toast('Скопировано')}catch{}return}
   const t=e.target.closest('[data-cft]');if(t){if(cfTab!==t.dataset.cft){cfTab=t.dataset.cft;NWSEEN.add(cfTab);CFANIM=true;renderCf();$('cfbody').scrollTop=0}return}
+  {const mv=e.target.closest('[data-smv]');if(mv){e.preventDefault();const d=mv.closest('details'),K=SD.stud.k[SK];if(!d||!K)return;const id=d.dataset.sopen,dir=+mv.dataset.smv,i=K.order.indexOf(id),j=i+dir;if(i<0||j<0||j>=K.order.length)return;
+    [K.order[i],K.order[j]]=[K.order[j],K.order[i]];const sib=dir<0?d.previousElementSibling:d.nextElementSibling;if(sib&&sib.matches('details.sdet')){if(dir<0)sib.before(d);else sib.after(d)}else{renderCf()}
+    d.classList.remove('smoved');void d.offsetWidth;d.classList.add('smoved');mv.focus();return}}
   {const sm=e.target.closest('.soff>summary');if(sm&&!e.target.closest('.suse')){e.preventDefault();return}}
   const skb=e.target.closest('[data-sk]');if(skb){SK=skb.dataset.sk;SOPEN.clear();renderCf();return}
   const sa=e.target.closest('[data-ssadd]');if(sa){const [id,f]=sa.dataset.ssadd.split('|');KS()[id][f].push(f==='need'?{t:'',auto:true}:'');SOPEN.add(id);renderCf();const ins=$('cfbody').querySelectorAll(`[data-sst^="${CSS.escape(sa.dataset.ssadd)}|"]`);ins[ins.length-1]&&ins[ins.length-1].focus();return}
@@ -1814,7 +1817,7 @@ $('cffrm').addEventListener('submit',async e=>{e.preventDefault();
   SD.statuses=SD.statuses.filter(s=>s.name.trim()||s.id==='work'||s.id==='done'||s.start).map(s=>({...s,name:s.name.trim()||(s.start?'Начало':s.id==='work'?'В работе':'Сдано')}));
   const di=SD.statuses.findIndex(s=>s.id==='done');if(di>-1&&di!==SD.statuses.length-1)SD.statuses.push(SD.statuses.splice(di,1)[0]);
   if(SD.stud){SD.stud.who=String(SD.stud.who||'').trim();SD.stud.contact=String(SD.stud.contact||'').trim()}
-  if(SD.stud&&SD.stud.k)for(const kid in SD.stud.k){if(!SD.kinds.some(k=>k.id===kid)){delete SD.stud.k[kid];continue}const K=SD.stud.k[kid];K.off=K.off.filter(id=>SD.statuses.some(s=>s.id===id));for(const k in K.s){const x=K.s[k];x.steps=x.steps.map(t=>String(t).trim()).filter(Boolean);{const seen=new Set();x.need=x.need.map(n=>({t:String(n.t||'').trim(),auto:!!n.auto})).filter(n=>n.t&&!seen.has(n.t)&&seen.add(n.t))}x.lb=x.lb.trim();x.see=x.see.trim();if(!SD.statuses.some(s=>s.id===k))delete K.s[k]}}
+  if(SD.stud&&SD.stud.k)for(const kid in SD.stud.k){if(!SD.kinds.some(k=>k.id===kid)){delete SD.stud.k[kid];continue}const K=SD.stud.k[kid];K.off=K.off.filter(id=>SD.statuses.some(s=>s.id===id));if(Array.isArray(K.order))K.order=K.order.filter(id=>SD.statuses.some(s=>s.id===id));for(const k in K.s){const x=K.s[k];x.steps=x.steps.map(t=>String(t).trim()).filter(Boolean);{const seen=new Set();x.need=x.need.map(n=>({t:String(n.t||'').trim(),auto:!!n.auto})).filter(n=>n.t&&!seen.has(n.t)&&seen.add(n.t))}x.lb=x.lb.trim();x.see=x.see.trim();if(!SD.statuses.some(s=>s.id===k))delete K.s[k]}}
   if(SD.stud&&SD.stud.s)for(const k in SD.stud.s){const x=SD.stud.s[k];x.steps=x.steps.map(t=>String(t).trim()).filter(Boolean);{const seen=new Set();x.need=x.need.map(n=>({t:String(n.t||'').trim(),auto:!!n.auto})).filter(n=>n.t&&!seen.has(n.t)&&seen.add(n.t))}x.lb=x.lb.trim();x.see=x.see.trim();delete x.todo;if(!SD.statuses.some(s=>s.id===k))delete SD.stud.s[k]}
   SD.fixTpl=SD.fixTpl.map(t=>t.trim()).filter(Boolean);SD.title=(SD.title||'').trim()||'Учёт студентов';SD.sub=(SD.sub||'').trim();SD.msgTpl=SD.msgTpl.filter(m=>m.name.trim()&&m.text.trim());
   $('cf-save').disabled=true;
