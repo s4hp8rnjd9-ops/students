@@ -1726,7 +1726,7 @@ function renderCf(){
     <label class="hsw nyt"><input type="checkbox" class="sw" data-b="ny"${SD.ny?' checked':''}><span><b>Новогодняя тема${nwOn('look')?'<i class="nw">new</i>':''}</b><small>Снежинки, живая гирлянда и ёлочные ветки с шарами — поверх тёмной или светлой темы.</small></span></label>
     <div><div style="font-size:13px;font-weight:600;margin-bottom:8px">Живой фон и искры</div><label class="cfchk"><input type="checkbox" data-a="pc"${SD.anim.pc?' checked':''}>на компьютере</label><label class="cfchk" style="margin-top:8px"><input type="checkbox" data-a="phone"${SD.anim.phone?' checked':''}>на телефоне (экономит батарею, если выключить)</label></div></div>`;
   {const tt=(CFT.find(x=>x[0]===cfTab)||[])[1]||'';h=`<h3 class="cfh">${esc(tt)}</h3>`+h}
-  $('cfbody').innerHTML=h;if(CFANIM){CFANIM=false;const b=$('cfbody');b.classList.remove('cfanim');void b.offsetWidth;b.classList.add('cfanim')}
+  if(!CFANIM)$('cfbody').classList.remove('cfanim');$('cfbody').innerHTML=h;if(CFANIM){CFANIM=false;const b=$('cfbody');b.classList.remove('cfanim');void b.offsetWidth;b.classList.add('cfanim')}
 }
 const NWEND=Date.parse('2027-02-15'),NWSEEN=new Set();
 function nwOn(k){if(Date.now()>NWEND)return false;try{return !localStorage.getItem('nw:'+k)}catch{return false}}
