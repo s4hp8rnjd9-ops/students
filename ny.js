@@ -1,6 +1,6 @@
 /* Новогоднее оформление: ветки ели по углам, живая гирлянда, снежинки, снег на карточках и кнопке.
-   Картинки — в папке ny/. Включается: на всём сайте — владельцем (таблица site_flags, k='ny');
-   в своём кабинете — тумблером «Новогодняя тема». */
+   Картинки — в папке ny/. Включается: на сайте (главная, новости, юр. консультации, страница студента) — само с 15 декабря по 15 января,
+   если владелец включил «Включать само» (таблица site_flags, k='ny_auto'); в кабинетах — только личным тумблером «Новогодняя тема». */
 (function(){
 const H=document.documentElement,me=document.currentScript,CAB=me&&me.hasAttribute('data-cab'),CAPS=(me&&me.dataset.caps)||'';const FRONT=(me&&me.dataset.front)||'';const SNOWIN=(me&&me.dataset.snowin)||'';const BEHIND=(me&&me.dataset.behind)||'',COUNT=(me&&me.dataset.count)||'',GMOB=(me&&me.dataset.gnomeMob)||'';const GNOME=me&&me.hasAttribute('data-gnome'),GAT=(me&&me.dataset.gnome)||'';
 const BASE=new URL('ny/',me&&me.src?me.src:location.href).href,IMG=n=>BASE+n+'.webp';
@@ -8,12 +8,12 @@ const C=window.STUDENTS_CONFIG||{};const light=()=>H.classList.contains('light')
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 const season=(d=new Date())=>{const m=d.getMonth(),q=d.getDate();return (m===11&&q>=15)||(m===0&&q<=15)};
-const NY=window.NY={site:ls('nySite')==='1',auto:ls('nyAuto')==='1',me:CAB&&ls('nyMe')==='1',on:false,season,
+const NY=window.NY={auto:ls('nyAuto')==='1',me:CAB&&ls('nyMe')==='1',on:false,season,
   setAuto(v){NY.auto=!!v;ls('nyAuto',v?'1':'0');NY.update()},
-  setSite(v){NY.site=!!v;ls('nySite',v?'1':'0');NY.update()},setMe(v){NY.me=!!v;ls('nyMe',v?'1':'0');NY.update()},
-  update(){const want=NY.site||(NY.auto&&season())||(CAB&&NY.me);if(want&&!NY.on)build();else if(!want&&NY.on)destroy()}};
+  setMe(v){NY.me=!!v;ls('nyMe',v?'1':'0');NY.update()},
+  update(){const want=CAB?NY.me:(NY.auto&&season());if(want&&!NY.on)build();else if(!want&&NY.on)destroy()}};
 // общий флаг сайта
-if(C.url&&C.key)fetch(C.url+'/rest/v1/site_flags?k=in.(ny,ny_auto)&select=k,v',{headers:{apikey:C.key}}).then(r=>r.ok?r.json():null).then(a=>{if(!Array.isArray(a))return;const g=k=>a.some(x=>x.k===k&&x.v===true);NY.auto=g('ny_auto');ls('nyAuto',NY.auto?'1':'0');NY.setSite(g('ny'))}).catch(()=>{});
+if(C.url&&C.key)fetch(C.url+'/rest/v1/site_flags?k=eq.ny_auto&select=k,v',{headers:{apikey:C.key}}).then(r=>r.ok?r.json():null).then(a=>{if(Array.isArray(a))NY.setAuto(a.some(x=>x.k==='ny_auto'&&x.v===true))}).catch(()=>{});
 
 let L=null,snowStop=null,ro=null,mo=null,capT=0;
 const CSS=`
