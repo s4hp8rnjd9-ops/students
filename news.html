@@ -38,5 +38,5 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
  try{const q=f=>fetch(`${c.url}/rest/v1/news?select=${f}&order=pinned.desc,d.desc,id.desc&limit=200`,{headers:{apikey:c.key}});let r=await q('id,d,tag,title,body,pinned,images');if(!r.ok)r=await q('id,d,tag,title,body,pinned');if(r.ok){L=await r.json();ok=true}}catch(e){}
  const im=x=>(Array.isArray(x.images)?x.images:[]).filter(u=>String(u).startsWith(c.url+'/storage/v1/object/public/news/')).slice(0,6);
  document.getElementById('list').innerHTML=L.length?L.map(x=>{const [y,m,d]=x.d.split('-');return `<article class="it${x.pinned?' pin':''}"><span class="ntg" style="--c:${NC[x.tag]||'#d8b267'}">${esc(x.tag)}</span> <span class="ndt">· ${+d} ${MON[+m-1]} ${y}${x.pinned?' · 📌 закреплено':''}</span><h2>${esc(x.title)}</h2>${im(x).length?`<div class="gal${im(x).length===1?' one':''}">${im(x).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" loading="lazy"></a>`).join('')}</div>`:''}<p>${esc(x.body)}</p></article>`}).join(''):`<p class="empty">${ok?'Пока новостей нет.':'Не удалось загрузить новости. Попробуйте обновить страницу.'}</p>`})();
-</script><script src="ny.js?v=9"></script>
+</script><script src="ny.js?v=13" data-behind="header"></script>
 </body></html>
