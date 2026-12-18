@@ -74,8 +74,8 @@ function render(){
   const ws=d.works;if(cur>=ws.length)cur=0;
   const tabs=ws.length>1?`<div class="tabs" role="tablist">${ws.map((w,i)=>`<button type="button" class="tab${i===cur?' on':''}" role="tab" aria-selected="${i===cur}" data-w="${i}"><span class="ti">${w.kind==='vkr'||w.kind==='mag'?IC.vkr:IC.book}</span><span><b>${esc(w.kind_name||'Работа '+(i+1))}</b><small${w.status==='done'?' class="ok"':''}>${w.status==='done'?'✓ завершена':'<span class="dot"></span>в работе'}</small></span></button>`).join('')}</div>`:'';
   $('s-card').innerHTML=`<div class="hi"><div><div class="ey">Ваш кабинет<span class="chip ecode">Код: <b>${esc(S.fmtCode(code))}</b></span></div><h1>${esc(greet())}, ${esc(d.first||d.name)}!</h1><p>${ws.length>1?'Вот как продвигаются ваши работы':'Вот как продвигается ваша работа'}${ws.length===1&&ws[0].kind_name?' · '+esc(ws[0].kind_name):''}</p></div>
-  <div class="disc"><div class="dv"><b>${+d.disc||0}<small>%</small></b></div><div class="dt"><p>На данный момент <b>${+d.disc||0} %</b> составляет ваша персональная скидка</p><button type="button" id="discMore">Подробнее</button></div></div></div>
-  ${tabs}<div id="wb">${work(ws[cur],cfg,statuses)}</div>
+  </div>
+  <div class="trow">${tabs||'<div></div>'}<div class="disc"><div class="dv"><b>${+d.disc||0}<small>%</small></b></div><div class="dt"><p>На данный момент <b>${+d.disc||0} %</b> составляет ваша персональная скидка</p><button type="button" id="discMore">Подробнее</button></div></div></div><div id="wb">${work(ws[cur],cfg,statuses)}</div>
   <div class="foot2">Этапы обновляются автоматически</div>`;
   $('s-ld').hidden=true;$('s-in').hidden=true;$('s-card').hidden=false;
   document.body.classList.add('inn');$('discMore').onclick=()=>$('dsd').showModal();
