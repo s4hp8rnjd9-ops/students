@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261218031800">
+<meta name="build" content="20261218032328">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -398,6 +398,7 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 .cfgrid .cftabs .chip[aria-pressed=true]{transform:translateX(6px);box-shadow:0 6px 22px rgba(216,178,103,.28)}
 .cfgrid .cftabs .chip:active{transform:translateX(6px) scale(.97)}
 #cffrm>h2{text-align:center}
+.cfx{position:absolute;top:16px;right:16px;width:42px;height:42px;min-height:0!important;padding:0!important;border-radius:50%;display:grid;place-items:center;font-size:26px;line-height:1;z-index:2}.cfx:hover{border-color:var(--gold);color:var(--gold)}
 .cfh{margin:0 0 14px;font:700 24px/1.2 var(--serif,Georgia,serif);color:var(--gold2,#f0d595);display:flex;align-items:center;gap:14px}
 .cfh:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(216,178,103,.6),transparent)}
 @keyframes cfin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -856,6 +857,7 @@ html.light .waves{display:none!important}
 
 <!-- настройки -->
 <dialog id="cfdlg"><form id="cffrm" method="dialog">
+  <button type="button" class="cfx" id="cf-x" aria-label="Закрыть настройки" title="Закрыть">×</button>
   <h2>Настройки</h2>
   <div id="cfmig" class="warnbox" hidden></div>
   <div class="cfgrid"><div class="cftabs" id="cftabs"></div>
@@ -1730,7 +1732,7 @@ function renderCf(){
 const NWEND=Date.parse('2027-02-15'),NWSEEN=new Set();
 function nwOn(k){if(Date.now()>NWEND)return false;try{return !localStorage.getItem('nw:'+k)}catch{return false}}
 function nwPaint(){const any=nwOn('stud')||nwOn('look');document.querySelectorAll('[data-nw="any"]').forEach(e=>e.hidden=!any)}
-function openCf(){NWSEEN.clear();SD=cloneJ(CFG);cfTab='kinds';CFANIM=true;mOpen(false);{const on=localStorage.getItem('cfHints')!=='0';$('cfhint').checked=on;$('cfdlg').classList.toggle('nohints',!on)}
+function openCf(){NWSEEN.clear();SD=cloneJ(CFG);CFDIRTY=false;cfTab='kinds';CFANIM=true;mOpen(false);{const on=localStorage.getItem('cfHints')!=='0';$('cfhint').checked=on;$('cfdlg').classList.toggle('nohints',!on)}
   $('cfmig').hidden=hasSet&&hasSup&&hasUpd;if(!hasSet||!hasSup||!hasUpd)$('cfmig').innerHTML=`<b>${hasSet?'Чтобы заработали все функции (руководитель, метка «нет движения»),':'Сейчас настройки сохраняются только в этом браузере.'}</b> ${hasSet?'':'Чтобы они были одинаковыми на телефоне и компьютере, и чтобы заработало поле «Научный руководитель»,'} один раз выполните этот текст в Supabase → «SQL Editor» → «Run», потом обновите страницу.<div class="code"><pre>${esc(V4SQL)}</pre><button type="button" class="sm" id="cpsql4">Скопировать</button></div>`;
   renderCf();$('cfdlg').showModal();}
 $('x-set').addEventListener('click',openCf);
@@ -1762,7 +1764,13 @@ $('nfrm').addEventListener('submit',async e=>{e.preventDefault();if(nImgs.some(u
   nNew=[];nDrop(nRm.map(nPath));nRm=[];toast(nEdit?'Новость сохранена — на сайте обновится сразу':'Новость опубликована на сайте');nForm(null);await nLoad()}catch(x){/images/i.test(x.message||'')?toast('Для картинок нужно выполнить SQL для картинок (колонка images)'):oops(x)}finally{$('n-save').disabled=false}});
 $('n-del').addEventListener('click',async()=>{if(!nEdit||!confirm('Удалить эту новость с сайта?'))return;const imgs=NEWS.find(n=>n.id===nEdit)?.images||[];const {error}=await sb.from('news').delete().eq('id',nEdit);if(error)return oops(error);nDrop([...imgs,...nNew].map(nPath));nNew=[];toast('Новость удалена');nForm(null);nLoad()});
 
-$('cf-cancel').addEventListener('click',()=>$('cfdlg').close());
+let CFDIRTY=false;
+// закрыть настройки: если есть несохранённые изменения — спросить
+function cfClose(){if(CFDIRTY&&!confirm('Есть несохранённые изменения. Закрыть без сохранения?'))return;CFDIRTY=false;$('cfdlg').close()}
+$('cf-cancel').addEventListener('click',cfClose);$('cf-x').addEventListener('click',cfClose);
+$('cfdlg').addEventListener('cancel',e=>{if(CFDIRTY){e.preventDefault();cfClose()}});
+$('cfbody').addEventListener('input',()=>CFDIRTY=true);$('cfbody').addEventListener('change',e=>{if(!e.target.closest('[data-fren]'))CFDIRTY=true});
+$('cfbody').addEventListener('click',e=>{if(e.target.closest('[data-cadd],[data-cdel],[data-cup],[data-cdn],[data-ssadd],[data-ssdel],[data-smv],#cf-photo-rm'))CFDIRTY=true});
 $('cfdlg').addEventListener('close',()=>{let ch=0;for(const k of NWSEEN)if(nwOn(k)){try{localStorage.setItem('nw:'+k,'1')}catch{}ch=1}NWSEEN.clear();if(ch)nwPaint()});
 nwPaint();
 $('cfdlg').addEventListener('click',async e=>{
@@ -1821,7 +1829,7 @@ $('cffrm').addEventListener('submit',async e=>{e.preventDefault();
   if(SD.stud&&SD.stud.s)for(const k in SD.stud.s){const x=SD.stud.s[k];x.steps=x.steps.map(t=>String(t).trim()).filter(Boolean);{const seen=new Set();x.need=x.need.map(n=>({t:String(n.t||'').trim(),auto:!!n.auto})).filter(n=>n.t&&!seen.has(n.t)&&seen.add(n.t))}x.lb=x.lb.trim();x.see=x.see.trim();delete x.todo;if(!SD.statuses.some(s=>s.id===k))delete SD.stud.s[k]}
   SD.fixTpl=SD.fixTpl.map(t=>t.trim()).filter(Boolean);SD.title=(SD.title||'').trim()||'Учёт студентов';SD.sub=(SD.sub||'').trim();SD.msgTpl=SD.msgTpl.filter(m=>m.name.trim()&&m.text.trim());
   $('cf-save').disabled=true;
-  try{await saveSettings(SD);rows=rows.map(clean);render();$('cfdlg').close();toast(hasSet?'Настройки сохранены':'Настройки сохранены в этом браузере')}catch(x){oops(x)}
+  try{await saveSettings(SD);rows=rows.map(clean);render();CFDIRTY=false;{const b=$('cfbody'),y=b.scrollTop;SD=cloneJ(CFG);renderCf();b.scrollTop=y}toast(hasSet?'Настройки сохранены':'Настройки сохранены в этом браузере')}catch(x){oops(x)}
   $('cf-save').disabled=false});
 
 $('undo').addEventListener('click',async()=>{const f=last;$('toast').hidden=true;last=null;if(f)try{await f()}catch(x){oops(x)}});
