@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261218020401">
+<meta name="build" content="20261218021152">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -1872,7 +1872,7 @@ $('f-pass').addEventListener('submit',async e=>{
   $('np-btn').disabled=false;
 });
 /* обучение */
-const TOURK=()=>'tourDone:'+(user&&user.id||'');let TS=[],TI=0,TDEMO=null,TBUSY=null;
+const TOURK=()=>'tourDone:'+(user&&user.id||'');let TS=[],TI=0,TDEMO=null,TBUSY=null,TKIND='';
 const tEl=sel=>{const e=typeof sel==='function'?sel():document.querySelector(sel);return e&&e.offsetParent!==null?e:null};
 function tourSteps(){const ro=RO,L=[
  {t:'Добро пожаловать!',d:'Это ваш кабинет для учёта студентов. Покажу по шагам, где что находится и как всем пользоваться. Ваши данные видите только вы.'},
@@ -1969,8 +1969,8 @@ function tShow(){const st=TS[TI],T=$('tour'),sp=$('tspot'),c=$('tcard');tState(s
   sp.style.cssText=`left:${r.left-p}px;top:${r.top-p}px;width:${r.width+2*p}px;height:${r.height+2*p}px`;
   const ch=c.offsetHeight,cw=c.offsetWidth;let top=r.bottom+p+14,left=Math.min(Math.max(12,r.left),innerWidth-cw-12);if(top+ch>innerHeight-12){top=r.top-p-14-ch;if(top<12){top=Math.max(12,Math.min(r.top,innerHeight-ch-12));if(r.right+p+14+cw<innerWidth-12)left=r.right+p+14;else if(r.left-p-14-cw>12)left=r.left-p-14-cw;else top=Math.max(12,top)}}
   c.style.top=top+'px';c.style.left=left+'px'})}
-function tStart(kind){mOpen(false);for(const d of document.querySelectorAll('dialog[open]'))d.close();page='list';mode='cur';filter='all';folder='all';$('q').value='';render();TS=kind==='new'?newSteps():tourSteps();TI=0;tShow();$('tNext').focus()}
-async function tEnd(){const T=$('tour');if(TBUSY)await TBUSY;try{T.hidePopover()}catch{}T.hidden=true;document.body.appendChild(T);tState({});await tUndemo();try{localStorage.setItem(TOURK(),'1')}catch{};if(!RO&&!CFG.welcomed)try{await saveSettings({...CFG,welcomed:true})}catch{}}
+function tStart(kind){TKIND=kind||'all';mOpen(false);for(const d of document.querySelectorAll('dialog[open]'))d.close();page='list';mode='cur';filter='all';folder='all';$('q').value='';render();TS=kind==='new'?newSteps():tourSteps();TI=0;tShow();$('tNext').focus()}
+async function tEnd(){const T=$('tour');if(TBUSY)await TBUSY;try{T.hidePopover()}catch{}T.hidden=true;document.body.appendChild(T);tState({});await tUndemo();try{localStorage.setItem(TOURK(),'1');localStorage.setItem(NEWK(),'1')}catch{};if(!RO&&(!CFG.welcomed||CFG.newSeen!==NEWV))try{await saveSettings({...CFG,welcomed:true,newSeen:NEWV})}catch{}}
 $('tNext').addEventListener('click',async()=>{const st=TS[TI];if(st.fn){$('tNext').disabled=true;TBUSY=Promise.resolve(st.fn()).catch(()=>{});await TBUSY;TBUSY=null;$('tNext').disabled=false;if($('tour').hidden)return}if(TI>=TS.length-1)return tEnd();TI++;tShow()});
 $('tPrev').addEventListener('click',()=>{if(TI>0){TI--;tShow()}});
 $('tSkip').addEventListener('click',tEnd);
@@ -1991,7 +1991,12 @@ $('h-x').addEventListener('click',()=>$('hdlg').close());
 $('hdlg').addEventListener('click',e=>{if(e.target===$('hdlg'))$('hdlg').close()});
 addEventListener('resize',()=>{if(!$('tour').hidden)tShow()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tour').hidden)tEnd()});
-function tAuto(){let done=false;try{done=!!localStorage.getItem(TOURK())}catch{}if(done||CFG.welcomed||rows.length||!$('tour').hidden)return;setTimeout(()=>{if(!rows.length&&$('tour').hidden&&!document.querySelector('dialog[open]'))tStart()},700)}
+// «Что нового» открывается само один раз у тех, кто уже работает в кабинете (метка версии новинок — NEWV)
+const NEWV='2026-12',NEWK=()=>'newSeen:'+NEWV+':'+(user&&user.id||'');
+function newSeen(){if(CFG.newSeen===NEWV)return true;try{return !!localStorage.getItem(NEWK())}catch{return true}}
+function tAuto(){let done=false;try{done=!!localStorage.getItem(TOURK())}catch{}
+ if((done||CFG.welcomed||rows.length)&&!newSeen()&&$('tour').hidden){try{localStorage.setItem(NEWK(),'1')}catch{}setTimeout(()=>{if($('tour').hidden&&!document.querySelector('dialog[open]')){TKIND='new';tStart('new')}},900);return}
+ if(done||CFG.welcomed||rows.length||!$('tour').hidden)return;setTimeout(()=>{if(!rows.length&&$('tour').hidden&&!document.querySelector('dialog[open]'))tStart()},700)}
 
 /* доступ коллег */
 let RO=false,ISOWN=true;
