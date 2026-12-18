@@ -354,6 +354,15 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}body>
 .foot2{font-size:13px;color:var(--mut);text-align:center;margin:24px 0 60px}
 @media(max-width:760px){.hero2{grid-template-columns:1fr;justify-items:center;text-align:center;padding:24px;gap:20px}.ring{width:160px;height:160px}.stats{grid-template-columns:1fr}.g2{grid-template-columns:1fr}.tl{grid-template-columns:1fr;gap:14px;text-align:left}.tl div{padding:0 0 0 30px}.tl div:before{left:7px;right:auto;top:20px;bottom:-16px;width:2px;height:auto}.tl div:last-child:before{display:none}.tl div:after{top:2px}.tl .on:before{background:rgba(230,220,200,.12)}.road2 div{font-size:0}.road2 .on{font-size:12px}.tab{flex:1 1 0;padding:10px}.tab .ti{width:34px;height:34px}.tab b{font-size:14.5px}.now2{width:100%}}
 
+.hi .ey{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.ecode{font-size:12px;letter-spacing:0;text-transform:none;padding:4px 11px}
+.disc{display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:20px;padding:14px 18px 14px 16px;background:radial-gradient(circle at 0 0,rgba(242,216,152,.1),transparent 60%),var(--card);max-width:400px}
+.disc .dv{flex:none;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(216,178,103,.45);background:rgba(216,178,103,.06);box-shadow:inset 0 0 18px rgba(216,178,103,.12)}
+.disc .dv b{font:700 28px/1 var(--serif);color:var(--gold2)}.disc .dv small{font-size:16px;margin-left:1px}
+.disc p{margin:0 0 8px;font-size:14px;line-height:1.4;color:var(--mut)}.disc p b{color:var(--ink)}
+.disc button{background:none;border:1px solid var(--line);color:var(--gold2);border-radius:999px;padding:6px 14px;font:600 13px "PT Sans",sans-serif;cursor:pointer;transition:background .2s}.disc button:hover{background:rgba(216,178,103,.1)}
+.dsd{width:min(520px,calc(100vw - 24px))}.dsi{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 24px var(--serif);color:var(--gold2);border:1px solid var(--line);background:rgba(216,178,103,.08)}
+.dso{margin:0 0 18px;padding:0;list-style:none;counter-reset:d;display:grid;gap:12px}.dso li{counter-increment:d;position:relative;padding-left:40px;color:#d8d2c6;line-height:1.45}.dso li:before{content:counter(d);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 14px "PT Sans";color:#1a1405;background:linear-gradient(180deg,#f2d898,#d2a957)}.dso b{color:var(--ink)}.dsn{font-size:14px;color:var(--mut)!important}
+@media(max-width:760px){.disc{max-width:none;width:100%}}
 .hi .scode{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.hi .scode button{background:none;border:0;color:var(--mut);font-size:13.5px;text-decoration:underline;padding:6px 4px}
 .tab{font:inherit;cursor:pointer;transition:border-color .2s,background .2s}.tab:hover{border-color:var(--line)}
 .ring .pr{transition:stroke-dasharray 1.4s cubic-bezier(.2,.8,.2,1)}
@@ -401,6 +410,11 @@ body.inn .safe{display:none}body.inn .nout{display:inline-flex}
 </div></main>
 <footer><div class="w"><span>© 2026 · Кабинет студента</span><span class="pdn">Нажимая «Открыть», вы даёте <a href="#" id="pdl">согласие на обработку персональных данных</a>.</span><span class="fl"><a href="app/" id="lgn">Вход для консультантов</a></span></div></footer>
 <dialog id="lgd" class="nmod lgd"><div class="lgi">!</div><h3>Вход для консультантов</h3><p class="txt">Этот вход — для консультантов: в кабинете они ведут учёт работ и выдают студентам коды.</p><p class="txt">Студентам регистрация и вход не нужны — чтобы увидеть свою работу, достаточно кода.</p><div class="lgb"><button class="b g" id="lgBack" type="button">Назад</button><a class="b" href="app/">Войти</a></div></dialog>
+<dialog id="dsd" class="nmod dsd"><div class="dsi">%</div><h3>Персональная скидка</h3>
+<p class="txt">Рекомендуйте меня знакомым — и получайте скидку на свои следующие оплаты.</p>
+<ol class="dso"><li><b>Расскажите другу</b> о консультациях и попросите его при первом обращении назвать ваше имя.</li><li><b>Друг начинает работу</b> — ваша персональная скидка растёт.</li><li><b>Скидка действует</b> на ваши следующие оплаты. Её размер всегда виден здесь, в кабинете.</li></ol>
+<p class="txt dsn">Условия и размер скидки уточняйте у консультанта.</p>
+<div class="lgb"><button class="b g" id="dsOk" type="button">Понятно</button></div></dialog>
 <dialog id="pdd" class="nmod pdd"><h3>Согласие на обработку персональных данных</h3>
 <p class="txt">Нажимая «Открыть», я свободно, своей волей и в своём интересе даю согласие консультанту, который выдал мне код доступа (далее — оператор), на обработку моих персональных данных в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
 <p class="txt"><b>Какие данные:</b> фамилия и имя; вид работы и этап её подготовки; сведения о том, что требуется от меня; сроки и сведения об оплате консультаций — если оператор их показывает.</p>
@@ -415,7 +429,7 @@ const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* вход: предупреждение */
 $('lgn').addEventListener('click',e=>{e.preventDefault();$('lgd').showModal()});
-$('lgBack').onclick=()=>$('lgd').close();
+$('lgBack').onclick=()=>$('lgd').close();$('dsOk').onclick=()=>$('dsd').close();$('dsd').addEventListener('click',e=>{if(e.target===$('dsd'))$('dsd').close()});
 for(const id of ['pdl'])$(id).addEventListener('click',e=>{e.preventDefault();$('pdd').showModal()});$('pdOk').onclick=()=>$('pdd').close();$('pdd').addEventListener('click',e=>{if(e.target===$('pdd'))$('pdd').close()});
 $('lgd').addEventListener('click',e=>{if(e.target===$('lgd'))$('lgd').close()});
 
@@ -434,6 +448,6 @@ size();addEventListener('resize',size);if(!reduce)tick();
 </script>
 <script src="config.js"></script>
 <script src="stud.js?v=5"></script>
-<script src="moya.js?v=4"></script>
+<script src="moya.js?v=5"></script>
 <script src="ny.js?v=24" data-behind="#nav"></script>
 </body></html>
