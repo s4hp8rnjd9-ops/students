@@ -30,10 +30,14 @@ html.light .ny-cnt{color:#8a6a2e!important;background:rgba(138,106,46,.08);borde
 .ny-say.on{opacity:1;transform:translate(-72%,-100%) scale(1)}
 .ny-say::after{content:"";position:absolute;left:72%;bottom:-5px;width:10px;height:10px;margin-left:-5px;background:inherit;transform:rotate(45deg);border-radius:2px}
 .ny-gar.allon ny-b{animation:none!important;opacity:1!important;transform:scale(1.25)!important;box-shadow:0 0 6px 2px rgba(255,214,140,.95),0 0 18px 6px rgba(255,190,90,.6)!important}
+.ny-gn .dleaf{transform-origin:80px 110px;transition:transform .5s cubic-bezier(.3,1.3,.5,1),filter .5s}.ny-gn.dopen .dleaf{transform:scaleX(-.18) skewY(-6deg);filter:brightness(.8)}
+.ny-gn .dglow{opacity:.35;transition:opacity .4s}.ny-gn.dopen .dglow{opacity:1}
+.ny-gn .fc{transition:fill .3s}.ny-gn.mad .fc{fill:#f08a72}
+.ny-gn.shake svg{animation:nyShake .32s linear}@keyframes nyShake{0%,100%{translate:0 0}20%{translate:-2px 0}40%{translate:2px -1px}60%{translate:-1.5px 0}80%{translate:1px 0}}
 .ny-visit{position:absolute;z-index:40;width:100px;height:110px;margin:-96px 0 0 -50px;pointer-events:none;transform-origin:50% 87%}.ny-visit.drop{animation:nyVin .45s cubic-bezier(.3,1.6,.5,1) both}
 .ny-puff{position:absolute;z-index:39;width:9px;height:9px;margin:-6px 0 0 -4px;border-radius:50%;background:#f4f7fb;pointer-events:none;animation:nyPuff .65s ease-out forwards}@keyframes nyPuff{from{opacity:.85;transform:scale(.5)}to{opacity:0;transform:translateY(-10px) scale(1.8)}}
 .ny-visit.run .vb{animation:nyHop .2s ease-in-out infinite alternate}.ny-visit.run .legs line:first-child,.ny-visit.run .legs ellipse:nth-of-type(1){animation:nyLegA .2s linear infinite alternate;transform-box:view-box;transform-origin:-2.5px -6px}.ny-visit.run .legs line:nth-child(2),.ny-visit.run .legs ellipse:nth-of-type(2){animation:nyLegB .2s linear infinite alternate;transform-box:view-box;transform-origin:2.5px -6px}
-.ny-visit.run .aL{animation:nyLegB .2s linear infinite alternate;transform-origin:-2px -15px}.ny-visit.run .aR{animation:nyLegA .2s linear infinite alternate;transform-origin:2px -15px}.ny-visit.run .ny-say{font-size:.92em}
+.ny-visit.run .aL{animation:nyLegB .2s linear infinite alternate;transform-origin:-2px -15px}.ny-visit.run .aR{animation:nyLegA .2s linear infinite alternate;transform-origin:2px -15px}.ny-visit.run .ny-say,.ny-visit.jsrun .ny-say{font-size:.92em}
 .ny-visit.walk .legs line:first-child,.ny-visit.walk .legs ellipse:nth-of-type(1),.ny-visit.kick .legs line:first-child,.ny-visit.kick .legs ellipse:nth-of-type(1){animation:nyLegA .3s linear infinite alternate;transform-origin:-2.5px -6px}
 .ny-visit.walk .legs line:nth-child(2),.ny-visit.walk .legs ellipse:nth-of-type(2),.ny-visit.kick .legs line:nth-child(2),.ny-visit.kick .legs ellipse:nth-of-type(2){animation:nyLegB .3s linear infinite alternate;transform-origin:2.5px -6px}
 .ny-visit.kick .legs *{animation-duration:.12s!important}
@@ -139,10 +143,25 @@ function gnome(){const W=document.createElement('div');W.className='ny-gn';
   const SURF='M84,41 C97,35 111,41 130,58 C165,92 215,117 258,129.4';
   W.innerHTML=`<svg viewBox="0 0 260 130"><defs>
    <linearGradient id="nyh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfdff"/><stop offset=".6" stop-color="#e6edf5"/><stop offset="1" stop-color="#c9d6e4"/></linearGradient>
-   <linearGradient id="nyhs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fb3cb" stop-opacity=".55"/><stop offset=".5" stop-color="#9fb3cb" stop-opacity="0"/></linearGradient></defs>
+   <linearGradient id="nyhs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fb3cb" stop-opacity=".55"/><stop offset=".5" stop-color="#9fb3cb" stop-opacity="0"/></linearGradient>
+   <radialGradient id="nyin" cx=".5" cy=".78" r=".75"><stop offset="0" stop-color="#ffd27e"/><stop offset=".45" stop-color="#c8702c"/><stop offset="1" stop-color="#3a2214"/></radialGradient>
+   <linearGradient id="nyice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f8fd"/><stop offset="1" stop-color="#c3d3e6"/></linearGradient></defs>
    <path class="hill" d="M0,130 C26,129 50,60 82,42 C96,34 111,40 130,58 C165,92 215,117 260,129.6 L260,130 Z" fill="url(#nyh)"/>
    <path class="hsh" d="M0,130 C26,129 50,60 82,42 C88,39 92,38 96,38 C80,60 70,100 66,130 Z" fill="url(#nyhs)"/>
    <path d="M84,41 C97,35 111,41 130,58 C165,92 215,117 258,129.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+   <g class="house">
+   <path d="M80,130 L80,88 A15,15 0 0 1 110,88 L110,130 Z" fill="url(#nyin)"/>
+   <g class="dglow"><circle cx="95" cy="112" r="3.2" fill="#ffe3a3"/><path d="M93.6,108.6 L96.4,108.6 L96,106 L94,106 Z" fill="#7a4a24"/><ellipse cx="95" cy="129.2" rx="11" ry="1.6" fill="#ffcf7a" opacity=".55"/></g>
+   <g class="dleaf"><path d="M80,130 L80,88 A15,15 0 0 1 110,88 L110,130 Z" fill="url(#nyice)" stroke="#9fb3cb" stroke-width=".8"/>
+    <path d="M80.5,97 H109.5 M80.5,106.5 H109.5 M80.5,116 H109.5 M80.5,124 H109.5 M95,88 V97 M88,97 V106.5 M102,97 V106.5 M95,106.5 V116 M88,116 V124 M102,116 V124 M95,124 V130" stroke="#a9bdd4" stroke-width=".7" fill="none" opacity=".85"/>
+    <circle cx="85" cy="112" r="1.7" fill="#d6b06a" stroke="#8d5a35" stroke-width=".5"/></g>
+   <path d="M77.5,130 L77.5,88 A17.5,17.5 0 0 1 112.5,88 L112.5,130" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>
+   <path d="M77.5,130 L77.5,88 A17.5,17.5 0 0 1 112.5,88 L112.5,130" fill="none" stroke="#b9c9dc" stroke-width=".7" opacity=".7" transform="translate(.9,.9)"/>
+   <g class="sign"><line x1="78" y1="70.5" x2="78" y2="74" stroke="#6b3f22" stroke-width="1.2"/><line x1="112" y1="70.5" x2="112" y2="74" stroke="#6b3f22" stroke-width="1.2"/>
+    <rect x="68" y="57.5" width="54" height="14" rx="2.4" fill="#9a5f36" stroke="#6b3f22" stroke-width="1"/>
+    <path d="M68.6,59.6 Q70,55.4 78,56.2 Q86,54.2 95,56 Q104,54 113,56.2 Q120,55 121.4,59.6 Q112,58.4 95,58.8 Q78,58.4 68.6,59.6 Z" fill="#fff"/>
+    <text transform="translate(190,0) scale(-1,1)" x="95" y="68.4" text-anchor="middle" font-size="8.2" font-weight="700" fill="#fbecc9" style="font-family:'PT Sans','Segoe UI',sans-serif;letter-spacing:.2px">Дом Гнома</text></g>
+   <rect class="dhit" x="76" y="70" width="38" height="61" fill="transparent"/></g>
    <path id="nyp" d="${SURF}" fill="none" stroke="none"/>
    <g class="actor"><line class="rope" stroke="#c9a46a" stroke-width=".9" stroke-linecap="round"/>
    <g class="sled"><path d="M-13,-1.2 L9,-1.2 Q15,-1.2 15,-6" fill="none" stroke="#d6b06a" stroke-width="1.6" stroke-linecap="round"/>
@@ -153,7 +172,7 @@ function gnome(){const W=document.createElement('div');W.className='ny-gn';
     <g class="legsF"><path d="M-1,-9 L8,-9" stroke="#3a4a5c" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="9.5" cy="-9.6" rx="1.6" ry="2.4" fill="#3b2a20"/></g>
     <g class="up"><path d="M-7.5,-4.5 Q-8.5,-16 0,-19 Q8.5,-16 7.5,-4.5 Z" fill="#2f6b4a"/><rect x="-7.8" y="-9.2" width="15.6" height="2" fill="#3b2a20"/><rect x="-1.4" y="-9.6" width="2.8" height="2.8" rx=".5" fill="none" stroke="#e0b866" stroke-width=".8"/>
      <path class="arm" d="M2,-15 L7,-11" stroke="#2f6b4a" stroke-width="2.4" stroke-linecap="round"/><circle class="hand" cx="7.3" cy="-10.8" r="1.4" fill="#f2c9a5"/>
-     <path d="M-6,-19 Q-7,-9.5 0,-7.5 Q7,-9.5 6,-19 Z" fill="#f4f1eb"/><circle cx=".5" cy="-21" r="4.4" fill="#f2c9a5"/><circle cx="2.2" cy="-20.2" r="1.6" fill="#e3907f"/>
+     <path d="M-6,-19 Q-7,-9.5 0,-7.5 Q7,-9.5 6,-19 Z" fill="#f4f1eb"/><circle class="fc" cx=".5" cy="-21" r="4.4" fill="#f2c9a5"/><circle cx="2.2" cy="-20.2" r="1.6" fill="#e3907f"/>
      <path d="M-6.4,-21.5 Q-5,-33 4,-39 Q2.4,-31 6.4,-21.5 Z" fill="#c8372d"/><rect x="-6.8" y="-23.2" width="13.6" height="2.6" rx="1.3" fill="#f4f1eb"/><circle cx="4" cy="-39" r="1.9" fill="#f4f1eb"/></g></g></g><g class="fx"></g><circle class="ball" r="3.4" fill="#fff" stroke="#c9d6e4" stroke-width=".6" style="display:none"/><circle class="hit" r="19" fill="transparent"/></svg><div class="ny-say" hidden></div>`;
   const $=q=>W.querySelector(q),P=$('#nyp'),gn=$('.gn'),sled=$('.sled'),rope=$('.rope'),legs=$('.legs'),legsF=$('.legsF'),up=$('.up');
   const len=P.getTotalLength(),U0=.03,U1=.8,PER=11;
@@ -166,23 +185,24 @@ function gnome(){const W=document.createElement('div');W.className='ny-gn';
     else if(T<8.6){u=U0+(U1-U0)*io(cl((T-6.6)/2));ride=true;face=1;sledOff=0}
     else if(T<9.6){u=U1;ride=T<9.2;face=1;sledOff=T<9.2?0:.075*io(cl((T-9.2)/.4))}
     else{u=U1;face=-1;sledOff=.075}
-    const g=at(u),s=at(Math.min(1,u+sledOff));G={g,face,ride,bob};
+    const g=at(u),s=at(Math.min(1,u+sledOff));G={g,face,ride,bob};SL={x:s.x,y:s.y,ang:s.ang,fl:sledOff>0&&!ride?-1:1};
     sled.setAttribute('transform',`translate(${s.x},${s.y}) rotate(${s.ang}) scale(${sledOff>0&&!ride?-1:1},1)`);
     if(ride){gn.setAttribute('transform',`translate(${g.x},${g.y}) rotate(${g.ang}) translate(-2,-4.2) scale(.92)`);legs.style.display='none';legsF.style.display='';up.setAttribute('transform','rotate(-6)');rope.style.display='none'}
     else{gn.setAttribute('transform',`translate(${g.x},${g.y+bob}) scale(${face},1) rotate(${face<0?lean:0})`);legs.style.display='';legsF.style.display='none';up.removeAttribute('transform');leg(sw);
       if(sledOff>.01){rope.style.display='';const hx=g.x+face*7.3,hy=g.y+bob-10.8;rope.setAttribute('x1',hx);rope.setAttribute('y1',hy);const a=s.ang*Math.PI/180,fx=s.x-13*Math.cos(a)+6*Math.sin(a),fy=s.y-13*Math.sin(a)-6*Math.cos(a);rope.setAttribute('x2',fx);rope.setAttribute('y2',fy)}else rope.style.display='none'}}
-  let G={g:at(U1),face:-1,ride:false,bob:0};
+  let G={g:at(U1),face:-1,ride:false,bob:0},SL=null,A=null;
   const actor=$('.actor'),fx=$('.fx'),ball=$('.ball'),hit=$('.hit'),say=$('.ny-say'),arm=$('.arm'),hand=$('.hand'),hill=$('.hill'),NS='http://www.w3.org/2000/svg';
   let clk=RM?9.9:0,last=0,hover=false,jump=null,flip=null,throwB=null,P2=[],sayT=0,tipI=0,clicks=[];
   hit.style.cssText='pointer-events:all;cursor:pointer';
   const burst=(x,y,n,col)=>{for(let i=0;i<n;i++){const c=document.createElementNS(NS,'circle'),a=-Math.PI/2+(Math.random()-.5)*2.4,v=70+Math.random()*90;c.setAttribute('r',(1.3+Math.random()*2.2).toFixed(2));c.setAttribute('fill',col||(Math.random()<.6?'#f2d898':'#ffffff'));fx.appendChild(c);P2.push({c,x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,life:.9+Math.random()*.6})}};
   const toScr=(x,y)=>({x:(260-x)/260*W.offsetWidth,y:y/130*W.offsetHeight});
-  function tick(now){const dt=last?Math.min(.05,(now-last)/1000):0;last=now;if(!hover&&!RM)clk+=dt;pose(clk%PER);
+  function tick(now){const dt=last?Math.min(.05,(now-last)/1000):0;last=now;if(!hover&&!RM&&!A)clk+=dt;if(A)angry(now);else pose(clk%PER);
     const g=G.g;let tr='';
     if(jump!==null){const k=(now-jump)/600;if(k>=1)jump=null;else tr=`translate(0 ${-Math.sin(Math.PI*k)*16})`}
     if(flip!==null){const k=(now-flip)/1000;if(k>=1)flip=null;else{const cy=g.y-16;tr=`translate(0 ${-Math.sin(Math.PI*k)*26}) rotate(${-360*io(k)} ${g.x} ${cy})`}}
     actor.setAttribute('transform',tr);
     if(hover){const a=-125+Math.sin(now/120)*28;arm.setAttribute('transform',`rotate(${a} 2 -15)`);hand.setAttribute('transform',`rotate(${a} 2 -15)`)}else{arm.removeAttribute('transform');hand.removeAttribute('transform')}
+    if(A&&A.arm){arm.setAttribute('transform',`rotate(${A.arm} 2 -15)`);hand.setAttribute('transform',`rotate(${A.arm} 2 -15)`)}
     hit.setAttribute('cx',g.x);hit.setAttribute('cy',g.y-16);
     if(throwB){const k=(now-throwB.t0)/550;if(k>=1){ball.style.display='none';burst(throwB.x1,throwB.y1,14,'#ffffff');throwB=null}else{ball.style.display='';ball.setAttribute('cx',throwB.x0+(throwB.x1-throwB.x0)*k);ball.setAttribute('cy',throwB.y0+(throwB.y1-throwB.y0)*k-Math.sin(Math.PI*k)*22)}}
     if(P2.length){P2=P2.filter(q=>{q.t+=dt;if(q.t>=q.life){q.c.remove();return false}q.vy+=90*dt;q.x+=q.vx*dt*.35;q.y+=q.vy*dt*.35;q.c.setAttribute('cx',q.x);q.c.setAttribute('cy',q.y);q.c.setAttribute('opacity',(1-q.t/q.life).toFixed(2));return true})}
@@ -193,13 +213,36 @@ function gnome(){const W=document.createElement('div');W.className='ny-gn';
   // сальто по щелчку
   hit.addEventListener('click',()=>{const n=performance.now();
     if(flip===null){flip=n;burst(G.g.x,G.g.y-14,22);speak('Оп-ля! 🎉');const gr=document.querySelector('.ny-gar');if(gr){gr.classList.add('allon');setTimeout(()=>gr.classList.remove('allon'),2600)}}});
+
+  // дверь в домик: открыли — гномик сердится, спускается, захлопывает и идёт кататься дальше
+  const dhit=$('.dhit');let dOpen=false;dhit.style.cssText='pointer-events:all;cursor:pointer';
+  const setDoor=v=>{dOpen=v;W.classList.toggle('dopen',v)};
+  const stand=(x,y,face,bob,sw)=>{G={g:{x,y,ang:0},face,ride:false,bob};gn.setAttribute('transform',`translate(${x},${y+(bob||0)}) scale(${face},1)`);legs.style.display='';legsF.style.display='none';up.removeAttribute('transform');rope.style.display='none';leg(sw||0)};
+  const DX=121,GY=130;
+  function angry(now){const t=(now-A.t0)/1000,s0=A.s0;A.arm=0;
+    if(now-A.steam>260&&A.mad){A.steam=now;burst(G.g.x+(Math.random()-.5)*8,G.g.y-36,2,'#e3e9f0')}
+    const gx=Math.max(DX+8,Math.min(245,s0.x+12)),walk1=Math.max(.5,(gx-DX)/42);
+    const T1=.8,T2=1.45,T3=T2+walk1,T4=T3+.6,T5=T4+.9;
+    if(t<T1){const k=t/T1;stand(s0.x,s0.y,-1,-Math.abs(Math.sin(k*Math.PI*3))*5)}
+    else if(t<T2){const k=(t-T1)/(T2-T1);stand(s0.x+(gx-s0.x)*k,s0.y+(GY-s0.y)*k-Math.sin(Math.PI*k)*14,-1,0,0)}
+    else if(t<T3){const k=(t-T2)/(T3-T2);stand(gx+(DX-gx)*k,GY,-1,-Math.abs(Math.sin(t*14))*1.6,Math.sin(t*14)*2.6)}
+    else if(t<T4){stand(DX,GY,-1,0,0);A.arm=-70*Math.sin(Math.PI*Math.min(1,(t-T3)/.4));
+      if(!A.shut&&t>T3+.16){A.shut=1;if(dOpen){setDoor(false);W.classList.add('shake');setTimeout(()=>W.classList.remove('shake'),350);for(let i=0;i<3;i++)burst(84+i*11,128,6,'#ffffff');speak('Хм! Не входить! 😤')}else speak('Хм! 😤')}}
+    else if(t<T5){stand(DX,GY,1,0,0);if(A.mad&&t>T4+.5){A.mad=0;W.classList.remove('mad')}}
+    else{if(!A.back){A.back={t:t,to:at(U1),s1:at(Math.min(1,U1+.075)),sl:SL||{x:200,y:120,ang:30,fl:-1}};speak('Пойду кататься 🛷')}
+      const B=A.back,d=Math.hypot(B.to.x-DX,B.to.y-GY),dur=Math.max(1.2,d/40),k=Math.min(1,(t-B.t)/dur);
+      stand(DX+(B.to.x-DX)*k,GY+(B.to.y-GY)*k,1,-Math.abs(Math.sin(t*9))*.9,Math.sin(t*9)*2.2);
+      if(B.sl){const e=io(k),sx=B.sl.x+(B.s1.x-B.sl.x)*e,sy=B.sl.y+(B.s1.y-B.sl.y)*e;sled.setAttribute('transform',`translate(${sx},${sy}) rotate(${B.sl.ang+(B.s1.ang-B.sl.ang)*e}) scale(${k>.5?-1:B.sl.fl},1)`)}
+      if(k>=1){A=null;clk=0;W.classList.remove('mad')}}}
+  dhit.addEventListener('click',e=>{e.stopPropagation();if(dOpen){setDoor(false);return}setDoor(true);
+    if(A||RM)return;flip=null;jump=null;A={t0:performance.now(),s0:{x:G.g.x,y:G.g.y},steam:0,mad:1,arm:0};W.classList.add('mad');speak('Эй! Это мой дом! 😠')});
   W._where=()=>{const p=toScr(G.g.x,G.g.y),b=W.getBoundingClientRect();return{x:b.left+p.x,y:b.top+p.y,k:W.offsetWidth/260}};
   W._away=v=>{actor.style.transition='opacity .3s';actor.style.opacity=v?'0':'1'};
   if(RM)pose(9.9);raf=requestAnimationFrame(fr);W._corner=R=>{const h=$('.hill');R=Math.max(0,R);if(!R){h.setAttribute('d','M0,130 C26,129 50,60 82,42 C96,34 111,40 130,58 C165,92 215,117 260,129.6 L260,130 Z');return}const o=1.6;$('.hsh').setAttribute('d',`M${R+2},128.2 C${R+22},126 50,60 82,42 C88,39 92,38 96,38 C80,60 70,100 66,130 L${R},130 Z`);h.setAttribute('d',`M${-o},${130+R} C${-o},${130+R*.35} ${R*.35},${128.4-o*.4} ${R+2},${128.2} C${R+22},126 50,60 82,42 C96,34 111,40 130,58 C165,92 215,117 260,129.6 L260,130 L${R},130 A${R},${R} 0 0 0 0,${130+R} Z`)};W._stop=()=>{cancelAnimationFrame(raf);raf=-1;document.removeEventListener('visibilitychange',vis)};W._pose=pose;return W}
 
 
 // гномик прибегает к новому студенту и радуется
-const GNOME_FIG=`<g class="legs"><line x1="-2.5" y1="-6" x2="-3.6" y2="-1" stroke="#3a4a5c" stroke-width="2.6" stroke-linecap="round"/><line x1="2.5" y1="-6" x2="3.6" y2="-1" stroke="#3a4a5c" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="-3.6" cy="-.8" rx="2.6" ry="1.5" fill="#3b2a20"/><ellipse cx="3.6" cy="-.8" rx="2.6" ry="1.5" fill="#3b2a20"/></g>
+const GNOME_FIG=`<g class="legs"><line x1="-2.5" y1="-6" x2="-3.6" y2="-1" stroke="#6a83a3" stroke-width="2.8" stroke-linecap="round"/><line x1="2.5" y1="-6" x2="3.6" y2="-1" stroke="#5a7090" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="-3.6" cy="-.8" rx="2.8" ry="1.6" fill="#8a5432" stroke="#c08a5a" stroke-width=".5"/><ellipse cx="3.6" cy="-.8" rx="2.8" ry="1.6" fill="#7a4a2c" stroke="#c08a5a" stroke-width=".5"/></g>
  <path d="M-7.5,-4.5 Q-8.5,-16 0,-19 Q8.5,-16 7.5,-4.5 Z" fill="#2f6b4a"/><rect x="-7.8" y="-9.2" width="15.6" height="2" fill="#3b2a20"/><rect x="-1.4" y="-9.6" width="2.8" height="2.8" rx=".5" fill="none" stroke="#e0b866" stroke-width=".8"/>
  <g class="aL"><path d="M-2,-15 L-9,-22" stroke="#2f6b4a" stroke-width="2.4" stroke-linecap="round"/><circle cx="-9.4" cy="-22.6" r="1.5" fill="#f2c9a5"/></g><g class="aR"><path d="M2,-15 L9,-22" stroke="#2f6b4a" stroke-width="2.4" stroke-linecap="round"/><circle cx="9.4" cy="-22.6" r="1.5" fill="#f2c9a5"/></g>
  <path d="M-6,-19 Q-7,-9.5 0,-7.5 Q7,-9.5 6,-19 Z" fill="#f4f1eb"/><circle cx="0" cy="-21" r="4.4" fill="#f2c9a5"/><circle cx="0" cy="-20.2" r="1.6" fill="#e3907f"/>
@@ -215,6 +258,13 @@ function welcome(id){if(!NY.on)return;const q=`[data-id="${window.CSS.escape(Str
   const mode=m=>{V.className='ny-visit'+(m?' '+m:'')};
   let X=0,Y=0,F=-1;
   const place=(x,y,o)=>{o=o||{};X=x;Y=y;V.style.left=x+'px';V.style.top=y+'px';V.style.transform=`scale(${o.sx||1},${o.sy||1})`;body.setAttribute('transform',`scale(${F},1) rotate(${o.r||0})`)};
+  const LG=[...V.querySelectorAll('.legs > *')],AL=V.querySelector('.aL'),AR=V.querySelector('.aR');
+  // шаг вприпрыжку: ножки по очереди вперёд-назад, руки навстречу, на каждом шаге подскок
+  const gait=(d,amp,hop)=>{const ph=d/30*Math.PI,sn=Math.sin(ph),up=Math.abs(sn)*hop;
+    [[-1,sn],[1,-sn]].forEach(([sd,v],i)=>{const th=v*amp*Math.PI/180,lift=Math.max(0,Math.cos(ph)*(i?-1:1))*2.6,L=6.8-lift,hx=sd*2.3,hy=-6,fx=hx+Math.sin(th)*L*-1,fy=hy+Math.cos(th)*L;
+      LG[i].setAttribute('x1',hx);LG[i].setAttribute('y1',hy);LG[i].setAttribute('x2',fx.toFixed(2));LG[i].setAttribute('y2',fy.toFixed(2));LG[i+2].setAttribute('cx',(fx-1).toFixed(2));LG[i+2].setAttribute('cy',(fy+.3).toFixed(2));LG[i+2].setAttribute('transform',`rotate(${(-v*amp*.5).toFixed(1)} ${(fx-1).toFixed(2)} ${(fy+.3).toFixed(2)})`)});
+    const a=sn*amp;AL.setAttribute('transform',`rotate(${-a*1.2-20} -2 -15)`);AR.setAttribute('transform',`rotate(${-a*1.2+20} 2 -15)`);return up};
+  const L0=LG.map(e=>['x1','y1','x2','y2','cx','cy'].map(k=>[k,e.getAttribute(k)]).filter(x=>x[1]!=null));const still=()=>{LG.forEach((e,i)=>L0[i].forEach(([k,v])=>e.setAttribute(k,v)));LG.concat([AL,AR]).forEach(e=>e.removeAttribute('transform'))};
   const puff=(x,y,n)=>{for(let i=0;i<(n||1);i++){const d=document.createElement('i');d.className='ny-puff';d.style.left=(x+(n?(Math.random()-.5)*30:0))+'px';d.style.top=(y-(n?Math.random()*6:0))+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),700)}};
   const pop=()=>{for(let i=0;i<18;i++){const c=document.createElementNS(NS,'circle'),a=-Math.PI/2+(Math.random()-.5)*2.6,v=18+Math.random()*26;c.setAttribute('r',(.8+Math.random()*1.4).toFixed(2));c.setAttribute('fill',Math.random()<.6?'#f2d898':'#fff');c.style.setProperty('--x',(Math.cos(a)*v).toFixed(1)+'px');c.style.setProperty('--y',(Math.sin(a)*v).toFixed(1)+'px');c.setAttribute('cy','-12');fx.appendChild(c);setTimeout(()=>c.remove(),1200)}};
   // фаза: d мс, f(k, now) каждый кадр
@@ -229,15 +279,17 @@ function welcome(id){if(!NY.on)return;const q=`[data-id="${window.CSS.escape(Str
   if(RM||!w||w.y<0||w.y>innerHeight||!ledgeE||!tbl){row.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});document.body.appendChild(V);home&&home._away&&home._away(true);
     setTimeout(async()=>{const p=tgt();mode('drop');place(p.x,p.y);await party();await bye()},RM?50:500);return}
   const hb=home.getBoundingClientRect(),lb=ledgeE.getBoundingClientRect();
-  const ground=hb.bottom+scrollY,ledgeBot=Math.max(ground,lb.bottom+scrollY),x0=Math.max(lb.left+scrollX+30,hb.left+scrollX+(mob?14:-6));
+  const ground=hb.bottom+scrollY,ledgeBot=Math.max(ground,lb.bottom+scrollY),x0=Math.max(lb.left+scrollX+30,hb.left+scrollX+(mob?14:-34));
   const S=V.style;document.body.appendChild(V);home._away(true);
   (async()=>{
     // 1. спускается с горки
     F=-1;mode('walk');say('Ой! Новенький! 👀');const sx=w.x+scrollX,sy=w.y+scrollY;place(sx,sy);
-    await phase(1300,k=>{const e=ease(k);place(sx+(x0-sx)*e,sy+(ground-sy)*e-Math.abs(Math.sin(k*Math.PI*5))*3,{r:-6})});
-    // 2. сползает по краю, цепляясь руками
-    say('');mode('grip');place(x0,ground);const hr=V.querySelector('.aL circle').getBoundingClientRect(),hang=ledgeBot+(ground-scrollY-(hr.top+hr.height/2))-1;
-    await phase(1700,k=>{const st=Math.min(1,Math.floor(k*4)/3+((k*4)%1<.35?((k*4)%1)/.35/3:0));place(x0,ground+(hang-ground)*st,{r:Math.sin(k*20)*3})});
+    mode('jsrun');const wd=Math.hypot(x0-sx,ground-sy);
+    await phase(Math.max(1100,wd*9),k=>{const up=gait(wd*k,30,5);place(sx+(x0-sx)*k,sy+(ground-sy)*k-up,{r:-F*6})});still();
+    // 2. оступается с края и повисает на руках за верхний край
+    mode('flail');say('Ой!');await phase(260,k=>place(x0-F*6*k,ground-Math.sin(Math.PI*k)*8,{r:-F*15*k}));
+    mode('grip');place(x0,ground);const hr=V.querySelector('.aL circle').getBoundingClientRect(),hang=(mob?ledgeBot:ground)+(ground-scrollY-(hr.top+hr.height/2))-1;
+    await phase(380,k=>{const e=1-Math.pow(1-k,3);place(x0,ground+(hang-ground)*e+Math.sin(k*Math.PI)*4,{r:Math.sin(k*9)*6})});
     // 3. висит и болтает ногами
     mode('grip kick');say('Ой-ой-ой! 😱');
     await phase(1500,k=>place(x0,hang,{r:Math.sin(k*Math.PI*6)*7}));
@@ -249,9 +301,12 @@ function welcome(id){if(!NY.on)return;const q=`[data-id="${window.CSS.escape(Str
     await phase(260,k=>place(X,Y,{sx:1+.3*Math.sin(Math.PI*k),sy:1-.35*Math.sin(Math.PI*k)}));
     mode('dizzy');await phase(700,k=>place(X,Y,{r:Math.sin(k*Math.PI*4)*12}));
     // 6. бежит по таблице
-    const a={x:X,y:Y};let lp=0;F=tgt().x<a.x?-1:1;mode('run');say('Бегу-бегу! 🏃');
-    const dist=Math.hypot(tgt().x-a.x,tgt().y-a.y);
-    await phase(Math.max(1400,Math.min(3200,dist*5.5)),(k,now)=>{const p=tgt(),e=ease(k);place(a.x+(p.x-a.x)*e,a.y+(p.y-a.y)*e-Math.abs(Math.sin(k*Math.PI*Math.max(3,dist/45)))*6,{r:F*7});if(now-lp>140&&k<.95){lp=now;puff(X-F*10,Y)}follow(Y)});
+    const a={x:X,y:Y};let lp=1;F=tgt().x<a.x?-1:1;mode('jsrun');say('Бегу-бегу! 🏃');
+    const dist=Math.hypot(tgt().x-a.x,tgt().y-a.y),dur=Math.max(1600,Math.min(3600,dist*6.5));
+    await phase(dur,k=>{const p=tgt(),kk=(k<.1?5*k*k:k>.9?.9-5*(1-k)*(1-k):k-.05)/.9,dd=dist*kk,
+        up=gait(dd,38,11),land=Math.abs(Math.sin(dd/30*Math.PI));
+        place(a.x+(p.x-a.x)*kk,a.y+(p.y-a.y)*kk-up,{r:F*(6+4*land),sy:land<.18?.9:1,sx:land<.18?1.07:1});
+        const st=Math.floor(dd/30);if(st>lp&&k<.97){lp=st;puff(X-F*4,Y+up)}follow(Y)});still();
     await party();await bye()})()}
 
 try{localStorage.removeItem('nyGnPos');localStorage.removeItem('nyGnPosM')}catch(e){}
