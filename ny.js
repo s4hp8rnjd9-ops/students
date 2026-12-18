@@ -37,7 +37,7 @@ html.light .ny-cnt{color:#8a6a2e!important;background:rgba(138,106,46,.08);borde
 .ny-visit{position:absolute;z-index:40;width:100px;height:110px;margin:-96px 0 0 -50px;pointer-events:none;transform-origin:50% 87%}.ny-visit.drop{animation:nyVin .45s cubic-bezier(.3,1.6,.5,1) both}
 .ny-puff{position:absolute;z-index:39;width:9px;height:9px;margin:-6px 0 0 -4px;border-radius:50%;background:#f4f7fb;pointer-events:none;animation:nyPuff .65s ease-out forwards}@keyframes nyPuff{from{opacity:.85;transform:scale(.5)}to{opacity:0;transform:translateY(-10px) scale(1.8)}}
 .ny-visit.run .vb{animation:nyHop .2s ease-in-out infinite alternate}.ny-visit.run .legs line:first-child,.ny-visit.run .legs ellipse:nth-of-type(1){animation:nyLegA .2s linear infinite alternate;transform-box:view-box;transform-origin:-2.5px -6px}.ny-visit.run .legs line:nth-child(2),.ny-visit.run .legs ellipse:nth-of-type(2){animation:nyLegB .2s linear infinite alternate;transform-box:view-box;transform-origin:2.5px -6px}
-.ny-visit.run .aL{animation:nyLegB .2s linear infinite alternate;transform-origin:-2px -15px}.ny-visit.run .aR{animation:nyLegA .2s linear infinite alternate;transform-origin:2px -15px}.ny-visit.run .ny-say,.ny-visit.jsrun .ny-say{font-size:.92em}
+.ny-visit.run .aL{animation:nyLegB .2s linear infinite alternate;transform-origin:-2px -15px}.ny-visit.run .aR{animation:nyLegA .2s linear infinite alternate;transform-origin:2px -15px}.ny-visit.run .ny-say,.ny-visit.jsrun .ny-say{font-size:.92em}.ny-visit.sad .aL{transform:rotate(-70deg);transform-origin:-2px -15px}.ny-visit.sad .aR{transform:rotate(70deg);transform-origin:2px -15px}
 .ny-visit.walk .legs line:first-child,.ny-visit.walk .legs ellipse:nth-of-type(1),.ny-visit.kick .legs line:first-child,.ny-visit.kick .legs ellipse:nth-of-type(1){animation:nyLegA .3s linear infinite alternate;transform-origin:-2.5px -6px}
 .ny-visit.walk .legs line:nth-child(2),.ny-visit.walk .legs ellipse:nth-of-type(2),.ny-visit.kick .legs line:nth-child(2),.ny-visit.kick .legs ellipse:nth-of-type(2){animation:nyLegB .3s linear infinite alternate;transform-origin:2.5px -6px}
 .ny-visit.kick .legs *{animation-duration:.12s!important}
@@ -310,7 +310,55 @@ function welcome(id){if(!NY.on)return;const q=`[data-id="${window.CSS.escape(Str
     await party();await bye()})()}
 
 try{localStorage.removeItem('nyGnPos');localStorage.removeItem('nyGnPosM')}catch(e){}
+
+// «Срочные»: горки нет — гномик падает с угла карточки, жалуется и сидит на краю поиска, болтая ножками
+let SIT=null;
+function sitter(on){if(!on||!NY.on){if(SIT){SIT.stop=1;SIT.V.remove();SIT=null}return}
+  const inp=document.querySelector('#pg-urgent .srch input');if(!inp||!inp.offsetParent)return;
+  const edge=()=>{const r=inp.getBoundingClientRect(),rad=parseFloat(getComputedStyle(inp).borderTopRightRadius)||0;return{x:r.right-rad-22+scrollX,y:r.top+scrollY}};
+  if(SIT){if(SIT.sat){const e=edge();SIT.place(e.x,e.y+7.5)}return}
+  const V=document.createElement('div');V.className='ny-visit';V.setAttribute('aria-hidden','true');
+  V.innerHTML=`<svg viewBox="-30 -60 60 66"><g class="fx"></g><g class="vb"><g class="body">${GNOME_FIG}</g></g></svg><div class="ny-say"></div>`;
+  const S=SIT={V,stop:0,sat:0},sayE=V.querySelector('.ny-say'),body=V.querySelector('.body'),LG=[...V.querySelectorAll('.legs > *')],AL=V.querySelector('.aL'),AR=V.querySelector('.aR');
+  const L0=LG.map(e=>['x1','y1','x2','y2','cx','cy'].map(k=>[k,e.getAttribute(k)]).filter(x=>x[1]!=null));
+  const still=()=>{LG.forEach((e,i)=>L0[i].forEach(([k,v])=>e.setAttribute(k,v)));LG.concat([AL,AR]).forEach(e=>e.removeAttribute('transform'))};
+  const say=t=>{if(!t){sayE.classList.remove('on');return}sayE.textContent=t;sayE.classList.add('on');sayE.style.marginLeft='0px';requestAnimationFrame(()=>{const r=sayE.getBoundingClientRect(),dx=Math.min(0,innerWidth-8-r.right)+Math.max(0,8-r.left);sayE.style.marginLeft=dx+'px'})};
+  const mode=m=>{V.className='ny-visit'+(m?' '+m:'')};
+  let X=0,Y=0,F=1;
+  const place=S.place=(x,y,o)=>{o=o||{};X=x;Y=y;V.style.left=x+'px';V.style.top=y+'px';V.style.transform=`scale(${o.sx||1},${o.sy||1})`;body.setAttribute('transform',`scale(${F},1) rotate(${o.r||0})`)};
+  const puff=(x,y,n)=>{for(let i=0;i<n;i++){const d=document.createElement('i');d.className='ny-puff';d.style.left=(x+(Math.random()-.5)*30)+'px';d.style.top=(y-Math.random()*6)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),700)}};
+  const phase=(d,f)=>new Promise(res=>{let t0=0;const st=now=>{if(S.stop||!V.isConnected)return;if(!t0)t0=now;const k=Math.min(1,(now-t0)/d);f(k,now);k<1?requestAnimationFrame(st):res()};requestAnimationFrame(st)});
+  const wait=d=>new Promise(r=>setTimeout(r,d));
+  const leg=(i,hx,hy,fx,fy,rot)=>{LG[i].setAttribute('x1',hx);LG[i].setAttribute('y1',hy);LG[i].setAttribute('x2',fx.toFixed(2));LG[i].setAttribute('y2',fy.toFixed(2));LG[i+2].setAttribute('cx',(fx-1).toFixed(2));LG[i+2].setAttribute('cy',(fy+.3).toFixed(2));LG[i+2].setAttribute('transform',`rotate(${rot.toFixed(1)} ${(fx-1).toFixed(2)} ${(fy+.3).toFixed(2)})`)};
+  const gait=(d,amp,hop)=>{const ph=d/30*Math.PI,sn=Math.sin(ph);[[-1,sn],[1,-sn]].forEach(([sd,v],i)=>{const th=v*amp*Math.PI/180,lift=Math.max(0,Math.cos(ph)*(i?-1:1))*2.6,Ln=6.8-lift,hx=sd*2.3;leg(i,hx,-6,hx-Math.sin(th)*Ln,-6+Math.cos(th)*Ln,-v*amp*.5)});
+    const a=sn*amp;AL.setAttribute('transform',`rotate(${-a*1.2-20} -2 -15)`);AR.setAttribute('transform',`rotate(${-a*1.2+20} 2 -15)`);return Math.abs(sn)*hop};
+  // сидит на краю: ножки свисают и по очереди болтаются, ручки упираются в край
+  const dangle=now=>{const t=now/1000,w=Math.sin(t*2*Math.PI/.95);[[-1,w],[1,-w]].forEach(([sd,v],i)=>{const th=v*26*Math.PI/180,kick=Math.max(0,v)*2.4,Ln=9-kick,hx=sd*2.4;leg(i,hx,-5,hx+sd*.6-Math.sin(th)*Ln*.35,-5+Math.cos(th)*Ln,v*18)});
+    AL.setAttribute('transform','rotate(-88 -2 -15)');AR.setAttribute('transform','rotate(88 2 -15)');place(X,Y,{r:Math.sin(t*1.3)*2.5})};
+  const sit=()=>{const e=edge();F=1;mode('');still();S.sat=1;place(e.x,e.y+7.5);const loop=now=>{if(S.stop||!V.isConnected)return;dangle(now);requestAnimationFrame(loop)};requestAnimationFrame(loop)};
+  document.body.appendChild(V);
+  const card=document.querySelector('.kpi[data-page="urgent"]');
+  if(RM||!card){sit();return}
+  (async()=>{
+    const cr=card.getBoundingClientRect(),ir=inp.getBoundingClientRect(),cx=Math.min(cr.right-26,ir.right-60)+scrollX,cb=cr.bottom+scrollY,top=ir.top+scrollY;
+    // висит на углу карточки
+    mode('grip');F=1;place(cx,cb);const hr=V.querySelector('.aL circle').getBoundingClientRect(),hang=cb+(cb-scrollY-(hr.top+hr.height/2))-1;
+    await phase(420,k=>place(cx,cb+(hang-cb)*k,{sx:.3+.7*k,sy:.3+.7*k}));
+    mode('grip kick');await phase(700,k=>place(cx,hang,{r:Math.sin(k*Math.PI*4)*8}));
+    // срывается и падает на поиск
+    mode('flail');const fd=Math.max(320,Math.sqrt(Math.max(0,top-hang)/1.4)*55);
+    await phase(fd,k=>place(cx-8*k,hang+(top-hang)*k*k,{r:-k*20}));
+    mode('');puff(X,Y,7);await phase(260,k=>place(X,Y,{sx:1+.3*Math.sin(Math.PI*k),sy:1-.35*Math.sin(Math.PI*k)}));
+    // жалуется
+    say('А я.. меня забыли');mode('sad');await phase(1700,k=>place(X,Y,{r:-8+Math.sin(k*Math.PI*2)*2}));
+    // бежит к краю строки
+    const e=edge(),a={x:X,y:Y},dist=Math.abs(e.x-a.x);F=e.x<a.x?-1:1;mode('jsrun');let lp=0;
+    if(dist>4)await phase(Math.max(700,dist*6),k=>{const dd=dist*k,up=gait(dd,38,10);place(a.x+(e.x-a.x)*k,e.y-up,{r:F*7});const st=Math.floor(dd/30);if(st>lp){lp=st;puff(X-F*4,Y)}});
+    // садится
+    still();F=1;mode('');await phase(300,k=>place(e.x,e.y+7.5*k,{sy:1-.1*Math.sin(Math.PI*k)}));
+    sit();setTimeout(()=>{if(SIT===S)say('')},2600)})()}
 function gpos(){const g=L&&document.querySelector('.ny-gn');if(!g||!GAT)return;const off=()=>{g.style.display='none'};g.style.display='';
+  {const U=document.getElementById('pg-urgent');const u=!!(U&&!U.hidden&&U.offsetParent);sitter(u);if(u)return off()}
   const vis=q=>q&&[...document.querySelectorAll(q)].find(e=>e.offsetParent);let x,y,w;
   if(innerWidth<760){const K=vis(GMOB);if(!K)return off();const kr=K.getBoundingClientRect();w=130;x=kr.right-w-16;y=kr.bottom-1-w/2}
   else{const a=vis(GAT),F=document.querySelector('#folders');if(!a)return off();const ai=a.querySelector('input')||a,r=ai.getBoundingClientRect(),rad=parseFloat(getComputedStyle(ai).borderTopRightRadius)||0;w=220;x=r.right-w-rad;y=r.top-w/2;
@@ -334,7 +382,7 @@ function build(){NY.on=true;H.classList.add('ny');icons(1);if(!document.getEleme
     ro=new ResizeObserver(size);ro.observe(document.body);let rt;const onRs=()=>{clearTimeout(rt);rt=setTimeout(()=>{relayout();size();caps()},200)};addEventListener('resize',onRs);NY._rs=onRs;
     mo=new MutationObserver(()=>{clearTimeout(capT);capT=setTimeout(()=>{caps();icons(1);size()},150)});mo.observe(document.body,{childList:true,subtree:true})};
   if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}
-function destroy(){NY.on=false;H.classList.remove('ny');icons(0);{const T=document.getElementById('ny-top');if(T){const g=T.querySelector('.ny-gar');g&&clearInterval(g._t);T.remove()}}if(L){const g=L.querySelector('.ny-gar');g&&clearInterval(g._t);const gm=document.querySelector('.ny-gn');if(gm){gm._stop&&gm._stop();gm.remove()}L.remove();L=null}snowStop&&snowStop();snowStop=null;ro&&ro.disconnect();mo&&mo.disconnect();NY._rs&&removeEventListener('resize',NY._rs);
+function destroy(){NY.on=false;H.classList.remove('ny');icons(0);{const T=document.getElementById('ny-top');if(T){const g=T.querySelector('.ny-gar');g&&clearInterval(g._t);T.remove()}}if(L){const g=L.querySelector('.ny-gar');g&&clearInterval(g._t);const gm=document.querySelector('.ny-gn');if(gm){gm._stop&&gm._stop();gm.remove()}sitter(false);L.remove();L=null}snowStop&&snowStop();snowStop=null;ro&&ro.disconnect();mo&&mo.disconnect();NY._rs&&removeEventListener('resize',NY._rs);
   document.querySelectorAll('ny-cap.ny-cap').forEach(c=>c.remove());document.querySelectorAll('.ny-capped').forEach(e=>{e.classList.remove('ny-capped');e.style.removeProperty('overflow');if(e._nyCap){e.style.zIndex='';e._nyCap=null}})}
 NY.update();
 })();
