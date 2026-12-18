@@ -97,8 +97,8 @@ function discCheck(){const r=D&&D.ref;if(!r)return;const k='discSeen:'+code,now=
 function render(){
   const d=D,statuses=Array.isArray(d.statuses)&&d.statuses.length?d.statuses:S.DEF_ST,cfg=S.studCfg(d.stud,statuses);
   const ws=d.works;if(cur>=ws.length)cur=0;
-  const tabs=ws.length>1?`<div class="tabs" role="tablist">${ws.map((w,i)=>`<button type="button" class="tab${i===cur?' on':''}" role="tab" aria-selected="${i===cur}" data-w="${i}"><span class="ti">${w.kind==='vkr'||w.kind==='mag'?IC.vkr:IC.book}</span><span><b>${esc(w.kind_name||'Работа '+(i+1))}</b><small${w.status==='done'?' class="ok"':''}>${w.status==='done'?'✓ завершена':'<span class="dot"></span>в работе'}</small></span></button>`).join('')}</div>`:'';
-  $('s-card').innerHTML=`<div class="hi"><div><div class="ey">Ваш кабинет<span class="chip ecode">Код: <b>${esc(S.fmtCode(code))}</b></span></div><h1>${esc(greet())}, ${esc(d.first||d.name)}!</h1><p>${ws.length>1?'Вот как продвигаются ваши работы':'Вот как продвигается ваша работа'}${ws.length===1&&ws[0].kind_name?' · '+esc(ws[0].kind_name):''}</p></div>
+  const tabs=ws.length?`<div class="tabs" role="tablist">${ws.map((w,i)=>`<button type="button" class="tab${i===cur?' on':''}" role="tab" aria-selected="${i===cur}" data-w="${i}"><span class="ti">${w.kind==='vkr'||w.kind==='mag'?IC.vkr:IC.book}</span><span><b>${esc(w.kind_name||'Работа '+(i+1))}</b><small${w.status==='done'?' class="ok"':''}>${w.status==='done'?'✓ завершена':'<span class="dot"></span>в работе'}</small></span></button>`).join('')}</div>`:'';
+  $('s-card').innerHTML=`<div class="hi"><div><div class="ey">Ваш кабинет<span class="chip ecode">Код: <b>${esc(S.fmtCode(code))}</b></span></div><h1>${esc(greet())}, ${esc(d.first||d.name)}!</h1><p>${ws.length>1?'Вот как продвигаются ваши работы':'Вот как продвигается ваша работа'}</p></div>
   </div>
   <div class="trow">${tabs||'<div></div>'}${d.ref?`<div class="disc"><div class="dv"><b>${+d.ref.disc||0}<small>%</small></b></div><div class="dt"><p>На данный момент <b>${+d.ref.disc||0} %</b> составляет ваша персональная скидка</p><button type="button" id="discMore"${d.ref.in&&d.ref.in.status==='wait'?' class="ping"':''}>Реферальная программа</button></div></div>`:''}</div><div id="wb">${work(ws[cur],cfg,statuses)}</div>
   <div class="foot2">Этапы обновляются автоматически</div>`;
@@ -106,7 +106,7 @@ function render(){
   document.body.classList.add('inn');if($('discMore'))$('discMore').onclick=()=>{refBody();$('dsd').showModal()};
   if(!reduce)requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.ring .pr').forEach(c=>{const t=c.getAttribute('stroke-dasharray').split(' ')[1];c.setAttribute('stroke-dasharray',c.dataset.to+' '+t)})));
 }
-$('s-card').addEventListener('click',e=>{const t=e.target.closest('[data-w]');if(!t)return;cur=+t.dataset.w;render()});
+$('s-card').addEventListener('click',e=>{const t=e.target.closest('[data-w]');if(!t||+t.dataset.w===cur)return;cur=+t.dataset.w;render()});
 $('sc').addEventListener('input',e=>{const c=clean(e.target.value).slice(0,8);e.target.value=c.length>4?c.slice(0,4)+'-'+c.slice(4):c});
 $('sf').addEventListener('submit',e=>{e.preventDefault();open($('sc').value,true)});
 // код из ссылки (?c=...) — запоминаем и убираем из адресной строки
