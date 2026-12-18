@@ -54,7 +54,7 @@ function work(w,cfg,statuses){
   const sub=stage&&stage!==big?stage:'';
   const items=v.road.filter(x=>x.id!=='done').map((x,i)=>({t:x.lb,c:i<v.cur?'d':i===v.cur?'on':'',sub:i<v.cur?'готово':i===v.cur?'сейчас':''}));
   const tl=items.length>1?`<div class="tl n${items.length}${items.length>5?' sm':''}" style="--n:${items.length}">${items.map(x=>`<div class="${x.c}"><b>${esc(x.t)}</b>${esc(x.sub)}</div>`).join('')}</div>`:'';
-  const inc=v.steps.length?`<div class="inc"><div class="lbl">Что входит в этот этап</div><ul>${v.steps.map(t=>`<li><i></i>${esc(t)}</li>`).join('')}</ul></div>`:'';
+  const inc=v.steps.length?`<details class="inc"><summary><span>Что входит в этот этап</span><small>${v.steps.length} ${plural(v.steps.length,'пункт','пункта','пунктов')}</small><i class="chv" aria-hidden="true"></i></summary><ul>${v.steps.map(t=>`<li><i></i>${esc(t)}</li>`).join('')}</ul></details>`:'';
   const rd=v.road.filter(x=>x.id!=='done');
   const stats=[];
   const dl=pd(w.deadline);
@@ -65,7 +65,7 @@ function work(w,cfg,statuses){
   if(dt){if(pay&&pay.left&&w.pay.next)near.push([pd(w.pay.next),`Платёж ${rub(pay.left)}`]);if(dl)near.push([dl,'Сдача работы'])}
   const nr=near.filter(x=>x[0]&&x[0]>=today()).sort((a,b)=>a[0]-b[0]).slice(0,3);
   const nearCard=nr.length?`<div class="cd"><div class="lbl">Ближайшее</div>${nr.map((x,i)=>`<div class="row2${i?'':' f'}"><span>${esc(S.dmy(x[0]))}</span><b>${esc(x[1])}</b></div>`).join('')}</div>`:'';
-  return `<div class="hero2${v.pct==null?' one':''}">${v.pct!=null?ring(v.pct):''}<div class="now2"><div class="lbl">Сейчас</div><h2>${esc(big)}</h2>${sub?`<p>${esc(sub)}</p>`:''}${inc}${tl}</div></div>
+  return `<div class="hero2${v.pct==null?' one':''}">${v.pct!=null?ring(v.pct):''}<div class="now2"><div class="lbl">Сейчас</div><h2>${esc(big)}</h2>${sub?`<p>${esc(sub)}</p>`:''}${tl}${inc}</div></div>
   ${stats.length?`<div class="stats n${stats.length}">${stats.join('')}</div>`:''}
   <div class="g2${nearCard?'':' one'}">${todoCard('Что нужно от вас')}${nearCard}</div>`;
 }

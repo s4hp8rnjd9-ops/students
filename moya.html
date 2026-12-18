@@ -294,7 +294,7 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}body>
 .tab .ok{color:#86d9a0}
 @keyframes pl{70%{box-shadow:0 0 0 8px rgba(242,216,152,0)}100%{box-shadow:0 0 0 0 rgba(242,216,152,0)}}
 .hero2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:34px;align-items:center;border:1px solid var(--line);border-radius:28px;padding:30px;background:radial-gradient(circle at 12% 30%,rgba(242,216,152,.12),transparent 45%),var(--card);box-shadow:0 30px 80px rgba(0,0,0,.4);position:relative;overflow:hidden}
-.hero2:after{content:"";position:absolute;right:-60px;bottom:-80px;width:320px;height:320px;background:url(femida.png) center/contain no-repeat;opacity:.07}
+.hero2:after{content:"";position:absolute;right:-60px;bottom:-80px;width:320px;height:320px;background:url(femida.png) center/contain no-repeat;opacity:.07;pointer-events:none}.now2{position:relative;z-index:1}
 .ring{position:relative;width:190px;height:190px}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}.ring:before{content:"";position:absolute;inset:14px;border-radius:50%;box-shadow:0 0 50px rgba(242,216,152,.18)}
 .ring .tr{stroke:rgba(230,220,200,.1)}.ring .pr{stroke:url(#gg);stroke-linecap:round}
@@ -307,7 +307,10 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}body>
 .need li:before{content:"";position:absolute;left:2px;top:8px;width:9px;height:9px;border-radius:50%;background:#f0b35a;box-shadow:0 0 0 4px rgba(240,179,90,.18)}
 .todo2.has .ic{background:rgba(240,179,90,.14);color:#f0b35a;border-color:rgba(240,179,90,.45);font:700 22px/1 var(--serif)}
 .inc{margin:4px 0 4px;padding:16px 18px;border:1px solid rgba(216,178,103,.22);border-radius:16px;background:rgba(216,178,103,.05)}
-.inc .lbl{margin-bottom:10px}.inc ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.inc ul{list-style:none;margin:12px 0 2px;padding:0;display:grid;gap:9px}
+.inc{margin-top:22px!important;padding:0!important}.inc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 18px;user-select:none;font:700 12.5px/1.2 "PT Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}.inc>summary::-webkit-details-marker{display:none}.inc>summary:after,.inc>summary:before{content:none!important;display:none!important}.inc>summary span{text-align:left}.inc>summary small{white-space:nowrap}
+.inc>summary small{font-weight:400;letter-spacing:0;text-transform:none;color:var(--mut);font-size:13px}.inc .chv{margin-left:auto;width:9px;height:9px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);transition:transform .2s;margin-top:-4px}
+.inc[open] .chv{transform:rotate(-135deg);margin-top:4px}.inc[open]>summary{padding-bottom:0}.inc[open]{padding-bottom:16px!important}.inc>ul{padding:0 18px!important}.inc:hover{border-color:rgba(216,178,103,.45)}
 .inc li{display:flex;gap:11px;align-items:flex-start;font-size:15.5px;line-height:1.4;color:var(--ink)}
 .inc li i{flex:none;width:8px;height:8px;margin-top:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(216,178,103,.15)}
 .shim{height:10px;border-radius:10px;background:rgba(230,220,200,.08);overflow:hidden;position:relative}
@@ -428,6 +431,6 @@ size();addEventListener('resize',size);if(!reduce)tick();
 </script>
 <script src="config.js"></script>
 <script src="stud.js?v=5"></script>
-<script src="moya.js?v=2"></script>
+<script src="moya.js?v=3"></script>
 <script src="ny.js?v=24" data-behind="#nav"></script>
 </body></html>
