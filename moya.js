@@ -49,7 +49,7 @@ function work(w,cfg,statuses){
   const payCard=()=>pay?`<div class="cd pay2"><div class="lbl">Оплата</div><div class="sum">${esc(rub(pay.pdd))} <small>${pay.left?'из '+esc(rub(pay.pr)):'оплачено полностью'}</small></div><div class="mini"><i style="width:${pay.pc}%"></i></div>${pay.left?`<div class="row2"><span>Осталось</span><b>${esc(rub(pay.left))}</b></div>`:''}${dt&&pay.left&&w.pay.next?`<div class="row2"><span>Следующий платёж</span><b>до ${esc(S.dmy(pd(w.pay.next)))}</b></div>`:''}</div>`:'';
   const msgCard=w.msg?`<div class="cd cmt"><div class="lbl">Комментарий консультанта</div><p>${esc(w.msg)}</p></div>`:'';
   if(v.drop){
-    return `<div class="hero2 one"><div class="done-h"><h2>${esc(name)} — сопровождение завершено</h2><p>${pay&&pay.left?'Осталось оплатить '+esc(rub(pay.left)):''}</p></div></div>${msgCard}<div class="g2${pay?'':' one'}">${(c=>c?`<div class="cd"><div class="lbl">Связь с консультантом</div><div class="ctc solo">${c}</div></div>`:'')(contactBtn(cfg))}${payCard()}</div>`;
+    return `<div class="hero2 one"><div class="done-h"><h2>${esc(name)} — сопровождение завершено</h2></div></div>${msgCard}<div class="g2 one">${(c=>c?`<div class="cd"><div class="lbl">Связь с консультантом</div><div class="ctc solo">${c}</div></div>`:'')(contactBtn(cfg))}</div>`;
   }
   if(v.done){
     const tl=v.road.map(x=>`<div class="d"><b>${esc(x.lb)}</b>готово</div>`).join('');

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261218065041">
+<meta name="build" content="20261218073543">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -1187,7 +1187,8 @@ function refDisc(r){const sc=r.scode;if(!REFS||!sc||!CFG.ref)return null;const i
   return{p:Math.min(sum,mx),sum,mx,it,n,u,w,list:mine}}
 const refSt=x=>x.status==='ok'?(refPaid(x.to_code)?'подтвердил(а) и оплатил(а)':'подтвердил(а), ждём первую оплату'):refExp(x)||x.status==='exp'?'не ответил(а) за 14 дней':({wait:'ждёт подтверждения',no:'отклонил(а)',del:'отменено вами'})[x.status]||'';
 const ktag=r=>r.kind?`<span class="ktag">${esc(kname(r.kind))}</span>`:'';
-const debtOf=r=>Math.max(0,r.price-r.paid);
+// отменён / отчислен — долга нет
+const debtOf=r=>r.status==='drop'?0:Math.max(0,r.price-r.paid);
 const inMode=r=>mode==='arc'?isArc(r):!isArc(r);
 async function load(){
   if(load.busy){load.again=true;return}load.busy=true;try{do{load.again=false;await load1()}while(load.again)}finally{load.busy=false}}
@@ -1321,9 +1322,9 @@ function render(){
     const nx=ev&&ev.step&&!ev.pay?`<div class="nx">${esc(ev.text)}: ${esc(fmt(ev.d,false))} · ${dlab(ev.d)}</div>`:'';
     const du=r.steps.find(x=>x.pay&&!x.done&&x.d);
     const dut=du&&debt?`<div class="pdue${days(du.d)<0?' late':''}">оплата ${esc(fmt(du.d,false))}${days(du.d)<0?' — просрочена':''}</div>`:'';
-    const pay=debt?`<div class="debt"><button type="button" class="debtb" data-pay="${esc(r.id)}" title="Добавить оплату">Долг ${esc(rub(debt))}</button></div>${dut}`:(r.price||r.paid)?`<div class="paid">оплачено</div>`:'';
+    const pay=debt?`<div class="debt"><button type="button" class="debtb" data-pay="${esc(r.id)}" title="Добавить оплату">Долг ${esc(rub(debt))}</button></div>${dut}`:(r.price||r.paid)?(r.status==='drop'&&r.paid<r.price?`<div class="paid" style="color:var(--mut)">${r.paid?'внесено '+esc(rub(r.paid)):'без оплаты'}</div>`:`<div class="paid">оплачено</div>`):'';
     const tag=folder==='all'&&r.folder_id&&fname(r.folder_id)?`<span class="tag">${esc(fname(r.folder_id))}</span>`:'';
-    const mob=`<div class="mob"><button type="button" class="stb" data-stb="${esc(r.id)}" style="--c:${st[2]}">${st[1]} ▾</button>`+(ev&&!ev.pay?(ev.step?`<span>${esc(ev.text.length>26?ev.text.slice(0,25)+'…':ev.text)}</span>`:'')+(days(ev.d)<=7?dlab(ev.d):`<span>до ${esc(fmt(ev.d,false))}</span>`):'')+(debt?`<button type="button" class="debtb" data-pay="${esc(r.id)}">долг ${esc(rub(debt))}</button>`+(du?`<span class="pdue${days(du.d)<0?' late':''}">оплата ${esc(fmt(du.d,false))}</span>`:''):(r.price||r.paid)?`<span class="paid">оплачено</span>`:'')+(of?`<span class="fx">правок ${of}</span>`:'')+`</div>`;
+    const mob=`<div class="mob"><button type="button" class="stb" data-stb="${esc(r.id)}" style="--c:${st[2]}">${st[1]} ▾</button>`+(ev&&!ev.pay?(ev.step?`<span>${esc(ev.text.length>26?ev.text.slice(0,25)+'…':ev.text)}</span>`:'')+(days(ev.d)<=7?dlab(ev.d):`<span>до ${esc(fmt(ev.d,false))}</span>`):'')+(debt?`<button type="button" class="debtb" data-pay="${esc(r.id)}">долг ${esc(rub(debt))}</button>`+(du?`<span class="pdue${days(du.d)<0?' late':''}">оплата ${esc(fmt(du.d,false))}</span>`:''):(r.price||r.paid)?(r.status==='drop'&&r.paid<r.price?`<span class="paid" style="color:var(--mut)">${r.paid?'внесено '+esc(rub(r.paid)):'без оплаты'}</span>`:`<span class="paid">оплачено</span>`):'')+(of?`<span class="fx">правок ${of}</span>`:'')+`</div>`;
     return `<tr data-id="${esc(r.id)}" tabindex="0"><td><div class="who"><span class="av" aria-hidden="true">${esc(ini(r.name))}</span><div><div class="nm">${esc(r.name)}${r.sup?`<span class="sup" title="Научный руководитель">рук. ${esc(r.sup)}</span>`:''}<span class="kmob">${ktag(r)}</span></div>${staleTag(r)}${mob}${tag}${links(r.contact)?`<div class="qa">${links(r.contact)}</div>`:''}</div><span class="chev" aria-hidden="true">›</span></div></td><td>${r.kind?esc(kname(r.kind)):''}${of?`<div class="fx">открытых правок: ${of}</div>`:''}</td><td><select class="stl" data-st="${esc(r.id)}" style="--c:${st[2]}" aria-label="Статус ${esc(r.name)}">${stL(r).map(s=>`<option value="${s[0]}"${s[0]===r.status?' selected':''}>${s[1]}</option>`).join('')}</select></td><td>${ev&&ev.step&&!ev.pay?`<div class="evm"><span class="t">${esc(ev.text)}</span></div><div>${esc(fmt(ev.d,false))} · ${dlab(ev.d)}</div>${r.deadline?`<div class="dmain">сдать работу: ${esc(fmt(r.deadline,false))}</div>`:''}`:dl}</td><td class="num">${pay}</td></tr>`}).join('')}</tbody></table>${hint}`;
 }
 
@@ -1555,7 +1556,7 @@ $('cancel').addEventListener('click',()=>$('dlg').close());
 function openView(id){if(viewId!==id)vFxOpen=false;viewId=id;renderView();if(!$('vdlg').open)$('vdlg').showModal();$('vdlg').scrollTop=0}
 function renderView(){
   const r=rows.find(x=>x.id===viewId);if(!r){$('vdlg').close();return}
-  const st=SN[r.status],d=days(r.deadline),done=isArc(r),debt=Math.max(0,r.price-r.paid),of=openFixes(r);
+  const st=SN[r.status],d=days(r.deadline),done=isArc(r),debt=debtOf(r),of=openFixes(r);
   const ln=links(r.contact);
   const dl=r.deadline?`${esc(fmt(r.deadline))}`+(done?'':d<0?`<div class="late">просрочен на ${-d} дн.</div>`:d===0?`<div class="late">сегодня</div>`:d<=7?`<div class="soon">через ${d} дн.</div>`:`<div class="sm">через ${d} дн.</div>`):'<span class="sm">не указан</span>';
   const pct=r.price?Math.min(100,Math.round(r.paid/r.price*100)):0;
@@ -1577,7 +1578,7 @@ function renderView(){
   <div class="list">${steps.length?steps.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-vs="${esc(x.id)}"${x.done?' checked':''} aria-label="Сделано"><span><span class="t">${esc(x.text)}</span><div class="d">${x.d?esc(fmt(x.d))+(x.done?'':' · '+dlab(x.d)):'без даты'}</div></span><span></span></div>`).join(''):''}</div></div>`:''}
   ${SCOPEN?scBlock(r):''}
   <h3>Оплаты <span>${r.price?`${esc(rub(r.paid))} из ${esc(rub(r.price))}`:esc(rub(r.paid))}</span></h3>
-  <div class="payrow"><div>${r.price?`<div class="pbar"><i style="width:${pct}%"></i></div><div class="sm">${debt?`<span class="debt">долг ${esc(rub(debt))}</span>`:'<span class="paid">оплачено полностью</span>'}</div>`:''}</div><div class="pbtns">${DEP()&&!r.payments.some(x=>/бронь/i.test(x.note||''))&&(!r.price||debt>=DEP())?`<button type="button" id="v-bron" title="Внести бронь">+ Бронь ${esc(rub(DEP()))}</button>`:''}<button type="button" class="pri" id="v-pay">+ Оплата</button></div></div>
+  <div class="payrow"><div>${r.price?`<div class="pbar"><i style="width:${pct}%"></i></div><div class="sm">${debt?`<span class="debt">долг ${esc(rub(debt))}</span>`:r.status==='drop'&&r.paid<r.price?`<span class="sm">отмена / отчисление — внесено ${esc(rub(r.paid))}, долга нет</span>`:'<span class="paid">оплачено полностью</span>'}</div>`:''}</div><div class="pbtns">${DEP()&&!r.payments.some(x=>/бронь/i.test(x.note||''))&&(!r.price||debt>=DEP())?`<button type="button" id="v-bron" title="Внести бронь">+ Бронь ${esc(rub(DEP()))}</button>`:''}<button type="button" class="pri" id="v-pay">+ Оплата</button></div></div>
   ${pays.length||(du&&(debt||!r.price))?`<div class="list">${pays.map(x=>`<div class="li"><span class="pd">${x.d?esc(fmt(x.d)):'без даты'}</span><span><b>${esc(rub(x.sum))}</b>${x.note?` <span class="sm">· ${esc(x.note)}</span>`:''}</span><span></span></div>`).join('')}${du&&(debt||!r.price)?`<div class="li due"><span class="pd">до ${esc(fmt(du.d))}</span><span><b>Срок оплаты</b> <span class="sm">· ${dlab(du.d)}</span></span><span></span></div>`:''}</div>`:''}
   <h3>Правки и замечания <span>${r.fixes.length?`открыто ${of} из ${r.fixes.length}`:''}</span></h3>
   ${fx.length?`<div class="list">${fx.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-vx="${esc(x.id)}"${x.done?' checked':''} aria-label="Исправлено"><span><span class="t">${esc(x.text)}</span>${x.due?`<div class="d">до ${esc(fmt(x.due))}${x.done?'':' · '+dlab(x.due)}</div>`:x.d?`<div class="d">добавлена ${esc(fmt(x.d,false))}</div>`:''}</span>${x.done?'<span></span>':`<input type="date" class="fxd" data-vfd="${esc(x.id)}" value="${esc(x.due||'')}" title="Срок правки" aria-label="Срок правки">`}</div>`).join('')}</div>`:''}
@@ -1925,7 +1926,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mpan').hidden){
 $('x-csv').addEventListener('click',()=>{
   const head=['ФИО','Тип работы','Папка','Группа','Контакт','Тема','Статус','Срок','Стоимость','Оплачено','Долг','Открытых правок','Ближайший этап','Заметки'];
   const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
-  const lines=[head,...rows.map(r=>[r.name,kname(r.kind),fname(r.folder_id),r.grp,r.contact,r.topic,SN[r.status][1],r.deadline||'',r.price,r.paid,Math.max(0,r.price-r.paid),openFixes(r),(e=>e?e.text+' '+e.d:'')(nextEv(r)),r.note])].map(l=>l.map(q).join(';'));
+  const lines=[head,...rows.map(r=>[r.name,kname(r.kind),fname(r.folder_id),r.grp,r.contact,r.topic,SN[r.status][1],r.deadline||'',r.price,r.paid,debtOf(r),openFixes(r),(e=>e?e.text+' '+e.d:'')(nextEv(r)),r.note])].map(l=>l.map(q).join(';'));
   download(`студенты-${ymd(new Date())}.csv`,'﻿'+lines.join('\r\n'),'text/csv;charset=utf-8');
 });
 $('x-json').addEventListener('click',()=>{try{localStorage.setItem('lastBackup',String(Date.now()))}catch{}},true);
