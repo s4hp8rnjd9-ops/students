@@ -44,10 +44,11 @@ function work(w,cfg,statuses){
   const pay=w.pay?(()=>{const pr=+w.pay.price||0,pdd=+w.pay.paid||0,left=Math.max(0,pr-pdd),pc=pr?Math.min(100,Math.round(pdd/pr*100)):0;return{pr,pdd,left,pc}})():null;
   const todoCard=t=>`<div class="cd"><div class="lbl">${t}</div><div class="todo2${v.need.length?' has':''}"><span class="ic">${v.need.length?'!':IC.ok}</span><div class="tx">${v.need.length?`<ul class="need">${v.need.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:`<p>${esc(cfg.none)}</p>`}</div>${(c=>c?`<div class="ctc">${c}</div>`:'')(contactBtn(cfg))}</div></div>`;
   const payCard=()=>pay?`<div class="cd pay2"><div class="lbl">Оплата</div><div class="sum">${esc(rub(pay.pdd))} <small>${pay.left?'из '+esc(rub(pay.pr)):'оплачено полностью'}</small></div><div class="mini"><i style="width:${pay.pc}%"></i></div>${pay.left?`<div class="row2"><span>Осталось</span><b>${esc(rub(pay.left))}</b></div>`:''}${dt&&pay.left&&w.pay.next?`<div class="row2"><span>Следующий платёж</span><b>до ${esc(S.dmy(pd(w.pay.next)))}</b></div>`:''}</div>`:'';
+  const msgCard=w.msg?`<div class="cd cmt"><div class="lbl">Комментарий консультанта</div><p>${esc(w.msg)}</p></div>`:'';
   if(v.done){
     const tl=v.road.map(x=>`<div class="d"><b>${esc(x.lb)}</b>готово</div>`).join('');
     return `<div class="hero2 one"><div class="done-h"><div class="big">${IC.ok}</div><h2>${esc(name)} — работа завершена</h2><p>${dt&&w.since?'Завершена '+esc(S.dmy(Date.parse(w.since))):''}${dt&&w.since&&pay?' · ':''}${pay?(pay.left?'осталось оплатить '+esc(rub(pay.left)):'оплачено полностью'):''}</p></div>${tl?`<div class="tl n${v.road.length}">${tl}</div>`:''}</div>
-    <div class="g2${pay?'':' one'}">${todoCard('Что дальше')}${payCard()}</div>`;
+    ${msgCard}<div class="g2${pay?'':' one'}">${todoCard('Что дальше')}${payCard()}</div>`;
   }
   const big=v.see;
   const stage=v.cur>=0?v.road[v.cur].lb:'';
@@ -67,7 +68,7 @@ function work(w,cfg,statuses){
   const nearCard=nr.length?`<div class="cd"><div class="lbl">Ближайшее</div>${nr.map((x,i)=>`<div class="row2${i?'':' f'}"><span>${esc(S.dmy(x[0]))}</span><b>${esc(x[1])}</b></div>`).join('')}</div>`:'';
   return `<div class="hero2${v.pct==null?' one':''}">${v.pct!=null?ring(v.pct):''}<div class="now2"><div class="lbl">Сейчас</div><h2>${esc(big)}</h2>${sub?`<p>${esc(sub)}</p>`:''}${tl}${inc}</div></div>
   ${stats.length?`<div class="stats n${stats.length}">${stats.join('')}</div>`:''}
-  <div class="g2${nearCard?'':' one'}">${todoCard('Что нужно от вас')}${nearCard}</div>`;
+  ${msgCard}<div class="g2${nearCard?'':' one'}">${todoCard('Что нужно от вас')}${nearCard}</div>`;
 }
 function render(){
   const d=D,statuses=Array.isArray(d.statuses)&&d.statuses.length?d.statuses:S.DEF_ST,cfg=S.studCfg(d.stud,statuses);

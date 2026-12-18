@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261218032328">
+<meta name="build" content="20261218051042">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -424,7 +424,7 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 .cfo{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .scab{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:16px}
 .scab h3{margin:0 0 10px}.sccode{letter-spacing:.08em;color:var(--ink)}.scsee{border-radius:12px;padding:12px 14px;background:rgba(127,127,127,.08);margin-bottom:12px}
-.scsee b{display:block;font-size:16px}.scbtn{display:flex;flex-wrap:wrap;gap:8px}.scpay{margin-top:14px}
+.scsee b{display:block;font-size:16px}.scbtn{display:flex;flex-wrap:wrap;gap:8px}.scpay{margin-top:14px}.scmsg{margin-top:16px;display:grid;gap:8px}.scmsg textarea{width:100%;min-height:76px;resize:vertical}
 .sst{border:1px solid var(--line2);border-radius:14px;padding:12px;margin-bottom:10px}.sst .hd{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:6px}.sst .hd i{width:10px;height:10px;border-radius:50%;flex:none}
 .sst label{display:block;font-size:13px;color:var(--mut);margin:6px 0 2px}.sst input,.sst textarea{width:100%}
 .hdw{padding:24px}.hdw h2{margin:0 0 8px}
@@ -1033,7 +1033,7 @@ const ICON={
 
 const AUTH_H=new URLSearchParams(location.hash.slice(1)),AUTH_TYPE=AUTH_H.get('type')||new URLSearchParams(location.search).get('type')||'',AUTH_ERR=AUTH_H.get('error_description')||AUTH_H.get('error')||'';if(AUTH_TYPE==='invite'||AUTH_TYPE==='recovery'){try{sessionStorage.setItem('needPass',AUTH_TYPE)}catch{}}
 let needPass=(()=>{try{return sessionStorage.getItem('needPass')||''}catch{return ''}})();
-let mode='cur',viewId=null,fromView=null,page='list',pmode='in',hasV3=true,hasSup=true,hasUpd=true,hasSc=true;
+let mode='cur',viewId=null,fromView=null,page='list',pmode='in',hasV3=true,hasSup=true,hasUpd=true,hasSc=true,hasMsg=false;
 let sb=null,user=null,rows=[],folders=[],filter='all',folder='all',editing=null,draft=null,last=null,tt=null,loaded=false,signup=false,payFor=null,fEdit=null;
 
 function show(v){for(const k of ['setup','login','pass','app'])$('v-'+k).hidden=k!==v}
@@ -1113,7 +1113,7 @@ async function saveSettings(d){
 // ---------- данные ----------
 const sumPay=p=>p.reduce((s,x)=>s+(+x.sum||0),0);
 function clean(r){
-  const o={id:String(r.id),name:normName(r.name),sup:String(r.sup||'').trim(),upd:+r.upd||0,grp:r.grp||r.group||'',contact:r.contact||'',topic:r.topic||'',status:SN[r.status]?r.status:OLDST[r.status]||'work',deadline:r.deadline||null,price:+r.price||0,note:r.note||'',created:+r.created||Date.now(),folder_id:r.folder_id||null,kind:r.kind?String(r.kind):'',scode:r.scode||null,scode_pay:r.scode_pay!==false,sneed:r.sneed&&typeof r.sneed==='object'&&!Array.isArray(r.sneed)?r.sneed:{},st_since:r.st_since||null,
+  const o={id:String(r.id),name:normName(r.name),sup:String(r.sup||'').trim(),upd:+r.upd||0,grp:r.grp||r.group||'',contact:r.contact||'',topic:r.topic||'',status:SN[r.status]?r.status:OLDST[r.status]||'work',deadline:r.deadline||null,price:+r.price||0,note:r.note||'',created:+r.created||Date.now(),folder_id:r.folder_id||null,kind:r.kind?String(r.kind):'',scode:r.scode||null,scode_pay:r.scode_pay!==false,smsg:String(r.smsg||''),sneed:r.sneed&&typeof r.sneed==='object'&&!Array.isArray(r.sneed)?r.sneed:{},st_since:r.st_since||null,
     steps:Array.isArray(r.steps)?r.steps.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.pay?{pay:true}:{}),...(x.def?{def:true}:{}),...(x.sent?{sent:true}:{})})):[],
     payments:Array.isArray(r.payments)?r.payments.map(p=>({id:String(p.id||uid()),d:p.d||'',sum:+p.sum||0,note:p.note||''})):[],
     fixes:Array.isArray(r.fixes)?r.fixes.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.due?{due:x.due}:{})})):[]};
@@ -1160,7 +1160,7 @@ async function load1(){
   rows=s.data.map(clean);
   const pr=await sb.from('students').select('id,kind,steps').limit(1);hasV3=!pr.error;
   const ps=await sb.from('students').select('id,sup').limit(1);hasSup=!ps.error;
-  const pu=await sb.from('students').select('id,upd').limit(1);hasUpd=!pu.error;const pc=await sb.from('students').select('id,scode,scode_pay,st_since,sneed').limit(1);hasSc=!pc.error;$('f-sup').disabled=!hasSup;$('f-suph').hidden=hasSup;
+  const pu=await sb.from('students').select('id,upd').limit(1);hasUpd=!pu.error;const pc=await sb.from('students').select('id,scode,scode_pay,st_since,sneed').limit(1);hasSc=!pc.error;const pmg=await sb.from('students').select('id,smsg').limit(1);hasMsg=!pmg.error;$('f-sup').disabled=!hasSup;$('f-suph').hidden=hasSup;
   document.body.classList.toggle('nov3',!hasV3);
   const needMig=!!f.error||(s.data.length&&!('payments' in s.data[0]));
   $('mig').hidden=!needMig;
@@ -1174,7 +1174,7 @@ async function load1(){
   try{const lb=+localStorage.getItem('lastBackup')||0;if(rows.length&&+CFG.backupDays>0&&Date.now()-lb>CFG.backupDays*864e5&&!sessionStorage.getItem('bkAsked')){sessionStorage.setItem('bkAsked','1');
     setTimeout(()=>toast(lb?'Резервной копии больше месяца. Сохранить новую?':'Резервной копии ещё нет. Сохранить на компьютер?',()=>$('x-json').click(),'Сохранить'),1500)}}catch{}
 }
-const strip=r=>{const o={...r};delete o.st_since;if(!hasSc){delete o.scode;delete o.scode_pay;delete o.sneed}if(!hasV3){delete o.kind;delete o.steps}if(!hasSup)delete o.sup;if(!hasUpd)delete o.upd;return o};
+const strip=r=>{const o={...r};delete o.st_since;if(!hasSc){delete o.scode;delete o.scode_pay;delete o.sneed}if(!hasMsg)delete o.smsg;if(!hasV3){delete o.kind;delete o.steps}if(!hasSup)delete o.sup;if(!hasUpd)delete o.upd;return o};
 async function put(r){
   if(RO)throw new Error('READONLY');
   const old=rows.find(x=>x.id===r.id);if(!old&&!r.scode&&hasSc){const sib=rows.find(x=>x.scode&&scKey(x.name)===scKey(r.name));if(sib)r={...r,scode:sib.scode}}const row=clean({...r,upd:Date.now(),...(!old||old.status!==r.status?{st_since:new Date().toISOString()}:{})});
@@ -1530,7 +1530,7 @@ function scBlock(r){
   <div class="scsee"><div class="sm">Сейчас студент видит:</div><b>${esc(n.big)}</b><div class="sm">${esc(n.sub)}</div></div>
   <div class="scbtn"><button type="button" class="pri" data-sc="link">⧉ Скопировать ссылку</button><button type="button" data-sc="code">⧉ Код</button><button type="button" data-sc="see">👁 Как видит студент</button><button type="button" class="ghost" data-sc="new">↻ Новый код</button></div>
 
-  <label class="cfchk scpay"><input type="checkbox" data-sc="pay"${r.scode_pay?' checked':''}>Показывать студенту оплату и остаток</label></div>`;
+  <label class="cfchk scpay"><input type="checkbox" data-sc="pay"${r.scode_pay?' checked':''}>Показывать студенту оплату и остаток</label>${hasMsg?`<div class="scmsg"><div class="sm"><b>Комментарий для студента</b> — любой текст, студент увидит его в своём кабинете. Пусто — блок не показывается.</div><textarea id="scmsg" rows="3" maxlength="2000" placeholder="Например: созвонимся в пятницу в 18:00 — подготовьте вопросы по второй главе">${esc(r.smsg||'')}</textarea><div class="scbtn"><button type="button" class="pri" data-sc="msg">Сохранить комментарий</button>${r.smsg?'<button type="button" class="ghost" data-sc="msgdel">Убрать</button>':''}</div></div>`:''}</div>`;
 }
 function scNeed(r){const C=STUD.studCfg(CFG.stud,CFG.statuses),x=C.s[r.status]||{need:[]},on=STUD.needOn(C.s,r.status,r.sneed),man=!!(r.sneed&&r.sneed.st===r.status);
   return `<div class="scneed"><div class="sm"><b>Что нужно от студента</b> — отмеченное студент видит пунктами</div>${x.need.filter(n=>n.t).length?x.need.filter(n=>n.t).map(n=>`<label class="cfchk"><input type="checkbox" data-scn="${esc(n.t)}"${on.includes(n.t)?' checked':''}>${esc(n.t)}${n.auto?' <span class="scauto">авто</span>':''}</label>`).join(''):`<p class="sm" style="margin:6px 0 0">Для этого статуса пунктов нет — добавить можно в «Настройки → Для студентов».</p>`}
@@ -1544,6 +1544,7 @@ async function scMake(r){const c=STUD.newCode(),g=scGroup(r);
   return g.length}
 $('vbody').addEventListener('click',async e=>{const b=e.target.closest('[data-sc]');if(!b||b.dataset.sc==='pay')return;const r=vr();if(!r)return;
   const k=b.dataset.sc;
+  if(k==='msg'||k==='msgdel'){const t=k==='msg'?$('scmsg').value.trim():'';try{await put({...r,smsg:t});renderView();toast(t?'Комментарий сохранён — студент его видит':'Комментарий убран')}catch(x){oops(x)}return}
   if(k==='tog'){SCOPEN=!SCOPEN;renderView();if(SCOPEN){const x=document.querySelector('#vdlg .scab');x&&x.scrollIntoView({block:'nearest',behavior:'smooth'})}return}
   if(k==='nreset'){try{await put({...r,sneed:{}});renderView();toast('Как в настройках')}catch(x){oops(x)}return}
   if(k==='make'){const n=await scMake(r);if(n)toast(n>1?`Код создан — один на все работы студента (${n}). Скопируйте ссылку и отправьте студенту`:'Код создан. Нажмите «Скопировать ссылку» и отправьте студенту')}
