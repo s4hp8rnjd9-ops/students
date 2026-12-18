@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261218060532">
+<meta name="build" content="20261218061506">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -1126,7 +1126,7 @@ function clean(r){
   const o={id:String(r.id),name:normName(r.name),sup:String(r.sup||'').trim(),upd:+r.upd||0,grp:r.grp||r.group||'',contact:r.contact||'',topic:r.topic||'',status:SN[r.status]?r.status:OLDST[r.status]||'work',deadline:r.deadline||null,price:+r.price||0,note:r.note||'',created:+r.created||Date.now(),folder_id:r.folder_id||null,kind:r.kind?String(r.kind):'',scode:r.scode||null,scode_pay:r.scode_pay!==false,ref_mg:!!r.ref_mg,smsg:String(r.smsg||''),sneed:r.sneed&&typeof r.sneed==='object'&&!Array.isArray(r.sneed)?r.sneed:{},st_since:r.st_since||null,
     steps:Array.isArray(r.steps)?r.steps.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.pay?{pay:true}:{}),...(x.def?{def:true}:{}),...(x.sent?{sent:true}:{})})):[],
     payments:Array.isArray(r.payments)?r.payments.map(p=>({id:String(p.id||uid()),d:p.d||'',sum:+p.sum||0,note:p.note||''})):[],
-    fixes:Array.isArray(r.fixes)?r.fixes.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.due?{due:x.due}:{})})):[]};
+    fixes:Array.isArray(r.fixes)?r.fixes.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.due?{due:x.due}:{}),...(x.auto?{auto:true}:{})})):[]};
   if(!o.payments.length&&+r.paid>0)o.payments=[{id:uid(),d:'',sum:+r.paid,note:'внесено ранее'}];
   o.paid=sumPay(o.payments);
   return o;
@@ -1208,12 +1208,27 @@ async function load1(){
     setTimeout(()=>toast(lb?'Резервной копии больше месяца. Сохранить новую?':'Резервной копии ещё нет. Сохранить на компьютер?',()=>$('x-json').click(),'Сохранить'),1500)}}catch{}
 }
 const strip=r=>{const o={...r};delete o.st_since;if(!hasSc){delete o.scode;delete o.scode_pay;delete o.sneed}if(!hasMg)delete o.ref_mg;if(!hasMsg)delete o.smsg;if(!hasV3){delete o.kind;delete o.steps}if(!hasSup)delete o.sup;if(!hasUpd)delete o.upd;return o};
+// Авто-правила «В работе» → правка до дедлайна, новая правка → «Правки». Только для студентов, добавленных после обновления.
+const AUTO_FROM=Date.parse('2026-12-18T06:00:00Z');
+const stId=(id,re)=>{const L=CFG.statuses||[];return (L.find(x=>x.id===id)||L.find(x=>re.test(String(x.name||'').trim()))||{}).id||null};
+let AUTOMSG='';
+function autoRules(r,old){if(!r||!(+r.created>=AUTO_FROM))return r;const W=stId('work',/^в работе$/i),F=stId('fix',/^правки$/i);if(!W)return r;
+  let fx=(r.fixes||[]).map(x=>({...x})),st=r.status;
+  // 2) добавили свою правку → «Правки»
+  const was=new Set(((old&&old.fixes)||[]).map(x=>x.id));
+  if(F&&old&&st!==F&&st!=='done'&&fx.some(x=>!x.auto&&!x.done&&!was.has(x.id))){st=F;AUTOMSG='Статус → «'+(SN[F]&&SN[F][1]||'Правки')+'»'}
+  // 1) «В работе» → правка «Написать работу» со сроком = финальный дедлайн
+  if(st===W&&r.deadline&&!fx.some(x=>x.auto&&!x.done)&&(!old||old.status!==W||!old.deadline)){fx.push({id:uid(),text:'Написать работу',d:ymd(new Date()),done:false,due:r.deadline,auto:true});AUTOMSG=AUTOMSG||'Добавлена правка «Написать работу» до дедлайна'}
+  // дедлайн сдвинули → срок авто-правки тоже
+  fx=fx.map(x=>x.auto&&!x.done&&r.deadline&&x.due!==r.deadline?{...x,due:r.deadline}:x);
+  return {...r,status:st,fixes:fx}}
 async function put(r){
   if(RO)throw new Error('READONLY');
-  const old=rows.find(x=>x.id===r.id);if(!old&&!r.scode&&hasSc){const sib=rows.find(x=>x.scode&&scKey(x.name)===scKey(r.name));if(sib)r={...r,scode:sib.scode}}const row=clean({...r,upd:Date.now(),...(!old||old.status!==r.status?{st_since:new Date().toISOString()}:{})});
+  const old=rows.find(x=>x.id===r.id);AUTOMSG='';r=autoRules(r,old);if(!old&&!r.scode&&hasSc){const sib=rows.find(x=>x.scode&&scKey(x.name)===scKey(r.name));if(sib)r={...r,scode:sib.scode}}const row=clean({...r,upd:Date.now(),...(!old||old.status!==r.status?{st_since:new Date().toISOString()}:{})});
   const {error}=await sb.from('students').upsert(strip(row));
   if(error)throw error;
   const i=rows.findIndex(x=>x.id===row.id);if(i<0){rows.push(row);if(window.NY&&NY.on&&NY.welcome)NY.welcome(row.id)}else rows[i]=row;render();if(viewId===row.id&&$('vdlg').open)renderView();
+  if(AUTOMSG){const m=AUTOMSG;AUTOMSG='';setTimeout(()=>toast(m),900)}
 }
 async function drop(id){
   if(RO)throw new Error('READONLY');
