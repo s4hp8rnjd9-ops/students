@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261218014348">
+<meta name="build" content="20261218014746">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -235,8 +235,8 @@ html.light .tm.ok .st b{color:#2f7a4b}html.light .tm.w .st b{color:#a3541c}html.
 #tour h3{margin:4px 0 6px;font-size:20px}#tour p{margin:0 0 14px;color:var(--mut);font-size:14.5px;line-height:1.5}
 #tour .tb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#tour .tb span{flex:1}
 #tour .timg{position:relative;margin:-4px 0 14px;cursor:zoom-in}#tour .timg img{display:block;width:100%;height:min(30vh,230px);object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line)}
-#tour .timg figcaption{position:absolute;left:8px;top:8px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--gold2,#f0d595);color:#1a1405;border-radius:7px;padding:2px 8px}
-#tour .timg.big{position:fixed;inset:0;z-index:5;margin:0;display:flex;align-items:center;justify-content:center;background:rgba(5,5,4,.88);cursor:zoom-out;padding:16px}#tour .timg.big img{width:auto;height:auto;max-width:min(960px,100%);max-height:100%;object-fit:contain}#tour .timg.big figcaption{left:24px;top:24px}
+#tour .timg figcaption{position:absolute;right:8px;bottom:8px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--gold2,#f0d595);color:#1a1405;border-radius:7px;padding:2px 8px}
+#tour .timg.big{position:fixed;inset:0;z-index:5;margin:0;display:flex;align-items:center;justify-content:center;background:rgba(5,5,4,.88);cursor:zoom-out;padding:16px}#tour .timg.big img{width:auto;height:auto;max-width:min(960px,100%);max-height:100%;object-fit:contain}#tour .timg.big figcaption{right:24px;bottom:24px}
 html.light #tour .tcard{background:#fff;box-shadow:0 30px 80px rgba(30,30,30,.25)}
 @media(max-width:560px){#tour .tcard{left:12px!important;right:12px;width:auto;top:auto!important;bottom:12px}}
 .cfphr{display:flex;gap:14px;align-items:center}.cfphi{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--line)}.cfphb{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:12px;border:1px solid var(--line);cursor:pointer;margin-right:6px;font-weight:600;font-size:14px}
@@ -1930,7 +1930,9 @@ function scCfSteps(L){
 function nySteps(L){
  L.push({t:'Новогоднее оформление!',d:'Снег, живая гирлянда, ёлочные ветки, игрушки вместо кружочков и отсчёт до Нового года. Включить можно в «Меню → Настройки» → «Оформление» → «Новогодняя тема» — только для своего кабинета.'+(ISOWN?' А в короне «Кастомный стиль» включает оформление на всём сайте с 15 декабря по 15 января.':'')});
  return L}
-function newSteps(){const L=[];nySteps(L);L.push({img:'primer-moya.webp',t:'Что нового: кабинет студента',d:'Теперь студент может сам открыть на сайте страницу «Моя работа», ввести код и увидеть, на каком этапе его работа, что от него нужно и сколько оплачено. Меньше вопросов «ну как там?». Покажу всё по шагам.'});
+function newSteps(){const L=[];nySteps(L);L.push({img:'primer-moya.webp',t:'Что нового: кабинет студента',d:'Теперь студент может сам открыть на сайте страницу «Моя работа», ввести код и увидеть, на каком этапе его работа, что от него нужно и сколько оплачено. Меньше вопросов «ну как там?». Шкала этапов и все надписи в кабинете студента настраиваются один раз — у каждого коллеги отдельно, под себя. Покажу всё по шагам.'});
+ L.push({img:'primer-vhod.webp',t:'Отдельно от сайта',d:'Студент не увидит ни данных сайта, ни сведений про группу владельца. Кабинет студента — отдельное веб-приложение без опознавательных знаков и логотипов: только «Кабинет студента» и поле для кода. Каждый видит лишь свою работу — и только по личному коду.'});
+ L.push({img:'primer-pd.webp',t:'Персональные данные',d:'Внизу страницы студента — согласие на обработку персональных данных по 152-ФЗ: нажимая «Открыть», студент его даёт. Студент видит только своё: имя, вид работы, этап, что от него нужно, а оплату — если вы её показываете. Данные нигде не публикуются. Захочет отозвать согласие — нажмите «Новый код», и старая ссылка перестанет открываться.'});
  if(!RO){L.push({t:'Тренировочный студент',d:'Чтобы ничего не трогать у настоящих студентов, создам тренировочного и открою его карточку. В конце он удалится сам.',go:'Создать и открыть',fn:async()=>{await tDemo()}});
   scSteps(L,{go:'Дальше — настройки',fn:tUndemo})}
  L.push({s:'#mbtn',t:'Настройки',d:'Тексты для студентов, связь и даты — в «Меню → Настройки», вкладка «Для студентов».',go:'Открыть настройки'});
