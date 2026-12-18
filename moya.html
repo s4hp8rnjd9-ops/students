@@ -374,6 +374,9 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}body>
 .lgs .cap svg{width:24px;height:24px;fill:none;stroke:var(--gold2);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 .safe{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mut);border:1px solid rgba(216,178,103,.25);border-radius:999px;padding:7px 14px}
 .safe svg{width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:1.8}
+.nout{display:none;align-items:center;gap:8px;font:600 14px "PT Sans",sans-serif;color:var(--ink);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;transition:background .2s,transform .2s}.nout:hover{background:rgba(216,178,103,.1);transform:translateY(-1px)}
+.nout svg{width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.inn .safe{display:none}body.inn .nout{display:inline-flex}
 .pdn{font-size:13px;color:var(--mut);text-align:center;flex:1;padding:0 12px}.pdn a,.fl a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(216,178,103,.45)}
 .fl{display:flex;gap:18px;flex-wrap:wrap}.fl a:hover,.pdn a:hover{color:var(--gold2)}
 .pdd{max-width:620px}.pdd h3{margin-top:0}.pdd .txt{text-align:left;font-size:14.5px;line-height:1.5;margin:0 0 10px}
@@ -383,7 +386,7 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}body>
 <canvas id="dust" aria-hidden="true"></canvas>
 <nav id="nav"><div class="w">
 <div class="lg lgs"><span class="cap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6V16c1.6 1.6 3.4 2.3 5.5 2.3s3.9-.7 5.5-2.3v-4.4"/><path d="M21.5 9.5V15"/></svg></span><span>Кабинет студента<small>ход вашей работы — по коду</small></span></div>
-<span class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Вход только по личному коду</span>
+<span class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Вход только по личному коду</span><button type="button" class="nout" id="nout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 8l4 4-4 4"/><path d="M19 12H9"/></svg>Выход</button>
 </div></nav>
 <main id="top"><div class="w">
 <section class="sk" id="s-in">
@@ -431,6 +434,6 @@ size();addEventListener('resize',size);if(!reduce)tick();
 </script>
 <script src="config.js"></script>
 <script src="stud.js?v=5"></script>
-<script src="moya.js?v=3"></script>
+<script src="moya.js?v=4"></script>
 <script src="ny.js?v=24" data-behind="#nav"></script>
 </body></html>

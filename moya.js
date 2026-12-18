@@ -22,7 +22,7 @@ async function fetchCard(c){
   if(!r.ok)throw new Error('net');
   return await r.json();
 }
-function showIn(msg){$('s-card').hidden=true;$('s-ld').hidden=true;$('s-in').hidden=false;$('se').hidden=!msg;$('se').textContent=msg||''}
+function showIn(msg){document.body.classList.remove('inn');$('s-card').hidden=true;$('s-ld').hidden=true;$('s-in').hidden=false;$('se').hidden=!msg;$('se').textContent=msg||''}
 async function open(c,fromForm){
   c=clean(c);
   if(c.length<8){showIn(fromForm?'В коде 8 знаков — проверьте, пожалуйста.':'');return}
@@ -74,11 +74,11 @@ function render(){
   const ws=d.works;if(cur>=ws.length)cur=0;
   const tabs=ws.length>1?`<div class="tabs" role="tablist">${ws.map((w,i)=>`<button type="button" class="tab${i===cur?' on':''}" role="tab" aria-selected="${i===cur}" data-w="${i}"><span class="ti">${w.kind==='vkr'||w.kind==='mag'?IC.vkr:IC.book}</span><span><b>${esc(w.kind_name||'Работа '+(i+1))}</b><small${w.status==='done'?' class="ok"':''}>${w.status==='done'?'✓ завершена':'<span class="dot"></span>в работе'}</small></span></button>`).join('')}</div>`:'';
   $('s-card').innerHTML=`<div class="hi"><div><div class="ey">Ваш кабинет</div><h1>${esc(greet())}, ${esc(d.first||d.name)}!</h1><p>${ws.length>1?'Вот как продвигаются ваши работы':'Вот как продвигается ваша работа'}${ws.length===1&&ws[0].kind_name?' · '+esc(ws[0].kind_name):''}</p></div>
-  <div class="scode"><span class="chip">Код: <b>${esc(S.fmtCode(code))}</b></span><button type="button" id="sout">Ввести другой код</button></div></div>
+  <div class="scode"><span class="chip">Код: <b>${esc(S.fmtCode(code))}</b></span></div></div>
   ${tabs}<div id="wb">${work(ws[cur],cfg,statuses)}</div>
   <div class="foot2">Этапы обновляются автоматически</div>`;
   $('s-ld').hidden=true;$('s-in').hidden=true;$('s-card').hidden=false;
-  $('sout').onclick=()=>{try{localStorage.removeItem(KEY)}catch{}$('sc').value='';showIn('');$('sc').focus()};
+  document.body.classList.add('inn');
   if(!reduce)requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.ring .pr').forEach(c=>{const t=c.getAttribute('stroke-dasharray').split(' ')[1];c.setAttribute('stroke-dasharray',c.dataset.to+' '+t)})));
 }
 $('s-card').addEventListener('click',e=>{const t=e.target.closest('[data-w]');if(!t)return;cur=+t.dataset.w;render()});
@@ -88,4 +88,7 @@ $('sf').addEventListener('submit',e=>{e.preventDefault();open($('sc').value,true
 const q=new URLSearchParams(location.search).get('c');
 if(q){history.replaceState(null,'',location.pathname);open(q,true)}
 else{let k='';try{k=localStorage.getItem(KEY)||''}catch{}if(k)open(k,false)}
+// «Выход» в шапке: забыть код и вернуться ко входу
+document.getElementById('nout').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch{}$('sc').value='';showIn('');scrollTo(0,0);$('sc').focus()});
 })();
+
