@@ -73,15 +73,15 @@ function work(w,cfg,statuses){
   ${stats.length?`<div class="stats n${stats.length}">${stats.join('')}</div>`:''}
   ${msgCard}<div class="g2${nearCard?'':' one'}">${todoCard('Что нужно от вас')}${nearCard}</div>`;
 }
-const RST={wait:'ждёт подтверждения',ok:'подтвердил(а)',no:'отклонил(а)'};
+const RST={wait:'ждёт подтверждения',ok:'засчитан',okw:'подтвердил(а) · засчитается после первой оплаты',no:'отклонил(а)',exp:'не ответил(а) за 14 дней',del:'отменено консультантом'};
 function refBody(){const r=D.ref||{},it=Array.isArray(r.items)?r.items:[],inv=r.in,out=Array.isArray(r.out)?r.out:[];
   $('dsBody').innerHTML=(inv&&inv.status==='wait'?`<div class="rfin"><p><b>${esc(inv.name)}</b> указал(а), что пригласил(а) вас. Это так?</p><div class="rfb"><button type="button" class="b g" data-ra="1">Подтвердить</button><button type="button" class="b" data-ra="0">Нет, это не так</button></div></div>`:'')+
-  `<div class="dsnow">${it.length?`<div class="lbl2">Из чего складывается ваша скидка</div>${it.map(x=>`<div class="dsr"><b>+${+x.p}%</b><span>${esc(x.t||'')}</span></div>`).join('')}`:''}<div class="dsr${it.length?' dst':''}"><b>${+r.disc||0}%</b><span>ваша скидка сейчас</span></div></div>
+  `<div class="dsnow">${it.length?`<div class="lbl2">Из чего складывается ваша скидка</div>${it.map(x=>`<div class="dsr"><b>+${+x.p}%</b><span>${esc(x.t||'')}</span></div>`).join('')}`:''}<div class="dsr${it.length?' dst':''}"><b>${+r.disc||0}%</b><span>ваша скидка сейчас${r.max!=null&&+r.sum>+r.disc?` — это максимум`:''}</span></div></div>
   <div class="rfinv"><button type="button" class="b g" id="rfOpen">Пригласить друга</button><div class="rfmy"><span>Ваш код для друзей</span><b>${esc(r.code||'')}</b><small>Назовите его другу, если он пригласил вас</small></div></div>
   <p class="rfnote">Пригласить можно только того, кто уже начал работу с консультантом: личный кабинет открывается вместе с началом работы, зарегистрироваться в нём самостоятельно нельзя. Если друг только собирается обратиться, расскажите ему о консультанте — пригласить его здесь получится, как только у него появится кабинет.</p>
   ${out.length?`<div class="lbl2">Ваши приглашения</div><div class="rfl">${out.map(x=>`<div class="rfr ${esc(x.status)}"><span>${esc(x.name||'Друг')}</span><small>${RST[x.status]||''}</small></div>`).join('')}</div>`:''}
   <div class="lbl2">Как это работает</div>
-  <ol class="dso"><li><b>Пригласите друга</b> — нажмите «Пригласить друга» и введите его код для друзей (он есть у друга в кабинете, в «Реферальной программе»). Пригласить можно того, кто начал заниматься позже вас — в течение 30 дней.</li><li><b>Друг подтверждает</b> приглашение у себя в кабинете.</li><li><b>Каждые 3 подтвердивших друга — +5%</b> к вашей скидке. Скидка действует на ваши следующие оплаты.</li></ol>`;
+  <ol class="dso"><li><b>Пригласите друга</b> — нажмите «Пригласить друга» и введите его код для друзей (он есть у друга в кабинете, в «Реферальной программе»). Пригласить можно того, кто начал заниматься позже вас — в течение 30 дней.</li><li><b>Друг подтверждает</b> приглашение у себя в кабинете в течение 14 дней. Засчитывается друг, который подтвердил и внёс первую оплату.</li><li><b>Каждые 3 таких друга — +5%</b> к вашей скидке${r.max!=null?`, максимум — <b>${+r.max}%</b>`:''}. Скидка действует на ваши следующие оплаты.</li></ol>`;
   if(inv&&inv.status==='ok')$('dsBody').insertAdjacentHTML('afterbegin',`<p class="rfok">✓ Вы подтвердили приглашение от <b>${esc(inv.name)}</b></p>`)}
 async function refReload(){await loadRef();const y=scrollY;render();scrollTo(0,y);if($('dsd').open)refBody();discCheck()}
 // разовое поздравление, когда скидка выросла

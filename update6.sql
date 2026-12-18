@@ -1,6 +1,7 @@
 -- Реферальная программа в кабинете студента.
 -- Студент вводит «код для друзей» друга → друг подтверждает у себя → скидка считается сама:
---   +5% пригласившему за каждые 3 подтвердивших друга; +5% «по рекомендации от Марии Галкиной» — галочка в карточке студента.
+--   +5% пригласившему за каждые 3 друга, которые подтвердили и внесли первую оплату;
+--   +5% «по рекомендации» — галочка в карточке студента; общий потолок скидки задаётся в кабинете (по умолчанию 20%).
 -- Выполните целиком в Supabase: SQL Editor → New query → вставить → Run. Повторный запуск безопасен.
 -- Нужен update5.sql (кабинет студента), он должен быть запущен раньше.
 
@@ -12,7 +13,7 @@ create table if not exists public.refs (
   owner uuid not null,                 -- консультант, у которого оба студента
   from_code text not null,             -- кто пригласил (код кабинета)
   to_code text not null,               -- кого пригласили (код кабинета)
-  status text not null default 'wait' check (status in ('wait', 'ok', 'no')),
+  status text not null default 'wait',   -- wait ждёт · ok подтвердил · no отклонил · exp не ответил за 14 дней · del отменено консультантом
   created_at timestamptz not null default now(),
   decided_at timestamptz,
   check (from_code <> to_code)
@@ -20,11 +21,15 @@ create table if not exists public.refs (
 -- у друга может быть только один пригласивший (ожидающий или подтверждённый)
 create unique index if not exists refs_to_active on public.refs (to_code) where status in ('wait', 'ok');
 create index if not exists refs_from_idx on public.refs (from_code);
+alter table public.refs drop constraint if exists refs_status_check;
+alter table public.refs add constraint refs_status_check check (status in ('wait', 'ok', 'no', 'exp', 'del'));
 alter table public.refs enable row level security;
--- консультант видит приглашения своих студентов и может удалить ошибочное; студенты работают только через функции ниже
-grant select, delete on public.refs to authenticated;
+-- консультант видит приглашения своих студентов и может отменить ошибочное (кнопка «Отменить» в карточке); студенты работают только через функции ниже
+grant select, update, delete on public.refs to authenticated;
 drop policy if exists refs_owner_read on public.refs;
 create policy refs_owner_read on public.refs for select to authenticated using (owner = auth.uid());
+drop policy if exists refs_owner_upd on public.refs;
+create policy refs_owner_upd on public.refs for update to authenticated using (owner = auth.uid()) with check (owner = auth.uid());
 drop policy if exists refs_owner_del on public.refs;
 create policy refs_owner_del on public.refs for delete to authenticated using (owner = auth.uid());
 
@@ -48,28 +53,46 @@ $$;
 revoke all on function public.ref_short(uuid, text) from public;
 
 -- Что видит студент в «Реферальной программе»
+-- Друг засчитывается только после его первой оплаты
+create or replace function public.ref_paid(p_owner uuid, p_scode text) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.students s, jsonb_array_elements(coalesce(s.payments, '[]'::jsonb)) p
+                 where s.user_id = p_owner and s.scode = p_scode and coalesce((p->>'sum')::numeric, 0) > 0)
+$$;
+revoke all on function public.ref_paid(uuid, text) from public;
+
+-- Что видит студент в «Реферальной программе»
 create or replace function public.student_ref(p_code text) returns jsonb
 language plpgsql stable security definer set search_path = public as $$
 declare c text := upper(regexp_replace(coalesce(p_code, ''), '[^A-Za-z0-9]', '', 'g')); o uuid; n int; items jsonb := '[]'::jsonb;
+        st jsonb; mx int; rec text; tot int;
 begin
   if length(c) < 8 then return null; end if;
   select user_id into o from public.students where scode = c order by created desc nulls last limit 1;
   if o is null then return null; end if;
   if not public.ref_on(o) then return null; end if;   -- программа выключена в меню консультанта
+  st := coalesce((select data from public.settings where user_id = o), '{}'::jsonb);
+  mx := case when coalesce(st->>'refMax', '') ~ '^[0-9]{1,3}$' then (st->>'refMax')::int else 20 end;   -- потолок скидки
+  rec := nullif(trim(coalesce(st->>'refRec', '')), '');
   if exists (select 1 from public.students where user_id = o and scode = c and ref_mg) then
-    items := items || jsonb_build_array(jsonb_build_object('p', 5, 't', 'по рекомендации от Марии Галкиной'));
+    items := items || jsonb_build_array(jsonb_build_object('p', 5, 't', case when rec is null then 'по рекомендации' else 'по рекомендации от ' || rec end));
   end if;
-  select count(*) into n from public.refs where from_code = c and owner = o and status = 'ok';
+  select count(*) into n from public.refs r where r.from_code = c and r.owner = o and r.status = 'ok' and public.ref_paid(o, r.to_code);
   if n >= 3 then items := items || jsonb_build_array(jsonb_build_object('p', (n / 3) * 5, 't', 'пригласили ' || n || ' ' || case when n % 10 = 1 and n % 100 <> 11 then 'друга' else 'друзей' end)); end if;
+  tot := (select coalesce(sum((x->>'p')::int), 0) from jsonb_array_elements(items) x);
   return jsonb_build_object(
     'code', public.ref_code(o, c),
-    'disc', (select coalesce(sum((x->>'p')::int), 0) from jsonb_array_elements(items) x),
+    'disc', least(tot, mx),
+    'sum', tot,
+    'max', mx,
     'items', items,
     'okn', n,
-    'out', coalesce((select jsonb_agg(jsonb_build_object('name', public.ref_short(o, r.to_code), 'status', r.status) order by r.created_at desc)
+    'out', coalesce((select jsonb_agg(jsonb_build_object('name', public.ref_short(o, r.to_code),
+               'status', case when r.status = 'wait' and r.created_at < now() - interval '14 days' then 'exp'
+                              when r.status = 'ok' and not public.ref_paid(o, r.to_code) then 'okw' else r.status end) order by r.created_at desc)
              from public.refs r where r.from_code = c and r.owner = o), '[]'::jsonb),
     'in', (select jsonb_build_object('id', r.id, 'name', public.ref_short(o, r.from_code), 'status', r.status)
-             from public.refs r where r.to_code = c and r.owner = o and r.status in ('wait', 'ok') limit 1)
+             from public.refs r where r.to_code = c and r.owner = o and (r.status = 'ok' or (r.status = 'wait' and r.created_at > now() - interval '14 days')) limit 1)
   );
 end $$;
 revoke all on function public.student_ref(text) from public;
@@ -91,6 +114,8 @@ begin
   select user_id into o from public.students where scode = c order by created desc nulls last limit 1;
   if o is null then return jsonb_build_object('err', 'Войдите в кабинет заново'); end if;
   if not public.ref_on(o) then return jsonb_build_object('err', 'Реферальная программа сейчас недоступна'); end if;
+  -- приглашения без ответа дольше 14 дней сгорают
+  update public.refs set status = 'exp', decided_at = now() where owner = o and status = 'wait' and created_at < now() - interval '14 days';
   delete from public.ref_tries where at < now() - interval '1 day';
   if (select count(*) from public.ref_tries where code = c and at > now() - interval '1 hour') >= 10 then
     return jsonb_build_object('err', 'Слишком много неверных попыток. Попробуйте через час'); end if;
@@ -109,6 +134,8 @@ begin
     return jsonb_build_object('err', 'Этот друг уже пригласил вас — пригласить его в ответ нельзя'); end if;
   if exists (select 1 from public.refs where owner = o and from_code = c and to_code = t and status = 'no') then
     return jsonb_build_object('err', 'Этот друг уже отклонил ваше приглашение'); end if;
+  if exists (select 1 from public.refs where owner = o and from_code = c and to_code = t and status = 'del') then
+    return jsonb_build_object('err', 'Это приглашение отменено консультантом'); end if;
   if exists (select 1 from public.refs where owner = o and to_code = t and status in ('wait', 'ok')) then
     return jsonb_build_object('err', 'Этого друга уже пригласили'); end if;
   if (select count(*) from public.refs where owner = o and from_code = c and status = 'wait') >= 10 then
@@ -159,7 +186,8 @@ language plpgsql security definer set search_path = public as $$
 declare c text := upper(regexp_replace(coalesce(p_code, ''), '[^A-Za-z0-9]', '', 'g'));
 begin
   update public.refs set status = case when p_ok then 'ok' else 'no' end, decided_at = now()
-   where id = p_id and to_code = c and status = 'wait' and length(c) >= 8 and public.ref_on(owner);
+   where id = p_id and to_code = c and status = 'wait' and length(c) >= 8 and public.ref_on(owner)
+     and created_at > now() - interval '14 days';
   if not found then return jsonb_build_object('err', 'Приглашение не найдено'); end if;
   return jsonb_build_object('ok', true);
 end $$;
