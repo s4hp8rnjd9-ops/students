@@ -6,6 +6,7 @@ const DEF_S={
   work:{lb:'Работа по теме',see:'Идёт работа по вашей теме',need:[{t:'Прислать методичку и требования кафедры',auto:false},{t:'Согласовать тему с руководителем',auto:false},{t:'Ответить на мои вопросы по теме',auto:false}],steps:['Подбор теоретической базы','Поиск источников','Анализ судебной практики','Завершающая проверка']},
   wait:{lb:'У руководителя',see:'Работа у научного руководителя',need:[{t:'Отправить работу руководителю',auto:false},{t:'Переслать мне замечания руководителя',auto:true}],steps:[]},
   fix:{lb:'Правки',see:'Вносятся исправления по замечаниям',need:[{t:'Прислать замечания руководителя',auto:false},{t:'Уточнить срок сдачи',auto:false}],steps:[]},
+  drop:{lb:'',see:'Сопровождение завершено',need:[],steps:[]},
   done:{lb:'Завершено',see:'Работа завершена',need:[{t:'Подготовиться к защите',auto:true}],steps:[]}
 };
 const NONE='На данном этапе ничего не требуется.';
@@ -16,7 +17,7 @@ function studCfg(stud,statuses,kinds){
   const s0=(stud&&stud.s)||{},out={};
   for(const st of statuses){const id=st.id,d=DEF_S[id]||{lb:st.name||'',see:st.name||'',need:[],steps:[]};out[id]=one(s0[id]||{},d)}
   const k0=(stud&&stud.k&&typeof stud.k==='object')?stud.k:{},K={},ids=kinds?kinds.map(k=>k.id):Object.keys(k0);
-  for(const kid of ids){const kk=k0[kid]||{},ks=kk.s||{},o={order:kOrder(kk.order,statuses),off:(Array.isArray(kk.off)?kk.off:[]).filter(id=>id!=='work'&&id!=='done'&&statuses.some(x=>x.id===id)),s:{}};
+  for(const kid of ids){const kk=k0[kid]||{},ks=kk.s||{},o={order:kOrder(kk.order,statuses),off:(Array.isArray(kk.off)?kk.off:[]).filter(id=>id!=='work'&&id!=='done'&&id!=='drop'&&statuses.some(x=>x.id===id)),s:{}};
     for(const st of statuses)o.s[st.id]=one(ks[st.id]||{},out[st.id]);K[kid]=o}
   return {s:out,k:K,none:String((stud&&stud.none)||'').trim()||NONE,who:String((stud&&stud.who)||''),contact:String((stud&&stud.contact)||''),dates:!!(stud&&stud.dates)};
 }
@@ -35,9 +36,9 @@ function studView(cfg,statuses,st,now){
   now=now||Date.now();const K=st.kind&&cfg.k&&cfg.k[st.kind],S=K?K.s:cfg.s;
   if(K)statuses=K.order.map(id=>statuses.find(x=>x.id===id)).filter(x=>x&&(!K.off.includes(x.id)||x.id===st.status));
   const c=S[st.status]||{lb:'',see:'Работа в процессе',need:[],steps:[]};
-  const road=statuses.filter(x=>(S[x.id]||{}).lb).map(x=>({id:x.id,lb:S[x.id].lb}));
+  const road=statuses.filter(x=>x.id!=='drop'&&(S[x.id]||{}).lb).map(x=>({id:x.id,lb:S[x.id].lb}));
   let cur=road.findIndex(x=>x.id===st.status);
-  const res={road,cur,see:c.see||'Работа в процессе',need:needOn(S,st.status,st.sneed),steps:[],done:st.status==='done'};
+  const res={road,cur,see:c.see||'Работа в процессе',need:needOn(S,st.status,st.sneed),steps:[],done:st.status==='done',drop:st.status==='drop'};
   res.steps=c.steps.map(t=>String(t).trim()).filter(Boolean);
   // общий прогресс: этапы до текущего + половина текущего (без отсчёта по дням)
   const rd=road.filter(x=>x.id!=='done'),ci=rd.findIndex(x=>x.id===st.status);

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261218063038">
+<meta name="build" content="20261218065041">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -460,7 +460,7 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 .cfhelp{font-size:13px;color:var(--mut);margin:0 0 10px}
 .cfo.cfl{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start;gap:18px 22px}.cfo.cfl>.cfph{grid-row:span 2;padding:14px;border:1px solid var(--line2);border-radius:14px}
 @media(max-width:700px){.cfo.cfl{grid-template-columns:1fr!important}.cfo.cfl>.cfph{grid-row:auto}}
-.csl{position:fixed;z-index:2147483000;box-sizing:border-box;padding:6px;overflow-y:auto;background:linear-gradient(180deg,#1d1a14,#14120e);border:1px solid rgba(216,178,103,.5);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.3);animation:csin .14s ease-out;scrollbar-width:thin}
+.csl{position:fixed;z-index:2147483000;box-sizing:border-box;padding:6px;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#1d1a14,#14120e);border:1px solid rgba(216,178,103,.5);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.3);animation:csin .14s ease-out;scrollbar-width:thin}
 .csl.up{animation-name:csup}
 @keyframes csin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}@keyframes csup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .cso{position:relative;padding:10px 14px 10px 36px;border-radius:10px;cursor:pointer;color:var(--ink,#f3ecdc);font-size:15px;line-height:1.3;white-space:nowrap;transition:background .12s}
@@ -507,8 +507,8 @@ html.light input[type=date].cd-open{border-color:#3a3833!important;box-shadow:0 
 #cfbody>.cfh+.cfhelp:before{content:"i";position:absolute;left:13px;top:12px;width:22px;height:22px;border-radius:50%;background:#d8b267;color:#1a1405;font:700 14px/22px Georgia,serif;text-align:center}
 button.stb{all:unset;cursor:pointer;color:var(--c)!important;font-weight:700;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important}
 .mob button.debtb{font-weight:600}
-#stpop{position:fixed;z-index:50;display:flex;flex-direction:column;min-width:180px;padding:6px;border-radius:14px;background:linear-gradient(180deg,#13265a,#081232);border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.6)}
-#stpop button{all:unset;background:transparent!important;box-shadow:none!important;border:0!important;cursor:pointer;padding:12px 14px;border-radius:10px;font-size:16px;font-weight:600;color:var(--c)}
+#stpop{position:fixed;z-index:50;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;min-width:180px;padding:6px;border-radius:14px;background:linear-gradient(180deg,#13265a,#081232);border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.6)}
+#stpop button{all:unset;flex:none;background:transparent!important;box-shadow:none!important;border:0!important;cursor:pointer;padding:12px 14px;border-radius:10px;font-size:16px;font-weight:600;color:var(--c)}
 #stpop button[aria-pressed=true]{background:rgba(255,255,255,.08)!important}
 #undo{background:var(--pri)!important;color:var(--prifg)!important;border-color:transparent!important}
 #stpop button:hover{background:rgba(255,255,255,.05)!important}
@@ -918,7 +918,7 @@ html.light .waves{display:none!important}
   <h2>Обучение</h2><p class="sm" style="margin:-4px 0 14px">Что показать?</p>
   <button type="button" class="hch" id="h-all"><b>По всему кабинету</b><span>Всё по порядку: как добавить студента, карточка, оплаты, правки, «Срочные», кабинет студента, настройки и оформление.</span></button>
   <button type="button" class="hch new" id="h-new"><b>Что нового <i>новое</i></b><span>Только нововведения: реферальная программа, комментарий для студента, кабинет студента, новогоднее оформление.</span></button>
-  <button type="button" class="hch new" id="h-auto"><b>Авто-правки «В работе» <i>новое</i></b><span>«В работе» сама ставит правку до дедлайна, новая правка — статус «Правки». Как работает и к кому применить.</span></button>
+  <button type="button" class="hch new" id="h-auto"><b>Авто-правки по статусам <i>новое</i></b><span>«В работе» и «Готовится к защите» сами ставят правку до дедлайна, новая правка — статус «Правки». Как работает и к кому применить.</span></button>
   <div class="acts"><span></span><button type="button" id="h-x">Закрыть</button></div></div></dialog>
 <dialog id="pwdlg" class="small"><form id="pwfrm" method="dialog" novalidate>
   <h2>Сменить пароль</h2>
@@ -930,12 +930,13 @@ html.light .waves{display:none!important}
   <div class="acts"><span></span><div><button type="button" id="pw-cancel">Отмена</button><button type="submit" class="pri" id="pw-ok">Сохранить</button></div></div>
 </form></dialog>
 <dialog id="audlg" class="small"><div class="hdw">
-  <h2>Авто-правки «В работе»</h2>
+  <h2>Авто-правки по статусам</h2>
   <ol class="aul"><li><b>Статус «В работе»</b> — в карточку сама добавляется правка «Написать работу» со сроком = срок сдачи работы. За 7 дней до сдачи студент попадёт в «Срочные». Перенесёте срок сдачи — сдвинется и правка.</li>
   <li><b>Добавили ещё правку</b> — статус сам меняется на «Правки» (кроме «Сдано»). Срабатывает только после сохранения правки, а не от нажатия «+».</li>
+  <li><b>Статус «Готовится к защите»</b> — так же сама добавляется правка «Речь/преза» до срока сдачи. Закроете её (галочкой или «Закрыть все правки») — студент останется в «Готовится к защите», в «Ждём ответ» не переходит.</li>
   <li>Без срока сдачи правка не появится — кабинет подскажет его указать.</li></ol>
   <p class="sm" id="au-now"></p>
-  <div class="aub"><button type="button" class="hch" data-am="all"><b>Применить к действующим студентам</b><span>Всем, кто сейчас «В работе», сразу добавится правка до срока сдачи. Дальше правила работают для всех.</span></button>
+  <div class="aub"><button type="button" class="hch" data-am="all"><b>Применить к действующим студентам</b><span>Всем, кто сейчас «В работе» или «Готовится к защите», сразу добавится правка до срока сдачи. Дальше правила работают для всех.</span></button>
   <button type="button" class="hch" data-am="new"><b>Применить только к новым</b><span>Только к студентам, которых добавите дальше. Уже добавленные не меняются.</span></button>
   <button type="button" class="hch" data-am="off"><b>Не применять</b><span>Всё как раньше: правки и статусы только вручную.</span></button></div>
   <p class="sm">Настройка только для вашего кабинета — у каждого коллеги своя.</p>
@@ -967,7 +968,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script src="../config.js?v=2"></script>
-<script src="../stud.js?v=5"></script>
+<script src="../stud.js?v=6"></script>
 <script src="../ny.js?v=24" data-cab data-behind="header.hero" data-count="#h-sub" data-gnome=".srch" data-gnome-mob=".kpi.pay" data-front=".tbl,.srch,#folders,#tabs,#chips" data-snowin="main.band"></script>
 <script>
 {
@@ -991,6 +992,8 @@ const mergeCfg=d=>{const o={...cloneJ(DEF),...(d||{})};o.anim={...DEF.anim,...((
     if(!o.statuses.some(x=>x.id==='agree'||/^\s*согласование\s*$/i.test(x.name||''))){const si=o.statuses.indexOf(a),w=wi();o.statuses.splice(si<w?w:si+1,0,{id:'agree',name:'Согласование',color:'#8fd0ff'})}
     o.st2=true}
   if(!o.statuses.some(x=>x.start)){const a=o.statuses.find(x=>x.id==='start');if(a)a.start=true;else o.statuses.unshift({id:'start',name:'Начало',color:'#a9c8ff',start:true})}
+  // «Отмена / отчисление» — удалить нельзя, переносит студента в архив; всегда последний
+  {const i=o.statuses.findIndex(x=>x.id==='drop');const d=i<0?{id:'drop',name:'Отмена / отчисление',color:'#a3a9b3'}:o.statuses.splice(i,1)[0];o.statuses.push(d)}
   return o};
 const SID=()=>(CFG.statuses.find(x=>x.start)||{}).id||'work';
 let CFG=mergeCfg(null),ST,SN,KD,KN,KB,hasSet=true;
@@ -1138,13 +1141,13 @@ function clean(r){
   const o={id:String(r.id),name:normName(r.name),sup:String(r.sup||'').trim(),upd:+r.upd||0,grp:r.grp||r.group||'',contact:r.contact||'',topic:r.topic||'',status:SN[r.status]?r.status:OLDST[r.status]||'work',deadline:r.deadline||null,price:+r.price||0,note:r.note||'',created:+r.created||Date.now(),folder_id:r.folder_id||null,kind:r.kind?String(r.kind):'',scode:r.scode||null,scode_pay:r.scode_pay!==false,ref_mg:!!r.ref_mg,smsg:String(r.smsg||''),sneed:r.sneed&&typeof r.sneed==='object'&&!Array.isArray(r.sneed)?r.sneed:{},st_since:r.st_since||null,
     steps:Array.isArray(r.steps)?r.steps.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.pay?{pay:true}:{}),...(x.def?{def:true}:{}),...(x.sent?{sent:true}:{})})):[],
     payments:Array.isArray(r.payments)?r.payments.map(p=>({id:String(p.id||uid()),d:p.d||'',sum:+p.sum||0,note:p.note||''})):[],
-    fixes:Array.isArray(r.fixes)?r.fixes.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.due?{due:x.due}:{}),...(x.auto?{auto:true}:{})})):[]};
+    fixes:Array.isArray(r.fixes)?r.fixes.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.due?{due:x.due}:{}),...(x.auto?{auto:x.auto===true||x.auto==='true'?true:String(x.auto)}:{})})):[]};
   if(!o.payments.length&&+r.paid>0)o.payments=[{id:uid(),d:'',sum:+r.paid,note:'внесено ранее'}];
   o.paid=sumPay(o.payments);
   return o;
 }
 const openFixes=r=>r.fixes.filter(x=>!x.done).length;
-const isArc=r=>r.status==='done';
+const ARC=new Set(['done','drop']);const isArc=r=>ARC.has(r.status);
 function events(r){
   if(isArc(r))return[];
   const due=debtOf(r)>0||!r.price;
@@ -1228,10 +1231,13 @@ function autoRules(r,old){const am=CFG.autoFix==='all'||CFG.autoFix==='off'?CFG.
   let fx=(r.fixes||[]).map(x=>({...x})),st=r.status;
   // 2) добавили свою правку → «Правки»
   const was=new Set(((old&&old.fixes)||[]).map(x=>x.id));
-  if(F&&old&&st!==F&&st!=='done'&&fx.some(x=>!x.auto&&!x.done&&!was.has(x.id))){st=F;AUTOMSG='Статус → «'+(SN[F]&&SN[F][1]||'Правки')+'»'}
+  if(F&&old&&st!==F&&!ARC.has(st)&&fx.some(x=>!x.auto&&!x.done&&!was.has(x.id))){st=F;AUTOMSG='Статус → «'+(SN[F]&&SN[F][1]||'Правки')+'»'}
   // 1) «В работе» → правка «Написать работу» со сроком = финальный дедлайн
-  if(st===W&&!r.deadline&&(!old||old.status!==W))AUTOMSG=AUTOMSG||'Укажите срок сдачи работы — правка «Написать работу» появится с этой датой';
-  if(st===W&&r.deadline&&!fx.some(x=>x.auto&&!x.done)&&(!old||old.status!==W||!old.deadline)){fx.push({id:uid(),text:'Написать работу',d:ymd(new Date()),done:false,due:r.deadline,auto:true});AUTOMSG=AUTOMSG||'Добавлена правка «Написать работу» до дедлайна'}
+  const P=stId('prep',/защит/i);
+  if((st===W||(P&&st===P))&&!r.deadline&&(!old||old.status!==st))AUTOMSG=AUTOMSG||'Укажите срок сдачи работы — правка «'+(st===W?'Написать работу':'Речь/преза')+'» появится с этой датой';
+  // «Готовится к защите» → правка «Речь/преза» со сроком сдачи
+  if(P&&st===P&&r.deadline&&!fx.some(x=>x.auto==='def'&&!x.done)&&(!old||old.status!==P||!old.deadline)){fx.push({id:uid(),text:'Речь/преза',d:ymd(new Date()),done:false,due:r.deadline,auto:'def'});AUTOMSG=AUTOMSG||'Добавлена правка «Речь/преза» до срока сдачи'}
+  if(st===W&&r.deadline&&!fx.some(x=>x.auto===true&&!x.done)&&(!old||old.status!==W||!old.deadline)){fx.push({id:uid(),text:'Написать работу',d:ymd(new Date()),done:false,due:r.deadline,auto:true});AUTOMSG=AUTOMSG||'Добавлена правка «Написать работу» до дедлайна'}
   // дедлайн сдвинули → срок авто-правки тоже
   fx=fx.map(x=>x.auto&&!x.done&&r.deadline&&x.due!==r.deadline?{...x,due:r.deadline}:x);
   return {...r,status:st,fixes:fx}}
@@ -1276,7 +1282,7 @@ function renderFolders(){
 function render(){
   renderFolders();
   const scope=rows.filter(inFolder);
-  const active=scope.filter(r=>r.status!=='done');
+  const active=scope.filter(r=>!isArc(r));
   $('k1').textContent=active.length;
   $('k2').textContent=new Set(urgent(scope).map(e=>e.r.id)).size;
   $('k3').textContent=rub(scope.reduce((s,r)=>s+debtOf(r),0));
@@ -1288,10 +1294,10 @@ function render(){
   if(page==='urgent'){renderUrgent(scope);return}
   if(page==='pay'){renderPay(scope);return}
   $('tabs').innerHTML=`<button class="tab" data-m="cur" aria-pressed="${mode==='cur'}">В работе<span>${cur.length}</span></button><button class="tab" data-m="arc" aria-pressed="${mode==='arc'}">Архив<span>${arc.length}</span></button>`;
-  if(mode==='arc'||filter==='done')filter='all';
+  if(mode==='arc'||ARC.has(filter))filter='all';
   const n=k=>k==='all'?cur.length:cur.filter(r=>r.status===k).length;
   $('chips').hidden=mode==='arc';
-  $('chips').innerHTML=[["all","Все"],...ST.filter(s=>s[0]!=='done')].map(s=>`<button class="chip" data-f="${s[0]}" aria-pressed="${filter===s[0]}">${s[1]} · ${n(s[0])}</button>`).join('');
+  $('chips').innerHTML=[["all","Все"],...ST.filter(s=>!ARC.has(s[0]))].map(s=>`<button class="chip" data-f="${s[0]}" aria-pressed="${filter===s[0]}">${s[1]} · ${n(s[0])}</button>`).join('');
   const q=$('q').value.trim().toLowerCase();
   const hit=r=>!q||[r.name,r.contact].join(' ').toLowerCase().includes(q);
   const v=ls.filter(r=>(filter==='all'||r.status===filter)&&hit(r));
@@ -1309,7 +1315,7 @@ function render(){
   }
   if(!v.length){$('box').innerHTML=`<div class="empty"><p>Ничего не найдено</p></div>${hint}`;return}
   $('box').innerHTML=`<table class="stack"><thead><tr><th>Студент</th><th>Работа</th><th>Статус</th><th>Срок</th><th class="num">Оплата</th></tr></thead><tbody>${v.map(r=>{
-    const st=SN[r.status],d=days(r.deadline),done=r.status==='done';
+    const st=SN[r.status],d=days(r.deadline),done=isArc(r);
     const dl=r.deadline?`<div>${esc(fmt(r.deadline))}</div>`+(done?'':d<0?`<div class="late">просрочен на ${-d} дн.</div>`:d===0?`<div class="late">сегодня</div>`:d<=7?`<div class="soon">через ${d} дн.</div>`:`<div class="sm">через ${d} дн.</div>`):'';
     const debt=debtOf(r),of=openFixes(r),ev=nextEv(r);
     const nx=ev&&ev.step&&!ev.pay?`<div class="nx">${esc(ev.text)}: ${esc(fmt(ev.d,false))} · ${dlab(ev.d)}</div>`:'';
@@ -1355,7 +1361,7 @@ async function markSent(id){const r=rows.find(x=>x.id===id);if(!r||!r.deadline)r
   const debt=debtOf(r),fx=openFixes(r),arc=!BIG(r.kind)&&debt<=0&&fx<=0;
   try{await put({...r,status:arc?'done':'wait',steps:[...r.steps.filter(x=>!x.sent),{id:uid(),text:'Работа отправлена',d:r.deadline,done:true,sent:true}]});toast(arc?`«${r.name}»: работа сдана — перенесён в архив`:BIG(r.kind)?`«${r.name}»: работа отправлена, ждём ответ`:`«${r.name}»: ждём ответ — в архив не перенесён: ${whyNot(debt,fx)}`,()=>put(prev))}catch(x){oops(x)}}
 async function closeFixes(id){const r=rows.find(x=>x.id===id);if(!r)return;const prev={...r,fixes:r.fixes.map(x=>({...x}))};const n=openFixes(r);
-  const w=(CFG.statuses.find(x=>x.id==='wait')||CFG.statuses.find(x=>/жд[её]м/i.test(x.name))||{}).id;const mv=['work','fix'].includes(r.status)||/правк|в работе/i.test((SN[r.status]||[])[1]||'');const ns=w&&mv?w:r.status;
+  const w=(CFG.statuses.find(x=>x.id==='wait')||CFG.statuses.find(x=>/жд[её]м/i.test(x.name))||{}).id;const mv=!/защит/i.test((SN[r.status]||[])[1]||'')&&(['work','fix'].includes(r.status)||/правк|в работе/i.test((SN[r.status]||[])[1]||''));const ns=w&&mv?w:r.status;
   try{await put({...r,status:ns,fixes:r.fixes.map(x=>({...x,done:true}))});toast(`«${r.name}»: закрыто правок ${n}`+(ns!==r.status?` · ${SN[ns][1]}`:''),()=>put(prev))}catch(x){oops(x)}}
 function perRange(){
   const v=$('pp-per').value,t=new Date(),y=t.getFullYear(),m=t.getMonth();
@@ -1549,7 +1555,7 @@ $('cancel').addEventListener('click',()=>$('dlg').close());
 function openView(id){if(viewId!==id)vFxOpen=false;viewId=id;renderView();if(!$('vdlg').open)$('vdlg').showModal();$('vdlg').scrollTop=0}
 function renderView(){
   const r=rows.find(x=>x.id===viewId);if(!r){$('vdlg').close();return}
-  const st=SN[r.status],d=days(r.deadline),done=r.status==='done',debt=Math.max(0,r.price-r.paid),of=openFixes(r);
+  const st=SN[r.status],d=days(r.deadline),done=isArc(r),debt=Math.max(0,r.price-r.paid),of=openFixes(r);
   const ln=links(r.contact);
   const dl=r.deadline?`${esc(fmt(r.deadline))}`+(done?'':d<0?`<div class="late">просрочен на ${-d} дн.</div>`:d===0?`<div class="late">сегодня</div>`:d<=7?`<div class="soon">через ${d} дн.</div>`:`<div class="sm">через ${d} дн.</div>`):'<span class="sm">не указан</span>';
   const pct=r.price?Math.min(100,Math.round(r.paid/r.price*100)):0;
@@ -1624,7 +1630,7 @@ let vFxOpen=false;
 const vr=()=>rows.find(x=>x.id===viewId);
 $('vbody').addEventListener('change',async e=>{
   const r=vr();if(!r)return;
-  if(e.target.id==='v-st'){const prev={...r},v=e.target.value;if(noDone(r,v)){renderView();return}try{await put({...r,status:v});toast(v==='done'?`«${r.name}» перенесён в архив`:prev.status==='done'?`«${r.name}» снова в работе`:`Статус: ${SN[v][1]}`,()=>put(prev))}catch(x){oops(x);renderView()}return}
+  if(e.target.id==='v-st'){const prev={...r},v=e.target.value;if(noDone(r,v)){renderView();return}try{await put({...r,status:v});toast(v==='done'?`«${r.name}» перенесён в архив`:v==='drop'?`«${r.name}»: ${SN[v][1].toLowerCase()} — перенесён в архив`:ARC.has(prev.status)?`«${r.name}» снова в работе`:`Статус: ${SN[v][1]}`,()=>put(prev))}catch(x){oops(x);renderView()}return}
   const cs=e.target.closest('[data-vs]');if(cs){stepDone(r.id,cs.dataset.vs,cs.checked);return}
   const fd=e.target.closest('[data-vfd]');if(fd){const v=fd.value;try{await put({...r,fixes:r.fixes.map(x=>{if(x.id!==fd.dataset.vfd)return x;const y={...x};if(v)y.due=v;else delete y.due;return y})});toast(v?`Срок правки: ${fmt(v)}`:'Срок правки убран')}catch(x){oops(x);renderView()}return}
   const c=e.target.closest('[data-vx]');if(c){try{await put({...r,fixes:r.fixes.map(x=>x.id===c.dataset.vx?{...x,done:c.checked}:x)})}catch(x){oops(x);renderView()}}
@@ -1668,7 +1674,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b
 async function setStatus(r,v){
   if(noDone(r,v)){render();return}
   const prev={...r};
-  try{await put({...r,status:v});toast(v==='done'?`«${r.name}» перенесён в архив`:prev.status==='done'?`«${r.name}» снова в работе`:`«${r.name}»: ${SN[v][1]}`,()=>put(prev))}catch(x){oops(x);render()}
+  try{await put({...r,status:v});toast(v==='done'?`«${r.name}» перенесён в архив`:v==='drop'?`«${r.name}»: ${SN[v][1].toLowerCase()} — перенесён в архив`:ARC.has(prev.status)?`«${r.name}» снова в работе`:`«${r.name}»: ${SN[v][1]}`,()=>put(prev))}catch(x){oops(x);render()}
 }
 $('box').addEventListener('change',e=>{
   const s=e.target.closest('[data-st]');if(!s)return;
@@ -1679,8 +1685,10 @@ const stpop=document.createElement('div');stpop.id='stpop';stpop.hidden=true;doc
 $('box').addEventListener('click',e=>{const b=e.target.closest('[data-stb]');if(!b)return;e.stopPropagation();
   const r=rows.find(x=>x.id===b.dataset.stb);if(!r)return;
   stpop.innerHTML=stL(r).map(s=>`<button type="button" data-stv="${s[0]}" style="--c:${s[2]}"${s[0]===r.status?' aria-pressed="true"':''}>${s[1]}</button>`).join('');stpop.dataset.id=r.id;
-  const q=b.getBoundingClientRect();stpop.hidden=false;stY=scrollY;const h=stpop.offsetHeight;
-  stpop.style.left=Math.min(q.left,innerWidth-stpop.offsetWidth-8)+'px';stpop.style.top=(q.bottom+h+8>innerHeight?q.top-h-6:q.bottom+6)+'px';},true);
+  const q=b.getBoundingClientRect();stpop.style.maxHeight='';stpop.hidden=false;stY=scrollY;const h=stpop.offsetHeight;
+  // меню у нижнего края: открываем туда, где больше места, и ограничиваем высоту — список прокручивается внутри
+  const dn=innerHeight-q.bottom-14,up=q.top-14,toUp=h>dn&&up>dn,mh=Math.max(120,toUp?up:dn);if(h>mh)stpop.style.maxHeight=mh+'px';const h2=stpop.offsetHeight;
+  stpop.style.left=Math.min(q.left,innerWidth-stpop.offsetWidth-8)+'px';stpop.style.top=(toUp?q.top-h2-6:q.bottom+6)+'px';},true);
 stpop.addEventListener('click',e=>{const b=e.target.closest('[data-stv]');if(!b)return;stpop.hidden=true;const r=rows.find(x=>x.id===stpop.dataset.id);if(r&&b.dataset.stv!==r.status)setStatus(r,b.dataset.stv)});
 document.addEventListener('click',e=>{if(!stpop.hidden&&!e.target.closest('#stpop,[data-stb]'))stpop.hidden=true});
 let stY=0;addEventListener('scroll',()=>{if(!stpop.hidden&&Math.abs(scrollY-stY)>40)stpop.hidden=true},{passive:true});
@@ -1754,7 +1762,7 @@ function renderCf(){
   $('cftabs').innerHTML=CFT.map(([k,t])=>`<button type="button" class="chip" data-cft="${k}" aria-pressed="${cfTab===k}">${t}${(k==='stud'||k==='look')&&nwOn(k)?'<i class="nw">new</i>':''}</button>`).join('');
   let h='';
   if(cfTab==='kinds')h=`<div class="cfhelp cfnote">Цена подставится сама при выборе типа — её можно изменить у студента. Срок сдачи любой работы попадает в «Срочные» заранее (сколько дней — во вкладке «Прочее»).<br>☑ <b>Длинная работа</b> — после «✓ Отправлено» студент остаётся в работе со статусом «Ждём ответ».<br>☐ Без галочки — студент сразу уходит в архив (если нет долга и открытых правок).</div>`+SD.kinds.map((k,i)=>`<div class="cfrow"><div class="cff cfk"><input data-i="${i}" data-f="name" value="${esc(k.name)}" placeholder="Название" aria-label="Название типа"><input class="cfp" type="number" min="0" inputmode="numeric" data-i="${i}" data-f="price" value="${+k.price||''}" placeholder="Цена, ₽" aria-label="Цена по умолчанию"><label class="cfchk" title="После «✓ Отправлено» остаётся в работе («Ждём ответ»), а не уходит в архив"><input type="checkbox" data-i="${i}" data-f="big"${k.big?' checked':''}>Длинная работа</label></div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить тип работы</button>`;
-  if(cfTab==='statuses')h=`<p class="cfhelp">«Начало», «В работе» и «Сдано» удалить нельзя: «Начало» ставится новому студенту само, «Сдано» переносит студента в архив. Цвет — кружок слева.</p>`+SD.statuses.map((s,i)=>`<div class="cfrow"><div class="cff"><input type="color" data-i="${i}" data-f="color" value="${esc(s.color)}" aria-label="Цвет"><input data-i="${i}" data-f="name" value="${esc(s.name)}" placeholder="Название" aria-label="Название статуса"></div>${cfBtns(i,s.id!=='work'&&s.id!=='done'&&!s.start)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить статус</button>`;
+  if(cfTab==='statuses')h=`<p class="cfhelp">«Начало», «В работе», «Сдано» и «Отмена / отчисление» удалить нельзя: «Начало» ставится новому студенту само, «Сдано» и «Отмена / отчисление» переносят студента в архив. Цвет — кружок слева.</p>`+SD.statuses.map((s,i)=>`<div class="cfrow"><div class="cff"><input type="color" data-i="${i}" data-f="color" value="${esc(s.color)}" aria-label="Цвет"><input data-i="${i}" data-f="name" value="${esc(s.name)}" placeholder="Название" aria-label="Название статуса"></div>${cfBtns(i,s.id!=='work'&&!ARC.has(s.id)&&!s.start)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить статус</button>`;
   if(cfTab==='fixes')h=`<p class="cfhelp">Частые правки. В окне студента и в форме они появятся кнопками — правка добавляется в одно нажатие.</p>`+SD.fixTpl.map((t,i)=>`<div class="cfrow"><div class="cff"><input data-i="${i}" value="${esc(t)}" placeholder="Текст правки" aria-label="Текст правки"></div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить шаблон</button>`;
   if(cfTab==='msgs')h=`<p class="cfhelp">В окне студента нажмите на шаблон — сообщение скопируется с подставленными данными. Можно использовать: {имя} (второе слово ФИО), {ФИО}, {долг}, {сумма}, {оплачено}, {дата оплаты}, {срок}, {тип}. Часть в [квадратных скобках] пропадёт, если для неё нет данных — например, [ до {дата оплаты}] без назначенного срока оплаты.</p>`+SD.msgTpl.map((m,i)=>`<div class="cfrow"><div class="cff cfm"><input data-i="${i}" data-f="name" value="${esc(m.name)}" placeholder="Название кнопки" aria-label="Название"><textarea data-i="${i}" data-f="text" rows="3" placeholder="Текст сообщения" aria-label="Текст">${esc(m.text)}</textarea></div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить шаблон сообщения</button>`;
   if(cfTab==='folders')h=`<p class="cfhelp">Изменения в папках сохраняются сразу. Если удалить папку, студенты из неё перейдут в «Без папки».</p>`+(folders.length?folders.map((f,i)=>`<div class="cfrow"><div class="cff"><input data-fren="${esc(f.id)}" value="${esc(f.name)}" aria-label="Название папки"></div><div class="cfb"><button type="button" data-fup="${i}" aria-label="Выше">↑</button><button type="button" data-fdn="${i}" aria-label="Ниже">↓</button><button type="button" data-fdel="${esc(f.id)}" aria-label="Удалить">×</button></div></div>`).join(''):'<div class="li none">Папок пока нет</div>')+($('mig').hidden?`<button type="button" data-fnew>+ Новая папка</button>`:'');
@@ -1769,7 +1777,7 @@ function renderCf(){
       <label class="swr"><span class="swt"><b>Показывать студенту даты</b><small>«До сдачи N дней», даты платежей, блок «Ближайшее»</small></span><input type="checkbox" class="sw" data-sx="dates"${SD.stud.dates?' checked':''}></label>
       <p class="cfhelp" id="sx-d" style="margin:10px 0 0">${SD.stud.dates?'Включено — студент видит сроки. Если вы не успеваете, он это заметит.':'Выключено — студент видит только этапы, без чисел. Опоздание не видно.'}</p></div>
     <div class="sst skw"><div class="hd">Тип работы</div><p class="cfhelp" style="margin:0 0 8px">У каждого типа работы — свои статусы и свои надписи для студента. Выберите тип и настройте его.</p><div class="skc">${SD.kinds.map(k=>`<button type="button" data-sk="${esc(k.id)}" aria-pressed="${k.id===SK}">${esc(k.name||'Без названия')}</button>`).join('')}</div>${SD.kinds.length>1?`<label class="skcp">Скопировать сюда настройки из<select data-skcopy><option value="">— выберите тип —</option>${SD.kinds.filter(k=>k.id!==SK).map(k=>`<option value="${esc(k.id)}">${esc(k.name)}</option>`).join('')}</select></label>`:''}</div>
-    <p class="cfhelp">Статусы для «${esc(kn)}». Выключите тумблер у статуса, которого у этого типа не бывает, — его не будет ни в шкале у студента, ни в списке статусов у таких студентов. Стрелки ↑ ↓ меняют порядок этапов только у этого типа. Нажмите на статус, чтобы развернуть: что видит студент на странице «Моя работа». Сам статус студенту не показывается.</p>`+(KC.order||SD.statuses.map(x=>x.id)).map(id=>SD.statuses.find(x=>x.id===id)).filter(Boolean).map(st=>{const x=S[st.id],off=KC.off.includes(st.id),fix=st.id==='work'||st.id==='done'||!!st.start,L=(id,f,ph)=>{const a=S[id][f];return `${a.map((t,i)=>`<div class="stp"><span>•</span><input data-sst="${esc(id)}|${f}|${i}" value="${esc(t)}" maxlength="80" placeholder="${ph}" aria-label="Пункт ${i+1}"><button type="button" class="ghost" data-ssdel="${esc(id)}|${f}|${i}" aria-label="Убрать пункт">×</button></div>`).join('')}<button type="button" class="sm" data-ssadd="${esc(id)}|${f}">+ Пункт</button>`};      return `<details class="sst sdet${off?' soff':''}" data-sopen="${esc(st.id)}"${!off&&SOPEN.has(st.id)?' open':''}><summary class="hd"><i style="background:${esc(st.color)}"></i>${esc(st.name||'Без названия')}<small>${off?`не используется у «${esc(kn)}»`:esc(x.lb||'')}</small>${fix?'':`<label class="suse" title="Использовать этот статус у «${esc(kn)}»"><input type="checkbox" class="sw" data-suse="${esc(st.id)}"${off?'':' checked'} aria-label="Использовать статус «${esc(st.name)}» у «${esc(kn)}»"></label>`}<span class="smv"><button type="button" data-smv="-1" title="Выше" aria-label="Выше">↑</button><button type="button" data-smv="1" title="Ниже" aria-label="Ниже">↓</button></span><span class="chev" aria-hidden="true">›</span></summary>
+    <p class="cfhelp">Статусы для «${esc(kn)}». Выключите тумблер у статуса, которого у этого типа не бывает, — его не будет ни в шкале у студента, ни в списке статусов у таких студентов. Стрелки ↑ ↓ меняют порядок этапов только у этого типа. Нажмите на статус, чтобы развернуть: что видит студент на странице «Моя работа». Сам статус студенту не показывается.</p>`+(KC.order||SD.statuses.map(x=>x.id)).map(id=>SD.statuses.find(x=>x.id===id)).filter(x=>x&&x.id!=='drop').map(st=>{const x=S[st.id],off=KC.off.includes(st.id),fix=st.id==='work'||st.id==='done'||!!st.start,L=(id,f,ph)=>{const a=S[id][f];return `${a.map((t,i)=>`<div class="stp"><span>•</span><input data-sst="${esc(id)}|${f}|${i}" value="${esc(t)}" maxlength="80" placeholder="${ph}" aria-label="Пункт ${i+1}"><button type="button" class="ghost" data-ssdel="${esc(id)}|${f}|${i}" aria-label="Убрать пункт">×</button></div>`).join('')}<button type="button" class="sm" data-ssadd="${esc(id)}|${f}">+ Пункт</button>`};      return `<details class="sst sdet${off?' soff':''}" data-sopen="${esc(st.id)}"${!off&&SOPEN.has(st.id)?' open':''}><summary class="hd"><i style="background:${esc(st.color)}"></i>${esc(st.name||'Без названия')}<small>${off?`не используется у «${esc(kn)}»`:esc(x.lb||'')}</small>${fix?'':`<label class="suse" title="Использовать этот статус у «${esc(kn)}»"><input type="checkbox" class="sw" data-suse="${esc(st.id)}"${off?'':' checked'} aria-label="Использовать статус «${esc(st.name)}» у «${esc(kn)}»"></label>`}<span class="smv"><button type="button" data-smv="-1" title="Выше" aria-label="Выше">↑</button><button type="button" data-smv="1" title="Ниже" aria-label="Ниже">↓</button></span><span class="chev" aria-hidden="true">›</span></summary>
       <label>Название этапа работы</label><input data-ss="${esc(st.id)}|lb" value="${esc(x.lb)}" maxlength="24" placeholder="пусто — этап не показывается">
       <label>Студент видит</label><input data-ss="${esc(st.id)}|see" value="${esc(x.see)}" maxlength="80">
       <label>Из чего состоит этап — студент видит списком</label>${L(st.id,'steps','Например: Поиск источников')}
@@ -1887,8 +1895,8 @@ $('cfdlg').addEventListener('change',async e=>{const el=e.target;
   if(el.dataset.fren){const f=folders.find(x=>x.id===el.dataset.fren),n=el.value.trim();if(f&&n&&n!==f.name){try{await putFolder({...f,name:n});toast('Папка переименована')}catch(x){oops(x)}}}});
 $('cffrm').addEventListener('submit',async e=>{e.preventDefault();
   SD.kinds=SD.kinds.filter(k=>k.name.trim()).map(k=>({...k,name:k.name.trim()}));
-  SD.statuses=SD.statuses.filter(s=>s.name.trim()||s.id==='work'||s.id==='done'||s.start).map(s=>({...s,name:s.name.trim()||(s.start?'Начало':s.id==='work'?'В работе':'Сдано')}));
-  const di=SD.statuses.findIndex(s=>s.id==='done');if(di>-1&&di!==SD.statuses.length-1)SD.statuses.push(SD.statuses.splice(di,1)[0]);
+  SD.statuses=SD.statuses.filter(s=>s.name.trim()||s.id==='work'||ARC.has(s.id)||s.start).map(s=>({...s,name:s.name.trim()||(s.start?'Начало':s.id==='work'?'В работе':s.id==='drop'?'Отмена / отчисление':'Сдано')}));
+  for(const z of ['done','drop']){const di=SD.statuses.findIndex(s=>s.id===z);if(di>-1)SD.statuses.push(SD.statuses.splice(di,1)[0])}
   if(SD.stud){SD.stud.who=String(SD.stud.who||'').trim();SD.stud.contact=String(SD.stud.contact||'').trim()}
   if(SD.stud&&SD.stud.k)for(const kid in SD.stud.k){if(!SD.kinds.some(k=>k.id===kid)){delete SD.stud.k[kid];continue}const K=SD.stud.k[kid];K.off=K.off.filter(id=>SD.statuses.some(s=>s.id===id));if(Array.isArray(K.order))K.order=K.order.filter(id=>SD.statuses.some(s=>s.id===id));for(const k in K.s){const x=K.s[k];x.steps=x.steps.map(t=>String(t).trim()).filter(Boolean);{const seen=new Set();x.need=x.need.map(n=>({t:String(n.t||'').trim(),auto:!!n.auto})).filter(n=>n.t&&!seen.has(n.t)&&seen.add(n.t))}x.lb=x.lb.trim();x.see=x.see.trim();if(!SD.statuses.some(s=>s.id===k))delete K.s[k]}}
   if(SD.stud&&SD.stud.s)for(const k in SD.stud.s){const x=SD.stud.s[k];x.steps=x.steps.map(t=>String(t).trim()).filter(Boolean);{const seen=new Set();x.need=x.need.map(n=>({t:String(n.t||'').trim(),auto:!!n.auto})).filter(n=>n.t&&!seen.has(n.t)&&seen.add(n.t))}x.lb=x.lb.trim();x.see=x.see.trim();delete x.todo;if(!SD.statuses.some(s=>s.id===k))delete SD.stud.s[k]}
@@ -2002,7 +2010,7 @@ function tourSteps(){const ro=RO,L=[
   L.push({v:'card',s:'#v-st',t:'Статус',d:'Меняйте статус прямо здесь: в работе, правки, ждём ответ… «Сдано» отправит студента в архив — но только когда нет долга и открытых правок.'});
   L.push({v:'card',s:'#v-pay',t:'Оплаты',d:'«+ Оплата» — укажите сумму и дату, можно комментарий («перевод», «наличные»). Добавлю оплату для примера.',go:'Добавить оплату',fn:()=>tDemoPut(r=>({payments:[...r.payments,{id:uid(),d:ymd(new Date()),sum:5000,note:'пример'}]}))});
   L.push({v:'card',s:'#vdlg .payrow',t:'Оплата добавлена',d:'Полоска показывает, сколько уже оплачено, и сколько осталось — долг считается сам. Все оплаты и долги собраны в плашке «Оплаты».'});
-  L.push({v:'card',s:'#v-fxopen',t:'Правки',d:'«+ Добавить правку» — напишите, что исправить, и поставьте срок. Частые правки можно сохранить шаблонами в настройках.'+(autoMode()!=='off'?' Статус «В работе» сам ставит правку «Написать работу» до срока сдачи, а новая правка сама меняет статус на «Правки».':'')+' Добавлю правку для примера.',go:'Добавить правку',fn:()=>{const d=new Date();d.setDate(d.getDate()+1);return tDemoPut(r=>({fixes:[...r.fixes,{id:uid(),text:'Пример: поправить введение',d:ymd(new Date()),done:false,due:ymd(d)}]}))}});
+  L.push({v:'card',s:'#v-fxopen',t:'Правки',d:'«+ Добавить правку» — напишите, что исправить, и поставьте срок. Частые правки можно сохранить шаблонами в настройках.'+(autoMode()!=='off'?' Статус «В работе» сам ставит правку «Написать работу», «Готовится к защите» — «Речь/преза» (обе до срока сдачи), а новая правка сама меняет статус на «Правки».':'')+' Добавлю правку для примера.',go:'Добавить правку',fn:()=>{const d=new Date();d.setDate(d.getDate()+1);return tDemoPut(r=>({fixes:[...r.fixes,{id:uid(),text:'Пример: поправить введение',d:ymd(new Date()),done:false,due:ymd(d)}]}))}});
   L.push({v:'card',s:()=>{const x=document.querySelector('#vdlg [data-vx]');return x&&x.closest('.li')},t:'Правка в списке',d:'Галочка слева — правка исправлена. Дата справа — срок, его можно поменять. Пока правка открыта, она видна в «Срочных».'});
   scSteps(L);
   L.push({v:'card',s:'#vdlg .vw > .acts',t:'Кнопки карточки',d:'«Изменить» — анкета со всеми полями: тема, контакты, руководитель, сроки, заметки. «+ Новая работа» — ещё одна работа этому же студенту. «Удалить студента» — если добавили по ошибке.',go:'Открыть «Срочные»'});
@@ -2058,7 +2066,7 @@ function newSteps(){const L=[];nySteps(L);L.push({v:'cf',tab:'kinds',s:'#cftabs'
  L.push({s:'#mbtn',t:'Настройки',d:'Тексты для студентов, связь и даты — в «Меню → Настройки», вкладка «Для студентов».',go:'Открыть настройки'});
  scCfSteps(L);
  refSteps(L);
- if(auOld())L.push({s:'#help',t:'Новое: авто-правки «В работе»',d:'Статус «В работе» сам ставит правку «Написать работу» до срока сдачи — студент попадёт в «Срочные» за 7 дней. Новая правка сама меняет статус на «Правки» (после сохранения, не от «+»). Сейчас — '+({all:'для всех студентов',new:'только для новых студентов',off:'выключено'})[autoMode()]+'. Выбрать «Применить к действующим», «Только к новым» или «Не применять» — кнопка «?» → «Авто-правки «В работе»».'});
+ if(auOld())L.push({s:'#help',t:'Новое: авто-правки по статусам',d:'Статус «В работе» сам ставит правку «Написать работу», а «Готовится к защите» — «Речь/преза», обе до срока сдачи: студент попадёт в «Срочные» за 7 дней. Новая правка сама меняет статус на «Правки» (после сохранения, не от «+»). Сейчас — '+({all:'для всех студентов',new:'только для новых студентов',off:'выключено'})[autoMode()]+'. Выбрать «Применить к действующим», «Только к новым» или «Не применять» — кнопка «?» → «Авто-правки «В работе»».'});
  L.push({t:'Готово!',d:'Страница для студентов — «Моя работа» на сайте. Чтобы начать: откройте студента → «Создать код» → «Скопировать ссылку» → отправьте студенту. Обучение всегда можно пройти заново кнопкой «?» вверху.',go:'Понятно'});
  return L}
 async function tDemoPut(f){const r=rows.find(x=>x.id===TDEMO);if(!r)return;try{await put({...r,...f(r)})}catch(e){toast(errText(e))}}
@@ -2109,9 +2117,9 @@ function auShow(){const m=autoMode();document.querySelectorAll('#audlg [data-am]
 $('h-auto').addEventListener('click',()=>{$('hdlg').close();auShow();$('audlg').showModal()});
 $('au-x').addEventListener('click',()=>$('audlg').close());
 $('audlg').addEventListener('click',async e=>{const b=e.target.closest('[data-am]');if(!b||RO)return;const m=b.dataset.am;
-  try{if(m==='all'){const W=stId('work',/^в работе$/i),L=rows.filter(r=>!isArc(r)&&r.status===W&&r.deadline&&!r.fixes.some(x=>x.auto&&!x.done));
-      if(!confirm(L.length?`Добавить правку «Написать работу» до срока сдачи ${L.length} ${L.length%10===1&&L.length%100!==11?'студенту':'студентам'} в статусе «В работе»? Дальше правила будут работать для всех.`:'Сейчас в «В работе» нет студентов без такой правки. Включить правила для всех студентов?'))return;
-      await saveSettings({...CFG,autoFix:'all'});let n=0;for(const r of L){const x=rows.find(y=>y.id===r.id);if(!x)continue;await put({...x,fixes:[...x.fixes,{id:uid(),text:'Написать работу',d:ymd(new Date()),done:false,due:x.deadline,auto:true}]});n++}
+  try{if(m==='all'){const W=stId('work',/^в работе$/i),P=stId('prep',/защит/i),L=rows.filter(r=>!isArc(r)&&r.deadline&&((r.status===W&&!r.fixes.some(x=>x.auto===true&&!x.done))||(P&&r.status===P&&!r.fixes.some(x=>x.auto==='def'&&!x.done))));
+      if(!confirm(L.length?`Добавить авто-правку («Написать работу» или «Речь/преза») до срока сдачи ${L.length} ${L.length%10===1&&L.length%100!==11?'студенту':'студентам'} в статусах «В работе» и «Готовится к защите»? Дальше правила будут работать для всех.`:'Сейчас в «В работе» нет студентов без такой правки. Включить правила для всех студентов?'))return;
+      await saveSettings({...CFG,autoFix:'all'});let n=0;for(const r of L){const x=rows.find(y=>y.id===r.id);if(!x)continue;const dp=P&&x.status===P;await put({...x,fixes:[...x.fixes,{id:uid(),text:dp?'Речь/преза':'Написать работу',d:ymd(new Date()),done:false,due:x.deadline,auto:dp?'def':true}]});n++}
       AUTOMSG='';toast(n?`Готово: правка добавлена ${n} ${n%10===1&&n%100!==11?'студенту':'студентам'}`:'Готово: правила работают для всех студентов')}
     else if(m==='new'){await saveSettings({...CFG,autoFix:'new',autoFrom:autoMode()==='new'?(CFG.autoFrom||AUTO_FROM):Date.now()});toast('Готово: только для новых студентов')}
     else{await saveSettings({...CFG,autoFix:'off'});toast('Авто-правки выключены')}
@@ -2261,9 +2269,11 @@ function open(s){close();S=s;s.classList.add('cs-open');items=[...s.options].fil
   items.forEach((it,i)=>{const d=document.createElement('div');d.className='cso'+(it.disabled?' dis':'');d.setAttribute('role','option');d.setAttribute('aria-selected',it.sel);d.textContent=it.text;
     d.addEventListener('mousedown',e=>{e.preventDefault();pick(i)});d.addEventListener('mousemove',()=>{if(act!==i)hi(i)});L.appendChild(d)});
   host.appendChild(L);const r=s.getBoundingClientRect(),hr=getComputedStyle(host).transform!=='none'?host.getBoundingClientRect():{left:0,top:0};
-  const w=Math.max(r.width,170),below=innerHeight-r.bottom-12,above=r.top-12,mh=Math.min(320,Math.max(below,above));L.style.maxHeight=mh+'px';L.style.minWidth=w+'px';
+  // список у нижнего края экрана: открываем туда, где помещается (или где больше места), высота — не больше этого места, дальше прокрутка внутри
+  const w=Math.max(r.width,170),below=innerHeight-r.bottom-12,above=r.top-12;L.style.minWidth=w+'px';L.style.maxHeight='320px';
+  const full=L.offsetHeight,dn=below>=full||below>=above,mh=Math.max(80,Math.min(320,dn?below:above));L.style.maxHeight=mh+'px';
   let x=Math.min(r.left,innerWidth-L.offsetWidth-8);L.style.left=(x-hr.left)+'px';
-  if(below>=Math.min(L.offsetHeight,200)||below>=above){L.style.top=(r.bottom+6-hr.top)+'px'}else{L.style.top=(r.top-6-L.offsetHeight-hr.top)+'px';L.classList.add('up')}
+  if(dn){L.style.top=(r.bottom+6-hr.top)+'px'}else{L.style.top=(r.top-6-L.offsetHeight-hr.top)+'px';L.classList.add('up')}
   hi(Math.max(0,items.findIndex(it=>it.sel)))}
 document.addEventListener('mousedown',e=>{const s=e.target.closest&&e.target.closest('select');
   if(L&&!e.target.closest('.csl')&&s!==S)close();
