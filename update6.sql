@@ -32,6 +32,13 @@ create policy refs_owner_del on public.refs for delete to authenticated using (o
 create or replace function public.ref_code(p_owner uuid, p_scode text) returns text
 language sql immutable as $$ select upper(substr(md5(p_owner::text || ':' || p_scode), 1, 6)) $$;
 
+-- Включена ли программа: тумблер «Реферальная программа» в меню консультанта
+create or replace function public.ref_on(p_owner uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select coalesce((select (data->>'ref')::boolean from public.settings where user_id = p_owner), false)
+$$;
+revoke all on function public.ref_on(uuid) from public;
+
 -- «Мария О.» — имя и первая буква фамилии
 create or replace function public.ref_short(p_owner uuid, p_scode text) returns text
 language sql stable security definer set search_path = public as $$
@@ -48,6 +55,7 @@ begin
   if length(c) < 8 then return null; end if;
   select user_id into o from public.students where scode = c order by created desc nulls last limit 1;
   if o is null then return null; end if;
+  if not public.ref_on(o) then return null; end if;   -- программа выключена в меню консультанта
   if exists (select 1 from public.students where user_id = o and scode = c and ref_mg) then
     items := items || jsonb_build_array(jsonb_build_object('p', 5, 't', 'по рекомендации от Марии Галкиной'));
   end if;
@@ -82,6 +90,7 @@ begin
   if length(c) < 8 then return jsonb_build_object('err', 'Войдите в кабинет заново'); end if;
   select user_id into o from public.students where scode = c order by created desc nulls last limit 1;
   if o is null then return jsonb_build_object('err', 'Войдите в кабинет заново'); end if;
+  if not public.ref_on(o) then return jsonb_build_object('err', 'Реферальная программа сейчас недоступна'); end if;
   delete from public.ref_tries where at < now() - interval '1 day';
   if (select count(*) from public.ref_tries where code = c and at > now() - interval '1 hour') >= 10 then
     return jsonb_build_object('err', 'Слишком много неверных попыток. Попробуйте через час'); end if;
@@ -150,7 +159,7 @@ language plpgsql security definer set search_path = public as $$
 declare c text := upper(regexp_replace(coalesce(p_code, ''), '[^A-Za-z0-9]', '', 'g'));
 begin
   update public.refs set status = case when p_ok then 'ok' else 'no' end, decided_at = now()
-   where id = p_id and to_code = c and status = 'wait' and length(c) >= 8;
+   where id = p_id and to_code = c and status = 'wait' and length(c) >= 8 and public.ref_on(owner);
   if not found then return jsonb_build_object('err', 'Приглашение не найдено'); end if;
   return jsonb_build_object('ok', true);
 end $$;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261218051100">
+<meta name="build" content="20261218054427">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -151,7 +151,7 @@ tbody tr:last-child td{border-bottom:0}
 .dsub{display:flex;flex-direction:column;gap:4px;margin:0 0 2px 14px;padding-left:10px;border-left:1px solid var(--line)}.dsub[hidden]{display:none}.dsub button{min-height:40px;font-size:14.5px}
 .mpan .mline{margin-top:6px;border-top:1px solid var(--line);border-radius:0;padding-top:10px}
 #ownw{position:relative}#opan .mwho svg{display:none}
-.mpan button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;justify-content:flex-start;font-size:15px;font-weight:500;background:transparent;border-color:transparent;text-align:left}
+.mref{gap:10px!important;padding:8px 12px;margin:4px 0;border-radius:12px}.mref:hover{background:rgba(216,178,103,.06)}.mref .mrt{flex:1;min-width:0}.mref b{font-size:15px;font-weight:500;color:var(--ink)}.mref small{font-size:12px}.mref .ic{flex:none}.mpan button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;justify-content:flex-start;font-size:15px;font-weight:500;background:transparent;border-color:transparent;text-align:left}
 .mpan button:hover,.mpan button:focus-visible{background:rgba(217,180,106,.1);border-color:rgba(217,180,106,.25)}
 .mpan .mout{margin-top:0;color:#f2a7a0}
 .mwho{display:flex;gap:10px;align-items:center;padding:4px 8px 10px;border-bottom:1px solid var(--line);margin-bottom:4px;font-size:14px;color:#e6eaf2;word-break:break-all}
@@ -755,6 +755,7 @@ html.light .waves{display:none!important}
           <button id="x-set"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>Настройки<i class="nw" data-nw="any" hidden>new</i></button>
           <button id="x-data" aria-expanded="false" aria-controls="dsub"><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg>Данные<span class="chev" aria-hidden="true">▾</span></button>
           <div class="dsub" id="dsub" hidden><button id="x-csv"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Скачать для Excel</button><button id="x-json"><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg>Резервная копия</button><button id="x-imp"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Загрузить из копии</button></div>
+          <label class="hsw mref" id="x-refw" hidden title="Скидки и приглашения друзей в кабинетах студентов"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><span class="mrt"><b>Реферальная программа</b><small id="x-refs">Студенты не видят</small></span><input type="checkbox" class="sw" id="x-ref"></label>
           <button id="x-pass" class="mline"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Сменить пароль</button>
           <button id="out" class="mout"><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg>Выйти</button>
         </div>
@@ -1140,9 +1141,11 @@ const dlab=d=>{const n=days(d);return n===null?'':n<0?`<span class="late">про
 const stL=r=>{const off=STUD.kindOff(CFG.stud,r.kind);return STUD.sortKind(CFG.stud,r.kind,ST.filter(s=>!off.includes(s[0])||s[0]===r.status),s=>s[0])};
 // реферальная программа (update6.sql): приглашения студентов друг друга и скидка
 let REFS=null,hasMg=false;
-async function loadRefs(){try{const pm=await sb.from('students').select('id,ref_mg').limit(1);hasMg=!pm.error;const q=await sb.from('refs').select('from_code,to_code,status');REFS=q.error?null:q.data||[]}catch{REFS=null}}
+function refSw(){const w=$('x-refw');if(!w)return;w.hidden=REFS===null;$('x-ref').checked=!!CFG.ref;$('x-refs').textContent=CFG.ref?'Студенты видят скидки':'Студенты не видят'}
+async function loadRefs(){try{const pm=await sb.from('students').select('id,ref_mg').limit(1);hasMg=!pm.error;const q=await sb.from('refs').select('from_code,to_code,status');REFS=q.error?null:q.data||[]}catch{REFS=null}refSw();if($('vdlg').open)renderView()}
+$('x-ref').addEventListener('change',async e=>{const on=e.target.checked;try{await saveSettings({...CFG,ref:on});refSw();toast(on?'Реферальная программа включена — студенты видят скидку и приглашения':'Реферальная программа выключена — у студентов её больше не видно')}catch(x){e.target.checked=!on;oops(x)}});
 const refShort=sc=>{const r=rows.find(x=>x.scode===sc);if(!r)return 'друга';const w=r.name.split(/\s+/);return ((w[1]||'')+' '+((w[0]||'')[0]||'')+'.').trim()};
-function refDisc(r){const sc=r.scode;if(!REFS||!sc)return null;const it=[];if(r.ref_mg)it.push([5,'по рекомендации от Марии Галкиной']);
+function refDisc(r){const sc=r.scode;if(!REFS||!sc||!CFG.ref)return null;const it=[];if(r.ref_mg)it.push([5,'по рекомендации от Марии Галкиной']);
   const live=x=>rows.some(y=>y.scode===x.to_code),n=REFS.filter(x=>x.from_code===sc&&x.status==='ok'&&live(x)).length,w=REFS.filter(x=>x.from_code===sc&&x.status==='wait'&&live(x)).length;if(n>=3)it.push([Math.floor(n/3)*5,'пригласил(а) '+n+' друзей']);
   return{p:it.reduce((a,x)=>a+x[0],0),it,n,w}}
 const ktag=r=>r.kind?`<span class="ktag">${esc(kname(r.kind))}</span>`:'';
