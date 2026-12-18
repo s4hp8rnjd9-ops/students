@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261218003933">
+<meta name="build" content="20261218004708">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -932,7 +932,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script src="../config.js?v=2"></script>
 <script src="../stud.js?v=1"></script>
-<script src="../ny.js?v=15" data-cab data-behind="header.hero" data-count="#h-sub" data-gnome=".srch" data-gnome-mob=".kpi.pay" data-front=".tbl,.srch,#folders,#tabs,#chips" data-snowin="main.band"></script>
+<script src="../ny.js?v=17" data-cab data-behind="header.hero" data-count="#h-sub" data-gnome=".srch" data-gnome-mob=".kpi.pay" data-front=".tbl,.srch,#folders,#tabs,#chips" data-snowin="main.band"></script>
 <script>
 {
 const CFG_KEY='students.cfg';
@@ -1150,19 +1150,12 @@ async function load1(){
     setTimeout(()=>toast(lb?'Резервной копии больше месяца. Сохранить новую?':'Резервной копии ещё нет. Сохранить на компьютер?',()=>$('x-json').click(),'Сохранить'),1500)}}catch{}
 }
 const strip=r=>{const o={...r};delete o.st_since;if(!hasSc){delete o.scode;delete o.scode_pay;delete o.sneed}if(!hasV3){delete o.kind;delete o.steps}if(!hasSup)delete o.sup;if(!hasUpd)delete o.upd;return o};
-// подсказки гномика (новогодняя тема): ближайшие сроки и долги
-window.nyTips=()=>{const act=rows.filter(r=>!isArc(r)),sur=r=>esc0(String(r.name||'').trim().split(/\s+/)[0]||'Студент'),when=d=>{const n=days(d);return n===null?'':n<0?`просрочено ${-n} дн.`:n===0?'сегодня':n===1?'завтра':`через ${n} дн.`};
-  const ev=act.flatMap(r=>events(r).filter(e=>!e.pay&&days(e.d)!==null&&days(e.d)<=14).slice(0,1)).sort((a,b)=>a.d.localeCompare(b.d)).slice(0,4).map(e=>`${sur(e.r)}: ${e.work?'сдать работу':String(e.text).toLowerCase()} — ${when(e.d)}`);
-  const db=rows.filter(r=>debtOf(r)>0).sort((a,b)=>debtOf(b)-debtOf(a)).slice(0,3).map(r=>`${sur(r)}: долг ${rub(debtOf(r))}`);
-  const t=[...ev,...db];if(!t.length)t.push('Всё по плану — можно выпить чаю ☕');t.push(`Студентов в работе: ${act.length}. Вы молодец! ✨`);return t};
-const esc0=s=>s;
 async function put(r){
   if(RO)throw new Error('READONLY');
   const old=rows.find(x=>x.id===r.id);if(!old&&!r.scode&&hasSc){const sib=rows.find(x=>x.scode&&scKey(x.name)===scKey(r.name));if(sib)r={...r,scode:sib.scode}}const row=clean({...r,upd:Date.now(),...(!old||old.status!==r.status?{st_since:new Date().toISOString()}:{})});
   const {error}=await sb.from('students').upsert(strip(row));
   if(error)throw error;
-  if(window.NY&&NY.on&&old&&((row.status==='done'&&old.status!=='done')||sumPay(row.payments)>sumPay(old.payments)))setTimeout(()=>NY.cheer(),350);
-  const i=rows.findIndex(x=>x.id===row.id);if(i<0)rows.push(row);else rows[i]=row;render();if(viewId===row.id&&$('vdlg').open)renderView();
+  const i=rows.findIndex(x=>x.id===row.id);if(i<0){rows.push(row);if(window.NY&&NY.on&&NY.welcome)NY.welcome(row.id)}else rows[i]=row;render();if(viewId===row.id&&$('vdlg').open)renderView();
 }
 async function drop(id){
   if(RO)throw new Error('READONLY');
