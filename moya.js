@@ -22,6 +22,9 @@ async function fetchCard(c){
   if(!r.ok)throw new Error('net');
   return await r.json();
 }
+// реферальная программа: свои функции в базе (update6.sql). Нет функций — блок скидки просто не показывается
+async function rpc(n,body){const r=await fetch(`${C.url}/rest/v1/rpc/${n}`,{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error('net');return await r.json()}
+async function loadRef(){try{D.ref=await rpc('student_ref',{p_code:code})}catch{D.ref=null}}
 function showIn(msg){document.body.classList.remove('inn');$('s-card').hidden=true;$('s-ld').hidden=true;$('s-in').hidden=false;$('se').hidden=!msg;$('se').textContent=msg||''}
 async function open(c,fromForm){
   c=clean(c);
@@ -31,7 +34,7 @@ async function open(c,fromForm){
   let d;try{d=await fetchCard(c)}catch(e){showIn('Не удалось связаться с сервером. Проверьте интернет и попробуйте ещё раз.');return}
   if(!d||!Array.isArray(d.works)||!d.works.length){fails++;if(fails>=5){lockUntil=Date.now()+60e3;fails=0}try{localStorage.removeItem(KEY)}catch{}showIn(fromForm?'Код не найден. Проверьте его или напишите своему консультанту.':'');return}
   fails=0;try{localStorage.setItem(KEY,c)}catch{}
-  D=d;code=c;cur=0;render();
+  D=d;code=c;cur=0;await loadRef();render();
 }
 function greet(){const h=new Date().getHours();return h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер'}
 function ring(p,txt){const C2=2*Math.PI*80;return `<div class="ring"><svg viewBox="0 0 190 190" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e2a6"/><stop offset="1" stop-color="#c99a45"/></linearGradient></defs><circle class="tr" cx="95" cy="95" r="80" fill="none" stroke-width="12"/><circle class="pr" cx="95" cy="95" r="80" fill="none" stroke-width="12" stroke-dasharray="${reduce?(C2*p/100).toFixed(1):0} ${C2.toFixed(1)}" data-to="${(C2*p/100).toFixed(1)}"/></svg><div class="c"><b>${p}%</b><span>путь пройден</span></div></div>`}
@@ -69,17 +72,26 @@ function work(w,cfg,statuses){
   ${stats.length?`<div class="stats n${stats.length}">${stats.join('')}</div>`:''}
   <div class="g2${nearCard?'':' one'}">${todoCard('Что нужно от вас')}${nearCard}</div>`;
 }
+const RST={wait:'ждёт подтверждения',ok:'подтвердил(а)',no:'отклонил(а)'};
+function refBody(){const r=D.ref||{},it=Array.isArray(r.items)?r.items:[],inv=r.in,out=Array.isArray(r.out)?r.out:[];
+  $('dsBody').innerHTML=(inv&&inv.status==='wait'?`<div class="rfin"><p><b>${esc(inv.name)}</b> указал(а), что пригласил(а) вас. Это так?</p><div class="rfb"><button type="button" class="b g" data-ra="1">Подтвердить</button><button type="button" class="b" data-ra="0">Нет, это не так</button></div></div>`:'')+
+  `<div class="dsnow">${it.length?`<div class="lbl2">Из чего складывается ваша скидка</div>${it.map(x=>`<div class="dsr"><b>+${+x.p}%</b><span>${esc(x.t||'')}</span></div>`).join('')}`:''}<div class="dsr dst"><b>${+r.disc||0}%</b><span>ваша скидка сейчас</span></div></div>
+  <div class="rfinv"><button type="button" class="b g" id="rfOpen">Пригласить друга</button><div class="rfmy"><span>Ваш код для друзей</span><b>${esc(r.code||'')}</b><small>Назовите его другу, если он пригласил вас</small></div></div>
+  ${out.length?`<div class="lbl2">Ваши приглашения</div><div class="rfl">${out.map(x=>`<div class="rfr ${esc(x.status)}"><span>${esc(x.name||'Друг')}</span><small>${RST[x.status]||''}</small></div>`).join('')}</div>`:''}
+  <div class="lbl2">Как это работает</div>
+  <ol class="dso"><li><b>Пригласите друга</b> — нажмите «Пригласить друга» и введите его код для друзей (он есть у друга в кабинете, в «Реферальной программе»).</li><li><b>Друг подтверждает</b> приглашение у себя в кабинете — и сразу получает <b>+5%</b>.</li><li><b>Каждые 3 подтвердивших друга — +5%</b> к вашей скидке. Скидка действует на ваши следующие оплаты.</li></ol>`;
+  if(inv&&inv.status==='ok')$('dsBody').insertAdjacentHTML('afterbegin',`<p class="rfok">✓ Вы подтвердили приглашение от <b>${esc(inv.name)}</b></p>`)}
+async function refReload(){await loadRef();const y=scrollY;render();scrollTo(0,y);if($('dsd').open)refBody()}
 function render(){
   const d=D,statuses=Array.isArray(d.statuses)&&d.statuses.length?d.statuses:S.DEF_ST,cfg=S.studCfg(d.stud,statuses);
   const ws=d.works;if(cur>=ws.length)cur=0;
   const tabs=ws.length>1?`<div class="tabs" role="tablist">${ws.map((w,i)=>`<button type="button" class="tab${i===cur?' on':''}" role="tab" aria-selected="${i===cur}" data-w="${i}"><span class="ti">${w.kind==='vkr'||w.kind==='mag'?IC.vkr:IC.book}</span><span><b>${esc(w.kind_name||'Работа '+(i+1))}</b><small${w.status==='done'?' class="ok"':''}>${w.status==='done'?'✓ завершена':'<span class="dot"></span>в работе'}</small></span></button>`).join('')}</div>`:'';
   $('s-card').innerHTML=`<div class="hi"><div><div class="ey">Ваш кабинет<span class="chip ecode">Код: <b>${esc(S.fmtCode(code))}</b></span></div><h1>${esc(greet())}, ${esc(d.first||d.name)}!</h1><p>${ws.length>1?'Вот как продвигаются ваши работы':'Вот как продвигается ваша работа'}${ws.length===1&&ws[0].kind_name?' · '+esc(ws[0].kind_name):''}</p></div>
   </div>
-  <div class="trow">${tabs||'<div></div>'}<div class="disc"><div class="dv"><b>${+d.disc||0}<small>%</small></b></div><div class="dt"><p>На данный момент <b>${+d.disc||0} %</b> составляет ваша персональная скидка</p><button type="button" id="discMore">Подробнее</button></div></div></div><div id="wb">${work(ws[cur],cfg,statuses)}</div>
+  <div class="trow">${tabs||'<div></div>'}${d.ref?`<div class="disc"><div class="dv"><b>${+d.ref.disc||0}<small>%</small></b></div><div class="dt"><p>На данный момент <b>${+d.ref.disc||0} %</b> составляет ваша персональная скидка</p><button type="button" id="discMore"${d.ref.in&&d.ref.in.status==='wait'?' class="ping"':''}>Реферальная программа</button></div></div>`:''}<div id="wb">${work(ws[cur],cfg,statuses)}</div>
   <div class="foot2">Этапы обновляются автоматически</div>`;
   $('s-ld').hidden=true;$('s-in').hidden=true;$('s-card').hidden=false;
-  document.body.classList.add('inn');$('discMore').onclick=()=>{const it=Array.isArray(d.disc_items)?d.disc_items.filter(x=>x&&+x.p):[];
-    $('dsNow').innerHTML=it.length?`<div class="lbl2">Из чего складывается ваша скидка</div>${it.map(x=>`<div class="dsr"><b>+${+x.p}%</b><span>${esc(x.t||'')}</span></div>`).join('')}<div class="dsr dst"><b>${+d.disc||0}%</b><span>ваша скидка сейчас</span></div>`:`<div class="dsr dst"><b>${+d.disc||0}%</b><span>ваша скидка сейчас</span></div>`;$('dsd').showModal()};
+  document.body.classList.add('inn');if($('discMore'))$('discMore').onclick=()=>{refBody();$('dsd').showModal()};
   if(!reduce)requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.ring .pr').forEach(c=>{const t=c.getAttribute('stroke-dasharray').split(' ')[1];c.setAttribute('stroke-dasharray',c.dataset.to+' '+t)})));
 }
 $('s-card').addEventListener('click',e=>{const t=e.target.closest('[data-w]');if(!t)return;cur=+t.dataset.w;render()});
@@ -91,5 +103,14 @@ if(q){history.replaceState(null,'',location.pathname);open(q,true)}
 else{let k='';try{k=localStorage.getItem(KEY)||''}catch{}if(k)open(k,false)}
 // «Выход» в шапке: забыть код и вернуться ко входу
 document.getElementById('nout').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch{}$('sc').value='';showIn('');scrollTo(0,0);$('sc').focus()});
+// окно программы: подтверждение и приглашение
+$('dsBody').addEventListener('click',async e=>{const a=e.target.closest('[data-ra]');if(a){const inv=D.ref&&D.ref.in;if(!inv)return;a.disabled=true;
+    try{const r=await rpc('ref_answer',{p_code:code,p_id:inv.id,p_ok:a.dataset.ra==='1'});if(r&&r.err)alert(r.err)}catch{alert('Не удалось связаться с сервером')}await refReload();return}
+  if(e.target.closest('#rfOpen')){$('rfc').value='';$('rfe').hidden=true;$('rfd').showModal();$('rfc').focus()}});
+$('rfc').addEventListener('input',e=>{e.target.value=clean(e.target.value).slice(0,6);$('rfe').hidden=true});
+$('rff').addEventListener('submit',async e=>{e.preventDefault();const f=clean($('rfc').value),er=$('rfe');
+  if(f.length!==6){er.hidden=false;er.className='rfe';er.textContent='В коде друга 6 знаков';return}
+  $('rfgo').disabled=true;let r;try{r=await rpc('ref_invite',{p_code:code,p_friend:f})}catch{r={err:'Не удалось связаться с сервером'}}$('rfgo').disabled=false;
+  er.hidden=false;if(r&&r.ok){er.className='rfe ok';er.textContent=`Готово! ${r.name||'Друг'} увидит приглашение у себя в кабинете. Как только подтвердит — оно засчитается.`;$('rfc').value='';await refReload()}else{er.className='rfe';er.textContent=(r&&r.err)||'Не получилось'}});
+$('rfx').onclick=()=>$('rfd').close();$('rfd').addEventListener('click',e=>{if(e.target===$('rfd'))$('rfd').close()});
 })();
-

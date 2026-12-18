@@ -447,7 +447,7 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 .skc{display:flex;flex-wrap:wrap;gap:6px}.skc button{padding:7px 14px;border-radius:999px;font-size:13.5px;background:transparent;border:1px solid var(--line2);color:var(--ink);min-height:0}#cfbody .skc button[aria-pressed=true]{background:linear-gradient(180deg,#f2d898,#d2a957)!important;color:#1b1408!important;border-color:transparent!important;font-weight:700}
 .skcp{display:flex!important;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px!important}.skcp select{width:auto;min-width:180px}
 .suse{display:flex;align-items:center;margin:0 0 0 auto!important;flex:none}.suse+.chev{margin-left:12px!important}.suse input.sw{width:46px!important;height:26px!important}.suse input.sw:after{width:20px;height:20px}.suse input.sw:checked:after{transform:translateX(20px)}
-.sdet{transition:opacity .2s}.smv{display:flex;gap:4px;margin-left:10px;flex:none}.suse+.smv{margin-left:12px}.smv button{min-width:34px;min-height:32px;padding:0 8px;font-size:14px}.sdet>summary .smv+.chev{margin-left:10px}.sdet>summary:not(:has(.suse)) .smv{margin-left:auto}.smoved{animation:smv .5s ease}@keyframes smv{from{border-color:var(--gold);box-shadow:0 0 0 2px rgba(216,178,103,.25)}}.soff{opacity:.6}.soff>summary{cursor:default}.soff>summary .chev{visibility:hidden}.soff:hover{opacity:.85}
+.rdp{font:700 22px var(--serif);color:var(--gold2)}.sdet{transition:opacity .2s}.smv{display:flex;gap:4px;margin-left:10px;flex:none}.suse+.smv{margin-left:12px}.smv button{min-width:34px;min-height:32px;padding:0 8px;font-size:14px}.sdet>summary .smv+.chev{margin-left:10px}.sdet>summary:not(:has(.suse)) .smv{margin-left:auto}.smoved{animation:smv .5s ease}@keyframes smv{from{border-color:var(--gold);box-shadow:0 0 0 2px rgba(216,178,103,.25)}}.soff{opacity:.6}.soff>summary{cursor:default}.soff>summary .chev{visibility:hidden}.soff:hover{opacity:.85}
 .sdet[open]>summary{margin-bottom:6px}.sdet[open]>summary .chev{transform:rotate(90deg)}.sdet:hover{border-color:var(--gold)}
 .sctop{margin-left:auto;align-self:flex-start;flex:none;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;font-size:14px;position:relative;white-space:nowrap}.sctop svg{width:18px;height:18px}
 .sctop.on{border-color:var(--gold);background:rgba(216,178,103,.12)}.sctop i{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#f0b35a}
@@ -1138,6 +1138,13 @@ const staleN=r=>{const sd=+CFG.staleDays||0;if(!sd||isArc(r))return 0;const n=Ma
 const staleTag=r=>{const n=staleN(r);return n?`<span class="stale" title="По студенту ничего не менялось ${n} дн.">нет движения ${n>=60?'больше 2 мес.':n+' дн.'}</span>`:''};
 const dlab=d=>{const n=days(d);return n===null?'':n<0?`<span class="late">просрочено ${-n} дн.</span>`:n===0?`<span class="late">сегодня</span>`:n===1?`<span class="soon">завтра</span>`:n<=7?`<span class="soon">через ${n} дн.</span>`:`<span class="sm">через ${n} дн.</span>`};
 const stL=r=>{const off=STUD.kindOff(CFG.stud,r.kind);return STUD.sortKind(CFG.stud,r.kind,ST.filter(s=>!off.includes(s[0])||s[0]===r.status),s=>s[0])};
+// реферальная программа (update6.sql): приглашения студентов друг друга и скидка
+let REFS=null;
+async function loadRefs(){try{const q=await sb.from('refs').select('from_code,to_code,status');REFS=q.error?null:q.data||[]}catch{REFS=null}}
+const refShort=sc=>{const r=rows.find(x=>x.scode===sc);if(!r)return 'друга';const w=r.name.split(/\s+/);return ((w[1]||'')+' '+((w[0]||'')[0]||'')+'.').trim()};
+function refDisc(sc){if(!REFS||!sc)return null;const it=[],inv=REFS.find(x=>x.to_code===sc&&x.status==='ok');if(inv)it.push([5,'по рекомендации: '+refShort(inv.from_code)]);
+  const n=REFS.filter(x=>x.from_code===sc&&x.status==='ok').length,w=REFS.filter(x=>x.from_code===sc&&x.status==='wait').length;if(n>=3)it.push([Math.floor(n/3)*5,'пригласил(а) '+n+' друзей']);
+  return{p:it.reduce((a,x)=>a+x[0],0),it,n,w}}
 const ktag=r=>r.kind?`<span class="ktag">${esc(kname(r.kind))}</span>`:'';
 const debtOf=r=>Math.max(0,r.price-r.paid);
 const inMode=r=>mode==='arc'?isArc(r):!isArc(r);
@@ -1169,7 +1176,7 @@ async function load1(){
   $('mig2').hidden=hasUpd||!$('mig').hidden;if(!$('mig2').hidden)$('mig2').innerHTML=`<b>Ещё один короткий шаг для метки «нет движения».</b> В Supabase откройте «SQL Editor», вставьте этот текст и нажмите «Run». Потом обновите страницу.<div class="code"><pre>${esc(VUSQL)}</pre><button class="sm" id="cpsqlu">Скопировать</button></div>`;
   folders=f.error?[]:f.data.map(x=>({id:String(x.id),name:String(x.name||''),pos:+x.pos||0,created:+x.created||0})).sort((a,b)=>a.pos-b.pos||a.created-b.created);
   if(folder!=='all'&&folder!=='none'&&!folders.some(x=>x.id===folder))folder='all';
-  loaded=true;render();tAuto();
+  loaded=true;render();tAuto();loadRefs();
   $('hello').hidden=true;if(false)if(!$('hello').hidden)$('hello').innerHTML=`<h3>Добро пожаловать!</h3><ol><li><b>«+ Добавить студента»</b> — ФИО, контакт, тип работы, срок и сумма. Оплаты и правки добавляются там же.</li><li><b>«Срочные»</b> — всё, что нужно сдать или отправить в ближайшие дни, и неоплаченные сроки.</li><li><b>«Меню → Настройки»</b> — свои типы работ, статусы, шаблоны сообщений, заголовок сайта и тема оформления.</li></ol><p class="sm">Ваши данные видите только вы. Раз в месяц сайт напомнит сохранить резервную копию.</p><button class="pri" id="hello-ok">Понятно</button>`;
   try{const lb=+localStorage.getItem('lastBackup')||0;if(rows.length&&+CFG.backupDays>0&&Date.now()-lb>CFG.backupDays*864e5&&!sessionStorage.getItem('bkAsked')){sessionStorage.setItem('bkAsked','1');
     setTimeout(()=>toast(lb?'Резервной копии больше месяца. Сохранить новую?':'Резервной копии ещё нет. Сохранить на компьютер?',()=>$('x-json').click(),'Сохранить'),1500)}}catch{}
@@ -1501,6 +1508,7 @@ function renderView(){
   <div class="vgrid">
     <div class="vbox"><div class="lb">Статус</div><select id="v-st" style="color:${st[2]}" aria-label="Статус">${stL(r).map(s=>`<option value="${s[0]}"${s[0]===r.status?' selected':''}>${s[1]}</option>`).join('')}</select></div>
     <div class="vbox"><div class="lb">Срок сдачи работы</div>${dl}</div>
+    ${(x=>x&&(x.p||x.n||x.w)?`<div class="vbox w"><div class="lb">Персональная скидка</div><b class="rdp">${x.p}%</b>${x.it.length?`<div class="sm">${x.it.map(i=>'+'+i[0]+'% '+esc(i[1])).join(' · ')}</div>`:''}<div class="sm">Подтвердили приглашение: ${x.n}${x.w?` · ждут подтверждения: ${x.w}`:''}${x.n%3||!x.n?` · до следующих +5%: ${3-x.n%3}`:''}</div></div>`:'')(refDisc(r.scode))}
     ${r.contact?`<div class="vbox w"><div class="lb">Контакт</div><div class="ct">${esc(r.contact)}</div></div>`:''}
     ${r.topic?`<div class="vbox w"><div class="lb">Тема</div>${esc(r.topic)}</div>`:''}
     ${r.note?`<div class="vbox w"><div class="lb">Заметки</div><div style="white-space:pre-wrap">${esc(r.note)}</div></div>`:''}
