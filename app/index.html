@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261218020122">
+<meta name="build" content="20261218020401">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -1939,7 +1939,7 @@ function scCfSteps(L){
 function nySteps(L){
  L.push({t:'Новогоднее оформление!',d:'Снег, живая гирлянда, ёлочные ветки, игрушки вместо кружочков и отсчёт до Нового года. Включить можно в «Меню → Настройки» → «Оформление» → «Новогодняя тема» — только для своего кабинета.'+(ISOWN?' А в короне «Кастомный стиль» включает оформление на всём сайте с 15 декабря по 15 января.':'')});
  return L}
-function newSteps(){const L=[];nySteps(L);L.push({v:'cf',tab:'kinds',s:'#cfdlg form',t:'Новые настройки',d:'У настроек новое оформление: окно больше, вкладки слева, новые вкладки «Для студентов» и «Оформление» (заголовок, своё фото, тёмная или светлая тема). Внизу — тумблер «Подсказки»: если пояснения мешают, их можно скрыть.'});L.push({img:'primer-moya.webp',t:'Что нового: кабинет студента',d:'Теперь студент может сам открыть на сайте страницу «Моя работа», ввести код и увидеть, на каком этапе его работа, что от него нужно и сколько оплачено. Меньше вопросов «ну как там?». Шкала этапов и все надписи в кабинете студента настраиваются один раз — у каждого коллеги отдельно, под себя. Покажу всё по шагам.'});
+function newSteps(){const L=[];nySteps(L);L.push({v:'cf',tab:'kinds',s:'#cftabs',t:'Новые настройки',d:'У настроек новое оформление: окно стало больше, вкладки — слева, появились новые вкладки «Для студентов» и «Оформление» (заголовок, своё фото, тёмная или светлая тема).'});L.push({v:'cf',tab:'kinds',s:()=>{const x=$('cfhint');return x&&x.closest('label')},t:'Подсказки',d:'Внизу настроек — переключатель «Подсказки». Включён — под каждым пунктом настроек есть пояснение. Пояснения мешают — выключите, и останутся только сами настройки.'});L.push({s:'#help',t:'Обучение — кнопка «?»',d:'Обучение теперь всегда под рукой: кнопка «?» вверху. Можно пройти всё «По всему кабинету» или только «Что нового» — как сейчас.'});L.push({img:'primer-moya.webp',t:'Что нового: кабинет студента',d:'Теперь студент может сам открыть на сайте страницу «Моя работа», ввести код и увидеть, на каком этапе его работа, что от него нужно и сколько оплачено. Меньше вопросов «ну как там?». Шкала этапов и все надписи в кабинете студента настраиваются один раз — у каждого коллеги отдельно, под себя. Покажу всё по шагам.'});
  L.push({img:'primer-vhod.webp',t:'Отдельно от сайта',d:'Студент не увидит ни данных сайта, ни сведений про группу владельца. Кабинет студента — отдельное веб-приложение без опознавательных знаков и логотипов: только «Кабинет студента» и поле для кода. Каждый видит лишь свою работу — и только по личному коду.'});
  L.push({img:'primer-pd.webp',t:'Персональные данные',d:'Внизу страницы студента — согласие на обработку персональных данных по 152-ФЗ: нажимая «Открыть», студент его даёт. Студент видит только своё: имя, вид работы, этап, что от него нужно, а оплату — если вы её показываете. Данные нигде не публикуются. Захочет отозвать согласие — нажмите «Новый код», и старая ссылка перестанет открываться.'});
  if(!RO){L.push({t:'Тренировочный студент',d:'Чтобы ничего не трогать у настоящих студентов, создам тренировочного и открою его карточку. В конце он удалится сам.',go:'Создать и открыть',fn:async()=>{await tDemo()}});
@@ -1967,8 +1967,8 @@ function tShow(){const st=TS[TI],T=$('tour'),sp=$('tspot'),c=$('tcard');tState(s
  if(!el){sp.className='tspot c';sp.style.cssText='';c.style.left=Math.max(12,(innerWidth-c.offsetWidth)/2)+'px';c.style.top=Math.max(12,(innerHeight-c.offsetHeight)/2)+'px';return}
  el.scrollIntoView({block:'center',behavior:'instant'});requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),p=8;sp.className='tspot';
   sp.style.cssText=`left:${r.left-p}px;top:${r.top-p}px;width:${r.width+2*p}px;height:${r.height+2*p}px`;
-  const ch=c.offsetHeight,cw=c.offsetWidth;let top=r.bottom+p+14;if(top+ch>innerHeight-12)top=Math.max(12,r.top-p-14-ch);
-  c.style.top=top+'px';c.style.left=Math.min(Math.max(12,r.left),innerWidth-cw-12)+'px'})}
+  const ch=c.offsetHeight,cw=c.offsetWidth;let top=r.bottom+p+14,left=Math.min(Math.max(12,r.left),innerWidth-cw-12);if(top+ch>innerHeight-12){top=r.top-p-14-ch;if(top<12){top=Math.max(12,Math.min(r.top,innerHeight-ch-12));if(r.right+p+14+cw<innerWidth-12)left=r.right+p+14;else if(r.left-p-14-cw>12)left=r.left-p-14-cw;else top=Math.max(12,top)}}
+  c.style.top=top+'px';c.style.left=left+'px'})}
 function tStart(kind){mOpen(false);for(const d of document.querySelectorAll('dialog[open]'))d.close();page='list';mode='cur';filter='all';folder='all';$('q').value='';render();TS=kind==='new'?newSteps():tourSteps();TI=0;tShow();$('tNext').focus()}
 async function tEnd(){const T=$('tour');if(TBUSY)await TBUSY;try{T.hidePopover()}catch{}T.hidden=true;document.body.appendChild(T);tState({});await tUndemo();try{localStorage.setItem(TOURK(),'1')}catch{};if(!RO&&!CFG.welcomed)try{await saveSettings({...CFG,welcomed:true})}catch{}}
 $('tNext').addEventListener('click',async()=>{const st=TS[TI];if(st.fn){$('tNext').disabled=true;TBUSY=Promise.resolve(st.fn()).catch(()=>{});await TBUSY;TBUSY=null;$('tNext').disabled=false;if($('tour').hidden)return}if(TI>=TS.length-1)return tEnd();TI++;tShow()});
