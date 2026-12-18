@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261218061506">
+<meta name="build" content="20261218062245">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -1218,6 +1218,7 @@ function autoRules(r,old){if(!r||!(+r.created>=AUTO_FROM))return r;const W=stId(
   const was=new Set(((old&&old.fixes)||[]).map(x=>x.id));
   if(F&&old&&st!==F&&st!=='done'&&fx.some(x=>!x.auto&&!x.done&&!was.has(x.id))){st=F;AUTOMSG='Статус → «'+(SN[F]&&SN[F][1]||'Правки')+'»'}
   // 1) «В работе» → правка «Написать работу» со сроком = финальный дедлайн
+  if(st===W&&!r.deadline&&(!old||old.status!==W))AUTOMSG=AUTOMSG||'Укажите срок сдачи работы — правка «Написать работу» появится с этой датой';
   if(st===W&&r.deadline&&!fx.some(x=>x.auto&&!x.done)&&(!old||old.status!==W||!old.deadline)){fx.push({id:uid(),text:'Написать работу',d:ymd(new Date()),done:false,due:r.deadline,auto:true});AUTOMSG=AUTOMSG||'Добавлена правка «Написать работу» до дедлайна'}
   // дедлайн сдвинули → срок авто-правки тоже
   fx=fx.map(x=>x.auto&&!x.done&&r.deadline&&x.due!==r.deadline?{...x,due:r.deadline}:x);
