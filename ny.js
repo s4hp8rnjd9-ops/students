@@ -10,7 +10,7 @@ const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorag
 const season=(d=new Date())=>{const m=d.getMonth(),q=d.getDate();return (m===11&&q>=15)||(m===0&&q<=15)};
 const NY=window.NY={auto:ls('nyAuto')==='1',me:CAB&&ls('nyMe')==='1',on:false,season,
   setAuto(v){NY.auto=!!v;ls('nyAuto',v?'1':'0');NY.update()},
-  setMe(v){NY.me=!!v;ls('nyMe',v?'1':'0');NY.update()},
+  cheer(){const g=document.querySelector('.ny-gn');g&&g._cheer&&g._cheer()},setMe(v){NY.me=!!v;ls('nyMe',v?'1':'0');NY.update()},
   update(){const want=CAB?NY.me:(NY.auto&&season());if(want&&!NY.on)build();else if(!want&&NY.on)destroy()}};
 // общий флаг сайта
 if(C.url&&C.key)fetch(C.url+'/rest/v1/site_flags?k=eq.ny_auto&select=k,v',{headers:{apikey:C.key}}).then(r=>r.ok?r.json():null).then(a=>{if(Array.isArray(a))NY.setAuto(a.some(x=>x.k==='ny_auto'&&x.v===true))}).catch(()=>{});
@@ -26,6 +26,11 @@ html.ny #tmsg::before{content:"❄";color:#7da3cf;margin-right:8px;font-size:1.1
 .ny-cnt{display:inline-flex!important;align-items:center;gap:7px;margin:8px 0 0!important;padding:4px 12px;border-radius:999px;font:600 12.5px/1.3 system-ui,sans-serif!important;color:#f2d898!important;background:rgba(217,180,106,.1);border:1px solid rgba(217,180,106,.3)}
 html.light .ny-cnt{color:#8a6a2e!important;background:rgba(138,106,46,.08);border-color:rgba(138,106,46,.3)}
 @media (prefers-reduced-motion:reduce){html.ny tbody tr:hover .av{animation:none}}
+.ny-gn.drag{cursor:grabbing}.ny-gn.drag .hit{cursor:grabbing!important}
+.ny-say{position:absolute;z-index:2;transform:translate(-72%,-100%) scale(.9);transform-origin:72% 100%;opacity:0;transition:opacity .25s,transform .25s;width:max-content;max-width:230px;padding:7px 11px;border-radius:12px;background:#f6ecd6;color:#1a1405;font:600 12.5px/1.35 system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none;white-space:normal;text-align:left}
+.ny-say.on{opacity:1;transform:translate(-72%,-100%) scale(1)}
+.ny-say::after{content:"";position:absolute;left:72%;bottom:-5px;width:10px;height:10px;margin-left:-5px;background:inherit;transform:rotate(45deg);border-radius:2px}
+.ny-gar.allon ny-b{animation:none!important;opacity:1!important;transform:scale(1.25)!important;box-shadow:0 0 6px 2px rgba(255,214,140,.95),0 0 18px 6px rgba(255,190,90,.6)!important}
 #ny-top{position:absolute;left:0;top:0;width:100%;height:0;overflow:visible;pointer-events:none;z-index:4}
 #ny-layer img,#ny-top img{position:absolute;display:block;height:auto;max-width:none;user-select:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
 .ny-tl{left:-10px;top:-8px;width:var(--nys)}.ny-tr{right:-10px;top:-8px;width:var(--nys)}
@@ -116,7 +121,7 @@ function gnome(){const W=document.createElement('div');W.className='ny-gn';
    <path class="hsh" d="M0,130 C26,129 50,60 82,42 C88,39 92,38 96,38 C80,60 70,100 66,130 Z" fill="url(#nyhs)"/>
    <path d="M84,41 C97,35 111,41 130,58 C165,92 215,117 258,129.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
    <path id="nyp" d="${SURF}" fill="none" stroke="none"/>
-   <line class="rope" stroke="#c9a46a" stroke-width=".9" stroke-linecap="round"/>
+   <g class="actor"><line class="rope" stroke="#c9a46a" stroke-width=".9" stroke-linecap="round"/>
    <g class="sled"><path d="M-13,-1.2 L9,-1.2 Q15,-1.2 15,-6" fill="none" stroke="#d6b06a" stroke-width="1.6" stroke-linecap="round"/>
     <line x1="-8" y1="-1.5" x2="-8" y2="-4.5" stroke="#8d5a35" stroke-width="1.4"/><line x1="5" y1="-1.5" x2="5" y2="-4.5" stroke="#8d5a35" stroke-width="1.4"/>
     <rect x="-13" y="-7.5" width="23" height="3.4" rx="1.4" fill="#a0522d"/></g>
@@ -126,7 +131,7 @@ function gnome(){const W=document.createElement('div');W.className='ny-gn';
     <g class="up"><path d="M-7.5,-4.5 Q-8.5,-16 0,-19 Q8.5,-16 7.5,-4.5 Z" fill="#2f6b4a"/><rect x="-7.8" y="-9.2" width="15.6" height="2" fill="#3b2a20"/><rect x="-1.4" y="-9.6" width="2.8" height="2.8" rx=".5" fill="none" stroke="#e0b866" stroke-width=".8"/>
      <path class="arm" d="M2,-15 L7,-11" stroke="#2f6b4a" stroke-width="2.4" stroke-linecap="round"/><circle class="hand" cx="7.3" cy="-10.8" r="1.4" fill="#f2c9a5"/>
      <path d="M-6,-19 Q-7,-9.5 0,-7.5 Q7,-9.5 6,-19 Z" fill="#f4f1eb"/><circle cx=".5" cy="-21" r="4.4" fill="#f2c9a5"/><circle cx="2.2" cy="-20.2" r="1.6" fill="#e3907f"/>
-     <path d="M-6.4,-21.5 Q-5,-33 4,-39 Q2.4,-31 6.4,-21.5 Z" fill="#c8372d"/><rect x="-6.8" y="-23.2" width="13.6" height="2.6" rx="1.3" fill="#f4f1eb"/><circle cx="4" cy="-39" r="1.9" fill="#f4f1eb"/></g></g></svg>`;
+     <path d="M-6.4,-21.5 Q-5,-33 4,-39 Q2.4,-31 6.4,-21.5 Z" fill="#c8372d"/><rect x="-6.8" y="-23.2" width="13.6" height="2.6" rx="1.3" fill="#f4f1eb"/><circle cx="4" cy="-39" r="1.9" fill="#f4f1eb"/></g></g></g><g class="fx"></g><circle class="ball" r="3.4" fill="#fff" stroke="#c9d6e4" stroke-width=".6" style="display:none"/><circle class="hit" r="19" fill="transparent"/></svg><div class="ny-say" hidden></div>`;
   const $=q=>W.querySelector(q),P=$('#nyp'),gn=$('.gn'),sled=$('.sled'),rope=$('.rope'),legs=$('.legs'),legsF=$('.legsF'),up=$('.up');
   const len=P.getTotalLength(),U0=.03,U1=.8,PER=11;
   const at=u=>{const l=Math.max(0,Math.min(len,u*len)),a=P.getPointAtLength(l),b=P.getPointAtLength(Math.min(len,l+1)),c=P.getPointAtLength(Math.max(0,l-1));return{x:a.x,y:a.y,ang:Math.atan2(b.y-c.y,b.x-c.x)*180/Math.PI}};
@@ -138,20 +143,53 @@ function gnome(){const W=document.createElement('div');W.className='ny-gn';
     else if(T<8.6){u=U0+(U1-U0)*io(cl((T-6.6)/2));ride=true;face=1;sledOff=0}
     else if(T<9.6){u=U1;ride=T<9.2;face=1;sledOff=T<9.2?0:.075*io(cl((T-9.2)/.4))}
     else{u=U1;face=-1;sledOff=.075}
-    const g=at(u),s=at(Math.min(1,u+sledOff));
+    const g=at(u),s=at(Math.min(1,u+sledOff));G={g,face,ride,bob};
     sled.setAttribute('transform',`translate(${s.x},${s.y}) rotate(${s.ang}) scale(${sledOff>0&&!ride?-1:1},1)`);
     if(ride){gn.setAttribute('transform',`translate(${g.x},${g.y}) rotate(${g.ang}) translate(-2,-4.2) scale(.92)`);legs.style.display='none';legsF.style.display='';up.setAttribute('transform','rotate(-6)');rope.style.display='none'}
     else{gn.setAttribute('transform',`translate(${g.x},${g.y+bob}) scale(${face},1) rotate(${face<0?lean:0})`);legs.style.display='';legsF.style.display='none';up.removeAttribute('transform');leg(sw);
       if(sledOff>.01){rope.style.display='';const hx=g.x+face*7.3,hy=g.y+bob-10.8;rope.setAttribute('x1',hx);rope.setAttribute('y1',hy);const a=s.ang*Math.PI/180,fx=s.x-13*Math.cos(a)+6*Math.sin(a),fy=s.y-13*Math.sin(a)-6*Math.cos(a);rope.setAttribute('x2',fx);rope.setAttribute('y2',fy)}else rope.style.display='none'}}
-  let raf=0,t0=performance.now();const fr=now=>{if(document.hidden){raf=0;return}pose(((now-t0)/1000)%PER);raf=requestAnimationFrame(fr)};const vis=()=>{if(!document.hidden&&!raf&&!RM&&W.isConnected)raf=requestAnimationFrame(fr)};document.addEventListener('visibilitychange',vis);
-  if(RM)pose(9.9);else raf=requestAnimationFrame(fr);W._corner=R=>{const h=$('.hill');R=Math.max(0,R);if(!R){h.setAttribute('d','M0,130 C26,129 50,60 82,42 C96,34 111,40 130,58 C165,92 215,117 260,129.6 L260,130 Z');return}const o=1.6;$('.hsh').setAttribute('d',`M${R+2},128.2 C${R+22},126 50,60 82,42 C88,39 92,38 96,38 C80,60 70,100 66,130 L${R},130 Z`);h.setAttribute('d',`M${-o},${130+R} C${-o},${130+R*.35} ${R*.35},${128.4-o*.4} ${R+2},${128.2} C${R+22},126 50,60 82,42 C96,34 111,40 130,58 C165,92 215,117 260,129.6 L260,130 L${R},130 A${R},${R} 0 0 0 0,${130+R} Z`)};W._stop=()=>{cancelAnimationFrame(raf);raf=-1;document.removeEventListener('visibilitychange',vis)};W._pose=pose;return W}
+  let G={g:at(U1),face:-1,ride:false,bob:0};
+  const actor=$('.actor'),fx=$('.fx'),ball=$('.ball'),hit=$('.hit'),say=$('.ny-say'),arm=$('.arm'),hand=$('.hand'),hill=$('.hill'),NS='http://www.w3.org/2000/svg';
+  let clk=RM?9.9:0,last=0,hover=false,jump=null,flip=null,throwB=null,P2=[],sayT=0,tipI=0,clicks=[];
+  hit.style.cssText='pointer-events:all;cursor:pointer;touch-action:none';hill.style.cssText='pointer-events:visiblePainted;cursor:pointer';
+  hit.innerHTML='<title>Нажмите — гномик подскажет. Можно перетащить мышкой. Двойной щелчок — вернуть на место</title>';
+  const burst=(x,y,n,col)=>{for(let i=0;i<n;i++){const c=document.createElementNS(NS,'circle'),a=-Math.PI/2+(Math.random()-.5)*2.4,v=70+Math.random()*90;c.setAttribute('r',(1.3+Math.random()*2.2).toFixed(2));c.setAttribute('fill',col||(Math.random()<.6?'#f2d898':'#ffffff'));fx.appendChild(c);P2.push({c,x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,life:.9+Math.random()*.6})}};
+  const toScr=(x,y)=>({x:(260-x)/260*W.offsetWidth,y:y/130*W.offsetHeight});
+  function tick(now){const dt=last?Math.min(.05,(now-last)/1000):0;last=now;if(!hover&&!RM)clk+=dt;pose(clk%PER);
+    const g=G.g;let tr='';
+    if(jump!==null){const k=(now-jump)/600;if(k>=1)jump=null;else tr=`translate(0 ${-Math.sin(Math.PI*k)*16})`}
+    if(flip!==null){const k=(now-flip)/1000;if(k>=1)flip=null;else{const cy=g.y-16;tr=`translate(0 ${-Math.sin(Math.PI*k)*26}) rotate(${-360*io(k)} ${g.x} ${cy})`}}
+    actor.setAttribute('transform',tr);
+    if(hover){const a=-125+Math.sin(now/120)*28;arm.setAttribute('transform',`rotate(${a} 2 -15)`);hand.setAttribute('transform',`rotate(${a} 2 -15)`)}else{arm.removeAttribute('transform');hand.removeAttribute('transform')}
+    hit.setAttribute('cx',g.x);hit.setAttribute('cy',g.y-16);
+    if(throwB){const k=(now-throwB.t0)/550;if(k>=1){ball.style.display='none';burst(throwB.x1,throwB.y1,14,'#ffffff');throwB=null}else{ball.style.display='';ball.setAttribute('cx',throwB.x0+(throwB.x1-throwB.x0)*k);ball.setAttribute('cy',throwB.y0+(throwB.y1-throwB.y0)*k-Math.sin(Math.PI*k)*22)}}
+    if(P2.length){P2=P2.filter(q=>{q.t+=dt;if(q.t>=q.life){q.c.remove();return false}q.vy+=90*dt;q.x+=q.vx*dt*.35;q.y+=q.vy*dt*.35;q.c.setAttribute('cx',q.x);q.c.setAttribute('cy',q.y);q.c.setAttribute('opacity',(1-q.t/q.life).toFixed(2));return true})}
+    if(!say.hidden){if(now>sayT){say.classList.remove('on');if(now>sayT+300)say.hidden=true}const p=toScr(g.x,g.y-(G.ride?40:44)+(jump||flip?-12:0));say.style.left=p.x+'px';say.style.top=p.y+'px'}}
+  let raf=0;const fr=now=>{if(document.hidden){raf=0;last=0;return}tick(now);raf=requestAnimationFrame(fr)};const vis=()=>{if(!document.hidden&&!raf&&W.isConnected)raf=requestAnimationFrame(fr)};document.addEventListener('visibilitychange',vis);
+  const speak=t=>{say.textContent=t;say.hidden=false;requestAnimationFrame(()=>say.classList.add('on'));sayT=performance.now()+4200};
+  const tips=()=>{let a=[];try{a=(window.nyTips&&window.nyTips())||[]}catch(e){}return a.length?a:['С наступающим! ✨']};
+  W._cheer=()=>{jump=performance.now();burst(G.g.x,G.g.y-6,26);speak(['Ура! 🎉','Отлично! ✨','Так держать! 🎄'][Math.floor(Math.random()*3)])};
+  // перетаскивание и нажатия
+  let dn=null,dragged=false;
+  hit.addEventListener('pointerdown',e=>{dn={x:e.clientX,y:e.clientY,l:W.offsetLeft,t:W.offsetTop};dragged=false;hit.setPointerCapture(e.pointerId)});
+  hit.addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-dn.x,dy=e.clientY-dn.y;if(!dragged&&Math.hypot(dx,dy)<6)return;dragged=true;W.classList.add('drag');W.style.left=(dn.l+dx)+'px';W.style.top=(dn.t+dy)+'px'});
+  hit.addEventListener('pointerup',e=>{if(!dn)return;const was=dragged;dn=null;W.classList.remove('drag');if(was){ls(gKey(),JSON.stringify({l:W.offsetLeft,t:W.offsetTop}));return}
+    const n=performance.now();clicks=clicks.filter(t=>n-t<1800);clicks.push(n);
+    if(clicks.length>=5){clicks=[];flip=n;burst(G.g.x,G.g.y-14,22);speak('Оп-ля! 🎉');const gr=document.querySelector('.ny-gar');if(gr){gr.classList.add('allon');setTimeout(()=>gr.classList.remove('allon'),2600)}return}
+    const t=tips();speak(t[tipI++%t.length])});
+  hit.addEventListener('dblclick',()=>{try{localStorage.removeItem(gKey())}catch(e){}speak('Вернулся на место!');gpos()});
+  hit.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});hit.addEventListener('pointerleave',()=>{hover=false});
+  hill.addEventListener('click',e=>{const m=hill.ownerSVGElement.getScreenCTM();if(!m||throwB)return;const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());const g=G.g;throwB={t0:performance.now(),x0:g.x+G.face*7,y0:g.y-12,x1:pt.x,y1:pt.y-4}});
+  if(RM)pose(9.9);raf=requestAnimationFrame(fr);W._corner=R=>{const h=$('.hill');R=Math.max(0,R);if(!R){h.setAttribute('d','M0,130 C26,129 50,60 82,42 C96,34 111,40 130,58 C165,92 215,117 260,129.6 L260,130 Z');return}const o=1.6;$('.hsh').setAttribute('d',`M${R+2},128.2 C${R+22},126 50,60 82,42 C88,39 92,38 96,38 C80,60 70,100 66,130 L${R},130 Z`);h.setAttribute('d',`M${-o},${130+R} C${-o},${130+R*.35} ${R*.35},${128.4-o*.4} ${R+2},${128.2} C${R+22},126 50,60 82,42 C96,34 111,40 130,58 C165,92 215,117 260,129.6 L260,130 L${R},130 A${R},${R} 0 0 0 0,${130+R} Z`)};W._stop=()=>{cancelAnimationFrame(raf);raf=-1;document.removeEventListener('visibilitychange',vis)};W._pose=pose;return W}
 
+const gKey=()=>'nyGnPos'+(innerWidth<760?'M':'');
 function gpos(){const g=L&&document.querySelector('.ny-gn');if(!g||!GAT)return;const off=()=>{g.style.display='none'};g.style.display='';
   const vis=q=>q&&[...document.querySelectorAll(q)].find(e=>e.offsetParent);let x,y,w;
   if(innerWidth<760){const K=vis(GMOB);if(!K)return off();const kr=K.getBoundingClientRect();w=130;x=kr.right-w-16;y=kr.bottom-1-w/2}
   else{const a=vis(GAT),F=document.querySelector('#folders');if(!a)return off();const ai=a.querySelector('input')||a,r=ai.getBoundingClientRect(),rad=parseFloat(getComputedStyle(ai).borderTopRightRadius)||0;w=220;x=r.right-w-rad;y=r.top-w/2;
     if(F&&F.offsetParent&&F.getBoundingClientRect().right>x-8)return off()}
-  g.classList.add('at');g._corner&&g._corner(0);const cr=(g.offsetParent||g.parentElement).getBoundingClientRect();g.style.width=w+'px';g.style.left=(x-cr.left)+'px';g.style.top=(y-cr.top)+'px'}
+  g.classList.add('at');g._corner&&g._corner(0);if(g.classList.contains('drag'))return;const cr=(g.offsetParent||g.parentElement).getBoundingClientRect();g.style.width=w+'px';let sv=null;try{sv=JSON.parse(ls(gKey())||'null')}catch(e){}
+  if(sv&&isFinite(sv.l)&&isFinite(sv.t)){g.style.left=Math.max(0,Math.min(cr.width-w,sv.l))+'px';g.style.top=Math.max(-w/2,sv.t)+'px'}else{g.style.left=(x-cr.left)+'px';g.style.top=(y-cr.top)+'px'}}
 function size(){if(!L)return;gpos();const h=Math.max(document.body.offsetHeight,innerHeight);if(Math.abs(L.offsetHeight-h)>2)L.style.height=h+'px'}
 function relayout(){if(!L)return;H.style.setProperty('--nys',Math.round(Math.max(130,Math.min(270,innerWidth*.16)))+'px');const og=document.querySelector('.ny-gar');if(og){clearInterval(og._t);og.replaceWith(garland())}}
 function icons(on){[['.kpi','i-users','i-snowmen'],['.kpi','i-clock','i-alarm'],['.kpi','i-coins','i-gift'],['.fbar','i-folder','i-sled'],['.empty','i-cap','i-snowman1']].forEach(([w,a,b])=>{if(!document.getElementById(b))return;document.querySelectorAll(`${w} use[href="#${on?a:b}"]`).forEach(u=>u.setAttribute('href','#'+(on?b:a)))});
