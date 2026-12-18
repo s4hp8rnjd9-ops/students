@@ -53,7 +53,7 @@ function work(w,cfg,statuses){
   const stage=v.cur>=0?v.road[v.cur].lb:'';
   const sub=stage&&stage!==big?stage:'';
   const items=v.road.filter(x=>x.id!=='done').map((x,i)=>({t:x.lb,c:i<v.cur?'d':i===v.cur?'on':'',sub:i<v.cur?'готово':i===v.cur?'сейчас':''}));
-  const tl=items.length>1?`<div class="tl n${items.length}">${items.map(x=>`<div class="${x.c}"><b>${esc(x.t)}</b>${esc(x.sub)}</div>`).join('')}</div>`:'';
+  const tl=items.length>1?`<div class="tl n${items.length}${items.length>5?' sm':''}" style="--n:${items.length}">${items.map(x=>`<div class="${x.c}"><b>${esc(x.t)}</b>${esc(x.sub)}</div>`).join('')}</div>`:'';
   const inc=v.steps.length?`<div class="inc"><div class="lbl">Что входит в этот этап</div><ul>${v.steps.map(t=>`<li><i></i>${esc(t)}</li>`).join('')}</ul></div>`:'';
   const rd=v.road.filter(x=>x.id!=='done');
   const stats=[];
