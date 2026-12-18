@@ -2,7 +2,7 @@
    Картинки — в папке ny/. Включается: на всём сайте — владельцем (таблица site_flags, k='ny');
    в своём кабинете — тумблером «Новогодняя тема». */
 (function(){
-const H=document.documentElement,me=document.currentScript,CAB=me&&me.hasAttribute('data-cab'),CAPS=(me&&me.dataset.caps)||'';const FRONT=(me&&me.dataset.front)||'';const SNOWIN=(me&&me.dataset.snowin)||'';const GNOME=me&&me.hasAttribute('data-gnome'),GAT=(me&&me.dataset.gnome)||'';
+const H=document.documentElement,me=document.currentScript,CAB=me&&me.hasAttribute('data-cab'),CAPS=(me&&me.dataset.caps)||'';const FRONT=(me&&me.dataset.front)||'';const SNOWIN=(me&&me.dataset.snowin)||'';const BEHIND=(me&&me.dataset.behind)||'';const GNOME=me&&me.hasAttribute('data-gnome'),GAT=(me&&me.dataset.gnome)||'';
 const BASE=new URL('ny/',me&&me.src?me.src:location.href).href,IMG=n=>BASE+n+'.webp';
 const C=window.STUDENTS_CONFIG||{};const light=()=>H.classList.contains('light');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -16,7 +16,8 @@ if(C.url&&C.key)fetch(C.url+'/rest/v1/site_flags?k=eq.ny&select=v',{headers:{api
 let L=null,snowStop=null,ro=null,mo=null,capT=0;
 const CSS=`
 #ny-layer{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:30;overflow:hidden}
-#ny-layer img{position:absolute;display:block;height:auto;max-width:none;user-select:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+#ny-top{position:absolute;left:0;top:0;width:100%;height:0;overflow:visible;pointer-events:none;z-index:-1}
+#ny-layer img,#ny-top img{position:absolute;display:block;height:auto;max-width:none;user-select:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
 .ny-tl{left:-10px;top:-8px;width:var(--nys)}.ny-tr{right:-10px;top:-8px;width:var(--nys)}
 .ny-bl{left:-8px;bottom:calc(100vw * 260 / 3840 * .1);width:calc(var(--nys) * 1.15)}.ny-br{right:-8px;bottom:calc(100vw * 260 / 3840 * .1);width:calc(var(--nys) * 1.15)}
 html.ny .av{position:relative;overflow:visible!important}html.ny:not(.light) .av{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.75) 0,rgba(255,255,255,.18) 18%,rgba(255,255,255,0) 34%),radial-gradient(circle at 70% 80%,rgba(0,0,0,0) 45%,rgba(0,0,0,.22) 100%),var(--pri)!important}html.ny.light .av{background-image:radial-gradient(circle at 32% 26%,rgba(255,255,255,.75) 0,rgba(255,255,255,.18) 18%,rgba(255,255,255,0) 34%),radial-gradient(circle at 70% 80%,rgba(0,0,0,0) 45%,rgba(0,0,0,.22) 100%)!important}
@@ -138,15 +139,15 @@ function gpos(){const g=L&&L.querySelector('.ny-gn');if(!g||!GAT)return;const a=
   if(F&&F.offsetParent){const fr=F.getBoundingClientRect();if(fr.right>x-8)return off()}
   g.classList.add('at');g.style.width=w+'px';g.style.left=(x+scrollX)+'px';g.style.top=(r.top+scrollY-h)+'px'}
 function size(){if(!L)return;gpos();const h=Math.max(document.body.offsetHeight,innerHeight);if(Math.abs(L.offsetHeight-h)>2)L.style.height=h+'px'}
-function relayout(){if(!L)return;L.style.setProperty('--nys',Math.round(Math.max(130,Math.min(270,innerWidth*.16)))+'px');const og=L.querySelector('.ny-gar');if(og){clearInterval(og._t);og.replaceWith(garland())}}
+function relayout(){if(!L)return;H.style.setProperty('--nys',Math.round(Math.max(130,Math.min(270,innerWidth*.16)))+'px');const og=document.querySelector('.ny-gar');if(og){clearInterval(og._t);og.replaceWith(garland())}}
 function build(){NY.on=true;H.classList.add('ny');if(!document.getElementById('ny-css')){const s=document.createElement('style');s.id='ny-css';s.textContent=CSS+(FRONT?`html.ny :is(${FRONT}){position:relative;z-index:31}`:'');document.head.appendChild(s)}
   const go=()=>{if(!NY.on||L)return;L=document.createElement('div');L.id='ny-layer';L.setAttribute('aria-hidden','true');
-    L.innerHTML=['tl','tr','bl','br'].map(n=>`<img class="ny-${n}" src="${IMG(n)}" alt="" decoding="async">`).join('')+'<div class="ny-drift"></div>';
-    L.appendChild(garland());if(GNOME)L.insertBefore(gnome(),L.querySelector('.ny-drift'));document.body.appendChild(L);relayout();size();snowStop=snow();caps();
+    const BH=BEHIND&&document.querySelector(BEHIND);L.innerHTML=(BH?['bl','br']:['tl','tr','bl','br']).map(n=>`<img class="ny-${n}" src="${IMG(n)}" alt="" decoding="async">`).join('')+'<div class="ny-drift"></div>';
+    if(BH){const T=document.createElement('div');T.id='ny-top';T.setAttribute('aria-hidden','true');T.innerHTML=['tl','tr'].map(n=>`<img class="ny-${n}" src="${IMG(n)}" alt="" decoding="async">`).join('');T.appendChild(garland());BH.prepend(T)}else L.appendChild(garland());if(GNOME)L.insertBefore(gnome(),L.querySelector('.ny-drift'));document.body.appendChild(L);relayout();size();snowStop=snow();caps();
     ro=new ResizeObserver(size);ro.observe(document.body);let rt;const onRs=()=>{clearTimeout(rt);rt=setTimeout(()=>{relayout();size();caps()},200)};addEventListener('resize',onRs);NY._rs=onRs;
     mo=new MutationObserver(()=>{clearTimeout(capT);capT=setTimeout(()=>{caps();size()},150)});mo.observe(document.body,{childList:true,subtree:true})};
   if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}
-function destroy(){NY.on=false;H.classList.remove('ny');if(L){const g=L.querySelector('.ny-gar');g&&clearInterval(g._t);const gm=L.querySelector('.ny-gn');gm&&gm._stop&&gm._stop();L.remove();L=null}snowStop&&snowStop();snowStop=null;ro&&ro.disconnect();mo&&mo.disconnect();NY._rs&&removeEventListener('resize',NY._rs);
+function destroy(){NY.on=false;H.classList.remove('ny');{const T=document.getElementById('ny-top');if(T){const g=T.querySelector('.ny-gar');g&&clearInterval(g._t);T.remove()}}if(L){const g=L.querySelector('.ny-gar');g&&clearInterval(g._t);const gm=L.querySelector('.ny-gn');gm&&gm._stop&&gm._stop();L.remove();L=null}snowStop&&snowStop();snowStop=null;ro&&ro.disconnect();mo&&mo.disconnect();NY._rs&&removeEventListener('resize',NY._rs);
   document.querySelectorAll('ny-cap.ny-cap').forEach(c=>c.remove());document.querySelectorAll('.ny-capped').forEach(e=>{e.classList.remove('ny-capped');e.style.removeProperty('overflow');if(e._nyCap){e.style.zIndex='';e._nyCap=null}})}
 NY.update();
 })();
