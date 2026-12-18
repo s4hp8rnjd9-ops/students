@@ -158,6 +158,7 @@ function icons(on){[['.kpi','i-users','i-snowmen'],['.kpi','i-clock','i-alarm'],
 function cnt(on){let el=document.querySelector('.ny-cnt');if(!on||!COUNT){el&&el.remove();return}const a=document.querySelector(COUNT);if(!a)return;
   const d=new Date(),t0=new Date(d.getFullYear(),d.getMonth(),d.getDate());let txt;
   if(d.getMonth()===0&&d.getDate()<=15)txt='❄ С Новым годом!';else if(d.getMonth()===11&&d.getDate()===31)txt='❄ С наступающим!';
+  else if(d.getMonth()!==11){el&&el.remove();return}
   else{const n=Math.round((new Date(d.getFullYear()+1,0,1)-t0)/864e5),m10=n%10,m100=n%100,w=m10===1&&m100!==11?'день':m10>=2&&m10<=4&&(m100<12||m100>14)?'дня':'дней';txt=`❄ До Нового года ${n} ${w}`}
   if(!el){el=document.createElement('p');el.className='ny-cnt';a.after(el)}if(el.textContent!==txt)el.textContent=txt}
 function build(){NY.on=true;H.classList.add('ny');icons(1);if(!document.getElementById('ny-css')){const s=document.createElement('style');s.id='ny-css';s.textContent=CSS+(FRONT?`html.ny :is(${FRONT}){position:relative;z-index:31}`:'');document.head.appendChild(s)}
