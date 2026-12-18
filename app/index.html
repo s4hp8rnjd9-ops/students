@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261218032328">
+<meta name="build" content="20261218045707">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -447,7 +447,7 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 .skc{display:flex;flex-wrap:wrap;gap:6px}.skc button{padding:7px 14px;border-radius:999px;font-size:13.5px;background:transparent;border:1px solid var(--line2);color:var(--ink);min-height:0}#cfbody .skc button[aria-pressed=true]{background:linear-gradient(180deg,#f2d898,#d2a957)!important;color:#1b1408!important;border-color:transparent!important;font-weight:700}
 .skcp{display:flex!important;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px!important}.skcp select{width:auto;min-width:180px}
 .suse{display:flex;align-items:center;margin:0 0 0 auto!important;flex:none}.suse+.chev{margin-left:12px!important}.suse input.sw{width:46px!important;height:26px!important}.suse input.sw:after{width:20px;height:20px}.suse input.sw:checked:after{transform:translateX(20px)}
-.rdp{font:700 22px var(--serif);color:var(--gold2)}.sdet{transition:opacity .2s}.smv{display:flex;gap:4px;margin-left:10px;flex:none}.suse+.smv{margin-left:12px}.smv button{min-width:34px;min-height:32px;padding:0 8px;font-size:14px}.sdet>summary .smv+.chev{margin-left:10px}.sdet>summary:not(:has(.suse)) .smv{margin-left:auto}.smoved{animation:smv .5s ease}@keyframes smv{from{border-color:var(--gold);box-shadow:0 0 0 2px rgba(216,178,103,.25)}}.soff{opacity:.6}.soff>summary{cursor:default}.soff>summary .chev{visibility:hidden}.soff:hover{opacity:.85}
+.rdp{font:700 22px var(--serif);color:var(--gold2)}.rmg{margin:8px 0 4px}.sdet{transition:opacity .2s}.smv{display:flex;gap:4px;margin-left:10px;flex:none}.suse+.smv{margin-left:12px}.smv button{min-width:34px;min-height:32px;padding:0 8px;font-size:14px}.sdet>summary .smv+.chev{margin-left:10px}.sdet>summary:not(:has(.suse)) .smv{margin-left:auto}.smoved{animation:smv .5s ease}@keyframes smv{from{border-color:var(--gold);box-shadow:0 0 0 2px rgba(216,178,103,.25)}}.soff{opacity:.6}.soff>summary{cursor:default}.soff>summary .chev{visibility:hidden}.soff:hover{opacity:.85}
 .sdet[open]>summary{margin-bottom:6px}.sdet[open]>summary .chev{transform:rotate(90deg)}.sdet:hover{border-color:var(--gold)}
 .sctop{margin-left:auto;align-self:flex-start;flex:none;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;font-size:14px;position:relative;white-space:nowrap}.sctop svg{width:18px;height:18px}
 .sctop.on{border-color:var(--gold);background:rgba(216,178,103,.12)}.sctop i{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#f0b35a}
@@ -1113,7 +1113,7 @@ async function saveSettings(d){
 // ---------- данные ----------
 const sumPay=p=>p.reduce((s,x)=>s+(+x.sum||0),0);
 function clean(r){
-  const o={id:String(r.id),name:normName(r.name),sup:String(r.sup||'').trim(),upd:+r.upd||0,grp:r.grp||r.group||'',contact:r.contact||'',topic:r.topic||'',status:SN[r.status]?r.status:OLDST[r.status]||'work',deadline:r.deadline||null,price:+r.price||0,note:r.note||'',created:+r.created||Date.now(),folder_id:r.folder_id||null,kind:r.kind?String(r.kind):'',scode:r.scode||null,scode_pay:r.scode_pay!==false,sneed:r.sneed&&typeof r.sneed==='object'&&!Array.isArray(r.sneed)?r.sneed:{},st_since:r.st_since||null,
+  const o={id:String(r.id),name:normName(r.name),sup:String(r.sup||'').trim(),upd:+r.upd||0,grp:r.grp||r.group||'',contact:r.contact||'',topic:r.topic||'',status:SN[r.status]?r.status:OLDST[r.status]||'work',deadline:r.deadline||null,price:+r.price||0,note:r.note||'',created:+r.created||Date.now(),folder_id:r.folder_id||null,kind:r.kind?String(r.kind):'',scode:r.scode||null,scode_pay:r.scode_pay!==false,ref_mg:!!r.ref_mg,sneed:r.sneed&&typeof r.sneed==='object'&&!Array.isArray(r.sneed)?r.sneed:{},st_since:r.st_since||null,
     steps:Array.isArray(r.steps)?r.steps.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.pay?{pay:true}:{}),...(x.def?{def:true}:{}),...(x.sent?{sent:true}:{})})):[],
     payments:Array.isArray(r.payments)?r.payments.map(p=>({id:String(p.id||uid()),d:p.d||'',sum:+p.sum||0,note:p.note||''})):[],
     fixes:Array.isArray(r.fixes)?r.fixes.map(x=>({id:String(x.id||uid()),text:String(x.text||''),d:x.d||'',done:!!x.done,...(x.due?{due:x.due}:{})})):[]};
@@ -1139,10 +1139,10 @@ const staleTag=r=>{const n=staleN(r);return n?`<span class="stale" title="По �
 const dlab=d=>{const n=days(d);return n===null?'':n<0?`<span class="late">просрочено ${-n} дн.</span>`:n===0?`<span class="late">сегодня</span>`:n===1?`<span class="soon">завтра</span>`:n<=7?`<span class="soon">через ${n} дн.</span>`:`<span class="sm">через ${n} дн.</span>`};
 const stL=r=>{const off=STUD.kindOff(CFG.stud,r.kind);return STUD.sortKind(CFG.stud,r.kind,ST.filter(s=>!off.includes(s[0])||s[0]===r.status),s=>s[0])};
 // реферальная программа (update6.sql): приглашения студентов друг друга и скидка
-let REFS=null;
-async function loadRefs(){try{const q=await sb.from('refs').select('from_code,to_code,status');REFS=q.error?null:q.data||[]}catch{REFS=null}}
+let REFS=null,hasMg=false;
+async function loadRefs(){try{const pm=await sb.from('students').select('id,ref_mg').limit(1);hasMg=!pm.error;const q=await sb.from('refs').select('from_code,to_code,status');REFS=q.error?null:q.data||[]}catch{REFS=null}}
 const refShort=sc=>{const r=rows.find(x=>x.scode===sc);if(!r)return 'друга';const w=r.name.split(/\s+/);return ((w[1]||'')+' '+((w[0]||'')[0]||'')+'.').trim()};
-function refDisc(sc){if(!REFS||!sc)return null;const it=[],inv=REFS.find(x=>x.to_code===sc&&x.status==='ok');if(inv)it.push([5,'по рекомендации: '+refShort(inv.from_code)]);
+function refDisc(r){const sc=r.scode;if(!REFS||!sc)return null;const it=[];if(r.ref_mg)it.push([5,'по рекомендации от Марии Галкиной']);
   const n=REFS.filter(x=>x.from_code===sc&&x.status==='ok').length,w=REFS.filter(x=>x.from_code===sc&&x.status==='wait').length;if(n>=3)it.push([Math.floor(n/3)*5,'пригласил(а) '+n+' друзей']);
   return{p:it.reduce((a,x)=>a+x[0],0),it,n,w}}
 const ktag=r=>r.kind?`<span class="ktag">${esc(kname(r.kind))}</span>`:'';
@@ -1181,7 +1181,7 @@ async function load1(){
   try{const lb=+localStorage.getItem('lastBackup')||0;if(rows.length&&+CFG.backupDays>0&&Date.now()-lb>CFG.backupDays*864e5&&!sessionStorage.getItem('bkAsked')){sessionStorage.setItem('bkAsked','1');
     setTimeout(()=>toast(lb?'Резервной копии больше месяца. Сохранить новую?':'Резервной копии ещё нет. Сохранить на компьютер?',()=>$('x-json').click(),'Сохранить'),1500)}}catch{}
 }
-const strip=r=>{const o={...r};delete o.st_since;if(!hasSc){delete o.scode;delete o.scode_pay;delete o.sneed}if(!hasV3){delete o.kind;delete o.steps}if(!hasSup)delete o.sup;if(!hasUpd)delete o.upd;return o};
+const strip=r=>{const o={...r};delete o.st_since;if(!hasSc){delete o.scode;delete o.scode_pay;delete o.sneed}if(!hasMg)delete o.ref_mg;if(!hasV3){delete o.kind;delete o.steps}if(!hasSup)delete o.sup;if(!hasUpd)delete o.upd;return o};
 async function put(r){
   if(RO)throw new Error('READONLY');
   const old=rows.find(x=>x.id===r.id);if(!old&&!r.scode&&hasSc){const sib=rows.find(x=>x.scode&&scKey(x.name)===scKey(r.name));if(sib)r={...r,scode:sib.scode}}const row=clean({...r,upd:Date.now(),...(!old||old.status!==r.status?{st_since:new Date().toISOString()}:{})});
@@ -1508,7 +1508,7 @@ function renderView(){
   <div class="vgrid">
     <div class="vbox"><div class="lb">Статус</div><select id="v-st" style="color:${st[2]}" aria-label="Статус">${stL(r).map(s=>`<option value="${s[0]}"${s[0]===r.status?' selected':''}>${s[1]}</option>`).join('')}</select></div>
     <div class="vbox"><div class="lb">Срок сдачи работы</div>${dl}</div>
-    ${(x=>x&&(x.p||x.n||x.w)?`<div class="vbox w"><div class="lb">Персональная скидка</div><b class="rdp">${x.p}%</b>${x.it.length?`<div class="sm">${x.it.map(i=>'+'+i[0]+'% '+esc(i[1])).join(' · ')}</div>`:''}<div class="sm">Подтвердили приглашение: ${x.n}${x.w?` · ждут подтверждения: ${x.w}`:''}${x.n%3||!x.n?` · до следующих +5%: ${3-x.n%3}`:''}</div></div>`:'')(refDisc(r.scode))}
+    ${(x=>x?`<div class="vbox w"><div class="lb">Персональная скидка</div><b class="rdp">${x.p}%</b>${hasMg?`<label class="cfchk rmg"><input type="checkbox" data-refmg${r.ref_mg?' checked':''}>По рекомендации от Марии Галкиной <b>+5%</b></label>`:''}${x.it.length>(r.ref_mg?1:0)?`<div class="sm">${x.it.filter(i=>!/Галкиной/.test(i[1])).map(i=>'+'+i[0]+'% '+esc(i[1])).join(' · ')}</div>`:''}<div class="sm">Подтвердили приглашение: ${x.n}${x.w?` · ждут подтверждения: ${x.w}`:''}${x.n%3||!x.n?` · до следующих +5%: ${3-x.n%3}`:''}</div></div>`:'')(refDisc(r))}
     ${r.contact?`<div class="vbox w"><div class="lb">Контакт</div><div class="ct">${esc(r.contact)}</div></div>`:''}
     ${r.topic?`<div class="vbox w"><div class="lb">Тема</div>${esc(r.topic)}</div>`:''}
     ${r.note?`<div class="vbox w"><div class="lb">Заметки</div><div style="white-space:pre-wrap">${esc(r.note)}</div></div>`:''}
@@ -1562,6 +1562,7 @@ $('vbody').addEventListener('click',async e=>{const b=e.target.closest('[data-sc
 });
 $('vbody').addEventListener('change',async e=>{const c=e.target.closest('[data-scn]');if(c){const r=vr();if(!r)return;const t=c.dataset.scn,cur=STUD.needOn(STUD.studCfg(CFG.stud,CFG.statuses).s,r.status,r.sneed).filter(x=>x!==t);
   try{await put({...r,sneed:{st:r.status,on:c.checked?[...cur,t]:cur}});renderView();toast(c.checked?'Студент видит: '+t:'Пункт снят')}catch(x){oops(x);renderView()}return}
+  const mg=e.target.closest('[data-refmg]');if(mg){const r=vr();if(!r)return;try{await put({...r,ref_mg:mg.checked});renderView();toast(mg.checked?'Скидка +5% по рекомендации отмечена':'Отметка снята')}catch(x){oops(x);renderView()}return}
   const b=e.target.closest('[data-sc=pay]');if(!b)return;const r=vr();if(!r)return;try{await put({...r,scode_pay:b.checked});toast(b.checked?'Студент видит оплату':'Оплата студенту скрыта')}catch(x){oops(x);renderView()}});
 let vFxOpen=false;
 const vr=()=>rows.find(x=>x.id===viewId);

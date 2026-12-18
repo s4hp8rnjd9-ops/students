@@ -1,8 +1,11 @@
 -- Реферальная программа в кабинете студента.
 -- Студент вводит «код для друзей» друга → друг подтверждает у себя → скидка считается сама:
---   +5% другу «по рекомендации», +5% пригласившему за каждые 3 подтвердивших друга.
+--   +5% пригласившему за каждые 3 подтвердивших друга; +5% «по рекомендации от Марии Галкиной» — галочка в карточке студента.
 -- Выполните целиком в Supabase: SQL Editor → New query → вставить → Run. Повторный запуск безопасен.
 -- Нужен update5.sql (кабинет студента), он должен быть запущен раньше.
+
+-- галочка «по рекомендации от Марии Галкиной» в карточке студента
+alter table public.students add column if not exists ref_mg boolean not null default false;
 
 create table if not exists public.refs (
   id bigserial primary key,
@@ -40,13 +43,14 @@ revoke all on function public.ref_short(uuid, text) from public;
 -- Что видит студент в «Реферальной программе»
 create or replace function public.student_ref(p_code text) returns jsonb
 language plpgsql stable security definer set search_path = public as $$
-declare c text := upper(regexp_replace(coalesce(p_code, ''), '[^A-Za-z0-9]', '', 'g')); o uuid; n int; items jsonb := '[]'::jsonb; inv record;
+declare c text := upper(regexp_replace(coalesce(p_code, ''), '[^A-Za-z0-9]', '', 'g')); o uuid; n int; items jsonb := '[]'::jsonb;
 begin
   if length(c) < 8 then return null; end if;
   select user_id into o from public.students where scode = c order by created desc nulls last limit 1;
   if o is null then return null; end if;
-  select r.*, public.ref_short(o, r.from_code) as nm into inv from public.refs r where r.to_code = c and r.status = 'ok' limit 1;
-  if found then items := items || jsonb_build_array(jsonb_build_object('p', 5, 't', 'по рекомендации: ' || coalesce(inv.nm, 'друг'))); end if;
+  if exists (select 1 from public.students where user_id = o and scode = c and ref_mg) then
+    items := items || jsonb_build_array(jsonb_build_object('p', 5, 't', 'по рекомендации от Марии Галкиной'));
+  end if;
   select count(*) into n from public.refs where from_code = c and owner = o and status = 'ok';
   if n >= 3 then items := items || jsonb_build_array(jsonb_build_object('p', (n / 3) * 5, 't', 'пригласили ' || n || ' ' || case when n % 10 = 1 and n % 100 <> 11 then 'друга' else 'друзей' end)); end if;
   return jsonb_build_object(

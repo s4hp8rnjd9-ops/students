@@ -79,7 +79,7 @@ function refBody(){const r=D.ref||{},it=Array.isArray(r.items)?r.items:[],inv=r.
   <div class="rfinv"><button type="button" class="b g" id="rfOpen">Пригласить друга</button><div class="rfmy"><span>Ваш код для друзей</span><b>${esc(r.code||'')}</b><small>Назовите его другу, если он пригласил вас</small></div></div>
   ${out.length?`<div class="lbl2">Ваши приглашения</div><div class="rfl">${out.map(x=>`<div class="rfr ${esc(x.status)}"><span>${esc(x.name||'Друг')}</span><small>${RST[x.status]||''}</small></div>`).join('')}</div>`:''}
   <div class="lbl2">Как это работает</div>
-  <ol class="dso"><li><b>Пригласите друга</b> — нажмите «Пригласить друга» и введите его код для друзей (он есть у друга в кабинете, в «Реферальной программе»).</li><li><b>Друг подтверждает</b> приглашение у себя в кабинете — и сразу получает <b>+5%</b>.</li><li><b>Каждые 3 подтвердивших друга — +5%</b> к вашей скидке. Скидка действует на ваши следующие оплаты.</li></ol>`;
+  <ol class="dso"><li><b>Пригласите друга</b> — нажмите «Пригласить друга» и введите его код для друзей (он есть у друга в кабинете, в «Реферальной программе»).</li><li><b>Друг подтверждает</b> приглашение у себя в кабинете.</li><li><b>Каждые 3 подтвердивших друга — +5%</b> к вашей скидке. Скидка действует на ваши следующие оплаты.</li></ol>`;
   if(inv&&inv.status==='ok')$('dsBody').insertAdjacentHTML('afterbegin',`<p class="rfok">✓ Вы подтвердили приглашение от <b>${esc(inv.name)}</b></p>`)}
 async function refReload(){await loadRef();const y=scrollY;render();scrollTo(0,y);if($('dsd').open)refBody()}
 function render(){
