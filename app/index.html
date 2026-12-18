@@ -2007,7 +2007,7 @@ $('hdlg').addEventListener('click',e=>{if(e.target===$('hdlg'))$('hdlg').close()
 addEventListener('resize',()=>{if(!$('tour').hidden)tShow()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tour').hidden)tEnd()});
 // «Что нового» открывается само один раз у тех, кто уже работает в кабинете (метка версии новинок — NEWV)
-const NEWV='2026-12',NEWK=()=>'newSeen:'+NEWV+':'+(user&&user.id||'');
+const NEWV='2026-12b',NEWK=()=>'newSeen:'+NEWV+':'+(user&&user.id||'');
 function newSeen(){if(CFG.newSeen===NEWV)return true;try{return !!localStorage.getItem(NEWK())}catch{return true}}
 function tAuto(){let done=false;try{done=!!localStorage.getItem(TOURK())}catch{}
  if((done||CFG.welcomed||rows.length)&&!newSeen()&&$('tour').hidden){try{localStorage.setItem(NEWK(),'1')}catch{}setTimeout(()=>{if($('tour').hidden&&!document.querySelector('dialog[open]')){TKIND='new';tStart('new')}},900);return}
