@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261218062818">
+<meta name="build" content="20261218063038">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -1221,7 +1221,7 @@ async function load1(){
 }
 const strip=r=>{const o={...r};delete o.st_since;if(!hasSc){delete o.scode;delete o.scode_pay;delete o.sneed}if(!hasMg)delete o.ref_mg;if(!hasMsg)delete o.smsg;if(!hasV3){delete o.kind;delete o.steps}if(!hasSup)delete o.sup;if(!hasUpd)delete o.upd;return o};
 // Авто-правила «В работе» → правка до дедлайна, новая правка → «Правки». Только для студентов, добавленных после обновления.
-const AUTO_FROM=Date.parse('2026-12-18T06:00:00Z');
+const AUTO_FROM=Date.parse('2026-12-18T06:30:00Z');
 const stId=(id,re)=>{const L=CFG.statuses||[];return (L.find(x=>x.id===id)||L.find(x=>re.test(String(x.name||'').trim()))||{}).id||null};
 let AUTOMSG='';
 function autoRules(r,old){const am=CFG.autoFix==='all'||CFG.autoFix==='off'?CFG.autoFix:'new';if(!r||am==='off'||(am==='new'&&!(+r.created>=(+CFG.autoFrom||AUTO_FROM))))return r;const W=stId('work',/^в работе$/i),F=stId('fix',/^правки$/i);if(!W)return r;
