@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261218062245">
+<meta name="build" content="20261218062818">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -429,7 +429,7 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 .sst label{display:block;font-size:13px;color:var(--mut);margin:6px 0 2px}.sst input,.sst textarea{width:100%}
 .hdw{padding:24px}.hdw h2{margin:0 0 8px}
 .hch{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(127,127,127,.06);margin:0 0 10px;cursor:pointer;transition:border-color .2s,background .2s}
-.hch:hover,.hch:focus-visible{border-color:var(--gold);background:rgba(216,178,103,.08)}
+.aul{margin:0 0 12px;padding-left:20px;display:grid;gap:8px;font-size:14.5px;line-height:1.45}.aub .hch.on{border-color:var(--gold);background:rgba(216,178,103,.12)}.aub .hch.on b:after{content:'✓ сейчас';margin-left:auto;font-size:12px;color:var(--gold2)}.hch:hover,.hch:focus-visible{border-color:var(--gold);background:rgba(216,178,103,.08)}
 .hch b{display:flex;align-items:center;gap:8px;font-size:17px;margin-bottom:4px}.hch span{display:block;font-size:13.5px;color:var(--mut);font-weight:400;line-height:1.4}
 .hch i{font-style:normal;font-size:11px;font-weight:700;background:#d8b267;color:#1a1405;border-radius:6px;padding:1px 7px}
 .hch.new{border-color:rgba(216,178,103,.55);background:rgba(216,178,103,.07)}
@@ -917,7 +917,8 @@ html.light .waves{display:none!important}
 <dialog id="hdlg" class="small"><div class="hdw">
   <h2>Обучение</h2><p class="sm" style="margin:-4px 0 14px">Что показать?</p>
   <button type="button" class="hch" id="h-all"><b>По всему кабинету</b><span>Всё по порядку: как добавить студента, карточка, оплаты, правки, «Срочные», кабинет студента, настройки и оформление.</span></button>
-  <button type="button" class="hch new" id="h-new"><b>Что нового <i>новое</i></b><span>Только нововведения: новогоднее оформление, кабинет студента — код, страница «Моя работа», связь и даты.</span></button>
+  <button type="button" class="hch new" id="h-new"><b>Что нового <i>новое</i></b><span>Только нововведения: реферальная программа, комментарий для студента, кабинет студента, новогоднее оформление.</span></button>
+  <button type="button" class="hch new" id="h-auto"><b>Авто-правки «В работе» <i>новое</i></b><span>«В работе» сама ставит правку до дедлайна, новая правка — статус «Правки». Как работает и к кому применить.</span></button>
   <div class="acts"><span></span><button type="button" id="h-x">Закрыть</button></div></div></dialog>
 <dialog id="pwdlg" class="small"><form id="pwfrm" method="dialog" novalidate>
   <h2>Сменить пароль</h2>
@@ -928,6 +929,17 @@ html.light .waves{display:none!important}
   <p class="sm" id="pwmsg" style="min-height:1.2em;margin:8px 0 0"></p>
   <div class="acts"><span></span><div><button type="button" id="pw-cancel">Отмена</button><button type="submit" class="pri" id="pw-ok">Сохранить</button></div></div>
 </form></dialog>
+<dialog id="audlg" class="small"><div class="hdw">
+  <h2>Авто-правки «В работе»</h2>
+  <ol class="aul"><li><b>Статус «В работе»</b> — в карточку сама добавляется правка «Написать работу» со сроком = срок сдачи работы. За 7 дней до сдачи студент попадёт в «Срочные». Перенесёте срок сдачи — сдвинется и правка.</li>
+  <li><b>Добавили ещё правку</b> — статус сам меняется на «Правки» (кроме «Сдано»). Срабатывает только после сохранения правки, а не от нажатия «+».</li>
+  <li>Без срока сдачи правка не появится — кабинет подскажет его указать.</li></ol>
+  <p class="sm" id="au-now"></p>
+  <div class="aub"><button type="button" class="hch" data-am="all"><b>Применить к действующим студентам</b><span>Всем, кто сейчас «В работе», сразу добавится правка до срока сдачи. Дальше правила работают для всех.</span></button>
+  <button type="button" class="hch" data-am="new"><b>Применить только к новым</b><span>Только к студентам, которых добавите дальше. Уже добавленные не меняются.</span></button>
+  <button type="button" class="hch" data-am="off"><b>Не применять</b><span>Всё как раньше: правки и статусы только вручную.</span></button></div>
+  <p class="sm">Настройка только для вашего кабинета — у каждого коллеги своя.</p>
+  <div class="acts"><span></span><button type="button" id="au-x">Закрыть</button></div></div></dialog>
 <dialog id="rfsdlg" class="small"><form id="rfsfrm">
   <h2>Реферальная программа</h2>
   <label>Максимальная скидка, %<input id="rfs-max" type="number" min="0" max="100" step="1" required inputmode="numeric"></label>
@@ -1212,7 +1224,7 @@ const strip=r=>{const o={...r};delete o.st_since;if(!hasSc){delete o.scode;delet
 const AUTO_FROM=Date.parse('2026-12-18T06:00:00Z');
 const stId=(id,re)=>{const L=CFG.statuses||[];return (L.find(x=>x.id===id)||L.find(x=>re.test(String(x.name||'').trim()))||{}).id||null};
 let AUTOMSG='';
-function autoRules(r,old){if(!r||!(+r.created>=AUTO_FROM))return r;const W=stId('work',/^в работе$/i),F=stId('fix',/^правки$/i);if(!W)return r;
+function autoRules(r,old){const am=CFG.autoFix==='all'||CFG.autoFix==='off'?CFG.autoFix:'new';if(!r||am==='off'||(am==='new'&&!(+r.created>=(+CFG.autoFrom||AUTO_FROM))))return r;const W=stId('work',/^в работе$/i),F=stId('fix',/^правки$/i);if(!W)return r;
   let fx=(r.fixes||[]).map(x=>({...x})),st=r.status;
   // 2) добавили свою правку → «Правки»
   const was=new Set(((old&&old.fixes)||[]).map(x=>x.id));
@@ -1990,7 +2002,7 @@ function tourSteps(){const ro=RO,L=[
   L.push({v:'card',s:'#v-st',t:'Статус',d:'Меняйте статус прямо здесь: в работе, правки, ждём ответ… «Сдано» отправит студента в архив — но только когда нет долга и открытых правок.'});
   L.push({v:'card',s:'#v-pay',t:'Оплаты',d:'«+ Оплата» — укажите сумму и дату, можно комментарий («перевод», «наличные»). Добавлю оплату для примера.',go:'Добавить оплату',fn:()=>tDemoPut(r=>({payments:[...r.payments,{id:uid(),d:ymd(new Date()),sum:5000,note:'пример'}]}))});
   L.push({v:'card',s:'#vdlg .payrow',t:'Оплата добавлена',d:'Полоска показывает, сколько уже оплачено, и сколько осталось — долг считается сам. Все оплаты и долги собраны в плашке «Оплаты».'});
-  L.push({v:'card',s:'#v-fxopen',t:'Правки',d:'«+ Добавить правку» — напишите, что исправить, и поставьте срок. Частые правки можно сохранить шаблонами в настройках. Добавлю правку для примера.',go:'Добавить правку',fn:()=>{const d=new Date();d.setDate(d.getDate()+1);return tDemoPut(r=>({fixes:[...r.fixes,{id:uid(),text:'Пример: поправить введение',d:ymd(new Date()),done:false,due:ymd(d)}]}))}});
+  L.push({v:'card',s:'#v-fxopen',t:'Правки',d:'«+ Добавить правку» — напишите, что исправить, и поставьте срок. Частые правки можно сохранить шаблонами в настройках.'+(autoMode()!=='off'?' Статус «В работе» сам ставит правку «Написать работу» до срока сдачи, а новая правка сама меняет статус на «Правки».':'')+' Добавлю правку для примера.',go:'Добавить правку',fn:()=>{const d=new Date();d.setDate(d.getDate()+1);return tDemoPut(r=>({fixes:[...r.fixes,{id:uid(),text:'Пример: поправить введение',d:ymd(new Date()),done:false,due:ymd(d)}]}))}});
   L.push({v:'card',s:()=>{const x=document.querySelector('#vdlg [data-vx]');return x&&x.closest('.li')},t:'Правка в списке',d:'Галочка слева — правка исправлена. Дата справа — срок, его можно поменять. Пока правка открыта, она видна в «Срочных».'});
   scSteps(L);
   L.push({v:'card',s:'#vdlg .vw > .acts',t:'Кнопки карточки',d:'«Изменить» — анкета со всеми полями: тема, контакты, руководитель, сроки, заметки. «+ Новая работа» — ещё одна работа этому же студенту. «Удалить студента» — если добавили по ошибке.',go:'Открыть «Срочные»'});
@@ -2046,6 +2058,7 @@ function newSteps(){const L=[];nySteps(L);L.push({v:'cf',tab:'kinds',s:'#cftabs'
  L.push({s:'#mbtn',t:'Настройки',d:'Тексты для студентов, связь и даты — в «Меню → Настройки», вкладка «Для студентов».',go:'Открыть настройки'});
  scCfSteps(L);
  refSteps(L);
+ if(auOld())L.push({s:'#help',t:'Новое: авто-правки «В работе»',d:'Статус «В работе» сам ставит правку «Написать работу» до срока сдачи — студент попадёт в «Срочные» за 7 дней. Новая правка сама меняет статус на «Правки» (после сохранения, не от «+»). Сейчас — '+({all:'для всех студентов',new:'только для новых студентов',off:'выключено'})[autoMode()]+'. Выбрать «Применить к действующим», «Только к новым» или «Не применять» — кнопка «?» → «Авто-правки «В работе»».'});
  L.push({t:'Готово!',d:'Страница для студентов — «Моя работа» на сайте. Чтобы начать: откройте студента → «Создать код» → «Скопировать ссылку» → отправьте студенту. Обучение всегда можно пройти заново кнопкой «?» вверху.',go:'Понятно'});
  return L}
 async function tDemoPut(f){const r=rows.find(x=>x.id===TDEMO);if(!r)return;try{await put({...r,...f(r)})}catch(e){toast(errText(e))}}
@@ -2084,10 +2097,25 @@ $('pwfrm').addEventListener('submit',async e=>{e.preventDefault();const a=$('pw1
  $('pw-ok').disabled=true;m.style.color='';m.textContent='Сохраняю…';
  try{const {error}=await sb.auth.updateUser({password:a});if(error)throw error;$('pwdlg').close();toast('Пароль изменён. В следующий раз входите с новым паролем.')}
  catch(x){m.style.color='#ef8a80';const t=String(x&&x.message||x);m.textContent=/same|different/i.test(t)?'Новый пароль совпадает со старым — придумайте другой.':/weak|short|least/i.test(t)?'Слишком простой пароль — добавьте буквы и цифры.':/reauth|nonce|recent/i.test(t)?'Нужно заново войти в кабинет, затем сменить пароль.':'Не получилось: '+t}
- finally{$('pw-ok').disabled=false}});$('help').addEventListener('click',()=>{mOpen(false);$('hdlg').showModal();$('h-all').focus()});
+ finally{$('pw-ok').disabled=false}});$('help').addEventListener('click',()=>{mOpen(false);$('h-auto').hidden=!auOld();$('hdlg').showModal();$('h-all').focus()});
 $('h-all').addEventListener('click',()=>{$('hdlg').close();tStart('all')});
 $('h-new').addEventListener('click',()=>{$('hdlg').close();tStart('new')});
 $('h-x').addEventListener('click',()=>$('hdlg').close());
+// «старый» кабинет — есть студенты, добавленные до обновления; новым коллегам выбор не показываем
+const auOld=()=>rows.some(r=>+r.created&&+r.created<AUTO_FROM);
+const autoMode=()=>CFG.autoFix==='all'||CFG.autoFix==='off'?CFG.autoFix:'new';
+function auShow(){const m=autoMode();document.querySelectorAll('#audlg [data-am]').forEach(b=>{b.classList.toggle('on',b.dataset.am===m);b.disabled=RO});
+  $('au-now').textContent='Сейчас: '+({all:'применяется ко всем студентам',new:'применяется только к новым студентам',off:'не применяется'})[m]+'.'}
+$('h-auto').addEventListener('click',()=>{$('hdlg').close();auShow();$('audlg').showModal()});
+$('au-x').addEventListener('click',()=>$('audlg').close());
+$('audlg').addEventListener('click',async e=>{const b=e.target.closest('[data-am]');if(!b||RO)return;const m=b.dataset.am;
+  try{if(m==='all'){const W=stId('work',/^в работе$/i),L=rows.filter(r=>!isArc(r)&&r.status===W&&r.deadline&&!r.fixes.some(x=>x.auto&&!x.done));
+      if(!confirm(L.length?`Добавить правку «Написать работу» до срока сдачи ${L.length} ${L.length%10===1&&L.length%100!==11?'студенту':'студентам'} в статусе «В работе»? Дальше правила будут работать для всех.`:'Сейчас в «В работе» нет студентов без такой правки. Включить правила для всех студентов?'))return;
+      await saveSettings({...CFG,autoFix:'all'});let n=0;for(const r of L){const x=rows.find(y=>y.id===r.id);if(!x)continue;await put({...x,fixes:[...x.fixes,{id:uid(),text:'Написать работу',d:ymd(new Date()),done:false,due:x.deadline,auto:true}]});n++}
+      AUTOMSG='';toast(n?`Готово: правка добавлена ${n} ${n%10===1&&n%100!==11?'студенту':'студентам'}`:'Готово: правила работают для всех студентов')}
+    else if(m==='new'){await saveSettings({...CFG,autoFix:'new',autoFrom:autoMode()==='new'?(CFG.autoFrom||AUTO_FROM):Date.now()});toast('Готово: только для новых студентов')}
+    else{await saveSettings({...CFG,autoFix:'off'});toast('Авто-правки выключены')}
+    auShow()}catch(x){oops(x)}});
 $('hdlg').addEventListener('click',e=>{if(e.target===$('hdlg'))$('hdlg').close()});
 addEventListener('resize',()=>{if(!$('tour').hidden)tShow()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tour').hidden)tEnd()});
