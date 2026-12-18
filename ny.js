@@ -206,7 +206,7 @@ function gnome(){const W=document.createElement('div');W.className='ny-gn';
     hit.setAttribute('cx',g.x);hit.setAttribute('cy',g.y-16);
     if(throwB){const k=(now-throwB.t0)/550;if(k>=1){ball.style.display='none';burst(throwB.x1,throwB.y1,14,'#ffffff');throwB=null}else{ball.style.display='';ball.setAttribute('cx',throwB.x0+(throwB.x1-throwB.x0)*k);ball.setAttribute('cy',throwB.y0+(throwB.y1-throwB.y0)*k-Math.sin(Math.PI*k)*22)}}
     if(P2.length){P2=P2.filter(q=>{q.t+=dt;if(q.t>=q.life){q.c.remove();return false}q.vy+=90*dt;q.x+=q.vx*dt*.35;q.y+=q.vy*dt*.35;q.c.setAttribute('cx',q.x);q.c.setAttribute('cy',q.y);q.c.setAttribute('opacity',(1-q.t/q.life).toFixed(2));return true})}
-    if(!say.hidden){if(now>sayT){say.classList.remove('on');if(now>sayT+300)say.hidden=true}const p=toScr(g.x,g.y-(G.ride?40:44)+(jump||flip?-12:0));say.style.left=p.x+'px';say.style.top=p.y+'px'}}
+    if(!say.hidden){if(now>sayT){say.classList.remove('on');if(now>sayT+300)say.hidden=true}const p=toScr(g.x,g.y-(G.ride?40:44)+(jump||flip?-12:0));let sx=p.x;const par=W.offsetParent;if(par){const pr=par.getBoundingClientRect(),wr=W.getBoundingClientRect(),sw=say.offsetWidth;sx=Math.max(pr.left-wr.left+sw*.72+4,Math.min(pr.right-wr.left-sw*.28-4,sx))}say.style.left=sx+'px';say.style.top=p.y+'px'}}
   let raf=0;const fr=now=>{if(document.hidden){raf=0;last=0;return}tick(now);raf=requestAnimationFrame(fr)};const vis=()=>{if(!document.hidden&&!raf&&W.isConnected)raf=requestAnimationFrame(fr)};document.addEventListener('visibilitychange',vis);
   const speak=t=>{say.textContent=t;say.hidden=false;requestAnimationFrame(()=>say.classList.add('on'));sayT=performance.now()+4200};
   W._cheer=()=>{jump=performance.now();burst(G.g.x,G.g.y-6,26);speak('Новый студент! 🎉')};
