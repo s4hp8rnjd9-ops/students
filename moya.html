@@ -371,7 +371,12 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}body>
 .rfd{width:min(460px,calc(100vw - 24px))}#rfc{width:100%;min-height:54px;border-radius:14px;border:1px solid var(--line);background:#0f0e0d;color:var(--ink);font:700 22px "PT Sans";letter-spacing:.3em;text-align:center;text-transform:uppercase;margin:0 0 10px}
 .rfe{margin:0 0 12px;font-size:14px;line-height:1.45;color:#e89a8a;text-align:center}.rfe.ok{color:#86d9a0}
 .lbl2{font:700 12px "PT Sans";letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}.dsnow{border:1px solid rgba(216,178,103,.25);border-radius:16px;padding:14px 16px;background:rgba(216,178,103,.05);margin:4px 0 20px}.dsr{display:flex;align-items:baseline;gap:12px;padding:6px 0;color:#d8d2c6}.dsr b{flex:none;min-width:52px;font:700 20px var(--serif);color:var(--gold2)}.dst{border-top:1px solid rgba(216,178,103,.2);margin-top:6px;padding-top:10px}.rfnote{margin:-6px 0 20px;padding:10px 14px;border-left:2px solid rgba(216,178,103,.45);font-size:13.5px;line-height:1.5;color:var(--mut)}.rfd .rfnote{margin:0 0 14px}.dst span{color:var(--ink);font-weight:600}
-@media(max-width:760px){.disc{max-width:none;width:100%}}
+/* скидка — той же высоты, что вкладка работы: вытянута в ширину */
+.trow{align-items:stretch}.trow .disc{margin:0;box-sizing:border-box}
+.disc{gap:12px;padding:12px 16px 12px 12px;border-radius:18px;max-width:600px}
+.disc .dv{width:42px;height:42px}.disc .dv b{font-size:18px}.disc .dv small{font-size:11px}
+.disc .dt{display:flex;align-items:center;gap:14px}.disc p{margin:0;font-size:13.5px;line-height:1.35}.disc button{flex:none;white-space:nowrap;padding:5px 12px;font-size:12.5px}
+@media(max-width:760px){.disc{max-width:none;width:100%}.disc .dt{flex-direction:column;align-items:flex-start;gap:6px}}
 .hi .scode{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.hi .scode button{background:none;border:0;color:var(--mut);font-size:13.5px;text-decoration:underline;padding:6px 4px}
 .tab{font:inherit;cursor:pointer;transition:border-color .2s,background .2s}.tab:hover{border-color:var(--line)}
 .ring .pr{transition:stroke-dasharray 1.4s cubic-bezier(.2,.8,.2,1)}
