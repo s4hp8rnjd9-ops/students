@@ -78,7 +78,8 @@ function render(){
   <div class="trow">${tabs||'<div></div>'}<div class="disc"><div class="dv"><b>${+d.disc||0}<small>%</small></b></div><div class="dt"><p>На данный момент <b>${+d.disc||0} %</b> составляет ваша персональная скидка</p><button type="button" id="discMore">Подробнее</button></div></div></div><div id="wb">${work(ws[cur],cfg,statuses)}</div>
   <div class="foot2">Этапы обновляются автоматически</div>`;
   $('s-ld').hidden=true;$('s-in').hidden=true;$('s-card').hidden=false;
-  document.body.classList.add('inn');$('discMore').onclick=()=>$('dsd').showModal();
+  document.body.classList.add('inn');$('discMore').onclick=()=>{const it=Array.isArray(d.disc_items)?d.disc_items.filter(x=>x&&+x.p):[];
+    $('dsNow').innerHTML=it.length?`<div class="lbl2">Из чего складывается ваша скидка</div>${it.map(x=>`<div class="dsr"><b>+${+x.p}%</b><span>${esc(x.t||'')}</span></div>`).join('')}<div class="dsr dst"><b>${+d.disc||0}%</b><span>ваша скидка сейчас</span></div>`:`<div class="dsr dst"><b>${+d.disc||0}%</b><span>ваша скидка сейчас</span></div>`;$('dsd').showModal()};
   if(!reduce)requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.ring .pr').forEach(c=>{const t=c.getAttribute('stroke-dasharray').split(' ')[1];c.setAttribute('stroke-dasharray',c.dataset.to+' '+t)})));
 }
 $('s-card').addEventListener('click',e=>{const t=e.target.closest('[data-w]');if(!t)return;cur=+t.dataset.w;render()});
