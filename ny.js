@@ -229,7 +229,7 @@ function gnome(){const W=document.createElement('div');W.className='ny-gn';
     else if(t<T4){stand(DX,GY,-1,0,0);A.arm=-70*Math.sin(Math.PI*Math.min(1,(t-T3)/.4));
       if(!A.shut&&t>T3+.16){A.shut=1;if(dOpen){setDoor(false);W.classList.add('shake');setTimeout(()=>W.classList.remove('shake'),350);for(let i=0;i<3;i++)burst(84+i*11,128,6,'#ffffff');speak('Хм! Не входить! 😤')}else speak('Хм! 😤')}}
     else if(t<T5){stand(DX,GY,1,0,0);if(A.mad&&t>T4+.5){A.mad=0;W.classList.remove('mad')}}
-    else{if(!A.back){A.back={t:t,to:at(U1),s1:at(Math.min(1,U1+.075)),sl:SL||{x:200,y:120,ang:30,fl:-1}};speak('Пойду кататься 🛷')}
+    else{if(!A.back){A.back={t:t,to:at(U1),s1:at(Math.min(1,U1+.075)),sl:SL||{x:200,y:120,ang:30,fl:-1}}}
       const B=A.back,d=Math.hypot(B.to.x-DX,B.to.y-GY),dur=Math.max(1.2,d/40),k=Math.min(1,(t-B.t)/dur);
       stand(DX+(B.to.x-DX)*k,GY+(B.to.y-GY)*k,1,-Math.abs(Math.sin(t*9))*.9,Math.sin(t*9)*2.2);
       if(B.sl){const e=io(k),sx=B.sl.x+(B.s1.x-B.sl.x)*e,sy=B.sl.y+(B.s1.y-B.sl.y)*e;sled.setAttribute('transform',`translate(${sx},${sy}) rotate(${B.sl.ang+(B.s1.ang-B.sl.ang)*e}) scale(${k>.5?-1:B.sl.fl},1)`)}
