@@ -34,7 +34,7 @@ async function open(c,fromForm){
   let d;try{d=await fetchCard(c)}catch(e){showIn('Не удалось связаться с сервером. Проверьте интернет и попробуйте ещё раз.');return}
   if(!d||!Array.isArray(d.works)||!d.works.length){fails++;if(fails>=5){lockUntil=Date.now()+60e3;fails=0}try{localStorage.removeItem(KEY)}catch{}showIn(fromForm?'Код не найден. Проверьте его или напишите своему консультанту.':'');return}
   fails=0;try{localStorage.setItem(KEY,c)}catch{}
-  D=d;code=c;cur=0;await loadRef();render();
+  D=d;code=c;cur=0;await loadRef();render();discCheck();
 }
 function greet(){const h=new Date().getHours();return h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер'}
 function ring(p,txt){const C2=2*Math.PI*80;return `<div class="ring"><svg viewBox="0 0 190 190" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e2a6"/><stop offset="1" stop-color="#c99a45"/></linearGradient></defs><circle class="tr" cx="95" cy="95" r="80" fill="none" stroke-width="12"/><circle class="pr" cx="95" cy="95" r="80" fill="none" stroke-width="12" stroke-dasharray="${reduce?(C2*p/100).toFixed(1):0} ${C2.toFixed(1)}" data-to="${(C2*p/100).toFixed(1)}"/></svg><div class="c"><b>${p}%</b><span>путь пройден</span></div></div>`}
@@ -83,7 +83,17 @@ function refBody(){const r=D.ref||{},it=Array.isArray(r.items)?r.items:[],inv=r.
   <div class="lbl2">Как это работает</div>
   <ol class="dso"><li><b>Пригласите друга</b> — нажмите «Пригласить друга» и введите его код для друзей (он есть у друга в кабинете, в «Реферальной программе»). Пригласить можно того, кто начал заниматься позже вас — в течение 30 дней.</li><li><b>Друг подтверждает</b> приглашение у себя в кабинете.</li><li><b>Каждые 3 подтвердивших друга — +5%</b> к вашей скидке. Скидка действует на ваши следующие оплаты.</li></ol>`;
   if(inv&&inv.status==='ok')$('dsBody').insertAdjacentHTML('afterbegin',`<p class="rfok">✓ Вы подтвердили приглашение от <b>${esc(inv.name)}</b></p>`)}
-async function refReload(){await loadRef();const y=scrollY;render();scrollTo(0,y);if($('dsd').open)refBody()}
+async function refReload(){await loadRef();const y=scrollY;render();scrollTo(0,y);if($('dsd').open)refBody();discCheck()}
+// разовое поздравление, когда скидка выросла
+function discCheck(){const r=D&&D.ref;if(!r)return;const k='discSeen:'+code,now=+r.disc||0;let was=null;try{was=localStorage.getItem(k)}catch{}
+  const save=()=>{try{localStorage.setItem(k,String(now))}catch{}};
+  if(was===null?now<=0:now<=+was){save();return}
+  const show=(n=0)=>{if(document.querySelector('dialog[open]:not(#cgd)')&&n<120)return setTimeout(()=>show(n+1),500);if($('cgd').open)return;
+    $('cgP').textContent=now+'%';$('cgTx').innerHTML=`Ваша персональная скидка ${was!==null&&+was>0?'выросла до':'теперь'} <b>${now} %</b>. Она действует на ваши следующие оплаты.`;
+    $('cgIt').innerHTML=(r.items||[]).length?`<div class="dsnow">${r.items.map(x=>`<div class="dsr"><b>+${+x.p}%</b><span>${esc(x.t||'')}</span></div>`).join('')}</div>`:'';
+    const fx=document.querySelector('#cgd .cgfx');fx.innerHTML=Array.from({length:34},()=>`<i style="left:${Math.random()*100}%;animation-delay:${(Math.random()*.9).toFixed(2)}s;background:${['#f2d898','#d2a957','#fff3d0','#e8b86a','#86d9a0'][Math.random()*5|0]}"></i>`).join('');
+    $('cgd').showModal();save()};
+  setTimeout(show,700)}
 function render(){
   const d=D,statuses=Array.isArray(d.statuses)&&d.statuses.length?d.statuses:S.DEF_ST,cfg=S.studCfg(d.stud,statuses);
   const ws=d.works;if(cur>=ws.length)cur=0;

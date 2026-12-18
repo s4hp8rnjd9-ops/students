@@ -361,7 +361,7 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}body>
 .disc .dv b{font:700 28px/1 var(--serif);color:var(--gold2)}.disc .dv small{font-size:16px;margin-left:1px}
 .disc p{margin:0 0 8px;font-size:14px;line-height:1.4;color:var(--mut)}.disc p b{color:var(--ink)}
 .disc button{background:none;border:1px solid var(--line);color:var(--gold2);border-radius:999px;padding:6px 14px;font:600 13px "PT Sans",sans-serif;cursor:pointer;transition:background .2s}.disc button:hover{background:rgba(216,178,103,.1)}
-.dsd{width:min(520px,calc(100vw - 24px))}.dsi{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 24px var(--serif);color:var(--gold2);border:1px solid var(--line);background:rgba(216,178,103,.08)}
+.dsd{width:min(520px,calc(100vw - 24px))}.cgd{width:min(440px,calc(100vw - 24px));text-align:center;overflow:hidden;position:relative}.cgd h3{margin:6px 0 8px}.cgd .txt{margin:0 0 14px}.cgd .lgb{justify-content:center}.cgd .lgb .b{min-width:180px}.cgp{display:inline-grid;place-items:center;width:108px;height:108px;border-radius:50%;margin:4px auto 6px;font:700 34px var(--serif);color:var(--gold2);border:1.5px solid var(--gold);background:radial-gradient(circle,rgba(216,178,103,.22),rgba(216,178,103,.04) 70%);box-shadow:0 0 40px rgba(216,178,103,.35);animation:cgPop .7s cubic-bezier(.2,1.6,.4,1) both}#cgIt{margin:0 auto 18px;max-width:340px;text-align:left}#cgIt .dsr{justify-content:flex-start}.cgfx{position:absolute;inset:0;pointer-events:none}.cgfx i{position:absolute;top:-14px;width:7px;height:11px;border-radius:2px;opacity:0;animation:cgFall 2.6s ease-in forwards}@keyframes cgPop{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}@keyframes cgFall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(460px) rotate(540deg)}}@media(prefers-reduced-motion:reduce){.cgp,.cgfx i{animation:none}.cgfx{display:none}}.dsi{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 24px var(--serif);color:var(--gold2);border:1px solid var(--line);background:rgba(216,178,103,.08)}
 .dso{margin:0 0 18px;padding:0;list-style:none;counter-reset:d;display:grid;gap:12px}.dso li{counter-increment:d;position:relative;padding-left:40px;color:#d8d2c6;line-height:1.45}.dso li:before{content:counter(d);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 14px "PT Sans";color:#1a1405;background:linear-gradient(180deg,#f2d898,#d2a957)}.dso b{color:var(--ink)}.dsn{font-size:14px;color:var(--mut)!important}.disc button.ping{position:relative;border-color:var(--gold);background:rgba(216,178,103,.12)}.disc button.ping:after{content:"";position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:#e8735a;box-shadow:0 0 0 3px rgba(232,115,90,.25)}
 .rfin{border:1px solid var(--gold);border-radius:16px;padding:14px 16px;margin:0 0 16px;background:rgba(216,178,103,.1)}.rfin p{margin:0 0 12px;color:var(--ink)}.rfb{display:flex;gap:10px;flex-wrap:wrap}.rfb .b{min-height:42px;flex:1 1 160px}
 .rfok{margin:0 0 14px;color:#86d9a0}.rfok b{color:var(--ink)}
@@ -420,6 +420,7 @@ body.inn .safe{display:none}body.inn .nout{display:inline-flex}
 <dialog id="lgd" class="nmod lgd"><div class="lgi">!</div><h3>Вход для консультантов</h3><p class="txt">Этот вход — для консультантов: в кабинете они ведут учёт работ и выдают студентам коды.</p><p class="txt">Студентам регистрация и вход не нужны — чтобы увидеть свою работу, достаточно кода.</p><div class="lgb"><button class="b g" id="lgBack" type="button">Назад</button><a class="b" href="app/">Войти</a></div></dialog>
 <dialog id="dsd" class="nmod dsd"><div class="dsi">%</div><h3>Реферальная программа</h3><div id="dsBody"></div>
 <div class="lgb"><button class="b g" id="dsOk" type="button">Понятно</button></div></dialog>
+<dialog id="cgd" class="nmod cgd" aria-labelledby="cgH"><div class="cgfx" aria-hidden="true"></div><div class="cgp" id="cgP"></div><h3 id="cgH">Поздравляем!</h3><p class="txt" id="cgTx"></p><div id="cgIt"></div><div class="lgb"><button class="b g" id="cgOk" type="button">Спасибо!</button></div></dialog>
 <dialog id="rfd" class="nmod rfd"><h3>Пригласить друга</h3><p class="txt">Введите код друга. Он есть у друга в кабинете: «Реферальная программа» → «Ваш код для друзей».</p><p class="rfnote">Код есть только у тех, кто уже начал работу с консультантом: кабинет открывается вместе с началом работы, зарегистрироваться в нём самостоятельно нельзя.</p>
 <form id="rff" autocomplete="off"><input id="rfc" inputmode="latin" maxlength="6" placeholder="Например: 3FA9C1" aria-label="Код друга"><p id="rfe" class="rfe" hidden></p>
 <div class="lgb"><button class="b g" id="rfgo" type="submit">Отправить приглашение</button><button class="b" id="rfx" type="button">Закрыть</button></div></form></dialog>
@@ -437,7 +438,7 @@ const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* вход: предупреждение */
 $('lgn').addEventListener('click',e=>{e.preventDefault();$('lgd').showModal()});
-$('lgBack').onclick=()=>$('lgd').close();$('dsOk').onclick=()=>$('dsd').close();$('dsd').addEventListener('click',e=>{if(e.target===$('dsd'))$('dsd').close()});
+$('lgBack').onclick=()=>$('lgd').close();$('dsOk').onclick=()=>$('dsd').close();$('cgOk').onclick=()=>$('cgd').close();$('dsd').addEventListener('click',e=>{if(e.target===$('dsd'))$('dsd').close()});
 for(const id of ['pdl'])$(id).addEventListener('click',e=>{e.preventDefault();$('pdd').showModal()});$('pdOk').onclick=()=>$('pdd').close();$('pdd').addEventListener('click',e=>{if(e.target===$('pdd'))$('pdd').close()});
 $('lgd').addEventListener('click',e=>{if(e.target===$('lgd'))$('lgd').close()});
 
@@ -456,6 +457,6 @@ size();addEventListener('resize',size);if(!reduce)tick();
 </script>
 <script src="config.js"></script>
 <script src="stud.js?v=5"></script>
-<script src="moya.js?v=12"></script>
+<script src="moya.js?v=13"></script>
 <script src="ny.js?v=24" data-behind="#nav"></script>
 </body></html>
