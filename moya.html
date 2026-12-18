@@ -369,7 +369,7 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}body>
 .rfl{display:grid;gap:6px;margin:0 0 20px}.rfr{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border:1px solid rgba(230,220,200,.1);border-radius:12px}.rfr small{color:var(--mut)}.rfr.ok small{color:#86d9a0}.rfr.no small{color:#e89a8a}
 .rfd{width:min(460px,calc(100vw - 24px))}#rfc{width:100%;min-height:54px;border-radius:14px;border:1px solid var(--line);background:#0f0e0d;color:var(--ink);font:700 22px "PT Sans";letter-spacing:.3em;text-align:center;text-transform:uppercase;margin:0 0 10px}
 .rfe{margin:0 0 12px;font-size:14px;color:#e89a8a}.rfe.ok{color:#86d9a0}
-.lbl2{font:700 12px "PT Sans";letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}.dsnow{border:1px solid rgba(216,178,103,.25);border-radius:16px;padding:14px 16px;background:rgba(216,178,103,.05);margin:4px 0 20px}.dsr{display:flex;align-items:baseline;gap:12px;padding:6px 0;color:#d8d2c6}.dsr b{flex:none;min-width:52px;font:700 20px var(--serif);color:var(--gold2)}.dst{border-top:1px solid rgba(216,178,103,.2);margin-top:6px;padding-top:10px}.dst span{color:var(--ink);font-weight:600}
+.lbl2{font:700 12px "PT Sans";letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}.dsnow{border:1px solid rgba(216,178,103,.25);border-radius:16px;padding:14px 16px;background:rgba(216,178,103,.05);margin:4px 0 20px}.dsr{display:flex;align-items:baseline;gap:12px;padding:6px 0;color:#d8d2c6}.dsr b{flex:none;min-width:52px;font:700 20px var(--serif);color:var(--gold2)}.dst{border-top:1px solid rgba(216,178,103,.2);margin-top:6px;padding-top:10px}.rfnote{margin:-6px 0 20px;padding:10px 14px;border-left:2px solid rgba(216,178,103,.45);font-size:13.5px;line-height:1.5;color:var(--mut)}.rfd .rfnote{margin:0 0 14px}.dst span{color:var(--ink);font-weight:600}
 @media(max-width:760px){.disc{max-width:none;width:100%}}
 .hi .scode{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.hi .scode button{background:none;border:0;color:var(--mut);font-size:13.5px;text-decoration:underline;padding:6px 4px}
 .tab{font:inherit;cursor:pointer;transition:border-color .2s,background .2s}.tab:hover{border-color:var(--line)}
@@ -420,7 +420,7 @@ body.inn .safe{display:none}body.inn .nout{display:inline-flex}
 <dialog id="lgd" class="nmod lgd"><div class="lgi">!</div><h3>Вход для консультантов</h3><p class="txt">Этот вход — для консультантов: в кабинете они ведут учёт работ и выдают студентам коды.</p><p class="txt">Студентам регистрация и вход не нужны — чтобы увидеть свою работу, достаточно кода.</p><div class="lgb"><button class="b g" id="lgBack" type="button">Назад</button><a class="b" href="app/">Войти</a></div></dialog>
 <dialog id="dsd" class="nmod dsd"><div class="dsi">%</div><h3>Реферальная программа</h3><div id="dsBody"></div>
 <div class="lgb"><button class="b g" id="dsOk" type="button">Понятно</button></div></dialog>
-<dialog id="rfd" class="nmod rfd"><h3>Пригласить друга</h3><p class="txt">Введите код друга. Он есть у друга в кабинете: «Реферальная программа» → «Ваш код для друзей».</p>
+<dialog id="rfd" class="nmod rfd"><h3>Пригласить друга</h3><p class="txt">Введите код друга. Он есть у друга в кабинете: «Реферальная программа» → «Ваш код для друзей».</p><p class="rfnote">Код есть только у тех, кто уже начал работу с консультантом: кабинет открывается вместе с началом работы, зарегистрироваться в нём самостоятельно нельзя.</p>
 <form id="rff" autocomplete="off"><input id="rfc" inputmode="latin" maxlength="6" placeholder="Например: 3FA9C1" aria-label="Код друга"><p id="rfe" class="rfe" hidden></p>
 <div class="lgb"><button class="b g" id="rfgo" type="submit">Отправить приглашение</button><button class="b" id="rfx" type="button">Закрыть</button></div></form></dialog>
 <dialog id="pdd" class="nmod pdd"><h3>Согласие на обработку персональных данных</h3>
@@ -456,6 +456,6 @@ size();addEventListener('resize',size);if(!reduce)tick();
 </script>
 <script src="config.js"></script>
 <script src="stud.js?v=5"></script>
-<script src="moya.js?v=10"></script>
+<script src="moya.js?v=11"></script>
 <script src="ny.js?v=24" data-behind="#nav"></script>
 </body></html>
