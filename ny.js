@@ -32,8 +32,15 @@ html.light .ny-cnt{color:#8a6a2e!important;background:rgba(138,106,46,.08);borde
 .ny-gar.allon ny-b{animation:none!important;opacity:1!important;transform:scale(1.25)!important;box-shadow:0 0 6px 2px rgba(255,214,140,.95),0 0 18px 6px rgba(255,190,90,.6)!important}
 .ny-visit{position:absolute;z-index:40;width:100px;height:110px;margin:-96px 0 0 -50px;pointer-events:none;transform-origin:50% 87%}.ny-visit.drop{animation:nyVin .45s cubic-bezier(.3,1.6,.5,1) both}
 .ny-puff{position:absolute;z-index:39;width:9px;height:9px;margin:-6px 0 0 -4px;border-radius:50%;background:#f4f7fb;pointer-events:none;animation:nyPuff .65s ease-out forwards}@keyframes nyPuff{from{opacity:.85;transform:scale(.5)}to{opacity:0;transform:translateY(-10px) scale(1.8)}}
-.ny-visit.run .vb{animation:nyHop .14s ease-in-out infinite alternate}.ny-visit.run .legs line:first-child,.ny-visit.run .legs ellipse:nth-of-type(1){animation:nyLegA .14s linear infinite alternate;transform-box:view-box;transform-origin:-2.5px -6px}.ny-visit.run .legs line:nth-child(2),.ny-visit.run .legs ellipse:nth-of-type(2){animation:nyLegB .14s linear infinite alternate;transform-box:view-box;transform-origin:2.5px -6px}
-.ny-visit.run .aL{animation:nyLegB .14s linear infinite alternate;transform-origin:-2px -15px}.ny-visit.run .aR{animation:nyLegA .14s linear infinite alternate;transform-origin:2px -15px}.ny-visit.run .ny-say{font-size:.92em}
+.ny-visit.run .vb{animation:nyHop .2s ease-in-out infinite alternate}.ny-visit.run .legs line:first-child,.ny-visit.run .legs ellipse:nth-of-type(1){animation:nyLegA .2s linear infinite alternate;transform-box:view-box;transform-origin:-2.5px -6px}.ny-visit.run .legs line:nth-child(2),.ny-visit.run .legs ellipse:nth-of-type(2){animation:nyLegB .2s linear infinite alternate;transform-box:view-box;transform-origin:2.5px -6px}
+.ny-visit.run .aL{animation:nyLegB .2s linear infinite alternate;transform-origin:-2px -15px}.ny-visit.run .aR{animation:nyLegA .2s linear infinite alternate;transform-origin:2px -15px}.ny-visit.run .ny-say{font-size:.92em}
+.ny-visit.walk .legs line:first-child,.ny-visit.walk .legs ellipse:nth-of-type(1),.ny-visit.kick .legs line:first-child,.ny-visit.kick .legs ellipse:nth-of-type(1){animation:nyLegA .3s linear infinite alternate;transform-origin:-2.5px -6px}
+.ny-visit.walk .legs line:nth-child(2),.ny-visit.walk .legs ellipse:nth-of-type(2),.ny-visit.kick .legs line:nth-child(2),.ny-visit.kick .legs ellipse:nth-of-type(2){animation:nyLegB .3s linear infinite alternate;transform-origin:2.5px -6px}
+.ny-visit.kick .legs *{animation-duration:.12s!important}
+.ny-visit.grip .aL{transform:rotate(14deg) scale(1.65);transform-origin:-2px -15px}.ny-visit.grip .aR{transform:rotate(-14deg) scale(1.65);transform-origin:2px -15px}.ny-visit.grip .aL path,.ny-visit.grip .aR path{stroke-width:2.8}
+.ny-visit.flail .aL{animation:nyFlL .09s linear infinite alternate;transform-origin:-2px -15px}.ny-visit.flail .aR{animation:nyFlR .09s linear infinite alternate;transform-origin:2px -15px}
+.ny-visit.flail .legs line:first-child,.ny-visit.flail .legs ellipse:nth-of-type(1){animation:nyLegA .1s linear infinite alternate;transform-origin:-2.5px -6px}.ny-visit.flail .legs line:nth-child(2),.ny-visit.flail .legs ellipse:nth-of-type(2){animation:nyLegB .1s linear infinite alternate;transform-origin:2.5px -6px}
+@keyframes nyFlL{from{transform:rotate(-30deg)}to{transform:rotate(60deg)}}@keyframes nyFlR{from{transform:rotate(30deg)}to{transform:rotate(-60deg)}}
 @keyframes nyLegA{from{transform:rotate(-32deg)}to{transform:rotate(32deg)}}@keyframes nyLegB{from{transform:rotate(32deg)}to{transform:rotate(-32deg)}}
 .ny-visit.out{animation:nyVout .45s ease-in both}
 .ny-visit svg{width:100%;height:100%;overflow:visible}.ny-visit.joy .vb{animation:nyHop .38s ease-in-out 8 alternate}
@@ -201,32 +208,51 @@ function welcome(id){if(!NY.on)return;const q=`[data-id="${window.CSS.escape(Str
   if(!row||!row.offsetParent){home&&home._cheer&&home._cheer();return}
   const old=document.querySelector('.ny-visit');old&&old.remove();
   const tgt=()=>{const nm=row.querySelector('.nm')||row,rr=row.getBoundingClientRect();const x=Math.min(rr.right-70,Math.max(rr.left+60,(nm.querySelector('.sup')||nm).getBoundingClientRect().right+28));return{x:x+scrollX,y:rr.top+scrollY+rr.height/2}};
-  const V=document.createElement('div');V.className='ny-visit run';V.setAttribute('aria-hidden','true');
-  V.innerHTML=`<svg viewBox="-30 -60 60 66"><g class="fx"></g><g class="vb"><g class="body">${GNOME_FIG}</g></g></svg><div class="ny-say on">Бегу-бегу! 🏃</div>`;
-  const say=V.querySelector('.ny-say'),fx=V.querySelector('.fx'),body=V.querySelector('.body'),NS='http://www.w3.org/2000/svg';
-  const vis=home&&home.offsetParent&&home._where?home._where():null;
-  const start=vis&&vis.y>-40&&vis.y<innerHeight+40?{x:vis.x+scrollX,y:vis.y+scrollY,k:vis.k*1.15}:null;
-  const place=(x,y,sc,face,lean)=>{V.style.left=x+'px';V.style.top=y+'px';V.style.transform=`scale(${sc})`;body.setAttribute('transform',`scale(${face},1) rotate(${lean})`)};
-  const puff=(x,y)=>{const d=document.createElement('i');d.className='ny-puff';d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),700)};
+  const V=document.createElement('div');V.className='ny-visit';V.setAttribute('aria-hidden','true');
+  V.innerHTML=`<svg viewBox="-30 -60 60 66"><g class="fx"></g><g class="vb"><g class="body">${GNOME_FIG}</g></g></svg><div class="ny-say"></div>`;
+  const sayE=V.querySelector('.ny-say'),fx=V.querySelector('.fx'),body=V.querySelector('.body'),NS='http://www.w3.org/2000/svg';
+  const say=t=>{if(!t){sayE.classList.remove('on');return}sayE.textContent=t;sayE.classList.add('on')};
+  const mode=m=>{V.className='ny-visit'+(m?' '+m:'')};
+  let X=0,Y=0,F=-1;
+  const place=(x,y,o)=>{o=o||{};X=x;Y=y;V.style.left=x+'px';V.style.top=y+'px';V.style.transform=`scale(${o.sx||1},${o.sy||1})`;body.setAttribute('transform',`scale(${F},1) rotate(${o.r||0})`)};
+  const puff=(x,y,n)=>{for(let i=0;i<(n||1);i++){const d=document.createElement('i');d.className='ny-puff';d.style.left=(x+(n?(Math.random()-.5)*30:0))+'px';d.style.top=(y-(n?Math.random()*6:0))+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),700)}};
   const pop=()=>{for(let i=0;i<18;i++){const c=document.createElementNS(NS,'circle'),a=-Math.PI/2+(Math.random()-.5)*2.6,v=18+Math.random()*26;c.setAttribute('r',(.8+Math.random()*1.4).toFixed(2));c.setAttribute('fill',Math.random()<.6?'#f2d898':'#fff');c.style.setProperty('--x',(Math.cos(a)*v).toFixed(1)+'px');c.style.setProperty('--y',(Math.sin(a)*v).toFixed(1)+'px');c.setAttribute('cy','-12');fx.appendChild(c);setTimeout(()=>c.remove(),1200)}};
-  const party=()=>{V.classList.remove('run');V.classList.add('joy');say.textContent='Новый студент! 🎉';row.classList.add('ny-new');body.removeAttribute('transform');
-    pop();setTimeout(pop,750);setTimeout(pop,1500);
-    setTimeout(()=>{row.classList.remove('ny-new');back()},3000)};
-  // бег по дуге с «камерой», которая держит гномика в кадре
-  const run=(from,toF,dur,s0,s1,done)=>{let t0=0,lp=0;const f=now=>{if(!V.isConnected)return;if(!t0)t0=now;const k=Math.min(1,(now-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,to=toF();
-      const x=from.x+(to.x-from.x)*e,y=from.y+(to.y-from.y)*e-Math.sin(Math.PI*k)*Math.min(70,Math.abs(to.x-from.x)*.12+25),face=to.x<from.x?-1:1;
-      place(x,y,s0+(s1-s0)*e,face,face*8);
-      if(now-lp>90&&k>.1&&k<.95){lp=now;puff(x-face*10,y)}
-      const vy=y-scrollY;if(vy<90||vy>innerHeight-60)scrollTo({top:y-innerHeight*.45,behavior:'auto'});
-      if(k<1)requestAnimationFrame(f);else done()};requestAnimationFrame(f)};
-  const back=()=>{const w=home&&home.offsetParent&&home._where?home._where():null;
-    if(!w||w.y<0||w.y>innerHeight||RM){V.classList.add('out');setTimeout(()=>{V.remove();home&&home._away&&home._away(false)},450);return}
-    const h={x:w.x+scrollX,y:w.y+scrollY};V.classList.remove('joy');V.classList.add('run');say.classList.remove('on');
-    const p=tgt();run(p,()=>h,Math.max(700,Math.min(1400,Math.hypot(h.x-p.x,h.y-p.y)*1.1)),1,w.k*1.15,()=>{V.remove();home._away(false)})};
-  document.body.appendChild(V);home&&home._away&&home._away(true);
-  if(!start||RM){row.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});setTimeout(()=>{const p=tgt();V.classList.add('drop');place(p.x,p.y,1,1,0);party()},RM?50:500);return}
-  place(start.x,start.y,start.k,-1,-8);const p0=tgt();
-  run(start,tgt,Math.max(1200,Math.min(2200,Math.hypot(p0.x-start.x,p0.y-start.y)*1.7)),start.k,1,party)}
+  // фаза: d мс, f(k, now) каждый кадр
+  const phase=(d,f)=>new Promise(res=>{let t0=0;const st=now=>{if(!V.isConnected)return;if(!t0)t0=now;const k=Math.min(1,(now-t0)/d);f(k,now);k<1?requestAnimationFrame(st):res()};requestAnimationFrame(st)});
+  const wait=d=>new Promise(r=>setTimeout(r,d));
+  const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+  const follow=y=>{const vy=y-scrollY;if(vy<110||vy>innerHeight-50)scrollTo({top:y-innerHeight*.5,behavior:'auto'})};
+  const party=async()=>{mode('joy');F=1;say('Новый студент! 🎉');row.classList.add('ny-new');place(X,Y);pop();setTimeout(pop,750);setTimeout(pop,1500);await wait(3000);row.classList.remove('ny-new')};
+  const bye=async()=>{mode('joy');say('Пока! 👋');await wait(1100);say('');mode('');await phase(320,k=>place(X,Y,{sx:1-k,sy:1-k}));puff(X,Y-20,6);V.remove();home&&home._away&&home._away(false)};
+  const w=home&&home.offsetParent&&home._where?home._where():null,mob=innerWidth<760;
+  const ledgeE=mob?document.querySelector('.kpi.pay'):document.querySelector('.srch input'),tbl=document.querySelector('.tbl')||row.closest('table');
+  if(RM||!w||w.y<0||w.y>innerHeight||!ledgeE||!tbl){row.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});document.body.appendChild(V);home&&home._away&&home._away(true);
+    setTimeout(async()=>{const p=tgt();mode('drop');place(p.x,p.y);await party();await bye()},RM?50:500);return}
+  const hb=home.getBoundingClientRect(),lb=ledgeE.getBoundingClientRect();
+  const ground=hb.bottom+scrollY,ledgeBot=Math.max(ground,lb.bottom+scrollY),x0=Math.max(lb.left+scrollX+30,hb.left+scrollX+(mob?14:-6));
+  const S=V.style;document.body.appendChild(V);home._away(true);
+  (async()=>{
+    // 1. спускается с горки
+    F=-1;mode('walk');say('Ой! Новенький! 👀');const sx=w.x+scrollX,sy=w.y+scrollY;place(sx,sy);
+    await phase(1300,k=>{const e=ease(k);place(sx+(x0-sx)*e,sy+(ground-sy)*e-Math.abs(Math.sin(k*Math.PI*5))*3,{r:-6})});
+    // 2. сползает по краю, цепляясь руками
+    say('');mode('grip');place(x0,ground);const hr=V.querySelector('.aL circle').getBoundingClientRect(),hang=ledgeBot+(ground-scrollY-(hr.top+hr.height/2))-1;
+    await phase(1700,k=>{const st=Math.min(1,Math.floor(k*4)/3+((k*4)%1<.35?((k*4)%1)/.35/3:0));place(x0,ground+(hang-ground)*st,{r:Math.sin(k*20)*3})});
+    // 3. висит и болтает ногами
+    mode('grip kick');say('Ой-ой-ой! 😱');
+    await phase(1500,k=>place(x0,hang,{r:Math.sin(k*Math.PI*6)*7}));
+    // 4. отпускает руки и падает на таблицу
+    mode('flail');say('Аааа!');const land=tbl.getBoundingClientRect().top+scrollY+30,fd=Math.max(380,Math.sqrt(Math.max(0,land-hang)/1.4)*55),p1=tgt(),dx=Math.sign(p1.x-x0)*30;
+    await phase(fd,k=>{place(x0+dx*k,hang+(land-hang)*k*k,{r:k*25*Math.sign(dx||1)});follow(Y)});
+    // 5. плюх!
+    mode('');say('Бух! 💫');puff(X,Y,7);
+    await phase(260,k=>place(X,Y,{sx:1+.3*Math.sin(Math.PI*k),sy:1-.35*Math.sin(Math.PI*k)}));
+    mode('dizzy');await phase(700,k=>place(X,Y,{r:Math.sin(k*Math.PI*4)*12}));
+    // 6. бежит по таблице
+    const a={x:X,y:Y};let lp=0;F=tgt().x<a.x?-1:1;mode('run');say('Бегу-бегу! 🏃');
+    const dist=Math.hypot(tgt().x-a.x,tgt().y-a.y);
+    await phase(Math.max(1400,Math.min(3200,dist*5.5)),(k,now)=>{const p=tgt(),e=ease(k);place(a.x+(p.x-a.x)*e,a.y+(p.y-a.y)*e-Math.abs(Math.sin(k*Math.PI*Math.max(3,dist/45)))*6,{r:F*7});if(now-lp>140&&k<.95){lp=now;puff(X-F*10,Y)}follow(Y)});
+    await party();await bye()})()}
 
 try{localStorage.removeItem('nyGnPos');localStorage.removeItem('nyGnPosM')}catch(e){}
 function gpos(){const g=L&&document.querySelector('.ny-gn');if(!g||!GAT)return;const off=()=>{g.style.display='none'};g.style.display='';
