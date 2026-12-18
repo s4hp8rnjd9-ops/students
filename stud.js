@@ -1,6 +1,8 @@
 // Кабинет студента: что видит студент по статусу. Общий код для кабинета (app/) и страницы moya.html.
 (function(){
 const DEF_S={
+  start:{lb:'Начало',see:'Работа принята — скоро начнём',need:[{t:'Прислать методичку и требования кафедры',auto:true},{t:'Прислать тему работы',auto:false}],steps:[]},
+  agree:{lb:'Согласование',see:'Согласуем тему и план с руководителем',need:[{t:'Согласовать план с руководителем',auto:true},{t:'Переслать мне замечания руководителя',auto:false}],steps:[]},
   work:{lb:'Работа по теме',see:'Идёт работа по вашей теме',need:[{t:'Прислать методичку и требования кафедры',auto:false},{t:'Согласовать тему с руководителем',auto:false},{t:'Ответить на мои вопросы по теме',auto:false}],steps:['Подбор теоретической базы','Поиск источников','Анализ судебной практики','Завершающая проверка']},
   wait:{lb:'У руководителя',see:'Работа у научного руководителя',need:[{t:'Отправить работу руководителю',auto:false},{t:'Переслать мне замечания руководителя',auto:true}],steps:[]},
   fix:{lb:'Правки',see:'Вносятся исправления по замечаниям',need:[{t:'Прислать замечания руководителя',auto:false},{t:'Уточнить срок сдачи',auto:false}],steps:[]},
@@ -53,6 +55,6 @@ function contactLink(v){v=String(v||'').trim();if(!v)return null;
   const h=u.hostname.replace(/^www\.|^m\./,'');
   const label=/(^|\.)vk\.(com|ru)$/.test(h)?'Написать в VK':/^(t\.me|telegram\.me)$/.test(h)?'Написать в Telegram':/^(wa\.me|api\.whatsapp\.com)$/.test(h)?'Написать в WhatsApp':/max\.ru$/.test(h)?'Написать в MAX':'Написать';
   return{href:u.href,label,ext:true}}
-const DEF_ST=[{id:'work',name:'В работе'},{id:'fix',name:'Правки'},{id:'wait',name:'Ждём ответ'},{id:'done',name:'Сдано'}];
+const DEF_ST=[{id:'start',name:'Начало'},{id:'agree',name:'Согласование'},{id:'work',name:'В работе'},{id:'fix',name:'Правки'},{id:'wait',name:'Ждём ответ'},{id:'done',name:'Сдано'}];
 window.STUD={NONE,kindOff,needOn,contactLink,DEF_S,DEF_ST,studCfg,studView,dmy,newCode,fmtCode};
 })();

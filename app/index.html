@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261218022811">
+<meta name="build" content="20261218024441">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -943,7 +943,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script src="../config.js?v=2"></script>
-<script src="../stud.js?v=3"></script>
+<script src="../stud.js?v=4"></script>
 <script src="../ny.js?v=24" data-cab data-behind="header.hero" data-count="#h-sub" data-gnome=".srch" data-gnome-mob=".kpi.pay" data-front=".tbl,.srch,#folders,#tabs,#chips" data-snowin="main.band"></script>
 <script>
 {
@@ -958,7 +958,17 @@ const DEF={kinds:[{id:'vkr',name:'Диплом (ВКР)',big:true,price:0},{id:'
  urgentDays:7,bigDays:3,deposit:2000,quickDue:'2027-02-28',anim:{pc:true,phone:true},backupDays:30,sort:'new',fioAuto:true,staleDays:14,theme:'dark',title:'Учёт студентов',sub:'Консультации студентов уголовного профиля',welcomed:false};
 const cloneJ=o=>JSON.parse(JSON.stringify(o));
 const mergeCfg=d=>{const o={...cloneJ(DEF),...(d||{})};o.anim={...DEF.anim,...((d&&d.anim)||{})};
-  if(!o.statuses.some(x=>x.id==='work'))o.statuses.unshift(cloneJ(DEF.statuses[0]));if(!o.statuses.some(x=>x.id==='done'))o.statuses.push(cloneJ(DEF.statuses[3]));return o};
+  if(!o.statuses.some(x=>x.id==='work'))o.statuses.unshift(cloneJ(DEF.statuses[0]));if(!o.statuses.some(x=>x.id==='done'))o.statuses.push(cloneJ(DEF.statuses[3]));
+  // «Начало» (удалить нельзя, ставится новым студентам) и «Согласование» — добавляются один раз перед «В работе». Статусы у студентов не меняются.
+  o.statuses=o.statuses.map(x=>({...x}));
+  if(!o.st2){const wi=()=>Math.max(0,o.statuses.findIndex(x=>x.id==='work'));
+    let a=o.statuses.find(x=>x.id==='start'||x.start)||o.statuses.find(x=>/^\s*начало\s*$/i.test(x.name||''));
+    if(a)a.start=true;else{a={id:'start',name:'Начало',color:'#a9c8ff',start:true};o.statuses.splice(wi(),0,a)}
+    if(!o.statuses.some(x=>x.id==='agree'||/^\s*согласование\s*$/i.test(x.name||''))){const si=o.statuses.indexOf(a),w=wi();o.statuses.splice(si<w?w:si+1,0,{id:'agree',name:'Согласование',color:'#8fd0ff'})}
+    o.st2=true}
+  if(!o.statuses.some(x=>x.start)){const a=o.statuses.find(x=>x.id==='start');if(a)a.start=true;else o.statuses.unshift({id:'start',name:'Начало',color:'#a9c8ff',start:true})}
+  return o};
+const SID=()=>(CFG.statuses.find(x=>x.start)||{}).id||'work';
 let CFG=mergeCfg(null),ST,SN,KD,KN,KB,hasSet=true;
 const UD=()=>+CFG.urgentDays||7;const DEP=()=>Math.max(0,+CFG.deposit||0);const BD=()=>+CFG.bigDays||3;
 const isPdf=r=>!isArc(r)&&/пдф|pdf/i.test((SN[r.status]||[])[1]||'');
@@ -1374,7 +1384,7 @@ function open(r){
   draft={payments:(r?.payments||[]).map(x=>({...x})),fixes:(r?.fixes||[]).map(x=>({...x})),steps:(r?.steps||[]).map(x=>({...x}))};
   $('dt').textContent=r?'Изменить данные':'Новый студент';newFor=null;
   $('rm').hidden=!r;
-  for(const k of F)$('f-'+k).value=r?(r[k]??''):(k==='status'?'work':'');
+  for(const k of F)$('f-'+k).value=r?(r[k]??''):(k==='status'?SID():'');
   setCts($('f-contact').value);fStOpts();
   {const td=ymd(new Date()),dv=$('f-deadline').value;$('f-deadline').min=dv&&dv<td?'':td;$('f-deadline').setCustomValidity('')}
   $('f-folder').value=r?(r.folder_id&&folders.some(f=>f.id===r.folder_id)?r.folder_id:''):(folder!=='all'&&folder!=='none'?folder:'');
@@ -1677,7 +1687,7 @@ function renderCf(){
   $('cftabs').innerHTML=CFT.map(([k,t])=>`<button type="button" class="chip" data-cft="${k}" aria-pressed="${cfTab===k}">${t}${(k==='stud'||k==='look')&&nwOn(k)?'<i class="nw">new</i>':''}</button>`).join('');
   let h='';
   if(cfTab==='kinds')h=`<div class="cfhelp cfnote">Цена подставится сама при выборе типа — её можно изменить у студента. Срок сдачи любой работы попадает в «Срочные» заранее (сколько дней — во вкладке «Прочее»).<br>☑ <b>Длинная работа</b> — после «✓ Отправлено» студент остаётся в работе со статусом «Ждём ответ».<br>☐ Без галочки — студент сразу уходит в архив (если нет долга и открытых правок).</div>`+SD.kinds.map((k,i)=>`<div class="cfrow"><div class="cff cfk"><input data-i="${i}" data-f="name" value="${esc(k.name)}" placeholder="Название" aria-label="Название типа"><input class="cfp" type="number" min="0" inputmode="numeric" data-i="${i}" data-f="price" value="${+k.price||''}" placeholder="Цена, ₽" aria-label="Цена по умолчанию"><label class="cfchk" title="После «✓ Отправлено» остаётся в работе («Ждём ответ»), а не уходит в архив"><input type="checkbox" data-i="${i}" data-f="big"${k.big?' checked':''}>Длинная работа</label></div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить тип работы</button>`;
-  if(cfTab==='statuses')h=`<p class="cfhelp">«В работе» и «Сдано» удалить нельзя: «Сдано» переносит студента в архив. Цвет — кружок слева.</p>`+SD.statuses.map((s,i)=>`<div class="cfrow"><div class="cff"><input type="color" data-i="${i}" data-f="color" value="${esc(s.color)}" aria-label="Цвет"><input data-i="${i}" data-f="name" value="${esc(s.name)}" placeholder="Название" aria-label="Название статуса"></div>${cfBtns(i,s.id!=='work'&&s.id!=='done')}</div>`).join('')+`<button type="button" data-cadd>+ Добавить статус</button>`;
+  if(cfTab==='statuses')h=`<p class="cfhelp">«Начало», «В работе» и «Сдано» удалить нельзя: «Начало» ставится новому студенту само, «Сдано» переносит студента в архив. Цвет — кружок слева.</p>`+SD.statuses.map((s,i)=>`<div class="cfrow"><div class="cff"><input type="color" data-i="${i}" data-f="color" value="${esc(s.color)}" aria-label="Цвет"><input data-i="${i}" data-f="name" value="${esc(s.name)}" placeholder="Название" aria-label="Название статуса"></div>${cfBtns(i,s.id!=='work'&&s.id!=='done'&&!s.start)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить статус</button>`;
   if(cfTab==='fixes')h=`<p class="cfhelp">Частые правки. В окне студента и в форме они появятся кнопками — правка добавляется в одно нажатие.</p>`+SD.fixTpl.map((t,i)=>`<div class="cfrow"><div class="cff"><input data-i="${i}" value="${esc(t)}" placeholder="Текст правки" aria-label="Текст правки"></div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить шаблон</button>`;
   if(cfTab==='msgs')h=`<p class="cfhelp">В окне студента нажмите на шаблон — сообщение скопируется с подставленными данными. Можно использовать: {имя} (второе слово ФИО), {ФИО}, {долг}, {сумма}, {оплачено}, {дата оплаты}, {срок}, {тип}. Часть в [квадратных скобках] пропадёт, если для неё нет данных — например, [ до {дата оплаты}] без назначенного срока оплаты.</p>`+SD.msgTpl.map((m,i)=>`<div class="cfrow"><div class="cff cfm"><input data-i="${i}" data-f="name" value="${esc(m.name)}" placeholder="Название кнопки" aria-label="Название"><textarea data-i="${i}" data-f="text" rows="3" placeholder="Текст сообщения" aria-label="Текст">${esc(m.text)}</textarea></div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить шаблон сообщения</button>`;
   if(cfTab==='folders')h=`<p class="cfhelp">Изменения в папках сохраняются сразу. Если удалить папку, студенты из неё перейдут в «Без папки».</p>`+(folders.length?folders.map((f,i)=>`<div class="cfrow"><div class="cff"><input data-fren="${esc(f.id)}" value="${esc(f.name)}" aria-label="Название папки"></div><div class="cfb"><button type="button" data-fup="${i}" aria-label="Выше">↑</button><button type="button" data-fdn="${i}" aria-label="Ниже">↓</button><button type="button" data-fdel="${esc(f.id)}" aria-label="Удалить">×</button></div></div>`).join(''):'<div class="li none">Папок пока нет</div>')+($('mig').hidden?`<button type="button" data-fnew>+ Новая папка</button>`:'');
@@ -1692,7 +1702,7 @@ function renderCf(){
       <label class="swr"><span class="swt"><b>Показывать студенту даты</b><small>«До сдачи N дней», даты платежей, блок «Ближайшее»</small></span><input type="checkbox" class="sw" data-sx="dates"${SD.stud.dates?' checked':''}></label>
       <p class="cfhelp" id="sx-d" style="margin:10px 0 0">${SD.stud.dates?'Включено — студент видит сроки. Если вы не успеваете, он это заметит.':'Выключено — студент видит только этапы, без чисел. Опоздание не видно.'}</p></div>
     <div class="sst skw"><div class="hd">Тип работы</div><p class="cfhelp" style="margin:0 0 8px">У каждого типа работы — свои статусы и свои надписи для студента. Выберите тип и настройте его.</p><div class="skc">${SD.kinds.map(k=>`<button type="button" data-sk="${esc(k.id)}" aria-pressed="${k.id===SK}">${esc(k.name||'Без названия')}</button>`).join('')}</div>${SD.kinds.length>1?`<label class="skcp">Скопировать сюда настройки из<select data-skcopy><option value="">— выберите тип —</option>${SD.kinds.filter(k=>k.id!==SK).map(k=>`<option value="${esc(k.id)}">${esc(k.name)}</option>`).join('')}</select></label>`:''}</div>
-    <p class="cfhelp">Статусы для «${esc(kn)}». Выключите тумблер у статуса, которого у этого типа не бывает, — его не будет ни в шкале у студента, ни в списке статусов у таких студентов. Нажмите на статус, чтобы развернуть: что видит студент на странице «Моя работа». Сам статус студенту не показывается.</p>`+SD.statuses.map(st=>{const x=S[st.id],off=KC.off.includes(st.id),fix=st.id==='work'||st.id==='done',L=(id,f,ph)=>{const a=S[id][f];return `${a.map((t,i)=>`<div class="stp"><span>•</span><input data-sst="${esc(id)}|${f}|${i}" value="${esc(t)}" maxlength="80" placeholder="${ph}" aria-label="Пункт ${i+1}"><button type="button" class="ghost" data-ssdel="${esc(id)}|${f}|${i}" aria-label="Убрать пункт">×</button></div>`).join('')}<button type="button" class="sm" data-ssadd="${esc(id)}|${f}">+ Пункт</button>`};if(off)return `<div class="sst sdet soff"><div class="hd sofh"><i style="background:${esc(st.color)}"></i>${esc(st.name||'Без названия')}<small>не используется у «${esc(kn)}»</small><label class="suse" title="Использовать этот статус у «${esc(kn)}»"><input type="checkbox" class="sw" data-suse="${esc(st.id)}" aria-label="Использовать статус «${esc(st.name)}» у «${esc(kn)}»"></label></div></div>`;
+    <p class="cfhelp">Статусы для «${esc(kn)}». Выключите тумблер у статуса, которого у этого типа не бывает, — его не будет ни в шкале у студента, ни в списке статусов у таких студентов. Нажмите на статус, чтобы развернуть: что видит студент на странице «Моя работа». Сам статус студенту не показывается.</p>`+SD.statuses.map(st=>{const x=S[st.id],off=KC.off.includes(st.id),fix=st.id==='work'||st.id==='done'||!!st.start,L=(id,f,ph)=>{const a=S[id][f];return `${a.map((t,i)=>`<div class="stp"><span>•</span><input data-sst="${esc(id)}|${f}|${i}" value="${esc(t)}" maxlength="80" placeholder="${ph}" aria-label="Пункт ${i+1}"><button type="button" class="ghost" data-ssdel="${esc(id)}|${f}|${i}" aria-label="Убрать пункт">×</button></div>`).join('')}<button type="button" class="sm" data-ssadd="${esc(id)}|${f}">+ Пункт</button>`};if(off)return `<div class="sst sdet soff"><div class="hd sofh"><i style="background:${esc(st.color)}"></i>${esc(st.name||'Без названия')}<small>не используется у «${esc(kn)}»</small><label class="suse" title="Использовать этот статус у «${esc(kn)}»"><input type="checkbox" class="sw" data-suse="${esc(st.id)}" aria-label="Использовать статус «${esc(st.name)}» у «${esc(kn)}»"></label></div></div>`;
       return `<details class="sst sdet" data-sopen="${esc(st.id)}"${SOPEN.has(st.id)?' open':''}><summary class="hd"><i style="background:${esc(st.color)}"></i>${esc(st.name||'Без названия')}<small>${esc(x.lb||'')}</small>${fix?'':`<label class="suse" title="Выключить — у «${esc(kn)}» этого статуса не будет"><input type="checkbox" class="sw" data-suse="${esc(st.id)}" checked aria-label="Использовать статус «${esc(st.name)}» у «${esc(kn)}»"></label>`}<span class="chev" aria-hidden="true">›</span></summary>
       <label>Название этапа работы</label><input data-ss="${esc(st.id)}|lb" value="${esc(x.lb)}" maxlength="24" placeholder="пусто — этап не показывается">
       <label>Студент видит</label><input data-ss="${esc(st.id)}|see" value="${esc(x.see)}" maxlength="80">
@@ -1800,7 +1810,7 @@ $('cfdlg').addEventListener('change',async e=>{const el=e.target;
   if(el.dataset.fren){const f=folders.find(x=>x.id===el.dataset.fren),n=el.value.trim();if(f&&n&&n!==f.name){try{await putFolder({...f,name:n});toast('Папка переименована')}catch(x){oops(x)}}}});
 $('cffrm').addEventListener('submit',async e=>{e.preventDefault();
   SD.kinds=SD.kinds.filter(k=>k.name.trim()).map(k=>({...k,name:k.name.trim()}));
-  SD.statuses=SD.statuses.filter(s=>s.name.trim()||s.id==='work'||s.id==='done').map(s=>({...s,name:s.name.trim()||(s.id==='work'?'В работе':'Сдано')}));
+  SD.statuses=SD.statuses.filter(s=>s.name.trim()||s.id==='work'||s.id==='done'||s.start).map(s=>({...s,name:s.name.trim()||(s.start?'Начало':s.id==='work'?'В работе':'Сдано')}));
   const di=SD.statuses.findIndex(s=>s.id==='done');if(di>-1&&di!==SD.statuses.length-1)SD.statuses.push(SD.statuses.splice(di,1)[0]);
   if(SD.stud){SD.stud.who=String(SD.stud.who||'').trim();SD.stud.contact=String(SD.stud.contact||'').trim()}
   if(SD.stud&&SD.stud.k)for(const kid in SD.stud.k){if(!SD.kinds.some(k=>k.id===kid)){delete SD.stud.k[kid];continue}const K=SD.stud.k[kid];K.off=K.off.filter(id=>SD.statuses.some(s=>s.id===id));for(const k in K.s){const x=K.s[k];x.steps=x.steps.map(t=>String(t).trim()).filter(Boolean);{const seen=new Set();x.need=x.need.map(n=>({t:String(n.t||'').trim(),auto:!!n.auto})).filter(n=>n.t&&!seen.has(n.t)&&seen.add(n.t))}x.lb=x.lb.trim();x.see=x.see.trim();if(!SD.statuses.some(s=>s.id===k))delete K.s[k]}}
