@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261218013920">
+<meta name="build" content="20261218014348">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -234,6 +234,9 @@ html.light .tm.ok .st b{color:#2f7a4b}html.light .tm.w .st b{color:#a3541c}html.
 #tour .tn{font-size:12.5px;font-weight:700;color:var(--gold2,#f0d595)}
 #tour h3{margin:4px 0 6px;font-size:20px}#tour p{margin:0 0 14px;color:var(--mut);font-size:14.5px;line-height:1.5}
 #tour .tb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#tour .tb span{flex:1}
+#tour .timg{position:relative;margin:-4px 0 14px;cursor:zoom-in}#tour .timg img{display:block;width:100%;height:min(30vh,230px);object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line)}
+#tour .timg figcaption{position:absolute;left:8px;top:8px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--gold2,#f0d595);color:#1a1405;border-radius:7px;padding:2px 8px}
+#tour .timg.big{position:fixed;inset:0;z-index:5;margin:0;display:flex;align-items:center;justify-content:center;background:rgba(5,5,4,.88);cursor:zoom-out;padding:16px}#tour .timg.big img{width:auto;height:auto;max-width:min(960px,100%);max-height:100%;object-fit:contain}#tour .timg.big figcaption{left:24px;top:24px}
 html.light #tour .tcard{background:#fff;box-shadow:0 30px 80px rgba(30,30,30,.25)}
 @media(max-width:560px){#tour .tcard{left:12px!important;right:12px;width:auto;top:auto!important;bottom:12px}}
 .cfphr{display:flex;gap:14px;align-items:center}.cfphi{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--line)}.cfphb{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:12px;border:1px solid var(--line);cursor:pointer;margin-right:6px;font-weight:600;font-size:14px}
@@ -886,7 +889,7 @@ html.light .waves{display:none!important}
   <h3 class="nh">Опубликованные</h3><div id="nlist"></div>
 </form></dialog>
 
-<div id="tour" hidden popover="manual"><div class="tspot" id="tspot"></div><div class="tcard" id="tcard" role="dialog" aria-modal="true" aria-labelledby="tT"><div class="tn" id="tN"></div><h3 id="tT"></h3><p id="tD"></p><div class="tb"><button type="button" class="ghost sm" id="tSkip">Пропустить обучение</button><span></span><button type="button" class="sm" id="tPrev">Назад</button><button type="button" class="pri sm" id="tNext">Далее</button></div></div></div>
+<div id="tour" hidden popover="manual"><div class="tspot" id="tspot"></div><div class="tcard" id="tcard" role="dialog" aria-modal="true" aria-labelledby="tT"><div class="tn" id="tN"></div><h3 id="tT"></h3><p id="tD"></p><figure class="timg" id="tImg" hidden title="Нажмите, чтобы увеличить"><img alt="Пример: что видит студент на странице «Моя работа»" decoding="async"><figcaption>Пример</figcaption></figure><div class="tb"><button type="button" class="ghost sm" id="tSkip">Пропустить обучение</button><span></span><button type="button" class="sm" id="tPrev">Назад</button><button type="button" class="pri sm" id="tNext">Далее</button></div></div></div>
 <!-- коллеги и доступ -->
 <dialog id="tdlg"><form method="dialog">
   <h2>Коллеги и доступ</h2>
@@ -1927,7 +1930,7 @@ function scCfSteps(L){
 function nySteps(L){
  L.push({t:'Новогоднее оформление!',d:'Снег, живая гирлянда, ёлочные ветки, игрушки вместо кружочков и отсчёт до Нового года. Включить можно в «Меню → Настройки» → «Оформление» → «Новогодняя тема» — только для своего кабинета.'+(ISOWN?' А в короне «Кастомный стиль» включает оформление на всём сайте с 15 декабря по 15 января.':'')});
  return L}
-function newSteps(){const L=[];nySteps(L);L.push({t:'Что нового: кабинет студента',d:'Теперь студент может сам открыть на сайте страницу «Моя работа», ввести код и увидеть, на каком этапе его работа, что от него нужно и сколько оплачено. Меньше вопросов «ну как там?». Покажу всё по шагам.'});
+function newSteps(){const L=[];nySteps(L);L.push({img:'primer-moya.webp',t:'Что нового: кабинет студента',d:'Теперь студент может сам открыть на сайте страницу «Моя работа», ввести код и увидеть, на каком этапе его работа, что от него нужно и сколько оплачено. Меньше вопросов «ну как там?». Покажу всё по шагам.'});
  if(!RO){L.push({t:'Тренировочный студент',d:'Чтобы ничего не трогать у настоящих студентов, создам тренировочного и открою его карточку. В конце он удалится сам.',go:'Создать и открыть',fn:async()=>{await tDemo()}});
   scSteps(L,{go:'Дальше — настройки',fn:tUndemo})}
  L.push({s:'#mbtn',t:'Настройки',d:'Тексты для студентов, связь и даты — в «Меню → Настройки», вкладка «Для студентов».',go:'Открыть настройки'});
@@ -1947,7 +1950,7 @@ function tLift(){const T=$('tour'),host=document.querySelector('dialog[open]')||
 async function tDemo(){if(TDEMO)return;const d=new Date();d.setDate(d.getDate()+30);TDEMO=uid();
  try{await put({id:TDEMO,name:'Тренировочный Студент',sup:'Смирнов',note:'Пример заметки',contact:'+7 900 000-00-00',topic:'Пример темы работы',status:(CFG.statuses&&CFG.statuses[0]&&CFG.statuses[0].id)||'work',kind:(CFG.kinds&&CFG.kinds[0]&&CFG.kinds[0].id)||'',deadline:d.toLocaleDateString('sv-SE'),price:20000,paid:5000,payments:[],fixes:[],created:Date.now()})}catch(e){TDEMO=null;toast(errText(e))}}
 async function tUndemo(){if(!TDEMO)return;const id=TDEMO;TDEMO=null;try{await drop(id)}catch(e){}}
-function tShow(){const st=TS[TI],T=$('tour'),sp=$('tspot'),c=$('tcard');tState(st);tLift();$('tN').textContent=`Шаг ${TI+1} из ${TS.length}`;$('tT').textContent=st.t;$('tD').textContent=st.d;
+function tShow(){const st=TS[TI],T=$('tour'),sp=$('tspot'),c=$('tcard');tState(st);tLift();$('tN').textContent=`Шаг ${TI+1} из ${TS.length}`;$('tT').textContent=st.t;$('tD').textContent=st.d;{const f=$('tImg');f.classList.remove('big');f.hidden=!st.img;if(st.img&&f.firstChild.getAttribute('src')!==st.img)f.firstChild.src=st.img}
  $('tPrev').hidden=TI===0;$('tNext').textContent=st.go||(TI===TS.length-1?'Готово':'Далее');$('tSkip').hidden=TI===TS.length-1;
  const el=st.s&&tEl(st.s);
  if(!el){sp.className='tspot c';sp.style.cssText='';c.style.left=Math.max(12,(innerWidth-c.offsetWidth)/2)+'px';c.style.top=Math.max(12,(innerHeight-c.offsetHeight)/2)+'px';return}
@@ -1960,6 +1963,7 @@ async function tEnd(){const T=$('tour');if(TBUSY)await TBUSY;try{T.hidePopover()
 $('tNext').addEventListener('click',async()=>{const st=TS[TI];if(st.fn){$('tNext').disabled=true;TBUSY=Promise.resolve(st.fn()).catch(()=>{});await TBUSY;TBUSY=null;$('tNext').disabled=false;if($('tour').hidden)return}if(TI>=TS.length-1)return tEnd();TI++;tShow()});
 $('tPrev').addEventListener('click',()=>{if(TI>0){TI--;tShow()}});
 $('tSkip').addEventListener('click',tEnd);
+$('tImg').addEventListener('click',()=>$('tImg').classList.toggle('big'));
 for(const ev of ['click','pointerdown','mousedown','touchstart'])$('tour').addEventListener(ev,e=>e.stopPropagation());
 $('x-pass').addEventListener('click',()=>{mOpen(false);$('pwfrm').reset();$('pwmsg').textContent='';$('pwmsg').style.color='';$('pw1').type=$('pw2').type='password';$('pwdlg').showModal();$('pw1').focus()});
 $('pw-cancel').addEventListener('click',()=>$('pwdlg').close());
