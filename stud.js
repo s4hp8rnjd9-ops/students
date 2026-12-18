@@ -8,22 +8,30 @@ const DEF_S={
 };
 const NONE='На данном этапе ничего не требуется.';
 // настройки «Для студентов» с подстановкой значений по умолчанию
-function studCfg(stud,statuses){
+const one=(x,d)=>({lb:typeof x.lb==='string'?x.lb:d.lb,see:typeof x.see==='string'?x.see:d.see,need:(Array.isArray(x.need)?x.need:d.need).map(n=>typeof n==='string'?{t:n,auto:false}:{t:String((n&&n.t)||''),auto:!!(n&&n.auto)}),steps:Array.isArray(x.steps)?x.steps.map(String):d.steps.slice()});
+// kinds — если передан, у каждого типа работы появятся свои настройки (по умолчанию — копия общих)
+function studCfg(stud,statuses,kinds){
   const s0=(stud&&stud.s)||{},out={};
-  for(const st of statuses){const id=st.id,d=DEF_S[id]||{lb:st.name||'',see:st.name||'',need:[],steps:[]},x=s0[id]||{};
-    out[id]={lb:typeof x.lb==='string'?x.lb:d.lb,see:typeof x.see==='string'?x.see:d.see,need:(Array.isArray(x.need)?x.need:d.need).map(n=>typeof n==='string'?{t:n,auto:false}:{t:String((n&&n.t)||''),auto:!!(n&&n.auto)}),steps:Array.isArray(x.steps)?x.steps.map(String):d.steps.slice()}}
-  return {s:out,none:String((stud&&stud.none)||'').trim()||NONE,who:String((stud&&stud.who)||''),contact:String((stud&&stud.contact)||''),dates:!!(stud&&stud.dates)};
+  for(const st of statuses){const id=st.id,d=DEF_S[id]||{lb:st.name||'',see:st.name||'',need:[],steps:[]};out[id]=one(s0[id]||{},d)}
+  const k0=(stud&&stud.k&&typeof stud.k==='object')?stud.k:{},K={},ids=kinds?kinds.map(k=>k.id):Object.keys(k0);
+  for(const kid of ids){const kk=k0[kid]||{},ks=kk.s||{},o={off:(Array.isArray(kk.off)?kk.off:[]).filter(id=>id!=='work'&&id!=='done'&&statuses.some(x=>x.id===id)),s:{}};
+    for(const st of statuses)o.s[st.id]=one(ks[st.id]||{},out[st.id]);K[kid]=o}
+  return {s:out,k:K,none:String((stud&&stud.none)||'').trim()||NONE,who:String((stud&&stud.who)||''),contact:String((stud&&stud.contact)||''),dates:!!(stud&&stud.dates)};
 }
+// какие статусы выключены у типа работы
+const kindOff=(stud,kind)=>{const k=kind&&stud&&stud.k&&stud.k[kind];return k&&Array.isArray(k.off)?k.off:[]};
 // что нужно от студента сейчас: если вы меняли галочки в этом статусе — ваши, иначе пункты «автоматически»
 function needOn(s,status,sneed){const c=s[status];if(!c)return [];const T=c.need.map(n=>n.t).filter(Boolean);
   // пункты задаются только в настройках (тумблеры по статусам); ручные галочки из карточки больше не используются
   return c.need.filter(n=>n.auto&&n.t).map(n=>n.t)}
 // statuses: [{id,name}] в порядке настроек; st: {status,sneed}; sneed — {st,on}: ручные галочки «Что нужно от студента» для статуса st. steps — из чего состоит этап (просто список, без смены по дням)
 function studView(cfg,statuses,st,now){
-  now=now||Date.now();const c=cfg.s[st.status]||{lb:'',see:'Работа в процессе',need:[],steps:[]};
-  const road=statuses.filter(x=>(cfg.s[x.id]||{}).lb).map(x=>({id:x.id,lb:cfg.s[x.id].lb}));
+  now=now||Date.now();const K=st.kind&&cfg.k&&cfg.k[st.kind],S=K?K.s:cfg.s;
+  if(K)statuses=statuses.filter(x=>!K.off.includes(x.id)||x.id===st.status);
+  const c=S[st.status]||{lb:'',see:'Работа в процессе',need:[],steps:[]};
+  const road=statuses.filter(x=>(S[x.id]||{}).lb).map(x=>({id:x.id,lb:S[x.id].lb}));
   let cur=road.findIndex(x=>x.id===st.status);
-  const res={road,cur,see:c.see||'Работа в процессе',need:needOn(cfg.s,st.status,st.sneed),steps:[],done:st.status==='done'};
+  const res={road,cur,see:c.see||'Работа в процессе',need:needOn(S,st.status,st.sneed),steps:[],done:st.status==='done'};
   res.steps=c.steps.map(t=>String(t).trim()).filter(Boolean);
   // общий прогресс: этапы до текущего + половина текущего (без отсчёта по дням)
   const rd=road.filter(x=>x.id!=='done'),ci=rd.findIndex(x=>x.id===st.status);
@@ -46,5 +54,5 @@ function contactLink(v){v=String(v||'').trim();if(!v)return null;
   const label=/(^|\.)vk\.(com|ru)$/.test(h)?'Написать в VK':/^(t\.me|telegram\.me)$/.test(h)?'Написать в Telegram':/^(wa\.me|api\.whatsapp\.com)$/.test(h)?'Написать в WhatsApp':/max\.ru$/.test(h)?'Написать в MAX':'Написать';
   return{href:u.href,label,ext:true}}
 const DEF_ST=[{id:'work',name:'В работе'},{id:'fix',name:'Правки'},{id:'wait',name:'Ждём ответ'},{id:'done',name:'Сдано'}];
-window.STUD={NONE,needOn,contactLink,DEF_S,DEF_ST,studCfg,studView,dmy,newCode,fmtCode};
+window.STUD={NONE,kindOff,needOn,contactLink,DEF_S,DEF_ST,studCfg,studView,dmy,newCode,fmtCode};
 })();
