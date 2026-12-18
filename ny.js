@@ -16,7 +16,7 @@ if(C.url&&C.key)fetch(C.url+'/rest/v1/site_flags?k=eq.ny&select=v',{headers:{api
 let L=null,snowStop=null,ro=null,mo=null,capT=0;
 const CSS=`
 #ny-layer{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:30;overflow:hidden}
-#ny-top{position:absolute;left:0;top:0;width:100%;height:0;overflow:visible;pointer-events:none;z-index:-1}
+#ny-top{position:absolute;left:0;top:0;width:100%;height:0;overflow:visible;pointer-events:none;z-index:4}
 #ny-layer img,#ny-top img{position:absolute;display:block;height:auto;max-width:none;user-select:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
 .ny-tl{left:-10px;top:-8px;width:var(--nys)}.ny-tr{right:-10px;top:-8px;width:var(--nys)}
 .ny-bl{left:-8px;bottom:calc(100vw * 260 / 3840 * .1);width:calc(var(--nys) * 1.15)}.ny-br{right:-8px;bottom:calc(100vw * 260 / 3840 * .1);width:calc(var(--nys) * 1.15)}
@@ -99,8 +99,8 @@ function gnome(){const W=document.createElement('div');W.className='ny-gn';
   W.innerHTML=`<svg viewBox="0 0 260 130"><defs>
    <linearGradient id="nyh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfdff"/><stop offset=".6" stop-color="#e6edf5"/><stop offset="1" stop-color="#c9d6e4"/></linearGradient>
    <linearGradient id="nyhs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fb3cb" stop-opacity=".55"/><stop offset=".5" stop-color="#9fb3cb" stop-opacity="0"/></linearGradient></defs>
-   <path d="M0,130 C26,129 50,60 82,42 C96,34 111,40 130,58 C165,92 215,117 260,129.6 L260,130 Z" fill="url(#nyh)"/>
-   <path d="M0,130 C26,129 50,60 82,42 C88,39 92,38 96,38 C80,60 70,100 66,130 Z" fill="url(#nyhs)"/>
+   <path class="hill" d="M0,130 C26,129 50,60 82,42 C96,34 111,40 130,58 C165,92 215,117 260,129.6 L260,130 Z" fill="url(#nyh)"/>
+   <path class="hsh" d="M0,130 C26,129 50,60 82,42 C88,39 92,38 96,38 C80,60 70,100 66,130 Z" fill="url(#nyhs)"/>
    <path d="M84,41 C97,35 111,41 130,58 C165,92 215,117 258,129.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
    <path id="nyp" d="${SURF}" fill="none" stroke="none"/>
    <line class="rope" stroke="#c9a46a" stroke-width=".9" stroke-linecap="round"/>
@@ -131,23 +131,24 @@ function gnome(){const W=document.createElement('div');W.className='ny-gn';
     else{gn.setAttribute('transform',`translate(${g.x},${g.y+bob}) scale(${face},1) rotate(${face<0?lean:0})`);legs.style.display='';legsF.style.display='none';up.removeAttribute('transform');leg(sw);
       if(sledOff>.01){rope.style.display='';const hx=g.x+face*7.3,hy=g.y+bob-10.8;rope.setAttribute('x1',hx);rope.setAttribute('y1',hy);const a=s.ang*Math.PI/180,fx=s.x-13*Math.cos(a)+6*Math.sin(a),fy=s.y-13*Math.sin(a)-6*Math.cos(a);rope.setAttribute('x2',fx);rope.setAttribute('y2',fy)}else rope.style.display='none'}}
   let raf=0,t0=performance.now();const fr=now=>{pose(((now-t0)/1000)%PER);raf=requestAnimationFrame(fr)};
-  if(RM)pose(9.9);else raf=requestAnimationFrame(fr);W._stop=()=>cancelAnimationFrame(raf);W._pose=pose;return W}
+  if(RM)pose(9.9);else raf=requestAnimationFrame(fr);W._corner=R=>{const h=$('.hill');R=Math.max(0,R);if(!R){h.setAttribute('d','M0,130 C26,129 50,60 82,42 C96,34 111,40 130,58 C165,92 215,117 260,129.6 L260,130 Z');return}const o=1.6;$('.hsh').setAttribute('d',`M${R+2},128.2 C${R+22},126 50,60 82,42 C88,39 92,38 96,38 C80,60 70,100 66,130 L${R},130 Z`);h.setAttribute('d',`M${-o},${130+R} C${-o},${130+R*.35} ${R*.35},${128.4-o*.4} ${R+2},${128.2} C${R+22},126 50,60 82,42 C96,34 111,40 130,58 C165,92 215,117 260,129.6 L260,130 L${R},130 A${R},${R} 0 0 0 0,${130+R} Z`)};W._stop=()=>cancelAnimationFrame(raf);W._pose=pose;return W}
 
 function gpos(){const g=L&&L.querySelector('.ny-gn');if(!g||!GAT)return;const a=[...document.querySelectorAll(GAT)].find(e=>e.offsetParent),F=document.querySelector('#folders');
   const off=()=>{g.style.display='none'};g.style.display='';if(!a||!a.offsetParent)return off();
-  const r=a.getBoundingClientRect(),w=220,h=w/2,x=r.right-w-Math.max(8,parseFloat(getComputedStyle(a).borderTopRightRadius)||0);if(innerWidth<760)return off();
+  const ai=a.querySelector('input')||a,r=ai.getBoundingClientRect(),w=220,h=w/2,rad=parseFloat(getComputedStyle(ai).borderTopRightRadius)||0,x=r.right-w;if(innerWidth<760)return off();
   if(F&&F.offsetParent){const fr=F.getBoundingClientRect();if(fr.right>x-8)return off()}
-  g.classList.add('at');g.style.width=w+'px';g.style.left=(x+scrollX)+'px';g.style.top=(r.top+scrollY-h)+'px'}
+  g.classList.add('at');g._corner&&g._corner(Math.min(rad,30)*260/w);g.style.width=w+'px';g.style.left=(x+scrollX)+'px';g.style.top=(r.top+scrollY-h)+'px'}
 function size(){if(!L)return;gpos();const h=Math.max(document.body.offsetHeight,innerHeight);if(Math.abs(L.offsetHeight-h)>2)L.style.height=h+'px'}
 function relayout(){if(!L)return;H.style.setProperty('--nys',Math.round(Math.max(130,Math.min(270,innerWidth*.16)))+'px');const og=document.querySelector('.ny-gar');if(og){clearInterval(og._t);og.replaceWith(garland())}}
-function build(){NY.on=true;H.classList.add('ny');if(!document.getElementById('ny-css')){const s=document.createElement('style');s.id='ny-css';s.textContent=CSS+(FRONT?`html.ny :is(${FRONT}){position:relative;z-index:31}`:'');document.head.appendChild(s)}
+function icons(on){[['.kpi','i-users','i-snowmen'],['.fbar','i-folder','i-sled']].forEach(([w,a,b])=>{if(!document.getElementById(b))return;document.querySelectorAll(`${w} use[href="#${on?a:b}"]`).forEach(u=>u.setAttribute('href','#'+(on?b:a)))})}
+function build(){NY.on=true;H.classList.add('ny');icons(1);if(!document.getElementById('ny-css')){const s=document.createElement('style');s.id='ny-css';s.textContent=CSS+(FRONT?`html.ny :is(${FRONT}){position:relative;z-index:31}`:'');document.head.appendChild(s)}
   const go=()=>{if(!NY.on||L)return;L=document.createElement('div');L.id='ny-layer';L.setAttribute('aria-hidden','true');
     const BH=BEHIND&&document.querySelector(BEHIND);L.innerHTML=(BH?['bl','br']:['tl','tr','bl','br']).map(n=>`<img class="ny-${n}" src="${IMG(n)}" alt="" decoding="async">`).join('')+'<div class="ny-drift"></div>';
-    if(BH){const T=document.createElement('div');T.id='ny-top';T.setAttribute('aria-hidden','true');T.innerHTML=['tl','tr'].map(n=>`<img class="ny-${n}" src="${IMG(n)}" alt="" decoding="async">`).join('');T.appendChild(garland());BH.prepend(T)}else L.appendChild(garland());if(GNOME)L.insertBefore(gnome(),L.querySelector('.ny-drift'));document.body.appendChild(L);relayout();size();snowStop=snow();caps();
+    if(BH){const T=document.createElement('div');T.id='ny-top';T.setAttribute('aria-hidden','true');T.innerHTML=['tl','tr'].map(n=>`<img class="ny-${n}" src="${IMG(n)}" alt="" decoding="async">`).join('');T.appendChild(garland());BH.parentNode.insertBefore(T,BH)}else L.appendChild(garland());if(GNOME)L.insertBefore(gnome(),L.querySelector('.ny-drift'));document.body.appendChild(L);relayout();size();snowStop=snow();caps();
     ro=new ResizeObserver(size);ro.observe(document.body);let rt;const onRs=()=>{clearTimeout(rt);rt=setTimeout(()=>{relayout();size();caps()},200)};addEventListener('resize',onRs);NY._rs=onRs;
     mo=new MutationObserver(()=>{clearTimeout(capT);capT=setTimeout(()=>{caps();size()},150)});mo.observe(document.body,{childList:true,subtree:true})};
   if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}
-function destroy(){NY.on=false;H.classList.remove('ny');{const T=document.getElementById('ny-top');if(T){const g=T.querySelector('.ny-gar');g&&clearInterval(g._t);T.remove()}}if(L){const g=L.querySelector('.ny-gar');g&&clearInterval(g._t);const gm=L.querySelector('.ny-gn');gm&&gm._stop&&gm._stop();L.remove();L=null}snowStop&&snowStop();snowStop=null;ro&&ro.disconnect();mo&&mo.disconnect();NY._rs&&removeEventListener('resize',NY._rs);
+function destroy(){NY.on=false;H.classList.remove('ny');icons(0);{const T=document.getElementById('ny-top');if(T){const g=T.querySelector('.ny-gar');g&&clearInterval(g._t);T.remove()}}if(L){const g=L.querySelector('.ny-gar');g&&clearInterval(g._t);const gm=L.querySelector('.ny-gn');gm&&gm._stop&&gm._stop();L.remove();L=null}snowStop&&snowStop();snowStop=null;ro&&ro.disconnect();mo&&mo.disconnect();NY._rs&&removeEventListener('resize',NY._rs);
   document.querySelectorAll('ny-cap.ny-cap').forEach(c=>c.remove());document.querySelectorAll('.ny-capped').forEach(e=>{e.classList.remove('ny-capped');e.style.removeProperty('overflow');if(e._nyCap){e.style.zIndex='';e._nyCap=null}})}
 NY.update();
 })();
